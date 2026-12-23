@@ -34,7 +34,7 @@ The [analysis tools](../scripts/analysis/) read and write [review datasets](../s
 - `npm run review:export` writes VTT timelines. `npm run review:promote` regenerates the analysis labels and overrides, so preserve manual work first.
 - `npm run test:consolidation` checks historical coverage, credits and importer safety.
 
-The local audio, WAVs, transcripts and speaker timelines live in `.cache/podcasting20/`. VibeVoice reuses the cached MP3s. Back up the cache separately because version control excludes it.
+The local audio, WAVs, transcripts and speaker timelines live in `.cache/podcasting20/`. Back up the cache separately because version control excludes it.
 
 ## Regenerating speaker turns
 
@@ -85,17 +85,3 @@ Check that every episode has the required transcript metadata, including its pub
 ```bash
 npm run check-launch-readiness
 ```
-
-## Optional VibeVoice review
-
-This workflow uses the [4-bit MLX conversion](https://huggingface.co/mlx-community/VibeVoice-ASR-4bit) of [Microsoft VibeVoice-ASR](https://huggingface.co/microsoft/VibeVoice-ASR) to produce historical review labels. The current speaker-turn pipeline uses pyannote Community-1 and voice verification. Neither model runs in the browser.
-
-On Apple Silicon, the review script uses `uv`, `mlx-audio` and `mlx-community/VibeVoice-ASR-4bit`. It processes overlapping chunks and matches speakers across them. Results go to `src/data/source/episode-labels/`. The queue records progress and failures in `.cache/vibevoice/queue.json`.
-
-```sh
-npm run vibevoice-rereview -- --dry-run --limit 5
-npm run vibevoice-rereview -- --episode-id pc20-246
-npm run vibevoice-rereview:queue
-```
-
-Existing labels are skipped unless you pass `--overwrite-existing`. Start with `--parallel 1 --chunk-minutes 50 --overlap-seconds 75`. Set `VIBEVOICE_COMMAND` or `VIBEVOICE_MODEL` to change the runner or model.

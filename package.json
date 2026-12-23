@@ -17,8 +17,6 @@
     "generate-data": "node scripts/generate-site-data.mjs",
     "mirror-transcripts": "node scripts/mirror-transcripts-to-r2.mjs",
     "check-launch-readiness": "node scripts/check-launch-readiness.mjs",
-    "vibevoice-rereview": "node scripts/vibevoice-rereview.mjs",
-    "vibevoice-rereview:queue": "node scripts/vibevoice-rereview.mjs --parallel 1",
     "import-episodes": "python3 scripts/import-episodes.py",
     "review:generate": "python3 scripts/analysis/generate.py",
     "review:diarize": "sh scripts/analysis/run_diarize.sh",
