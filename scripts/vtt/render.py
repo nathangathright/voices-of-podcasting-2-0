@@ -1,48 +1,14 @@
-"""Render audio-aligned words with voice spans from the episode speaker timelines."""
+"""Fit aligned captions to word boundaries before Community-1 assigns voices."""
 
-from turns import format_turns
 import html
 import json
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from analysis.episode_audio import AUDIO, open_wav
 import numpy as np
 from scipy.optimize import isotonic_regression
-from scipy.ndimage import distance_transform_edt
+from turns import format_turns
 
 D = Path(".cache/vtt")
-CACHE = Path(".cache/podcasting20")
-NAMES = {
-    x["speakerId"]: x["displayName"]
-    for x in json.loads(Path("src/data/guests.generated.json").read_text())["speakers"]
-}
-LABELS = json.loads(Path("src/data/analysis/podcasting20_diarization_labels.json").read_text())[
-    "episodes"
-]
-# Cluster order in the saved timelines. Guest matches inferred from introductions
-# and overlap with the guest-only speaker tracks.
-A, DAVE = "adam-curry", "dave-jones"
-OVERRIDES = {
-    28: ["paul-itoi", A, "evan-feenstra", DAVE],
-    34: [DAVE, A, "mark-asquith", "kieran-mckeefery"],
-    61: ["craig-hewitt", A, DAVE, "matt-medeiros"],
-    66: [A, "jason-hudgins", "joseph-hill", DAVE],
-    69: [DAVE, A, "ben-richardson", "alberto-betella"],
-    73: ["tom-rossi", A, DAVE, "kevin-finn"],
-    74: [A, "alecks-gates", DAVE, "brian-of-london"],
-    96: ["michael-bumann", "moritz-kaminski", A, DAVE],
-    116: [DAVE, "alecks-gates", "mitch-downey", A],
-    120: [A, DAVE, "mike-dell", "todd-cochrane"],
-    128: ["tom-rossi", A, DAVE, "kevin-finn"],
-    129: [A, DAVE, "michael-rhee", "sam-means"],
-    140: ["alecks-gates", A, "don-kimberlin-aka-errhead", DAVE],
-    145: [DAVE, A, "alberto-betella", "cameron"],
-    153: ["mike-dell", A, None, DAVE, "todd-cochrane"],
-    184: ["ben-richardson", DAVE, A, "alberto-betella"],
-    246: ["archie", DAVE, A, "mitch-downey"],
-}
 PREFIXES = set(
     "Benjamin Bellamy|Todd Cochran|Mike Kadin|Kyrin Down|Alecks Gates|Tom Rossi|Dovydas|Oscar Merry|James Cridland|Alberto|Cameron|Mike Dell|Nathan G.|Kevin Finn|Sam Mean|Michael Rhee|Boobury|Steven Crader|Sam Sethi|Eric Nantz|Daniel J. Lewis|Bag|Nick|Douche|Ben Richardson|John C Dvorak|Moritz Kaminski|Roland Bewick|Unknown|Adam Curry|Dave Jones".split(
         "|"
@@ -80,31 +46,8 @@ def stamp(t):
     return f"{h:02}:{m:02}:{s:02}.{ms:03}"
 
 
-def timeline(data, duration, allowed=None):
-    # Keep the longer turn during overlap and assign silence to the nearest turn.
-    track = np.full(duration // 10 + 2, -1, dtype=np.int16)
-    offset = data.get("audioStartSeconds", 0) or 0
-    for s in sorted(data["segments"], key=lambda s: s["durationSeconds"]):
-        i = int(s["speaker"].split("_")[-1])
-        if allowed is not None and i not in allowed:
-            continue
-        track[
-            round((offset + s["startSeconds"]) * 100) : round(
-                (offset + s["endSeconds"]) * 100
-            )
-        ] = i
-    assert np.any(track >= 0)
-    return track[
-        distance_transform_edt(track < 0, return_distances=False, return_indices=True)[
-            0
-        ]
-    ]
-
-
-def render(n):
+def baseline(n, duration):
     key = f"pc20-{n}"
-    with open_wav(AUDIO / f"{key}.mp3") as f:
-        duration = int(f.getnframes() * 1000 / f.getframerate())
     rows = clean(json.loads((D / "words" / f"{key}.json").read_text()))
     assert abs(duration - rows[-1][1]) < 100000, (key, duration, rows[-1])
     # Fit minimum word durations while keeping boundaries close to the acoustic alignment.
@@ -123,45 +66,7 @@ def render(n):
     )
     ends = np.minimum(ends, starts + 1500)
     assert (ends > starts).all() and ends[-1] <= duration
-    path = D / f"{n}.json"
-    if not path.exists():
-        path = CACHE / "diarization" / f"{key}.json"
-    data = json.loads(path.read_text())
-    track = timeline(data, duration)
-    if n in OVERRIDES:
-        labels = dict(enumerate(OVERRIDES[n]))
-    elif key in LABELS:
-        labels = {int(k[-2:]): v for k, v in LABELS[key].items()}
-    else:
-        assert n >= 257 and set(np.unique(track)) == {0, 1}
-        first = int(np.bincount(track[:3000]).argmax())
-        labels = {first: A, 1 - first: DAVE}
-    points = (starts + ends) // 20
-    speakers = track[points]
-    if n == 183:
-        variant = json.loads(
-            (CACHE / "diarization_variants/pc20-183-start-2204s.json").read_text()
-        )
-        guests = timeline(variant, duration, {2, 3})
-        speakers = np.where(speakers == 1, guests[points] + 1, speakers)
-        labels.update({3: "moritz-kaminski", 4: "roland-bewick"})
-    names = {
-        i: html.escape(NAMES[labels[i]], quote=False)
-        if labels.get(i)
-        else f"Speaker {i + 1}"
-        for i in np.unique(speakers)
-    }
-    text = format_turns(
-        (stamp(start), stamp(end), names[voice], html.escape(word, quote=False))
-        for (_, _, word), start, end, voice in zip(rows, starts, ends, speakers)
+    return format_turns(
+        (stamp(start), stamp(end), "Unassigned", html.escape(word, quote=False))
+        for (_, _, word), start, end in zip(rows, starts, ends)
     )
-    out = D / "output" / f"{key}.vtt"
-    out.parent.mkdir(exist_ok=True, parents=True)
-    out.with_suffix(".tmp").write_text(text, encoding="utf-8")
-    out.with_suffix(".tmp").replace(out)
-    print(n, len(rows), names[int(speakers[0])], ",".join(names.values()), flush=True)
-
-
-if __name__ == "__main__":
-    for n in map(int, sys.argv[1:]) if sys.argv[1:] else range(1, 281):
-        render(n)

@@ -20,23 +20,8 @@ for (const fileName of files) {
     issues.push("missing audioUrl");
   }
 
-  if (payload.transcriptStatus !== "mirrored") {
-    issues.push(`transcriptStatus=${payload.transcriptStatus ?? "missing"}`);
-  }
-
-  if (!payload.transcriptMirrorUrl) {
-    issues.push("missing transcriptMirrorUrl");
-  }
-
-  if (payload.transcriptMirrorUrl && !payload.transcriptMirrorUrl.endsWith(`/${payload.episodeId}.vtt`)) {
-    issues.push("expected a WebVTT download URL");
-  }
-  if (payload.transcriptMirrorKey && !payload.transcriptMirrorKey.endsWith(`/${payload.episodeId}.vtt`)) {
-    issues.push("expected a WebVTT object key");
-  }
-  if (!payload.transcriptMirrorKey) {
-    issues.push("missing transcriptMirrorKey");
-  }
+  if (payload.pendingCredits?.length) issues.push("unreviewed credits");
+  if (payload.transcriptStatus !== "mirrored" || !payload.transcriptSha256) issues.push("missing verified R2 baseline");
 
   if (issues.length > 0) {
     failures.push(`${payload.episodeId}: ${issues.join(", ")}`);

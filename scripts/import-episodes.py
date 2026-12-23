@@ -1,15 +1,15 @@
 """Import episode metadata without changing existing records or publishing guessed credits."""
+
 import argparse
 import json
-import subprocess
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
-from analysis import generate as analysis
+from analysis import inputs as analysis
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src/data/source"
-CACHE = analysis.CACHE_ROOT
 
 
 def api_candidates(response):
@@ -31,8 +31,18 @@ def api_candidates(response):
             if speaker["roleBucket"] == "guest":
                 guests[speaker["speakerId"]] = speaker
 
+        published = item.get("datePublished")
         episodes[number] = dict(
-            episodeNumber=number, title=title, link=link, audioUrl=audio,
+            publishedAt=datetime.fromtimestamp(published, UTC)
+            .isoformat()
+            .replace("+00:00", "Z")
+            if isinstance(published, (int, float))
+            else None,
+            durationSeconds=item.get("duration"),
+            episodeNumber=number,
+            title=title,
+            link=link,
+            audioUrl=audio,
             transcriptUrl=(item.get("transcriptUrl") or "").strip() or None,
             participants=list(guests.values()),
         )
@@ -42,15 +52,8 @@ def api_candidates(response):
 def candidates(args):
     if args.api:
         yield from api_candidates(json.loads(args.api.read_text()))
-    elif args.cache:
-        for path in sorted((CACHE / "diarization").glob("pc20-*.json")):
-            item = json.loads(path.read_text())
-            item["episodeNumber"] = int(path.stem.split("-")[1])
-            yield item
-    elif args.archive:
-        yield from analysis.load_merged_episodes()
     else:
-        yield from analysis.merge_manifest(analysis.parse_rss(), {}, {}, {}, analysis.load_speaker_metadata())
+        yield from analysis.parse_rss().values()
 
 
 def url(value):
@@ -60,32 +63,42 @@ def url(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--api", type=Path, help="Podcast Index response JSON")
-    mode.add_argument("--cache", action="store_true", help="offline analysis artifacts")
-    mode.add_argument("--archive", action="store_true", help="RSS plus historical sources")
+    parser.add_argument("--api", type=Path, help="Podcast Index response JSON")
+    parser.add_argument("--episode", type=int)
+    parser.add_argument(
+        "--draft", type=Path, help="Stage one episode outside the catalog"
+    )
     parser.add_argument("--write", action="store_true", help="create missing files")
     args = parser.parse_args()
+    if args.draft and not args.episode:
+        parser.error("--draft requires --episode")
     count = 0
     for item in candidates(args):
         n = item["episodeNumber"]
+        if args.episode and args.episode != n:
+            continue
         key = f"pc20-{n}"
-        path = SOURCE / "episodes" / f"{key}.json"
+        path = args.draft or SOURCE / "episodes" / f"{key}.json"
         if path.exists() or not url(item.get("audioUrl")):
             continue
         duration = item.get("durationSeconds")
-        audio = CACHE / "audio" / f"{key}.mp3"
-        if args.cache and audio.exists():
-            duration = round(float(subprocess.check_output([
-                "ffprobe", "-v", "error", "-show_entries", "format=duration",
-                "-of", "csv=p=0", str(audio)])))
-        names = [p["displayName"] for p in item["participants"] if p["roleBucket"] != "host"]
-        record = dict(episodeId=key, episodeNumber=n, title=item["title"].removeprefix(f"Episode {n}: "),
-                      publishedAt=item.get("publishedAt"), episodeUrl=url(item.get("link")),
-                      durationSeconds=duration, guestAppearances=[], audioUrl=item["audioUrl"],
-                      transcriptSourceUrl=url(item.get("transcriptUrl")), transcriptStatus="missing")
+        names = [
+            p["displayName"] for p in item["participants"] if p["roleBucket"] != "host"
+        ]
+        record = dict(
+            episodeId=key,
+            episodeNumber=n,
+            title=item["title"].removeprefix(f"Episode {n}: "),
+            publishedAt=item.get("publishedAt"),
+            episodeUrl=url(item.get("link")),
+            durationSeconds=duration,
+            guestAppearances=[],
+            audioUrl=item["audioUrl"],
+            transcriptSourceUrl=url(item.get("transcriptUrl")),
+            transcriptStatus="missing",
+        )
         if names:
-            record["pendingCredits"] = names
+            record["pendingCredits"] = list(dict.fromkeys(names))
         print(key, record["title"], names)
         if args.write:
             with path.open("x") as output:

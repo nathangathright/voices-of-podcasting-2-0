@@ -2,7 +2,6 @@
 
 import itertools
 import json
-import sys
 from collections import Counter
 
 import numpy as np
@@ -108,16 +107,19 @@ def assign(words, ann, names, times, scores, n):
     return out, switches, weak
 
 
-def render(n, labels, vectors):
+def render(n, labels, vectors, baseline_text):
     key = f"pc20-{n}.vtt"
-    baseline = ROOT / "input" / key
-    words = list(parse_turns(baseline.read_text()))
+    words = list(parse_turns(baseline_text))
     names = roster(n)
     if n in EXTRA:
         names = names[:2] + EXTRA[n]
     suffix = "-extra" if n in EXTRA else ""
     data = json.loads((ROOT / f"features/{n}{suffix}.json").read_text())
     emb = norm(np.array(data["emb"]))
+    if len(emb) != len(names):
+        raise ValueError(
+            f"Expected {len(names)} speaker clusters, got {len(emb)}. Check credits and cached features for {n}."
+        )
     mapping, profiles, origins, confidence = match(n, names, emb, labels, vectors)
     ann = [(a, b, mapping[k]) for a, b, k in data["exclusive"]]
     with np.load(ROOT / f"features/windows-{n}.npz") as f:
@@ -148,11 +150,14 @@ def render(n, labels, vectors):
         s < 0.35 and origins[name] != "by elimination" for name, s in confidence.items()
     ):
         flags.append("weak cluster match")
-    if changed > 0.25 * len(words):
+    if "by elimination" in origins.values():
+        flags.append("check identities inferred by elimination")
+    if "Unassigned" not in before and changed > 0.25 * len(words):
         flags.append("large label change")
     if any(
         after[name] < 0.4 * before[name] or after[name] > 2.5 * before[name]
         for name in before
+        if name != "Unassigned"
     ):
         flags.append("large speaker count change")
     report = {
@@ -177,10 +182,3 @@ def render(n, labels, vectors):
         tmp.write_text(content)
         tmp.replace(path)
     print(n, len(words), changed, flags, flush=True)
-
-
-if __name__ == "__main__":
-    with np.load(ROOT / "references.npz") as f:
-        labels, vectors = f["labels"], norm(f["vectors"])
-    for n in map(int, sys.argv[1:]) if sys.argv[1:] else range(1, 281):
-        render(n, labels, vectors)

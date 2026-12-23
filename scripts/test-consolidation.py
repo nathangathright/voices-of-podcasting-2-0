@@ -31,20 +31,13 @@ class Consolidation(unittest.TestCase):
                     self.assertTrue(any(clip.readframes(8000)))
                 self.assertEqual(list(Path(directory).iterdir()), [source])
 
-    def test_analysis_inputs(self):
-        analysis = importer.analysis
-        self.assertEqual(analysis.CACHE_ROOT, importer.ROOT / ".cache/podcasting20")
-        for path in (
-            analysis.EPISODE_MANIFEST_PATH, analysis.SPEAKER_METADATA_PATH,
-            analysis.DIARIZATION_LABELS_PATH, analysis.OVERRIDES_PATH,
-            analysis.OUTPUT_PATH,
-        ):
-            with self.subTest(path=path):
-                self.assertEqual(path.parent, importer.SOURCE.parent / "analysis")
-                self.assertTrue(json.loads(path.read_text()))
-        caption = importer.SOURCE.parent / "transcripts/pc20-10.srt"
-        self.assertEqual(analysis.get_transcript_text({"episodeId": "pc20-10"}),
-                         caption.read_text(encoding="utf-8-sig"))
+    def test_feed(self):
+        xml = """<rss xmlns:podcast="https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/1.0.md">
+        <channel><item><title>Episode 501: New</title><enclosure url="https://example.com/a.mp3"/>
+        <podcast:person role="guest">Roy Scheinfeld</podcast:person></item></channel></rss>"""
+        with patch.object(importer.analysis, "fetch_text", return_value=xml):
+            item = importer.analysis.parse_rss()[501]
+        self.assertEqual(item["participants"][0]["displayName"], "Roy Sheinfeld")
 
     def test_coverage(self):
         data = json.loads((importer.ROOT / "src/data/guests.generated.json").read_text())

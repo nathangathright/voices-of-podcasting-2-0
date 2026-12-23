@@ -33,8 +33,8 @@ export default defineConfig({
             const rows = await leaderboard
             res.setHeader('Content-Type', 'application/json')
             res.end(JSON.stringify(rows))
-          } else if (episode?.transcriptMirrorUrl) {
-            const text = await readEpisodeVtt(episode.episodeId, episode.transcriptMirrorUrl)
+          } else if (episode) {
+            const text = await readEpisodeVtt(episode.episodeId)
             res.setHeader('Content-Type', 'text/vtt; charset=utf-8')
             res.end(text)
           } else next()

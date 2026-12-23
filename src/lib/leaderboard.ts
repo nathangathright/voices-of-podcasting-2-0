@@ -4,7 +4,7 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { episodeVttPath, readEpisodeVtt } from "./episodeVtt";
 import { parseEnrichedVtt } from "./transcript";
 
-const cachePath = ".cache/host-totals-v1.json";
+const cachePath = ".cache/speaker-totals-v2.json";
 type Totals = { words: number; minutes: number };
 type Cache = Record<string, { source: string; totals: Record<string, Totals> }>;
 
@@ -17,11 +17,11 @@ async function readCache(): Promise<Cache> {
   }
 }
 
-function countHosts(vtt: string, hosts: Set<string>) {
-  const totals: Record<string, Totals> = {};
+function countSpeakers(vtt: string) {
+  const totals: Record<string, Totals> = Object.create(null);
   for (const block of parseEnrichedVtt(vtt)) {
     const name = block.sourceSpeakerKey;
-    if (!name || !hosts.has(name)) continue;
+    if (!name) continue;
     const total = totals[name] ??= { words: 0, minutes: 0 };
     total.minutes += (block.endSeconds - block.startSeconds) / 60;
     total.words += block.wordStartsMs?.length ?? block.text.trim().split(/\s+/).length;
@@ -35,43 +35,34 @@ export async function buildLeaderboard(emit?: (path: string, text: string) => vo
     ...speaker, lastHeard: 0, minutesSpoken: 0, wordsSpoken: 0, episodesAppeared: 0, unscored: 0,
   }));
   const byId = new Map(rows.map(row => [row.speakerId, row]));
-  const hostsByName = new Map(rows.filter(row => row.roleBucket === "host").map(row => [row.displayName, row]));
-
   // Builds always refresh the cache. Dev can skip reading unchanged transcripts.
   const cache: Cache = emit ? {} : await readCache();
-  const names = new Set(hostsByName.keys());
-  const roster = JSON.stringify([...names]);
   let changed = false;
   for (const episode of directory.episodes) {
     const published = Date.parse(episode.publishedAt) || 0;
-    for (const guest of episode.guests) {
-      const row = byId.get(guest.speakerId);
-      if (!row || row.roleBucket === "host") continue;
-      if (guest.reviewStatus === "unscored") row.unscored++;
-      row.minutesSpoken += guest.minutesSpoken;
-      row.wordsSpoken += guest.wordsSpoken;
-      row.episodesAppeared++;
-      row.lastHeard = Math.max(row.lastHeard, published);
-    }
-
-    // Hosts are labeled in the transcripts but have no guest appearance records.
-    if (!episode.transcriptMirrorUrl?.endsWith(".vtt")) continue;
-    const { episodeId, transcriptMirrorUrl } = episode;
+    const { episodeId } = episode;
     const path = episodeVttPath(episodeId);
-    const file = statSync(path, { throwIfNoEntry: false });
-    const source = roster + (file ? [path, file.mtimeMs, file.size].join(":") : transcriptMirrorUrl);
+    const file = statSync(path);
+    const source = [path, file.mtimeMs, file.size].join(":");
     if (cache[episodeId]?.source !== source) {
-      const vtt = await readEpisodeVtt(episodeId, transcriptMirrorUrl);
+      const vtt = await readEpisodeVtt(episodeId);
       emit?.(`transcripts/${episodeId}.vtt`, vtt);
-      cache[episodeId] = { source, totals: countHosts(vtt, names) };
+      cache[episodeId] = { source, totals: countSpeakers(vtt) };
       changed = true;
     }
-    for (const [name, total] of Object.entries(cache[episodeId].totals)) {
-      const host = hostsByName.get(name)!;
-      host.episodesAppeared++;
-      host.lastHeard = Math.max(host.lastHeard, published);
-      host.minutesSpoken += total.minutes;
-      host.wordsSpoken += total.words;
+    // A recorded clip or a transcript-only label does not confer guest credit.
+    for (const speaker of [...hosts, ...episode.guests]) {
+      const row = byId.get(speaker.speakerId);
+      if (!row) continue;
+      const total = cache[episodeId].totals[speaker.displayName];
+      if (!total && row.roleBucket === "host") continue;
+      row.episodesAppeared++;
+      row.lastHeard = Math.max(row.lastHeard, published);
+      if (!total) row.unscored++;
+      else {
+        row.minutesSpoken += total.minutes;
+        row.wordsSpoken += total.words;
+      }
     }
   }
 

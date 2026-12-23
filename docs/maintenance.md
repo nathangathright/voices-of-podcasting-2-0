@@ -1,88 +1,49 @@
-# Maintaining the archive
+# Maintaining the catalog
 
-Run commands from the repository root unless a section specifies another directory. For local development, follow the [quick start](../README.md#run-locally).
+Run commands from the repository root. [Running the site](../README.md#run-locally) only requires Node.js and npm. The build reads the [episode and speaker records](../src/data/source/README.md), downloads missing baselines from public R2, verifies them, replays corrections, and builds the directory and leaderboard. Audio streams from each publisher URL.
 
-## Importing episodes
+## Process an episode
 
-Use Python 3.11 or newer and Node.js 22.13+ or 24. All import modes preview changes unless you add `--write`. They create missing episode files only and preserve existing records, including reviewed credits and transcript mirrors.
+The offline pipeline runs on Apple Silicon with Python 3.11+, NumPy, SciPy, FFmpeg, ffprobe, uv, a C compiler and the Node dependencies. The configured Mac uses `.venv-diarization/bin/python` for pyannote.audio. Cache the gated Community-1 model and its dependencies before starting offline inference. The first run without voice references uses episode 278 for host examples and any available guest recordings. Whisper runs through uv. Model downloads may be needed on the first run.
 
 ```sh
 npm run import-episodes
-npm run import-episodes -- --api /path/to/podcast-index-response.json
-npm run import-episodes -- --archive
-npm run import-episodes -- --cache
+npm run process-episode -- 281
 ```
 
-The default reads the live RSS feed. The archive mode also checks the historical manifest, Nashownotes and Hive. Cache mode uses cached speaker analysis and ffprobe. For example, `npm run import-episodes -- --write` adds all new RSS episodes. Review `pendingCredits` before moving confirmed names into `guestAppearances`. Use `reviewStatus: "unscored"` until measurements are available. A transcript URL alone does not establish that the file is usable. Verify it before marking the record source-only or mirroring it by episode ID.
+Replace 281 with the episode number. The first command previews missing RSS entries. The second stages one episode. To use a saved Podcast Index response, append `--api /path/to/response.json` when first staging it.
 
-After editing [source records](../src/data/source/README.md), rebuild the directory and check the results.
+1. Review `.cache/community/drafts/pc20-281.json`. If the feed lists possible guests, the command stops for credit review. Add confirmed guests to `guestAppearances` using entries such as `{"speakerId":"james-cridland"}`. Create any missing [speaker records](../src/data/source/speakers/) first. Remove `pendingCredits` and rerun the command.
+2. The processor caches the MP3, uses available timed captions or transcribes with Whisper small.en, aligns words with Whisper tiny.en, and assigns speakers with Community-1 and voice references. FFmpeg removes each temporary WAV after reading.
+3. Check `.cache/community/reports/281.json` and listen against `.cache/community/output/pc20-281.vtt`. Verify speakers inferred by elimination, introductions, recorded inserts and weak matches. Correct the staged VTT before approval. If you change metadata, rerun processing first.
+4. Accept the reviewed baseline and build a local preview.
 
 ```sh
-npm run generate-data
+npm run process-episode -- 281 --approve
+npm run preview -- --port 4323
+```
+
+Existing episodes can be staged for comparison. Approval refuses to replace their published transcripts or correction logs. For edits to published episodes, use the [correction workflow](../README.md#correct-a-transcript).
+
+## Publish one transcript
+
+Use an authenticated Wrangler session with write access to the existing bucket. The first command previews the destination. The second uploads only the approved baseline and verifies its public download before updating the episode record.
+
+```sh
+npm run mirror-transcripts -- 281
+npm run mirror-transcripts -- 281 --publish
 npm run check-launch-readiness
 npm run check
 npm run build
+node --experimental-strip-types --test scripts/test-*.mjs
+npm run test:consolidation
+python3 -m unittest discover -s scripts/vtt
 ```
 
-## Local analysis
+Commit the source records, generated directory and any JSON correction logs. Keep generated VTTs out of Git. The object key includes the baseline SHA-256 so earlier commits can still retrieve their exact input. Corrections ship in Git and do not require re-uploading a VTT.
 
-The [analysis tools](../scripts/analysis/) read and write [review datasets](../src/data/analysis/) separately from the public site. The public leaderboard uses transcript totals for hosts and appearance records for guests. The analysis data retains the original role classifications and confidence estimates.
+## Local files
 
-- `npm run review:generate` refreshes the historical estimates from external sources and overrides.
-- `npm run review:diarize -- --episode-number 226` runs pyannote. See [analysis setup](../scripts/analysis/README.md) for dependencies.
-- `npm run review:export` writes VTT timelines. `npm run review:promote` regenerates the analysis labels and overrides, so preserve manual work first.
-- `npm run test:consolidation` checks historical coverage, credits and importer safety.
-
-Keep the original MP3s in `.cache/podcasting20/audio/`. Install FFmpeg for alignment, rendering and speaker analysis. Each script decodes the recording or requested clip to a temporary 16 kHz mono WAV and removes it after reading. Allow space for one decoded episode per worker.
-
-Back up the recordings, captions and speaker timelines in `.cache/podcasting20/`, the voice features and input snapshot in `.cache/community/`, and the alignments in `.cache/vtt/words/`. Git excludes these files.
-
-## Regenerating speaker turns
-
-Run `caffeinate -i python3 scripts/vtt/community_batch.py` from the project root on the configured Mac. This needs cached MP3s, the Python environment at `.venv-diarization/`, Community-1 weights and the existing enriched VTTs. It resumes from `.cache/community/` and retains the original VTT snapshot in `input/`. Use a fresh cache directory if audio or input transcripts change. The job validates words, times and speaker rosters before replacing local VTTs and rebuilding. Check the flags in `.cache/community/summary.json` before publishing. R2 and canonical guest records are managed separately.
-
-## Releasing transcripts
-
-The [preparation script](../scripts/prepare-transcripts.mjs) downloads a pinned GitHub Release. Build the archive from the baseline transcripts before applying JSON corrections. Store each file at the archive root as `pc20-<number>.vtt`.
-
-1. Publish `transcripts.tar.gz` on a new GitHub Release. Update the release tag, checksum and episode range in the preparation script.
-2. Test a fresh checkout with `npm ci` and `npm run build`. The script fills missing files only. Existing local transcripts can mask a release change.
-3. If a correction's source hash has changed, review the passage against the new transcript and reapply the correction. Check the generated files in `dist/transcripts/` before deploying.
-
-The production build caches host totals in `.cache/host-totals-v1.json`. Development reuses these totals for unchanged transcripts. Rebuild after changing the counting rules.
-
-## Word alignment
-
-The bucket `guests-of-podcasting-2-0` serves word-level WebVTT at keys like `transcripts/pc20-10.vtt`. Each cue has one WebVTT voice span. The cue start times the first word and inline timestamps mark each subsequent word. A new cue begins on speaker changes, after gaps and at sentence boundaries in long turns. Each word ends at the next timestamp or the cue end. Word boundaries and speaker identities are machine estimates. Overlapping speech is assigned to a single voice.
-
-Run these commands from the project root on Apple Silicon with NumPy, SciPy and the local audio cache available. Place the MLX Whisper tiny.en files (`config.json` and `weights.npz` from `mlx-community/whisper-tiny.en-mlx`) in `.cache/vtt/model/`. The aligner uses Whisper attention and dynamic time warping, constrained by the source captions. Delete the matching cached words before realigning changed inputs.
-
-```bash
-cc -O3 -dynamiclib scripts/vtt/align.c -o .cache/vtt/align.dylib
-uv run --python 3.13 --with mlx-whisper python scripts/vtt/align.py 10
-python3 scripts/vtt/render.py 10
-```
-
-Omit the episode numbers for episodes 1–280. The renderer reads cached speaker segments and the additional timelines in `.cache/vtt/<number>.json`. Keep these timelines with their speaker mappings. Cluster numbers may change if you rerun diarization. Check the opening host and guest introductions before publishing.
-
-## Mirroring to R2
-
-The upload script validates every cue in `.cache/vtt/output/` and refuses SRT inputs. Pass `--force` to replace an existing VTT.
-
-- `R2_TRANSCRIPTS_BUCKET`
-- optional `R2_PUBLIC_BASE_URL` for a publicly accessible bucket
-- optional `R2_TRANSCRIPTS_PREFIX` (defaults to `transcripts`)
-
-To upload the transcripts, run the following command.
-
-```bash
-R2_TRANSCRIPTS_BUCKET=guests-of-podcasting-2-0 \
-R2_PUBLIC_BASE_URL=https://pub-0e3d8e8da38949ceabf070cdae756a8b.r2.dev \
-npm run mirror-transcripts
-```
-
-Check that every episode has the required transcript metadata, including its public URL.
-
-```bash
-npm run check-launch-readiness
-```
+- Keep approved local baselines in `.cache/vtt/output/` until uploaded. If a mirrored file fails verification, back up local edits and remove only that cached VTT. Run `npm run transcripts` to download it again.
+- Preserve recordings in `.cache/podcasting20/audio/` and the expensive voice features in `.cache/community/features/`. Alignments live in `.cache/vtt/words/`. Clear the affected episode’s cached alignment after changing captions. After replacing audio, also clear its timeline and voice windows before rerunning.
+- The production build recalculates all speaker totals. Development caches them in `.cache/speaker-totals-v2.json`.

@@ -1,4 +1,4 @@
-"""Build offline speaker profiles from long turns in the pre-run VTT snapshot."""
+"""Build offline speaker profiles from long turns in the baseline transcripts."""
 
 import html
 import json
@@ -16,17 +16,23 @@ def seconds(s):
     return int(h) * 3600 + int(m) * 60 + float(t)
 
 
+def episode_record(n):
+    path = Path(f"src/data/source/episodes/pc20-{n}.json")
+    draft = ROOT / "drafts" / path.name
+    return json.loads((draft if draft.exists() else path).read_text())
+
+
 def roster(n):
     source = Path("src/data/source")
-    guests = json.loads((source / f"episodes/pc20-{n}.json").read_text())[
-        "guestAppearances"
-    ]
+    guests = episode_record(n)["guestAppearances"]
     names = ["Adam Curry", "Dave Jones"]
     for guest in guests:
         speaker = source / "speakers" / (guest["speakerId"] + ".json")
-        names.append(
-            html.escape(json.loads(speaker.read_text())["displayName"], quote=False)
-        )
+        person = json.loads(speaker.read_text())
+        name = html.escape(person["displayName"], quote=False)
+        if name in names or person.get("roleBucket", "guest") != "guest":
+            raise ValueError(f"Invalid or duplicate guest {name}")
+        names.append(name)
     return names
 
 
@@ -36,7 +42,10 @@ def enroll():
     torch.set_num_threads(4)
     p = Pipeline.from_pretrained("pyannote/speaker-diarization-community-1")
     vectors, labels = [], []
-    for n in range(1, 281):
+    for path in sorted(Path(".cache/vtt/output").glob("pc20-*.vtt")):
+        n = int(path.stem.split("-")[1])
+        if not Path(f".cache/podcasting20/audio/pc20-{n}.mp3").exists():
+            continue
         names = roster(n)
         wanted = names[2:]
         if n in (97, 185, 278, 279):
@@ -44,7 +53,7 @@ def enroll():
         if not wanted:
             continue
         spans = {name: [] for name in wanted}
-        words = parse_turns((ROOT / f"input/pc20-{n}.vtt").read_text())
+        words = parse_turns(path.read_text())
         for name, group in groupby(words, key=lambda w: w[2]):
             rows = list(group)
             if name in spans:
@@ -64,6 +73,10 @@ def enroll():
         with torch.inference_mode():
             for i in range(0, len(clips), 8):
                 vectors.append(p._embedding(torch.stack(clips[i : i + 8])))
+    if not {"Adam Curry", "Dave Jones"} <= {name for name, _, _ in labels}:
+        raise ValueError(
+            "Missing host samples. Prepare baseline transcripts and cache episode 278 audio."
+        )
     np.savez(ROOT / "references.npz", vectors=np.vstack(vectors), labels=labels)
     print(len(labels), "clips", len({a for a, _, _ in labels}), "names")
 

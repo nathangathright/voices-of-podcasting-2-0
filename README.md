@@ -4,14 +4,14 @@
 
 ## Run locally
 
-Use Node.js 22.13+ or 24, npm, and `tar`.
+Use Node.js 22.13+ or 24 and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [localhost:4322](http://127.0.0.1:4322/). The first run downloads and verifies the [transcript archive](https://github.com/nathangathright/voices-of-podcasting-2-0/releases/tag/transcripts-2026-12-23) (about 31 MB for 280 episodes). Subsequent runs reuse the files in `.cache/vtt/output/`.
+Open [localhost:4322](http://127.0.0.1:4322/). The first run downloads the public WebVTT files from Cloudflare R2 (about 100 MB for the first 280 episodes). No Cloudflare account is needed. The build checks each file against its episode’s SHA-256 digest and reuses files in `.cache/vtt/output/`. Subsequent runs download only missing files.
 
 On macOS, if a system installation of libvips causes sharp to compile from source, use `SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm ci`.
 
@@ -20,11 +20,11 @@ On macOS, if a system installation of libvips causes sharp to compile from sourc
 Select text, then choose the pen to edit the words or the speech icon to change the attribution. You can identify a host or guest, credit a known speaker in a recording, or mark an unidentified soundbite.
 
 - **On the live site**, edits stay in your browser. **Propose changes** opens a GitHub issue draft for you to review and submit.
-- **Locally**, saving writes a JSON change log and a corrected WebVTT file to [src/data/corrections](src/data/corrections/). Commit the JSON log. The app regenerates the VTT from the release and the log.
+- **Locally**, saving writes a JSON change log and a corrected WebVTT file to [src/data/corrections](src/data/corrections/). Commit the JSON log. The app regenerates the VTT from the R2 baseline and the log.
 
 ## How the leaderboard works
 
-The build counts host words and speaking time from the transcripts. Guest totals come from [episode records](src/data/source/episodes/). Unscored appearances count toward episode totals only. A guest transcript correction therefore won’t automatically change that guest’s leaderboard statistics.
+The build counts words and cue durations from corrected transcripts for hosts and credited guests. [Episode records](src/data/source/episodes/) determine who gets a guest appearance. A credit with no matching voice counts as an appearance without adding words or time. Recorded clips and unidentified soundbites are excluded from speaker totals.
 
 Speaker labels and word timings are estimates. Overlapping speech is assigned to one voice. See [archive notes](docs/archive-notes.md) for the caption sources and how guest estimates were reviewed.
 
@@ -39,10 +39,8 @@ npm run preview -- --port 4323
 
 Open the [production preview](http://127.0.0.1:4323/). The React app uses Vite and Tailwind CSS. Cloudflare Pages serves `dist/` with an `index.html` fallback for direct episode links.
 
-For corrections and playback tests, run `node --experimental-strip-types --test scripts/test-local-corrections.mjs scripts/test-enriched-transcripts.mjs`.
+After building, run `node --experimental-strip-types --test scripts/test-*.mjs` to check the catalog, corrections and playback.
 
-## Maintain the archive
+## Add an episode
 
-- [Source records](src/data/source/README.md) define speakers, episodes, and guest appearances. Run `npm run generate-data` after editing them.
-- [Maintenance guide](docs/maintenance.md) covers episode imports, speaker analysis, transcript releases, and R2 mirroring.
-- [Python tools](scripts/analysis/) use the [analysis data](src/data/analysis/) for imports and speaker review. Running the site only requires Node.js, npm, and `tar`.
+Use `npm run import-episodes` to check the feed, then `npm run process-episode -- 281` with the new episode number. The [maintenance guide](docs/maintenance.md) covers local model setup, credit review and publishing a single VTT to R2. Only maintainers processing recordings need the Python and audio tools.

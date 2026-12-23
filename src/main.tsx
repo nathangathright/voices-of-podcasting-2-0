@@ -43,7 +43,7 @@ function Transcript({ item }: { item: typeof directory.episodes[number] }) {
         <Suspense fallback={loading}>
           {!blocks ? loading : blocks.length ? (
             <Editor episodeId={item.episodeId} episodeTitle={title} episodeUrl={item.episodeUrl}
-              audioUrl={item.audioUrl} transcriptUrl={item.transcriptMirrorUrl} transcriptBlocks={blocks}
+              audioUrl={item.audioUrl} transcriptUrl={new URL(`/transcripts/${item.episodeId}.vtt`, location.origin).href} transcriptBlocks={blocks}
               speakers={directory.speakers} episodeGuestSpeakerIds={item.guests.map(g => g.speakerId)} />
           ) : (
             <>

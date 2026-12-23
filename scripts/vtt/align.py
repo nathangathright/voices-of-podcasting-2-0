@@ -11,12 +11,13 @@ import re
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from analysis import generate as g
+from analysis import inputs as g
 from analysis.episode_audio import AUDIO, open_wav
 
 D = Path(".cache/vtt")
 (D / "words").mkdir(exist_ok=True, parents=True)
-model = w.load_models.load_model(str(D / "model"), dtype=mx.float16)
+model_path = str(D / "model") if (D / "model/weights.npz").exists() else "mlx-community/whisper-tiny.en-mlx"
+model = w.load_models.load_model(model_path, dtype=mx.float16)
 tok = w.tokenizer.get_tokenizer(False)
 fn = ct.CDLL(str(D / "align.dylib")).align
 fn.argtypes = [ct.c_int, ct.c_int] + [ct.c_void_p] * 4
@@ -160,13 +161,15 @@ def transcribe(n):
             for k, (_, _, word, _) in enumerate(group):
                 s = max(bounds[k], result[-1][1] if result else 0)
                 result.append([s, max(s + 10, bounds[k + 1]), word])
-    out.write_text(json.dumps(result, ensure_ascii=False))
+    tmp = out.with_suffix(".tmp")
+    tmp.write_text(json.dumps(result, ensure_ascii=False))
+    tmp.replace(out)
     print(n, len(result), round(time.time() - begin, 1), flush=True)
 
 
 begin = time.time()
 failed = []
-for n in map(int, sys.argv[1:]) if sys.argv[1:] else range(1, 281):
+for n in map(int, sys.argv[1:]):
     try:
         transcribe(n)
     except Exception as ex:

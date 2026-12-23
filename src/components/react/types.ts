@@ -15,9 +15,6 @@ export interface EpisodeGuest {
   avatarUrl?: string | null
   profileUrl?: string | null
   socialLinks: SocialLink[]
-  minutesSpoken: number
-  wordsSpoken: number
-  reviewStatus?: string
 }
 
 export interface EpisodeIndexRow {

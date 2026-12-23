@@ -1,3 +1,4 @@
+import { prepareTranscripts } from "./prepare-transcripts.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -126,8 +127,8 @@ const publicGuestSpeakers = speakers.filter((speaker) => speaker.roleBucket === 
 
 const episodes = episodeFiles
   .map(({ fileName, payload }) => {
-    if (!payload.episodeId) {
-      throw new Error(`Missing episodeId in ${fileName}`);
+    if (!Number.isSafeInteger(payload.episodeNumber) || payload.episodeNumber < 1 || payload.episodeId !== `pc20-${payload.episodeNumber}` || fileName !== `${payload.episodeId}.json`) {
+      throw new Error(`Invalid episode ID in ${fileName}`);
     }
 
     if (typeof payload.episodeNumber !== "number") {
@@ -142,8 +143,13 @@ const episodes = episodeFiles
       throw new Error(`Missing guestAppearances array in ${fileName}`);
     }
 
+    const credited = new Set();
     const guestAppearances = payload.guestAppearances.map((appearance, index) => {
       const speaker = speakerById.get(appearance.speakerId);
+      if (credited.has(appearance.speakerId) || speaker?.roleBucket === "host") {
+        throw new Error(`Invalid guest credit ${appearance.speakerId} in ${fileName}`);
+      }
+      credited.add(appearance.speakerId);
       if (!speaker) {
         throw new Error(
           `Unknown speakerId ${appearance.speakerId} in ${fileName} guestAppearances[${index}]`,
@@ -156,9 +162,6 @@ const episodes = episodeFiles
         avatarUrl: speaker.avatarUrl,
         profileUrl: speaker.primaryProfileUrl,
         socialLinks: speaker.socialLinks,
-        minutesSpoken: appearance.minutesSpoken ?? 0,
-        wordsSpoken: appearance.wordsSpoken ?? 0,
-        reviewStatus: appearance.reviewStatus ?? "auto",
       };
     });
 
@@ -171,11 +174,6 @@ const episodes = episodeFiles
       publishedAt: payload.publishedAt ?? null,
       episodeUrl: payload.episodeUrl ?? null,
       audioUrl: payload.audioUrl ?? null,
-      transcriptOrigin: payload.transcriptOrigin,
-      transcriptSourceUrl: payload.transcriptSourceUrl ?? null,
-      transcriptMirrorKey: payload.transcriptMirrorKey ?? null,
-      transcriptMirrorUrl: payload.transcriptMirrorUrl ?? null,
-      transcriptStatus: payload.transcriptStatus ?? "missing",
       durationSeconds: payload.durationSeconds ?? null,
       transcriptMinutes: payload.transcriptMinutes ?? null,
       transcriptWords: payload.transcriptWords ?? 0,
@@ -183,28 +181,6 @@ const episodes = episodeFiles
     };
   })
   .sort(numericEpisodeSort);
-
-const appearancesBySpeakerId = new Map(
-  speakers.map((speaker) => [
-    speaker.speakerId,
-    [],
-  ]),
-);
-
-for (const episode of episodes) {
-  for (const appearance of episode.guestAppearances) {
-    appearancesBySpeakerId.get(appearance.speakerId)?.push({
-      episodeId: episode.episodeId,
-      episodeNumber: episode.episodeNumber,
-      title: episode.title,
-      publishedAt: episode.publishedAt,
-      episodeUrl: episode.episodeUrl,
-      minutesSpoken: appearance.minutesSpoken,
-      wordsSpoken: appearance.wordsSpoken,
-      reviewStatus: appearance.reviewStatus,
-    });
-  }
-}
 
 const guests = publicGuestSpeakers
   .map((speaker) => {
@@ -227,10 +203,6 @@ const episodeIndex = episodes.map((episode) => ({
   publishedAt: episode.publishedAt,
   episodeUrl: episode.episodeUrl,
   audioUrl: episode.audioUrl,
-  transcriptOrigin: episode.transcriptOrigin,
-  transcriptSourceUrl: episode.transcriptSourceUrl,
-  transcriptMirrorUrl: episode.transcriptMirrorUrl,
-  transcriptStatus: episode.transcriptStatus,
   durationSeconds: episode.durationSeconds,
   transcriptMinutes: episode.transcriptMinutes,
   transcriptWords: episode.transcriptWords,
@@ -241,14 +213,10 @@ const episodeIndex = episodes.map((episode) => ({
     avatarUrl: appearance.avatarUrl,
     profileUrl: appearance.profileUrl,
     socialLinks: appearance.socialLinks,
-    minutesSpoken: appearance.minutesSpoken,
-    wordsSpoken: appearance.wordsSpoken,
-    reviewStatus: appearance.reviewStatus,
   })),
 }));
 
 const output = {
-  generatedAt: new Date().toISOString(),
   source: {
     speakersDir: "src/data/source/speakers",
     episodesDir: "src/data/source/episodes",
@@ -263,5 +231,10 @@ const output = {
   episodes: episodeIndex,
 };
 
-await fs.writeFile(OUTPUT_PATH, JSON.stringify(output, null, 2) + "\n");
+await prepareTranscripts(output, new Map(episodeFiles.map(({payload}) => [payload.episodeId, payload])));
+const content = JSON.stringify(output, null, 2) + "\n";
+const previous = await fs.readFile(OUTPUT_PATH, "utf8").catch(error => {
+  if (error.code !== "ENOENT") throw error;
+});
+if (content !== previous) await fs.writeFile(OUTPUT_PATH, content);
 console.log(`Wrote ${path.relative(PROJECT_ROOT, OUTPUT_PATH)}`);

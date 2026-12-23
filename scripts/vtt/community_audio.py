@@ -4,6 +4,7 @@ import os
 import sys
 
 from community_roster import EXTRA
+from community_refs import episode_record
 
 os.environ.update(
     HF_HUB_OFFLINE="1", PYANNOTE_METRICS_ENABLED="0", PYTORCH_ENABLE_MPS_FALLBACK="1"
@@ -18,7 +19,7 @@ from analysis.episode_audio import AUDIO, open_wav
 if __name__ == "__main__" and sys.argv[1:2] != ["--worker"]:
     from community_guard import prepare
 
-    for episode in map(int, sys.argv[1:]) if sys.argv[1:] else range(1, 281):
+    for episode in map(int, sys.argv[1:]):
         prepare(sys.executable, episode)
     sys.exit(0)
 
@@ -54,7 +55,7 @@ def extract(p, n):
         return
     start = time.monotonic()
     wav = audio(n)
-    episode = json.loads(Path(f"src/data/source/episodes/pc20-{n}.json").read_text())
+    episode = episode_record(n)
     count = 2 + len(EXTRA.get(n, episode["guestAppearances"]))
     print("start", n, count, time.ctime())
     if not timeline.exists():

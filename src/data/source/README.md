@@ -6,9 +6,9 @@ This directory is the canonical source for the microsite.
 
 - `speakers/*.json`: one file per speaker
 - `episodes/*.json`: one file per episode
-- `episode-labels/*.json`: reviewed speaker mappings and speech shares for guest scoring
+- `episode-labels/*.json`: historical evidence for the original guest estimates
 
-For locally bundled captions, set `transcriptStatus` to `local` and `transcriptOrigin` to `publisher` or `whisper-small.en`. Store the file in `src/data/transcripts/<episodeId>.srt`. Keep the original URL in `transcriptSourceUrl` when known. Mirroring changes the status to `mirrored` and preserves the origin. Unscored guests count toward appearances and have no attributed minutes or words.
+For locally bundled captions, set `transcriptStatus` to `local` and `transcriptOrigin` to `publisher` or `whisper-small.en`. Store the file in `src/data/transcripts/<episodeId>.srt`. Keep the original URL in `transcriptSourceUrl` when known. Mirroring changes the status to `mirrored` and preserves the origin. The build measures live speech from corrected VTT cues. Historical estimates are retained for reference.
 
 ## Speaker file shape
 
@@ -41,29 +41,22 @@ For locally bundled captions, set `transcriptStatus` to `local` and `transcriptO
   "episodeUrl": "https://www.podpage.com/podcasting-20/190-chattelle/",
   "audioUrl": "https://example.com/pc20-190.mp3",
   "transcriptSourceUrl": "https://example.com/pc20-190.srt",
-  "transcriptMirrorKey": "transcripts/pc20-190.vtt",
-  "transcriptMirrorUrl": "https://cdn.example.com/transcripts/pc20-190.vtt",
-  "transcriptStatus": "mirrored",
+  "transcriptStatus": "local",
   "durationSeconds": 7271,
-  "transcriptMinutes": 114.19,
-  "transcriptWords": 20837,
   "guestAppearances": [
-    {
-      "speakerId": "james-cridland",
-      "minutesSpoken": 37.3,
-      "wordsSpoken": 6807,
-      "reviewStatus": "reviewed"
-    }
+    {"speakerId": "james-cridland"}
   ]
 }
 ```
+
+Run the [single-episode upload](../../../docs/maintenance.md) after local review. It records the verified URL, object key, bucket and SHA-256 digest.
 
 ## Rules
 
 - Add new data by creating new files; do not rewrite unrelated episode files.
 - Every `guestAppearances[].speakerId` must have a matching file in `speakers/`.
 - Keep all known speakers in `speakers/`, including hosts and other non-guest roles used for transcript or diarization work.
-- Keep the evidence for guest scores in `episode-labels/<episodeId>.json`. Each entry in `anonymousSpeakers` records the matched `existingSpeakerId` and its `share` of speech.
-- Every launch-ready episode must have `audioUrl`, `transcriptMirrorKey`, `transcriptMirrorUrl`, and `transcriptStatus: "mirrored"`.
+- Keep the evidence for historical guest estimates in `episode-labels/<episodeId>.json`. Each entry in `anonymousSpeakers` records the matched `existingSpeakerId` and its `share` of speech.
+- Every launch-ready episode must have `audioUrl`, `transcriptMirrorKey`, `transcriptMirrorUrl`, `transcriptMirrorBucket`, `transcriptSha256`, and `transcriptStatus: "mirrored"`.
 - After editing source data, run `npm run generate-data`, `npm run check`, and `npm run build`.
 - Before launch, run `npm run check-launch-readiness`.
