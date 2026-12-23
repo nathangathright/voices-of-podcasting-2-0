@@ -1,7 +1,9 @@
 """Import episode metadata without changing existing records or publishing guessed credits."""
 
 import argparse
+import html
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlparse
@@ -41,12 +43,22 @@ def api_candidates(response):
             durationSeconds=item.get("duration"),
             episodeNumber=number,
             title=title,
+            description=item.get("description") or "",
             link=link,
             audioUrl=audio,
             transcriptUrl=(item.get("transcriptUrl") or "").strip() or None,
             participants=list(guests.values()),
         )
     return episodes.values()
+
+
+def credit_hint(item):
+    # Guests sometimes appear only in the publisher's summary, without person tags.
+    text = html.unescape(re.sub(r"<[^>]+>", " ", item.get("description") or ""))
+    summary = re.split(r"\bshow\s*notes\b", " ".join(text.split()), maxsplit=1, flags=re.I)[0][:600]
+    if re.search(r"\b(?:joined by|welcomes?|guest[s]?|joins? (?:us|adam|dave))\b", summary, re.I):
+        return summary
+    return None
 
 
 def candidates(args):
@@ -97,8 +109,11 @@ def main():
             transcriptSourceUrl=url(item.get("transcriptUrl")),
             transcriptStatus="missing",
         )
-        if names:
-            record["pendingCredits"] = list(dict.fromkeys(names))
+        hint = credit_hint(item)
+        if names or hint:
+            record["pendingCredits"] = list(dict.fromkeys(names)) or [hint]
+            if hint:
+                print("Review show notes:", hint)
         print(key, record["title"], names)
         if args.write:
             with path.open("x") as output:

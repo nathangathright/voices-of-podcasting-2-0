@@ -1,6 +1,6 @@
 # Voices of Podcasting 2.0
 
-[Explore the leaderboard](https://voices-of-podcasting-2-0.pages.dev/) or [search episodes by speaker](https://voices-of-podcasting-2-0.pages.dev/episodes/). Tap a word in a transcript to hear it with a quarter-second lead-in. Highlight a passage to correct the wording or speaker.
+[Explore speakers](https://voices-of-podcasting-2-0.pages.dev/) or [search episodes and transcripts](https://voices-of-podcasting-2-0.pages.dev/search/). Tap a word in a transcript to hear it with a quarter-second lead-in. Highlight a passage to correct the wording or speaker.
 
 ## Run locally
 
@@ -15,6 +15,14 @@ Open [localhost:4322](http://127.0.0.1:4322/). The first run downloads the publi
 
 On macOS, if a system installation of libvips causes sharp to compile from source, use `SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm ci`.
 
+## Search episodes and transcripts
+
+**Search** lets you switch between **Episodes** for titles, numbers and speaker names and **Transcripts** for spoken words. Put a phrase in quotes for consecutive words. Transcript results show the first match in each turn, newest episodes first. Open a result to cue the player at that word.
+
+Development and production builds update a local SQLite FTS5 index in `.cache/search.sqlite`. Run `npm run index-search` to refresh it after saving local corrections. Browser drafts stay private. See [publishing search updates](docs/maintenance.md#publish-search-updates) for Cloudflare D1.
+
+Speaker cards link to mentions in other episodes. Each turn containing the full display name counts once. The count excludes credited appearances and the speaker’s own voice, including recordings. Oscar Merry also matches Oscar and Oskar, with exclusions for unrelated uses. Shared names can match other people.
+
 ## Correct a transcript
 
 Select text, then choose the pen to edit the words or the speech icon to change the attribution. You can identify a host or guest, credit a known speaker in a recording, or mark an unidentified soundbite.
@@ -22,7 +30,13 @@ Select text, then choose the pen to edit the words or the speech icon to change 
 - **On the live site**, edits stay in your browser. **Propose changes** opens a GitHub issue draft for you to review and submit.
 - **Locally**, saving writes a JSON change log and a corrected WebVTT file to [src/data/corrections](src/data/corrections/). Commit the JSON log. The app regenerates the VTT from the R2 baseline and the log.
 
-## How the leaderboard works
+## Topics and entities
+
+**Topics** ranks themes, people, organizations, products and places by episode count. People listed in Speakers are excluded. Themes group related discussions, including passages that use different words. Expand a theme for three timestamped examples. Each passage spans about 220 words and can include several speakers. The model assigns at most one theme per passage and skips weak matches.
+
+For people, organizations, products and places, the mention count includes speaker turns containing a [reviewed name](src/data/entities.json). Repeating a name in one turn counts once. Select a row to see matches. Names can have several meanings, and spelling variations can split the counts. Person rankings exclude self-mentions, including a speaker’s own recordings. Introduction cues such as “please welcome” are checked for hosts and guests credited in that episode. These rules can miss unusual introductions or mistake a greeting for one.
+
+## How speaker rankings work
 
 The build counts words and cue durations from corrected transcripts for hosts and credited guests. [Episode records](src/data/source/episodes/) determine who gets a guest appearance. A credit with no matching voice counts as an appearance without adding words or time. Recorded clips and unidentified soundbites are excluded from speaker totals.
 
@@ -43,4 +57,4 @@ After building, run `node --experimental-strip-types --test scripts/test-*.mjs` 
 
 ## Add an episode
 
-Use `npm run import-episodes` to check the feed, then `npm run process-episode -- 281` with the new episode number. The [maintenance guide](docs/maintenance.md) covers local model setup, credit review and publishing a single VTT to R2. Only maintainers processing recordings need the Python and audio tools.
+Run `npm run process-episode -- 281` with the new episode number. Review guest credits once in the draft shared by transcription and the leaderboard. The [maintenance guide](docs/maintenance.md) covers local model setup, credit review and publishing a single VTT to R2. Only maintainers processing recordings need the Python and audio tools.

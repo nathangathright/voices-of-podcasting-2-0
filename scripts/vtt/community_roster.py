@@ -1,28 +1,8 @@
-"""Additional participants heard in the audio but absent from guestAppearances."""
+"""Timing and voice evidence for Community-1 processing."""
 
 import json
 from pathlib import Path
 
-# Transcript-only identities. These do not create unreviewed leaderboard records.
-EXTRA = {
-    13: ["Dan Benjamin"],
-    15: ["Jon Buda", "Justin Jackson"],
-    17: ["James Cridland"],
-    19: ["Martin Mouritzen"],
-    21: ["Todd Cochrane", "Mike Dell"],
-    24: ["David Norman"],
-    31: ["Sam Sethi"],
-    37: ["Alecks Gates", "Martin Mouritzen"],
-    52: ["Nikolai"],
-    56: ["Graham Krizek"],
-    59: ["Oscar Merry"],
-    90: ["Recorded audio"],
-    91: [],
-    161: ["Recorded audio"],
-    186: ["Kyrin Down"],
-    207: ["Sam Sethi"],
-    221: ["Oscar Merry", "Dovydas Joksas"],
-}
 INTRO = {
     int(key.split("-")[1]): info["startSeconds"]
     for key, info in json.loads(
@@ -53,8 +33,18 @@ INTRO.update(
     }
 )
 
+# Guests who joined and left at different times during the hotel interview.
+GUEST_WINDOWS = {
+    186: {
+        "Nick Malster": (215, 2656),
+        "Oscar Merry": (215, 2656),
+        "Dovydas Joksas": (1559.97, 3090),
+    }
+}
+
 # Centers of checked samples in the original audio, in seconds.
 SAMPLES = {
+    186: {"Nick Malster": [1205, 1215, 1309], "Recorded audio": [3280, 3340, 4380]},
     15: {"Jon Buda": [1273, 1278], "Justin Jackson": [1304, 1309]},
     32: {"Ryan Gentry": [652, 2013, 2749], "Dave Jones": [33, 53]},
     160: {"Kyrin Down": [2120,2124]},
@@ -67,7 +57,12 @@ SAMPLES = {
 # Voices in clips are distinct from guest appearances. The hosts pause playback
 # twice, and the first "Okay" is a host response with a premature word timestamp.
 RECORDINGS = {
-    186: [(3261.15, 3362.1, "Recorded audio")],
+    186: [
+        (2710.16, 2939.1, "Recorded audio"),
+        (3261.15, 3362.1, "Recorded audio"),
+        (4343.16, 4399.17, "Recorded audio"),
+        (6069.39, 6080, "Recorded audio"),
+    ],
     280: [
         (2500.595, 2522.215, "Nathan Gathright (recording)"),
         (2543.166, 2545.455, "Nathan Gathright (recording)"),

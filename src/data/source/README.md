@@ -12,10 +12,13 @@ For locally bundled captions, set `transcriptStatus` to `local` and `transcriptO
 
 ## Speaker file shape
 
+Use `title` for a brief role, project affiliation or on-air nickname. The Speakers table and search card both display it under the name. Start with the [Podcasting 2.0 team directory](https://github.com/Podcastindex-org/team) and check the speaker’s own profile for changes.
+
 ```json
 {
   "speakerId": "james-cridland",
   "displayName": "James Cridland",
+  "title": "Editor of Podnews",
   "roleBucket": "guest",
   "avatarUrl": "https://example.com/avatar.jpg",
   "primaryProfileUrl": "https://bne.social/@james",

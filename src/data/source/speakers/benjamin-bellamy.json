@@ -1,6 +1,7 @@
 {
   "speakerId": "benjamin-bellamy",
   "displayName": "Benjamin Bellamy",
+  "title": "Creator of Castopod",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/003/935/original/280340cf97c77b30.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@benjaminbellamy",
   "socialLinks": [
@@ -9,6 +10,24 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/bellamy",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
+    },
+    {
+      "url": "https://bsky.app/profile/benjaminbellamy.fr",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
+    },
+    {
+      "url": "https://github.com/benjaminbellamy",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
     }
   ]
 }

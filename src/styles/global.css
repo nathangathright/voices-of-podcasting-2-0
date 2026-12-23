@@ -66,7 +66,7 @@ button {
 
   .leaderboard-table tbody tr {
     flex-wrap: nowrap;
-    gap: 2rem;
+    column-gap: clamp(0.75rem, 7vw - 2rem, 2rem);
     padding-block: 1.25rem;
   }
 
@@ -94,7 +94,8 @@ button {
     padding-block: 1rem;
     min-height: 5.5rem;
     padding-left: 6rem;
-    column-gap: 0.75rem;
+    align-content: center;
+    gap: 0 0.75rem;
   }
 
   .leaderboard-table td:first-child:not([colspan]) {
@@ -110,7 +111,7 @@ button {
 
   .leaderboard-table td:first-child a {
     font-size: 0.875rem;
-    line-height: 1.25rem;
+    line-height: 1rem;
   }
 
   .leaderboard-table td:not(:first-child) {
@@ -161,4 +162,14 @@ button {
 
 [data-cue] [aria-current="time"] {
   @apply bg-amber-200 text-zinc-950;
+}
+
+/* The archived Anchor glyph is monochrome. */
+span:has(> img[src="/entities/anchor.svg"]) {
+  background-color: #5000b9;
+}
+
+img[src="/entities/anchor.svg"] {
+  background-color: transparent;
+  filter: invert(1);
 }

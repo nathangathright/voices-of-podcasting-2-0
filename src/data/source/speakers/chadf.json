@@ -1,6 +1,7 @@
 {
   "speakerId": "chadf",
   "displayName": "ChadF",
+  "title": "The Man of Many Wallets",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/106/557/219/416/316/803/original/e0b6384e6a0d17fe.png",
   "primaryProfileUrl": "https://podcastindex.social/@ChadF",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/ChadFarrow",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://njump.me/npub177fz5zkm87jdmf0we2nz7mm7uc2e7l64uzqrv6rvdrsg8qkrg7yqx0aaq7",
+      "platform": "Nostr",
+      "label": "Nostr",
+      "primary": false
     }
   ]
 }

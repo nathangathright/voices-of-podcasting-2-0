@@ -1,6 +1,7 @@
 {
   "speakerId": "barry-luijbregts",
   "displayName": "Barry Luijbregts",
+  "title": "Founder of Podhome",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/111/096/006/938/283/795/original/863d020942ca894f.png",
   "primaryProfileUrl": "https://podcastindex.social/@podhome",
   "socialLinks": [
@@ -9,6 +10,12 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/barryluijbregts",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "speakerId": "dave-jones",
   "displayName": "Dave Jones",
+  "title": "The Pod Sage™",
   "roleBucket": "host",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/000/269/original/4870b11c3ae92a44.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@dave",
@@ -10,6 +11,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/daveajones",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://njump.me/npub1pvdw7mm7k20t9dn9gful8n5xua5yv8rmgd9wul88qq5dxj80lpxqd39r3u",
+      "platform": "Nostr",
+      "label": "Nostr",
+      "primary": false
     }
   ]
 }

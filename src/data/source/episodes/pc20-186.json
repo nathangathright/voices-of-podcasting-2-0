@@ -7,12 +7,26 @@
   "durationSeconds": 6083,
   "transcriptMinutes": 93.08,
   "transcriptWords": 17064,
-  "guestAppearances": [],
+  "guestAppearances": [
+    {
+      "speakerId": "kyrin-down"
+    },
+    {
+      "speakerId": "oscar-merry"
+    },
+    {
+      "speakerId": "nick-malster"
+    },
+    {
+      "speakerId": "dovydas-joksas"
+    }
+  ],
   "audioUrl": "https://op3.dev/e/mp3s.nashownotes.com/PC20-186-2024-07-26-Final.mp3",
   "transcriptSourceUrl": "https://mp3s.nashownotes.com/PC20-186-Captions.srt",
   "transcriptSha256": "8a029ba8e132ce3481b36d8fa070a934b880573e253f51901f45e901c990a860",
   "transcriptMirrorKey": "baselines/8a029ba8e132ce3481b36d8fa070a934b880573e253f51901f45e901c990a860/pc20-186.vtt",
   "transcriptMirrorUrl": "https://pub-0e3d8e8da38949ceabf070cdae756a8b.r2.dev/baselines/8a029ba8e132ce3481b36d8fa070a934b880573e253f51901f45e901c990a860/pc20-186.vtt",
   "transcriptStatus": "mirrored",
-  "transcriptMirrorBucket": "guests-of-podcasting-2-0"
+  "transcriptMirrorBucket": "guests-of-podcasting-2-0",
+  "hasRecordedAudio": true
 }

@@ -1,6 +1,7 @@
 {
   "speakerId": "daniel-j-lewis",
   "displayName": "Daniel J. Lewis",
+  "title": "Creator of Podcast Industry Insights",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/002/928/original/51f613bed29a75bf.png",
   "primaryProfileUrl": "https://podcastindex.social/@theDanielJLewis",
   "socialLinks": [
@@ -9,6 +10,24 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/theDanielJLewis",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/theDanielJLewis",
+      "platform": "X",
+      "label": "X",
+      "primary": false
+    },
+    {
+      "url": "https://bsky.app/profile/thedanieljlewis.bsky.social",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
     }
   ]
 }

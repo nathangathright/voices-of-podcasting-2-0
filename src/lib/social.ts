@@ -14,22 +14,8 @@ export function getInitials(name: string) {
     .join("");
 }
 
-export function formatLastHeard(timestamp: number, todayUtcDay: number) {
-  const dayMs = 86_400_000;
-  const start = new Date(timestamp);
-  const today = new Date(todayUtcDay * dayMs);
-  const year = today.getUTCFullYear();
-  const month = today.getUTCMonth();
-  let months = (year - start.getUTCFullYear()) * 12 + month - start.getUTCMonth();
-
-  // A Jan 31 appearance reaches one month on the last day of February.
-  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  if (today.getUTCDate() < Math.min(start.getUTCDate(), lastDay)) months--;
-
-  if (months < 1) return `${Math.max(0, todayUtcDay - Math.floor(timestamp / dayMs))}d`;
-  if (months < 12) return `${months}mo`;
-  const years = Math.floor(months / 12);
-  return months % 12 ? `${years}y ${months % 12}mo` : `${years}y`;
+export function formatAppearances(count: number) {
+  return `${count} ${count === 1 ? "appearance" : "appearances"}`;
 }
 
 export function formatSpeakingTime(minutes: number) {

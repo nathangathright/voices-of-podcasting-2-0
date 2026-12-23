@@ -1,6 +1,7 @@
 {
   "speakerId": "sam-sethi",
   "displayName": "Sam Sethi",
+  "title": "Founder of TrueFans",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/003/709/original/081f4d3c40f34d24.jpeg",
   "primaryProfileUrl": "https://podcastindex.social/@samsethi",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/samsethi",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
+    },
+    {
+      "url": "https://bsky.app/profile/samsethi.co.uk",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
     }
   ]
 }

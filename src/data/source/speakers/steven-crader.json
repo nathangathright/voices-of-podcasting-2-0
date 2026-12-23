@@ -1,6 +1,7 @@
 {
   "speakerId": "steven-crader",
   "displayName": "Steven Crader",
+  "title": "Podcast Index API documenter",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/001/110/original/dc9aabb015b53917.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@steven",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/stevencrader",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/stevencrader",
+      "platform": "X",
+      "label": "X",
+      "primary": false
     }
   ]
 }

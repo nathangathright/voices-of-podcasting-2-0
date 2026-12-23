@@ -1,20 +1,23 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { getInitials } from '../../lib/social'
 
 type Props = {
   speaker: { displayName: string; avatarUrl?: string | null }
+  fallback?: ReactNode
   stacked?: boolean
+  contain?: boolean
   size?: keyof typeof sizes
 }
 
 const sizes = {
+  entity: 'size-8 text-xs sm:size-10 sm:text-sm',
   default: 'size-10 text-sm',
   leaderboard: 'size-14 text-lg sm:max-lg:size-16 sm:max-lg:text-xl',
   card: 'size-16 text-xl',
   episode: 'size-18 text-2xl sm:size-20',
 }
 
-export function SpeakerAvatar({ speaker, stacked = false, size = 'default' }: Props) {
+export function SpeakerAvatar({ speaker, fallback, contain = false, stacked = false, size = 'default' }: Props) {
   const [failedUrl, setFailedUrl] = useState<string>()
   const src = speaker.avatarUrl
   const avatarStyle = stacked
@@ -29,10 +32,10 @@ export function SpeakerAvatar({ speaker, stacked = false, size = 'default' }: Pr
           alt={stacked ? speaker.displayName : ''}
           loading="lazy"
           referrerPolicy="no-referrer"
-          className="aspect-square size-full object-cover"
+          className={`aspect-square size-full ${contain ? 'bg-white object-contain p-1.5' : 'object-cover'}`}
           onError={() => setFailedUrl(src)}
         />
-      ) : getInitials(speaker.displayName)}
+      ) : fallback ?? getInitials(speaker.displayName)}
     </span>
   )
 }

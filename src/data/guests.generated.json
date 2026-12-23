@@ -4,14 +4,15 @@
     "episodesDir": "src/data/source/episodes"
   },
   "summary": {
-    "speakerCount": 66,
-    "guestCount": 64,
+    "speakerCount": 72,
+    "guestCount": 70,
     "episodeCount": 280
   },
   "speakers": [
     {
       "speakerId": "adam-curry",
       "displayName": "Adam Curry",
+      "title": "The Podfather™",
       "roleBucket": "host",
       "avatarUrl": "/speakers/adam-curry.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@adam",
@@ -21,12 +22,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/curry.com",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/adamcurry",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "alberto-betella",
       "displayName": "Alberto Betella",
+      "title": "Co-founder of RSS.com",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/alberto-betella.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@alberto",
@@ -36,12 +50,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/betel.la",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/albertobetella",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "alecks-gates",
       "displayName": "Alecks Gates",
+      "title": "Podcasting 2.0 consultant",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/alecks-gates.png",
       "primaryProfileUrl": "https://activitypub.agates.io/users/agates",
@@ -51,12 +78,25 @@
           "platform": "Mastodon",
           "label": "activitypub.agates.io",
           "primary": true
+        },
+        {
+          "url": "https://github.com/agates",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/AlecksGates",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "andrew-grumet",
       "displayName": "Andrew Grumet",
+      "title": "iPodder developer",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/andrew-grumet.webp",
       "primaryProfileUrl": "https://podcastindex.social/@aegrumet",
@@ -66,12 +106,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/aegrumet",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "archie",
       "displayName": "Archie",
+      "title": "DevOps at Podverse",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/archie.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@suorcd",
@@ -81,12 +128,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/suorcd",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "aric-mackie",
       "displayName": "Aric Mackie",
+      "title": "The Index’s Swiss Army Knife",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/aric-mackie.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@aric",
@@ -102,6 +156,7 @@
     {
       "speakerId": "barry-luijbregts",
       "displayName": "Barry Luijbregts",
+      "title": "Founder of Podhome",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/barry-luijbregts.png",
       "primaryProfileUrl": "https://podcastindex.social/@podhome",
@@ -111,12 +166,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/barryluijbregts",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "ben-richardson",
       "displayName": "Ben Richardson",
+      "title": "Co-founder of RSS.com",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/ben-richardson.avif",
       "primaryProfileUrl": "https://podcastindex.social/@Ben",
@@ -132,6 +194,7 @@
     {
       "speakerId": "benjamin-bellamy",
       "displayName": "Benjamin Bellamy",
+      "title": "Creator of Castopod",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/benjamin-bellamy.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@benjaminbellamy",
@@ -141,12 +204,31 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/benjaminbellamy.fr",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/benjaminbellamy",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/bellamy",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "boobury",
       "displayName": "Boobury",
+      "title": "Co-host of Behind the Sch3m3s",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/boobury.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@boobury",
@@ -156,12 +238,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://njump.me/npub18gp8p84hjmjh9zejdlyqqcg22sj6x3qra0q2ng4v6cxxg95sav8q0mcg5e",
+          "platform": "Nostr",
+          "label": "Nostr",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "brendan-mulligan",
       "displayName": "Brendan Mulligan",
+      "title": "Founder of Podpage",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/brendan-mulligan.jpeg",
       "primaryProfileUrl": "https://x.com/mulligan",
@@ -171,12 +260,25 @@
           "platform": "X",
           "label": "x.com",
           "primary": true
+        },
+        {
+          "url": "https://www.instagram.com/mulligan",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/mulligan",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "brian-of-london",
       "displayName": "Brian of London",
+      "title": "Podping developer",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/brian-of-london.png",
       "primaryProfileUrl": "https://podcastindex.social/@brianoflondon",
@@ -186,12 +288,31 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.facebook.com/BrianOfLondonPage",
+          "platform": "Facebook",
+          "label": "Facebook",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/brianoflondon",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/brianoflondon",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "bryan-barletta",
       "displayName": "Bryan Barletta",
+      "title": "Founder of Sounds Profitable",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/bryan-barletta.jpeg",
       "primaryProfileUrl": "https://x.com/bryanbarletta",
@@ -201,12 +322,19 @@
           "platform": "X",
           "label": "X",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/bryanbarletta.bsky.social",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "cameron",
       "displayName": "Cameron",
+      "title": "Creator of IPFS Podcasting",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/cameron.png",
       "primaryProfileUrl": "https://podcastindex.social/@cameron",
@@ -222,6 +350,7 @@
     {
       "speakerId": "chadf",
       "displayName": "ChadF",
+      "title": "The Man of Many Wallets",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/chadf.png",
       "primaryProfileUrl": "https://podcastindex.social/@ChadF",
@@ -231,12 +360,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/ChadFarrow",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://njump.me/npub177fz5zkm87jdmf0we2nz7mm7uc2e7l64uzqrv6rvdrsg8qkrg7yqx0aaq7",
+          "platform": "Nostr",
+          "label": "Nostr",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "chris-fisher",
       "displayName": "Chris Fisher",
+      "title": "Founder of Jupiter Broadcasting",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/chris-fisher.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@ChrisLAS",
@@ -246,12 +388,43 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/ChrisLAS",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.instagram.com/instachrislas",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/chriswfisher",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/chrislas",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/chrisfisher",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "craig-hewitt",
       "displayName": "Craig Hewitt",
+      "title": "Founder of Castos",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/craig-hewitt.jpeg",
       "primaryProfileUrl": "https://x.com/TheCraigHewitt",
@@ -261,12 +434,31 @@
           "platform": "X",
           "label": "X",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/craighewitt.com",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/craig-hewitt-78386a66",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/@thecraighewitt",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "dan-benjamin",
       "displayName": "Dan Benjamin",
+      "title": "Founder of Fireside",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/dan-benjamin.jpeg",
       "primaryProfileUrl": "https://mastodon.social/@danbenjamin",
@@ -276,12 +468,43 @@
           "platform": "Mastodon",
           "label": "mastodon.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/dan",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.instagram.com/danbenjamin",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/dan-benjamin",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://www.threads.com/@danbenjamin",
+          "platform": "Threads",
+          "label": "Threads",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/danbenjamin",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "daniel-j-lewis",
       "displayName": "Daniel J. Lewis",
+      "title": "Creator of Podcast Industry Insights",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/daniel-j-lewis.png",
       "primaryProfileUrl": "https://podcastindex.social/@theDanielJLewis",
@@ -291,12 +514,31 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/thedanieljlewis.bsky.social",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/theDanielJLewis",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/theDanielJLewis",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "dave-jones",
       "displayName": "Dave Jones",
+      "title": "The Pod Sage™",
       "roleBucket": "host",
       "avatarUrl": "/speakers/dave-jones.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@dave",
@@ -306,12 +548,47 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/daveajones",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://njump.me/npub1pvdw7mm7k20t9dn9gful8n5xua5yv8rmgd9wul88qq5dxj80lpxqd39r3u",
+          "platform": "Nostr",
+          "label": "Nostr",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "speakerId": "david-norman",
+      "displayName": "David Norman",
+      "title": "Creator of HyperCatcher",
+      "roleBucket": "guest",
+      "avatarUrl": "/speakers/david-norman.png",
+      "primaryProfileUrl": "https://podcastindex.social/@hypercatcher",
+      "socialLinks": [
+        {
+          "url": "https://podcastindex.social/@hypercatcher",
+          "platform": "Mastodon",
+          "label": "podcastindex.social",
+          "primary": true
+        },
+        {
+          "url": "https://x.com/hypercatcher",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "der-gigi",
       "displayName": "Der Gigi",
+      "title": "Author of 21 Lessons",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/der-gigi.png",
       "primaryProfileUrl": "https://github.com/dergigi",
@@ -321,12 +598,19 @@
           "platform": "GitHub",
           "label": "github.com",
           "primary": true
+        },
+        {
+          "url": "https://x.com/dergigi",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "don-kimberlin-aka-errhead",
       "displayName": "Don Kimberlin - aka errhead",
+      "title": "PeerTube plugin developer",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/don-kimberlin-aka-errhead.gif",
       "primaryProfileUrl": "https://podcastindex.social/@errhead",
@@ -336,12 +620,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/dhk2",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "dovydas-joksas",
       "displayName": "Dovydas Joksas",
+      "title": "Founder of RSS Blue",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/dovydas-joksas.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@dovydas",
@@ -351,12 +642,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/joksas",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/joksas",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "eric-nantz",
       "displayName": "Eric Nantz",
+      "title": "Podcasting 2.0 data scientist",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/eric-nantz.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@rpodcast",
@@ -366,12 +670,31 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/rpodcast",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/thercast",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/TheRPodcast",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "evan-feenstra",
       "displayName": "Evan Feenstra",
+      "title": "Sphinx Chat developer",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/evan-feenstra.jpeg",
       "primaryProfileUrl": "https://github.com/Evanfeenstra",
@@ -387,6 +710,7 @@
     {
       "speakerId": "franco-solerio",
       "displayName": "Franco Solerio",
+      "title": "Creator of Castamatic",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/franco-solerio.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@francosolerio",
@@ -396,12 +720,53 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/francosolerio.com",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/francosolerio",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "speakerId": "graham-krizek",
+      "displayName": "Graham Krizek",
+      "title": "Founder of Voltage",
+      "roleBucket": "guest",
+      "avatarUrl": "/speakers/graham-krizek.jpeg",
+      "primaryProfileUrl": "https://x.com/gkrizek",
+      "socialLinks": [
+        {
+          "url": "https://x.com/gkrizek",
+          "platform": "X",
+          "label": "X",
+          "primary": true
+        },
+        {
+          "url": "https://github.com/gkrizek",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/grahamkrizek",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "guilherme-dellagustin",
       "displayName": "Guilherme Dellagustin",
+      "title": "Creator of podStation",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/guilherme-dellagustin.jpeg",
       "primaryProfileUrl": "https://fosstodon.org/@dellagustin",
@@ -411,12 +776,31 @@
           "platform": "Mastodon",
           "label": "fosstodon.org",
           "primary": true
+        },
+        {
+          "url": "https://github.com/dellagustin",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/dellagustin",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/dellagustin",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "haas-mccook",
       "displayName": "Haas McCook",
+      "title": "Bitcoin energy researcher",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/haas-mccook.jpeg",
       "primaryProfileUrl": "https://x.com/FriarHass",
@@ -426,12 +810,19 @@
           "platform": "X",
           "label": "X",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/hassmccook",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "james-cridland",
       "displayName": "James Cridland",
+      "title": "Editor of Podnews",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/james-cridland.jpeg",
       "primaryProfileUrl": "https://bne.social/@james",
@@ -441,12 +832,25 @@
           "platform": "Mastodon",
           "label": "bne.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/james.crid.land",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/jamescridland",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "jason-hudgins",
       "displayName": "Jason Hudgins",
+      "title": "CEO of Podcast Guru",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/jason-hudgins.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@podcastguru",
@@ -462,6 +866,7 @@
     {
       "speakerId": "jennifer-isaac-buchanan",
       "displayName": "Jennifer Isaac Buchanan",
+      "title": "Podcasting 2.0 jingle creator",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/jennifer-isaac-buchanan.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@jennifer",
@@ -471,12 +876,37 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.instagram.com/jisaacbuchanan",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/jenniferisaacbuchanan",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/_justgirlfriday",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/c/AnimatedNoAgenda",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "john-chidgey",
       "displayName": "John Chidgey",
+      "title": "Creator of Soundbiter",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/john-chidgey.jpeg",
       "primaryProfileUrl": "https://engineered.space/users/chidgey",
@@ -486,12 +916,31 @@
           "platform": "Mastodon",
           "label": "engineered.space",
           "primary": true
+        },
+        {
+          "url": "https://github.com/JohnChidgey",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.patreon.com/johnchidgey",
+          "platform": "Patreon",
+          "label": "Patreon",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/johnchidgey",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "john-spurlock",
       "displayName": "John Spurlock",
+      "title": "Creator of OP3",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/john-spurlock.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@js",
@@ -501,12 +950,59 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/johnspurlock.com",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/johnspurlock",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/johnspurlock",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "speakerId": "jon-buda",
+      "displayName": "Jon Buda",
+      "title": "Co-founder of Transistor",
+      "roleBucket": "guest",
+      "avatarUrl": "/speakers/jon-buda.jpeg",
+      "primaryProfileUrl": "https://xoxo.zone/@jonbuda",
+      "socialLinks": [
+        {
+          "url": "https://xoxo.zone/@jonbuda",
+          "platform": "Mastodon",
+          "label": "xoxo.zone",
+          "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/jonbuda.com",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/jonbuda",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "joseph-hill",
       "displayName": "Joseph Hill",
+      "title": "Marketing at Podcast Guru",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/joseph-hill.png",
       "primaryProfileUrl": "https://x.com/JosephHill",
@@ -516,12 +1012,25 @@
           "platform": "X",
           "label": "X",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/josephhill.bsky.social",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/JosephHill",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "josh-chen",
       "displayName": "Josh Chen",
+      "title": "Creator of JustCast",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/josh-chen.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@montekaka",
@@ -531,12 +1040,59 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/montekaka",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "speakerId": "justin-jackson",
+      "displayName": "Justin Jackson",
+      "title": "Co-founder of Transistor",
+      "roleBucket": "guest",
+      "avatarUrl": "/speakers/justin-jackson.jpeg",
+      "primaryProfileUrl": "https://mastodon.social/@mijustin",
+      "socialLinks": [
+        {
+          "url": "https://mastodon.social/@mijustin",
+          "platform": "Mastodon",
+          "label": "mastodon.social",
+          "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/justinjackson.ca",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/mijustin",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.instagram.com/mijustin",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/justinjackson",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "kevin-finn",
       "displayName": "Kevin Finn",
+      "title": "Co-founder of Buzzsprout",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/kevin-finn.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@kfinn",
@@ -546,12 +1102,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/kmfinn.bsky.social",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/kfinn77",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "kieran-mckeefery",
       "displayName": "Kieran McKeefery",
+      "title": "Co-founder of Captivate",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/kieran-mckeefery.png",
       "primaryProfileUrl": "https://podcastindex.social/@kieranmckeefery",
@@ -561,12 +1130,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/kieranmckeefery",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "kyle-hebert",
       "displayName": "Kyle Hebert",
+      "title": "Host of The Intergalactic Boom Box",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/kyle-hebert.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@kyle",
@@ -576,12 +1152,43 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/kylehebert.com",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://www.facebook.com/kylehebertvo",
+          "platform": "Facebook",
+          "label": "Facebook",
+          "primary": false
+        },
+        {
+          "url": "https://www.instagram.com/kylehebert",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/kylehebert",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/channel/UCuNj_9NgHIaRNCGYg85pkGw",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "kyrin-down",
       "displayName": "Kyrin Down",
+      "title": "Co-host of Mere Mortals",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/kyrin-down.png",
       "primaryProfileUrl": "https://podcastindex.social/@Meremortals",
@@ -591,12 +1198,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.instagram.com/meremortalspodcast",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/channel/UC8gCAdtOBmV4EmxRAlLDRCA",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "mark-asquith",
       "displayName": "Mark Asquith",
+      "title": "Co-founder of Captivate",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/mark-asquith.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@MrAsquith",
@@ -606,12 +1226,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/markasquith",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "martin-mouritzen",
       "displayName": "Martin Mouritzen",
+      "title": "Creator of Podfriend",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/martin-mouritzen.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@martin",
@@ -621,12 +1248,31 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.facebook.com/MartinMouritzen.dk",
+          "platform": "Facebook",
+          "label": "Facebook",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/mouritzen",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/MouritzenMartin",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "matt-medeiros",
       "displayName": "Matt Medeiros",
+      "title": "Founder of The WP Minute",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/matt-medeiros.png",
       "primaryProfileUrl": "https://podcastindex.social/@mattmedeiros",
@@ -636,12 +1282,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/matthewmedeiros.bsky.social",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "max-hillebrand",
       "displayName": "Max Hillebrand",
+      "title": "Wasabi Wallet contributor",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/max-hillebrand.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@maxhillebrand",
@@ -651,20 +1304,47 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://x.com/HillebrandMax",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "michael-bumann",
       "displayName": "Michael Bumann",
+      "title": "Developer at Alby",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/michael-bumann.jpeg",
-      "primaryProfileUrl": null,
-      "socialLinks": []
+      "primaryProfileUrl": "https://github.com/bumi",
+      "socialLinks": [
+        {
+          "url": "https://github.com/bumi",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/michaelbumann",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/bumi",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        }
+      ]
     },
     {
       "speakerId": "michael-rhee",
       "displayName": "Michael Rhee",
+      "title": "Co-founder of Wavlake",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/michael-rhee.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@rheedio",
@@ -674,12 +1354,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://x.com/rheedio",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "mike-dell",
       "displayName": "Mike Dell",
+      "title": "Customer relations at Blubrry",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/mike-dell.png",
       "primaryProfileUrl": "https://podcastindex.social/@mgdell",
@@ -689,12 +1376,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/mgdell",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/mgdell",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "mike-kadin",
       "displayName": "Mike Kadin",
+      "title": "Co-founder of RedCircle",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/mike-kadin.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@mkadin",
@@ -704,27 +1404,47 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/mkadin",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/mike-kadin-a341571b",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "mike-van-heyde",
       "displayName": "Mike Van Heyde",
+      "title": "Co-founder of Ivy",
       "roleBucket": "guest",
-      "avatarUrl": "/speakers/mike-van-heyde.png",
-      "primaryProfileUrl": "https://podcastindex.social/@ivy",
+      "avatarUrl": "/speakers/mike-van-heyde.jpeg",
+      "primaryProfileUrl": "https://www.linkedin.com/in/jamesmichaelvanheyde/",
       "socialLinks": [
+        {
+          "url": "https://www.linkedin.com/in/jamesmichaelvanheyde/",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": true
+        },
         {
           "url": "https://podcastindex.social/@ivy",
           "platform": "Mastodon",
           "label": "podcastindex.social",
-          "primary": true
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "mitch-downey",
       "displayName": "Mitch Downey",
+      "title": "Co-founder of Podverse",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/mitch-downey.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@mitch",
@@ -734,12 +1454,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/mitchdowney",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "moritz-kaminski",
       "displayName": "Moritz Kaminski",
+      "title": "Co-founder of Alby",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/moritz-kaminski.png",
       "primaryProfileUrl": "https://mastodon.social/@moritzk",
@@ -749,12 +1476,25 @@
           "platform": "Mastodon",
           "label": "mastodon.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/MoritzKa",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/MoritzKaminski",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "nathan-gathright",
       "displayName": "Nathan Gathright",
+      "title": "Creator of Podlink",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/nathan-gathright.png",
       "primaryProfileUrl": "https://xoxo.zone/@nathan",
@@ -764,12 +1504,55 @@
           "platform": "Mastodon",
           "label": "xoxo.zone",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/nathang.co",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/NathanGathright",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.instagram.com/NathanGathright",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/nathangathright",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://www.threads.com/@nathangathright",
+          "platform": "Threads",
+          "label": "Threads",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/NathanG",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/@NathanGathright",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "nic-ivanov",
       "displayName": "Nic Ivanov",
+      "title": "Founder of Vizzy",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/nic-ivanov.jpeg",
       "primaryProfileUrl": "https://x.com/nic_vizzy",
@@ -783,8 +1566,53 @@
       ]
     },
     {
+      "speakerId": "nick-malster",
+      "displayName": "Nick Malster",
+      "title": "Co-founder of Fountain",
+      "roleBucket": "guest",
+      "avatarUrl": "/speakers/nick-malster.jpeg",
+      "primaryProfileUrl": "https://podcastindex.social/@nickmalster",
+      "socialLinks": [
+        {
+          "url": "https://podcastindex.social/@nickmalster",
+          "platform": "Mastodon",
+          "label": "podcastindex.social",
+          "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/nickmalster",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "speakerId": "nikolai-tjongarero",
+      "displayName": "Nikolai Tjongarero",
+      "title": "Host of #FromTheJump",
+      "roleBucket": "guest",
+      "avatarUrl": "/speakers/nikolai-tjongarero.jpeg",
+      "primaryProfileUrl": "https://x.com/okin_17",
+      "socialLinks": [
+        {
+          "url": "https://x.com/okin_17",
+          "platform": "X",
+          "label": "X",
+          "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/okin",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        }
+      ]
+    },
+    {
       "speakerId": "oscar-merry",
       "displayName": "Oscar Merry",
+      "title": "Co-founder of Fountain",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/oscar-merry.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@merryoscar",
@@ -794,12 +1622,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/oscarmerry",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "paul-itoi",
       "displayName": "Paul Itoi",
+      "title": "Co-founder of Stakwork",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/paul-itoi.jpeg",
       "primaryProfileUrl": "https://github.com/pitoi",
@@ -809,20 +1644,35 @@
           "platform": "GitHub",
           "label": "GitHub",
           "primary": true
+        },
+        {
+          "url": "https://x.com/paulitoi",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "rockie-thomas",
       "displayName": "Rockie Thomas",
+      "title": "Strategy at SoundStack",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/rockie-thomas.jpeg",
-      "primaryProfileUrl": null,
-      "socialLinks": []
+      "primaryProfileUrl": "https://www.linkedin.com/in/rockiethomas",
+      "socialLinks": [
+        {
+          "url": "https://www.linkedin.com/in/rockiethomas",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": true
+        }
+      ]
     },
     {
       "speakerId": "roland-bewick",
       "displayName": "Roland Bewick",
+      "title": "Developer at Alby",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/roland-bewick.jpeg",
       "primaryProfileUrl": "https://x.com/rolznz",
@@ -832,12 +1682,25 @@
           "platform": "X",
           "label": "X",
           "primary": true
+        },
+        {
+          "url": "https://github.com/rolznz",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://njump.me/npub1zk6u7mxlflguqteghn8q7xtu47hyerruv6379c36l8lxzzr4x90q0gl6ef",
+          "platform": "Nostr",
+          "label": "Nostr",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "roy-sheinfeld",
       "displayName": "Roy Sheinfeld",
+      "title": "Co-founder of Breez",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/roy-sheinfeld.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@kingonly",
@@ -847,12 +1710,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/kingonly",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/roy_breez",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "ryan-gentry",
       "displayName": "Ryan Gentry",
+      "title": "Lightning Network major-domo",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/ryan-gentry.jpeg",
       "primaryProfileUrl": "https://x.com/RyanTheGentry",
@@ -862,12 +1738,19 @@
           "platform": "X",
           "label": "X",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/ryan-gentry-186a6a59",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "sam-means",
       "displayName": "Sam Means",
+      "title": "Co-founder of Wavlake",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/sam-means.jpeg",
       "primaryProfileUrl": "https://x.com/sammeans",
@@ -877,12 +1760,19 @@
           "platform": "X",
           "label": "x.com",
           "primary": true
+        },
+        {
+          "url": "https://www.instagram.com/sammeans",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "sam-sethi",
       "displayName": "Sam Sethi",
+      "title": "Founder of TrueFans",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/sam-sethi.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@samsethi",
@@ -892,12 +1782,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/samsethi.co.uk",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/samsethi",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "steven-bell",
       "displayName": "Steven Bell",
+      "title": "Creator of CurioCaster",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/steven-bell.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@StevenB",
@@ -907,12 +1810,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/thebells1111",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://njump.me/npub1yvgrrzf4dnmu30qfhw95x87ruu0g2kpv3a64h8hpvqsre8qeuspsgd6pv9",
+          "platform": "Nostr",
+          "label": "Nostr",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "steven-crader",
       "displayName": "Steven Crader",
+      "title": "Podcast Index API documenter",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/steven-crader.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@steven",
@@ -922,27 +1838,47 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/stevencrader",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/stevencrader",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "thomas-barrasso",
       "displayName": "Thomas Barrasso",
+      "title": "Creator of PodLP",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/thomas-barrasso.jpeg",
-      "primaryProfileUrl": "https://github.com/masterial",
+      "primaryProfileUrl": "https://github.com/Tombarr",
       "socialLinks": [
         {
-          "url": "https://github.com/masterial",
+          "url": "https://github.com/Tombarr",
           "platform": "GitHub",
-          "label": "github.com",
+          "label": "GitHub",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/tombarrasso",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "todd-cochrane",
       "displayName": "Todd Cochrane",
+      "title": "Co-founder of Blubrry",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/todd-cochrane.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@Todd_Blubrry",
@@ -952,12 +1888,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/toddcochrane",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "tom-rossi",
       "displayName": "Tom Rossi",
+      "title": "Co-founder of Buzzsprout",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/tom-rossi.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@tomrossi7",
@@ -967,12 +1910,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/tomrossi7",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "tom-webster",
       "displayName": "Tom Webster",
+      "title": "Partner at Sounds Profitable",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/tom-webster.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@tomwebster",
@@ -982,6 +1932,18 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/tomwebster.media",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/tomwebster",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     }
@@ -990,6 +1952,7 @@
     {
       "speakerId": "alberto-betella",
       "displayName": "Alberto Betella",
+      "title": "Co-founder of RSS.com",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/alberto-betella.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@alberto",
@@ -999,12 +1962,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/betel.la",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/albertobetella",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "alecks-gates",
       "displayName": "Alecks Gates",
+      "title": "Podcasting 2.0 consultant",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/alecks-gates.png",
       "primaryProfileUrl": "https://activitypub.agates.io/users/agates",
@@ -1014,12 +1990,25 @@
           "platform": "Mastodon",
           "label": "activitypub.agates.io",
           "primary": true
+        },
+        {
+          "url": "https://github.com/agates",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/AlecksGates",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "andrew-grumet",
       "displayName": "Andrew Grumet",
+      "title": "iPodder developer",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/andrew-grumet.webp",
       "primaryProfileUrl": "https://podcastindex.social/@aegrumet",
@@ -1029,12 +2018,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/aegrumet",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "archie",
       "displayName": "Archie",
+      "title": "DevOps at Podverse",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/archie.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@suorcd",
@@ -1044,12 +2040,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/suorcd",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "aric-mackie",
       "displayName": "Aric Mackie",
+      "title": "The Index’s Swiss Army Knife",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/aric-mackie.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@aric",
@@ -1065,6 +2068,7 @@
     {
       "speakerId": "barry-luijbregts",
       "displayName": "Barry Luijbregts",
+      "title": "Founder of Podhome",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/barry-luijbregts.png",
       "primaryProfileUrl": "https://podcastindex.social/@podhome",
@@ -1074,12 +2078,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/barryluijbregts",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "ben-richardson",
       "displayName": "Ben Richardson",
+      "title": "Co-founder of RSS.com",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/ben-richardson.avif",
       "primaryProfileUrl": "https://podcastindex.social/@Ben",
@@ -1095,6 +2106,7 @@
     {
       "speakerId": "benjamin-bellamy",
       "displayName": "Benjamin Bellamy",
+      "title": "Creator of Castopod",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/benjamin-bellamy.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@benjaminbellamy",
@@ -1104,12 +2116,31 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/benjaminbellamy.fr",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/benjaminbellamy",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/bellamy",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "boobury",
       "displayName": "Boobury",
+      "title": "Co-host of Behind the Sch3m3s",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/boobury.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@boobury",
@@ -1119,12 +2150,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://njump.me/npub18gp8p84hjmjh9zejdlyqqcg22sj6x3qra0q2ng4v6cxxg95sav8q0mcg5e",
+          "platform": "Nostr",
+          "label": "Nostr",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "brendan-mulligan",
       "displayName": "Brendan Mulligan",
+      "title": "Founder of Podpage",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/brendan-mulligan.jpeg",
       "primaryProfileUrl": "https://x.com/mulligan",
@@ -1134,12 +2172,25 @@
           "platform": "X",
           "label": "x.com",
           "primary": true
+        },
+        {
+          "url": "https://www.instagram.com/mulligan",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/mulligan",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "brian-of-london",
       "displayName": "Brian of London",
+      "title": "Podping developer",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/brian-of-london.png",
       "primaryProfileUrl": "https://podcastindex.social/@brianoflondon",
@@ -1149,12 +2200,31 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.facebook.com/BrianOfLondonPage",
+          "platform": "Facebook",
+          "label": "Facebook",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/brianoflondon",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/brianoflondon",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "bryan-barletta",
       "displayName": "Bryan Barletta",
+      "title": "Founder of Sounds Profitable",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/bryan-barletta.jpeg",
       "primaryProfileUrl": "https://x.com/bryanbarletta",
@@ -1164,12 +2234,19 @@
           "platform": "X",
           "label": "X",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/bryanbarletta.bsky.social",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "cameron",
       "displayName": "Cameron",
+      "title": "Creator of IPFS Podcasting",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/cameron.png",
       "primaryProfileUrl": "https://podcastindex.social/@cameron",
@@ -1185,6 +2262,7 @@
     {
       "speakerId": "chadf",
       "displayName": "ChadF",
+      "title": "The Man of Many Wallets",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/chadf.png",
       "primaryProfileUrl": "https://podcastindex.social/@ChadF",
@@ -1194,12 +2272,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/ChadFarrow",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://njump.me/npub177fz5zkm87jdmf0we2nz7mm7uc2e7l64uzqrv6rvdrsg8qkrg7yqx0aaq7",
+          "platform": "Nostr",
+          "label": "Nostr",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "chris-fisher",
       "displayName": "Chris Fisher",
+      "title": "Founder of Jupiter Broadcasting",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/chris-fisher.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@ChrisLAS",
@@ -1209,12 +2300,43 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/ChrisLAS",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.instagram.com/instachrislas",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/chriswfisher",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/chrislas",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/chrisfisher",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "craig-hewitt",
       "displayName": "Craig Hewitt",
+      "title": "Founder of Castos",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/craig-hewitt.jpeg",
       "primaryProfileUrl": "https://x.com/TheCraigHewitt",
@@ -1224,12 +2346,31 @@
           "platform": "X",
           "label": "X",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/craighewitt.com",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/craig-hewitt-78386a66",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/@thecraighewitt",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "dan-benjamin",
       "displayName": "Dan Benjamin",
+      "title": "Founder of Fireside",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/dan-benjamin.jpeg",
       "primaryProfileUrl": "https://mastodon.social/@danbenjamin",
@@ -1239,12 +2380,43 @@
           "platform": "Mastodon",
           "label": "mastodon.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/dan",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.instagram.com/danbenjamin",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/dan-benjamin",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://www.threads.com/@danbenjamin",
+          "platform": "Threads",
+          "label": "Threads",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/danbenjamin",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "daniel-j-lewis",
       "displayName": "Daniel J. Lewis",
+      "title": "Creator of Podcast Industry Insights",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/daniel-j-lewis.png",
       "primaryProfileUrl": "https://podcastindex.social/@theDanielJLewis",
@@ -1254,12 +2426,53 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/thedanieljlewis.bsky.social",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/theDanielJLewis",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/theDanielJLewis",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "speakerId": "david-norman",
+      "displayName": "David Norman",
+      "title": "Creator of HyperCatcher",
+      "roleBucket": "guest",
+      "avatarUrl": "/speakers/david-norman.png",
+      "primaryProfileUrl": "https://podcastindex.social/@hypercatcher",
+      "socialLinks": [
+        {
+          "url": "https://podcastindex.social/@hypercatcher",
+          "platform": "Mastodon",
+          "label": "podcastindex.social",
+          "primary": true
+        },
+        {
+          "url": "https://x.com/hypercatcher",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "der-gigi",
       "displayName": "Der Gigi",
+      "title": "Author of 21 Lessons",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/der-gigi.png",
       "primaryProfileUrl": "https://github.com/dergigi",
@@ -1269,12 +2482,19 @@
           "platform": "GitHub",
           "label": "github.com",
           "primary": true
+        },
+        {
+          "url": "https://x.com/dergigi",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "don-kimberlin-aka-errhead",
       "displayName": "Don Kimberlin - aka errhead",
+      "title": "PeerTube plugin developer",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/don-kimberlin-aka-errhead.gif",
       "primaryProfileUrl": "https://podcastindex.social/@errhead",
@@ -1284,12 +2504,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/dhk2",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "dovydas-joksas",
       "displayName": "Dovydas Joksas",
+      "title": "Founder of RSS Blue",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/dovydas-joksas.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@dovydas",
@@ -1299,12 +2526,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/joksas",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/joksas",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "eric-nantz",
       "displayName": "Eric Nantz",
+      "title": "Podcasting 2.0 data scientist",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/eric-nantz.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@rpodcast",
@@ -1314,12 +2554,31 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/rpodcast",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/thercast",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/TheRPodcast",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "evan-feenstra",
       "displayName": "Evan Feenstra",
+      "title": "Sphinx Chat developer",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/evan-feenstra.jpeg",
       "primaryProfileUrl": "https://github.com/Evanfeenstra",
@@ -1335,6 +2594,7 @@
     {
       "speakerId": "franco-solerio",
       "displayName": "Franco Solerio",
+      "title": "Creator of Castamatic",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/franco-solerio.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@francosolerio",
@@ -1344,12 +2604,53 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/francosolerio.com",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/francosolerio",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "speakerId": "graham-krizek",
+      "displayName": "Graham Krizek",
+      "title": "Founder of Voltage",
+      "roleBucket": "guest",
+      "avatarUrl": "/speakers/graham-krizek.jpeg",
+      "primaryProfileUrl": "https://x.com/gkrizek",
+      "socialLinks": [
+        {
+          "url": "https://x.com/gkrizek",
+          "platform": "X",
+          "label": "X",
+          "primary": true
+        },
+        {
+          "url": "https://github.com/gkrizek",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/grahamkrizek",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "guilherme-dellagustin",
       "displayName": "Guilherme Dellagustin",
+      "title": "Creator of podStation",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/guilherme-dellagustin.jpeg",
       "primaryProfileUrl": "https://fosstodon.org/@dellagustin",
@@ -1359,12 +2660,31 @@
           "platform": "Mastodon",
           "label": "fosstodon.org",
           "primary": true
+        },
+        {
+          "url": "https://github.com/dellagustin",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/dellagustin",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/dellagustin",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "haas-mccook",
       "displayName": "Haas McCook",
+      "title": "Bitcoin energy researcher",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/haas-mccook.jpeg",
       "primaryProfileUrl": "https://x.com/FriarHass",
@@ -1374,12 +2694,19 @@
           "platform": "X",
           "label": "X",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/hassmccook",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "james-cridland",
       "displayName": "James Cridland",
+      "title": "Editor of Podnews",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/james-cridland.jpeg",
       "primaryProfileUrl": "https://bne.social/@james",
@@ -1389,12 +2716,25 @@
           "platform": "Mastodon",
           "label": "bne.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/james.crid.land",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/jamescridland",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "jason-hudgins",
       "displayName": "Jason Hudgins",
+      "title": "CEO of Podcast Guru",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/jason-hudgins.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@podcastguru",
@@ -1410,6 +2750,7 @@
     {
       "speakerId": "jennifer-isaac-buchanan",
       "displayName": "Jennifer Isaac Buchanan",
+      "title": "Podcasting 2.0 jingle creator",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/jennifer-isaac-buchanan.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@jennifer",
@@ -1419,12 +2760,37 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.instagram.com/jisaacbuchanan",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/jenniferisaacbuchanan",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/_justgirlfriday",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/c/AnimatedNoAgenda",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "john-chidgey",
       "displayName": "John Chidgey",
+      "title": "Creator of Soundbiter",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/john-chidgey.jpeg",
       "primaryProfileUrl": "https://engineered.space/users/chidgey",
@@ -1434,12 +2800,31 @@
           "platform": "Mastodon",
           "label": "engineered.space",
           "primary": true
+        },
+        {
+          "url": "https://github.com/JohnChidgey",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.patreon.com/johnchidgey",
+          "platform": "Patreon",
+          "label": "Patreon",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/johnchidgey",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "john-spurlock",
       "displayName": "John Spurlock",
+      "title": "Creator of OP3",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/john-spurlock.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@js",
@@ -1449,12 +2834,59 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/johnspurlock.com",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/johnspurlock",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/johnspurlock",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "speakerId": "jon-buda",
+      "displayName": "Jon Buda",
+      "title": "Co-founder of Transistor",
+      "roleBucket": "guest",
+      "avatarUrl": "/speakers/jon-buda.jpeg",
+      "primaryProfileUrl": "https://xoxo.zone/@jonbuda",
+      "socialLinks": [
+        {
+          "url": "https://xoxo.zone/@jonbuda",
+          "platform": "Mastodon",
+          "label": "xoxo.zone",
+          "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/jonbuda.com",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/jonbuda",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "joseph-hill",
       "displayName": "Joseph Hill",
+      "title": "Marketing at Podcast Guru",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/joseph-hill.png",
       "primaryProfileUrl": "https://x.com/JosephHill",
@@ -1464,12 +2896,25 @@
           "platform": "X",
           "label": "X",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/josephhill.bsky.social",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/JosephHill",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "josh-chen",
       "displayName": "Josh Chen",
+      "title": "Creator of JustCast",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/josh-chen.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@montekaka",
@@ -1479,12 +2924,59 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/montekaka",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "speakerId": "justin-jackson",
+      "displayName": "Justin Jackson",
+      "title": "Co-founder of Transistor",
+      "roleBucket": "guest",
+      "avatarUrl": "/speakers/justin-jackson.jpeg",
+      "primaryProfileUrl": "https://mastodon.social/@mijustin",
+      "socialLinks": [
+        {
+          "url": "https://mastodon.social/@mijustin",
+          "platform": "Mastodon",
+          "label": "mastodon.social",
+          "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/justinjackson.ca",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/mijustin",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.instagram.com/mijustin",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/justinjackson",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "kevin-finn",
       "displayName": "Kevin Finn",
+      "title": "Co-founder of Buzzsprout",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/kevin-finn.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@kfinn",
@@ -1494,12 +2986,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/kmfinn.bsky.social",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/kfinn77",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "kieran-mckeefery",
       "displayName": "Kieran McKeefery",
+      "title": "Co-founder of Captivate",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/kieran-mckeefery.png",
       "primaryProfileUrl": "https://podcastindex.social/@kieranmckeefery",
@@ -1509,12 +3014,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/kieranmckeefery",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "kyle-hebert",
       "displayName": "Kyle Hebert",
+      "title": "Host of The Intergalactic Boom Box",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/kyle-hebert.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@kyle",
@@ -1524,12 +3036,43 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/kylehebert.com",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://www.facebook.com/kylehebertvo",
+          "platform": "Facebook",
+          "label": "Facebook",
+          "primary": false
+        },
+        {
+          "url": "https://www.instagram.com/kylehebert",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/kylehebert",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/channel/UCuNj_9NgHIaRNCGYg85pkGw",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "kyrin-down",
       "displayName": "Kyrin Down",
+      "title": "Co-host of Mere Mortals",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/kyrin-down.png",
       "primaryProfileUrl": "https://podcastindex.social/@Meremortals",
@@ -1539,12 +3082,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.instagram.com/meremortalspodcast",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/channel/UC8gCAdtOBmV4EmxRAlLDRCA",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "mark-asquith",
       "displayName": "Mark Asquith",
+      "title": "Co-founder of Captivate",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/mark-asquith.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@MrAsquith",
@@ -1554,12 +3110,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/markasquith",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "martin-mouritzen",
       "displayName": "Martin Mouritzen",
+      "title": "Creator of Podfriend",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/martin-mouritzen.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@martin",
@@ -1569,12 +3132,31 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.facebook.com/MartinMouritzen.dk",
+          "platform": "Facebook",
+          "label": "Facebook",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/mouritzen",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/MouritzenMartin",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "matt-medeiros",
       "displayName": "Matt Medeiros",
+      "title": "Founder of The WP Minute",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/matt-medeiros.png",
       "primaryProfileUrl": "https://podcastindex.social/@mattmedeiros",
@@ -1584,12 +3166,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/matthewmedeiros.bsky.social",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "max-hillebrand",
       "displayName": "Max Hillebrand",
+      "title": "Wasabi Wallet contributor",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/max-hillebrand.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@maxhillebrand",
@@ -1599,20 +3188,47 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://x.com/HillebrandMax",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "michael-bumann",
       "displayName": "Michael Bumann",
+      "title": "Developer at Alby",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/michael-bumann.jpeg",
-      "primaryProfileUrl": null,
-      "socialLinks": []
+      "primaryProfileUrl": "https://github.com/bumi",
+      "socialLinks": [
+        {
+          "url": "https://github.com/bumi",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/michaelbumann",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/bumi",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        }
+      ]
     },
     {
       "speakerId": "michael-rhee",
       "displayName": "Michael Rhee",
+      "title": "Co-founder of Wavlake",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/michael-rhee.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@rheedio",
@@ -1622,12 +3238,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://x.com/rheedio",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "mike-dell",
       "displayName": "Mike Dell",
+      "title": "Customer relations at Blubrry",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/mike-dell.png",
       "primaryProfileUrl": "https://podcastindex.social/@mgdell",
@@ -1637,12 +3260,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/mgdell",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/mgdell",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "mike-kadin",
       "displayName": "Mike Kadin",
+      "title": "Co-founder of RedCircle",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/mike-kadin.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@mkadin",
@@ -1652,27 +3288,47 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/mkadin",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/mike-kadin-a341571b",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "mike-van-heyde",
       "displayName": "Mike Van Heyde",
+      "title": "Co-founder of Ivy",
       "roleBucket": "guest",
-      "avatarUrl": "/speakers/mike-van-heyde.png",
-      "primaryProfileUrl": "https://podcastindex.social/@ivy",
+      "avatarUrl": "/speakers/mike-van-heyde.jpeg",
+      "primaryProfileUrl": "https://www.linkedin.com/in/jamesmichaelvanheyde/",
       "socialLinks": [
+        {
+          "url": "https://www.linkedin.com/in/jamesmichaelvanheyde/",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": true
+        },
         {
           "url": "https://podcastindex.social/@ivy",
           "platform": "Mastodon",
           "label": "podcastindex.social",
-          "primary": true
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "mitch-downey",
       "displayName": "Mitch Downey",
+      "title": "Co-founder of Podverse",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/mitch-downey.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@mitch",
@@ -1682,12 +3338,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/mitchdowney",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "moritz-kaminski",
       "displayName": "Moritz Kaminski",
+      "title": "Co-founder of Alby",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/moritz-kaminski.png",
       "primaryProfileUrl": "https://mastodon.social/@moritzk",
@@ -1697,12 +3360,25 @@
           "platform": "Mastodon",
           "label": "mastodon.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/MoritzKa",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/MoritzKaminski",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "nathan-gathright",
       "displayName": "Nathan Gathright",
+      "title": "Creator of Podlink",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/nathan-gathright.png",
       "primaryProfileUrl": "https://xoxo.zone/@nathan",
@@ -1712,12 +3388,55 @@
           "platform": "Mastodon",
           "label": "xoxo.zone",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/nathang.co",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://github.com/NathanGathright",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://www.instagram.com/NathanGathright",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/nathangathright",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        },
+        {
+          "url": "https://www.threads.com/@nathangathright",
+          "platform": "Threads",
+          "label": "Threads",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/NathanG",
+          "platform": "X",
+          "label": "X",
+          "primary": false
+        },
+        {
+          "url": "https://www.youtube.com/@NathanGathright",
+          "platform": "YouTube",
+          "label": "YouTube",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "nic-ivanov",
       "displayName": "Nic Ivanov",
+      "title": "Founder of Vizzy",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/nic-ivanov.jpeg",
       "primaryProfileUrl": "https://x.com/nic_vizzy",
@@ -1731,8 +3450,53 @@
       ]
     },
     {
+      "speakerId": "nick-malster",
+      "displayName": "Nick Malster",
+      "title": "Co-founder of Fountain",
+      "roleBucket": "guest",
+      "avatarUrl": "/speakers/nick-malster.jpeg",
+      "primaryProfileUrl": "https://podcastindex.social/@nickmalster",
+      "socialLinks": [
+        {
+          "url": "https://podcastindex.social/@nickmalster",
+          "platform": "Mastodon",
+          "label": "podcastindex.social",
+          "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/nickmalster",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "speakerId": "nikolai-tjongarero",
+      "displayName": "Nikolai Tjongarero",
+      "title": "Host of #FromTheJump",
+      "roleBucket": "guest",
+      "avatarUrl": "/speakers/nikolai-tjongarero.jpeg",
+      "primaryProfileUrl": "https://x.com/okin_17",
+      "socialLinks": [
+        {
+          "url": "https://x.com/okin_17",
+          "platform": "X",
+          "label": "X",
+          "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/okin",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
+        }
+      ]
+    },
+    {
       "speakerId": "oscar-merry",
       "displayName": "Oscar Merry",
+      "title": "Co-founder of Fountain",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/oscar-merry.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@merryoscar",
@@ -1742,12 +3506,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/oscarmerry",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "paul-itoi",
       "displayName": "Paul Itoi",
+      "title": "Co-founder of Stakwork",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/paul-itoi.jpeg",
       "primaryProfileUrl": "https://github.com/pitoi",
@@ -1757,20 +3528,35 @@
           "platform": "GitHub",
           "label": "GitHub",
           "primary": true
+        },
+        {
+          "url": "https://x.com/paulitoi",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "rockie-thomas",
       "displayName": "Rockie Thomas",
+      "title": "Strategy at SoundStack",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/rockie-thomas.jpeg",
-      "primaryProfileUrl": null,
-      "socialLinks": []
+      "primaryProfileUrl": "https://www.linkedin.com/in/rockiethomas",
+      "socialLinks": [
+        {
+          "url": "https://www.linkedin.com/in/rockiethomas",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": true
+        }
+      ]
     },
     {
       "speakerId": "roland-bewick",
       "displayName": "Roland Bewick",
+      "title": "Developer at Alby",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/roland-bewick.jpeg",
       "primaryProfileUrl": "https://x.com/rolznz",
@@ -1780,12 +3566,25 @@
           "platform": "X",
           "label": "X",
           "primary": true
+        },
+        {
+          "url": "https://github.com/rolznz",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://njump.me/npub1zk6u7mxlflguqteghn8q7xtu47hyerruv6379c36l8lxzzr4x90q0gl6ef",
+          "platform": "Nostr",
+          "label": "Nostr",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "roy-sheinfeld",
       "displayName": "Roy Sheinfeld",
+      "title": "Co-founder of Breez",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/roy-sheinfeld.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@kingonly",
@@ -1795,12 +3594,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/kingonly",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/roy_breez",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "ryan-gentry",
       "displayName": "Ryan Gentry",
+      "title": "Lightning Network major-domo",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/ryan-gentry.jpeg",
       "primaryProfileUrl": "https://x.com/RyanTheGentry",
@@ -1810,12 +3622,19 @@
           "platform": "X",
           "label": "X",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/ryan-gentry-186a6a59",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "sam-means",
       "displayName": "Sam Means",
+      "title": "Co-founder of Wavlake",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/sam-means.jpeg",
       "primaryProfileUrl": "https://x.com/sammeans",
@@ -1825,12 +3644,19 @@
           "platform": "X",
           "label": "x.com",
           "primary": true
+        },
+        {
+          "url": "https://www.instagram.com/sammeans",
+          "platform": "Instagram",
+          "label": "Instagram",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "sam-sethi",
       "displayName": "Sam Sethi",
+      "title": "Founder of TrueFans",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/sam-sethi.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@samsethi",
@@ -1840,12 +3666,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/samsethi.co.uk",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/samsethi",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "steven-bell",
       "displayName": "Steven Bell",
+      "title": "Creator of CurioCaster",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/steven-bell.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@StevenB",
@@ -1855,12 +3694,25 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/thebells1111",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://njump.me/npub1yvgrrzf4dnmu30qfhw95x87ruu0g2kpv3a64h8hpvqsre8qeuspsgd6pv9",
+          "platform": "Nostr",
+          "label": "Nostr",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "steven-crader",
       "displayName": "Steven Crader",
+      "title": "Podcast Index API documenter",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/steven-crader.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@steven",
@@ -1870,27 +3722,47 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/stevencrader",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
+        },
+        {
+          "url": "https://x.com/stevencrader",
+          "platform": "X",
+          "label": "X",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "thomas-barrasso",
       "displayName": "Thomas Barrasso",
+      "title": "Creator of PodLP",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/thomas-barrasso.jpeg",
-      "primaryProfileUrl": "https://github.com/masterial",
+      "primaryProfileUrl": "https://github.com/Tombarr",
       "socialLinks": [
         {
-          "url": "https://github.com/masterial",
+          "url": "https://github.com/Tombarr",
           "platform": "GitHub",
-          "label": "github.com",
+          "label": "GitHub",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/tombarrasso",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "todd-cochrane",
       "displayName": "Todd Cochrane",
+      "title": "Co-founder of Blubrry",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/todd-cochrane.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@Todd_Blubrry",
@@ -1900,12 +3772,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://www.linkedin.com/in/toddcochrane",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "tom-rossi",
       "displayName": "Tom Rossi",
+      "title": "Co-founder of Buzzsprout",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/tom-rossi.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@tomrossi7",
@@ -1915,12 +3794,19 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://github.com/tomrossi7",
+          "platform": "GitHub",
+          "label": "GitHub",
+          "primary": false
         }
       ]
     },
     {
       "speakerId": "tom-webster",
       "displayName": "Tom Webster",
+      "title": "Partner at Sounds Profitable",
       "roleBucket": "guest",
       "avatarUrl": "/speakers/tom-webster.jpeg",
       "primaryProfileUrl": "https://podcastindex.social/@tomwebster",
@@ -1930,6 +3816,18 @@
           "platform": "Mastodon",
           "label": "podcastindex.social",
           "primary": true
+        },
+        {
+          "url": "https://bsky.app/profile/tomwebster.media",
+          "platform": "Bluesky",
+          "label": "Bluesky",
+          "primary": false
+        },
+        {
+          "url": "https://www.linkedin.com/in/tomwebster",
+          "platform": "LinkedIn",
+          "label": "LinkedIn",
+          "primary": false
         }
       ]
     }
@@ -2071,6 +3969,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/samsethi.co.uk",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/samsethi",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -2226,6 +4136,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/johnspurlock.com",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/johnspurlock",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/johnspurlock",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -2255,6 +4183,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/mgdell",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/mgdell",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -2354,6 +4294,48 @@
               "platform": "Mastodon",
               "label": "xoxo.zone",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/nathang.co",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/NathanGathright",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.instagram.com/NathanGathright",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/nathangathright",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://www.threads.com/@nathangathright",
+              "platform": "Threads",
+              "label": "Threads",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/NathanG",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            },
+            {
+              "url": "https://www.youtube.com/@NathanGathright",
+              "platform": "YouTube",
+              "label": "YouTube",
+              "primary": false
             }
           ]
         }
@@ -2397,6 +4379,18 @@
               "platform": "X",
               "label": "x.com",
               "primary": true
+            },
+            {
+              "url": "https://www.instagram.com/mulligan",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/mulligan",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -2510,6 +4504,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/suorcd",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         },
@@ -2524,6 +4524,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/mitchdowney",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -2553,6 +4559,18 @@
               "platform": "Mastodon",
               "label": "activitypub.agates.io",
               "primary": true
+            },
+            {
+              "url": "https://github.com/agates",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/AlecksGates",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -2638,6 +4656,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/ChadFarrow",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://njump.me/npub177fz5zkm87jdmf0we2nz7mm7uc2e7l64uzqrv6rvdrsg8qkrg7yqx0aaq7",
+              "platform": "Nostr",
+              "label": "Nostr",
+              "primary": false
             }
           ]
         }
@@ -2681,6 +4711,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/barryluijbregts",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -2710,6 +4746,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/thedanieljlewis.bsky.social",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/theDanielJLewis",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/theDanielJLewis",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -2809,6 +4863,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/johnspurlock.com",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/johnspurlock",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/johnspurlock",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -2887,8 +4959,15 @@
           "speakerId": "rockie-thomas",
           "displayName": "Rockie Thomas",
           "avatarUrl": "/speakers/rockie-thomas.jpeg",
-          "profileUrl": null,
-          "socialLinks": []
+          "profileUrl": "https://www.linkedin.com/in/rockiethomas",
+          "socialLinks": [
+            {
+              "url": "https://www.linkedin.com/in/rockiethomas",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": true
+            }
+          ]
         }
       ]
     },
@@ -2916,6 +4995,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/francosolerio.com",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/francosolerio",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -2974,8 +5065,55 @@
       "durationSeconds": 5374,
       "transcriptMinutes": 80.55,
       "transcriptWords": 14536,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 2,
+      "guests": [
+        {
+          "speakerId": "oscar-merry",
+          "displayName": "Oscar Merry",
+          "avatarUrl": "/speakers/oscar-merry.jpeg",
+          "profileUrl": "https://podcastindex.social/@merryoscar",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@merryoscar",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/oscarmerry",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            }
+          ]
+        },
+        {
+          "speakerId": "dovydas-joksas",
+          "displayName": "Dovydas Joksas",
+          "avatarUrl": "/speakers/dovydas-joksas.jpeg",
+          "profileUrl": "https://podcastindex.social/@dovydas",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@dovydas",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://github.com/joksas",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/joksas",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-220",
@@ -3043,6 +5181,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/matthewmedeiros.bsky.social",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
             }
           ]
         }
@@ -3086,6 +5230,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/tomwebster.media",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/tomwebster",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -3200,8 +5356,35 @@
       "durationSeconds": 5535,
       "transcriptMinutes": 82.57,
       "transcriptWords": 15243,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 1,
+      "guests": [
+        {
+          "speakerId": "sam-sethi",
+          "displayName": "Sam Sethi",
+          "avatarUrl": "/speakers/sam-sethi.jpeg",
+          "profileUrl": "https://podcastindex.social/@samsethi",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@samsethi",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/samsethi.co.uk",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/samsethi",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-206",
@@ -3283,6 +5466,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/oscarmerry",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -3368,6 +5557,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/thedanieljlewis.bsky.social",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/theDanielJLewis",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/theDanielJLewis",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -3481,6 +5688,18 @@
               "platform": "Mastodon",
               "label": "bne.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/james.crid.land",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/jamescridland",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -3539,8 +5758,101 @@
       "durationSeconds": 6083,
       "transcriptMinutes": 93.08,
       "transcriptWords": 16200,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 4,
+      "guests": [
+        {
+          "speakerId": "kyrin-down",
+          "displayName": "Kyrin Down",
+          "avatarUrl": "/speakers/kyrin-down.png",
+          "profileUrl": "https://podcastindex.social/@Meremortals",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@Meremortals",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://www.instagram.com/meremortalspodcast",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://www.youtube.com/channel/UC8gCAdtOBmV4EmxRAlLDRCA",
+              "platform": "YouTube",
+              "label": "YouTube",
+              "primary": false
+            }
+          ]
+        },
+        {
+          "speakerId": "oscar-merry",
+          "displayName": "Oscar Merry",
+          "avatarUrl": "/speakers/oscar-merry.jpeg",
+          "profileUrl": "https://podcastindex.social/@merryoscar",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@merryoscar",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/oscarmerry",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            }
+          ]
+        },
+        {
+          "speakerId": "nick-malster",
+          "displayName": "Nick Malster",
+          "avatarUrl": "/speakers/nick-malster.jpeg",
+          "profileUrl": "https://podcastindex.social/@nickmalster",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@nickmalster",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/nickmalster",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            }
+          ]
+        },
+        {
+          "speakerId": "dovydas-joksas",
+          "displayName": "Dovydas Joksas",
+          "avatarUrl": "/speakers/dovydas-joksas.jpeg",
+          "profileUrl": "https://podcastindex.social/@dovydas",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@dovydas",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://github.com/joksas",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/joksas",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-185",
@@ -3580,6 +5892,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/betel.la",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/albertobetella",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         },
@@ -3623,6 +5947,18 @@
               "platform": "Mastodon",
               "label": "mastodon.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/MoritzKa",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/MoritzKaminski",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         },
@@ -3637,6 +5973,18 @@
               "platform": "X",
               "label": "X",
               "primary": true
+            },
+            {
+              "url": "https://github.com/rolznz",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://njump.me/npub1zk6u7mxlflguqteghn8q7xtu47hyerruv6379c36l8lxzzr4x90q0gl6ef",
+              "platform": "Nostr",
+              "label": "Nostr",
+              "primary": false
             }
           ]
         }
@@ -3666,6 +6014,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/aegrumet",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -3723,6 +6077,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/rpodcast",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/thercast",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            },
+            {
+              "url": "https://www.youtube.com/TheRPodcast",
+              "platform": "YouTube",
+              "label": "YouTube",
+              "primary": false
             }
           ]
         }
@@ -3780,6 +6152,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/samsethi.co.uk",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/samsethi",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -3823,6 +6207,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://njump.me/npub18gp8p84hjmjh9zejdlyqqcg22sj6x3qra0q2ng4v6cxxg95sav8q0mcg5e",
+              "platform": "Nostr",
+              "label": "Nostr",
+              "primary": false
             }
           ]
         }
@@ -3880,6 +6270,48 @@
               "platform": "Mastodon",
               "label": "xoxo.zone",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/nathang.co",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/NathanGathright",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.instagram.com/NathanGathright",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/nathangathright",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://www.threads.com/@nathangathright",
+              "platform": "Threads",
+              "label": "Threads",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/NathanG",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            },
+            {
+              "url": "https://www.youtube.com/@NathanGathright",
+              "platform": "YouTube",
+              "label": "YouTube",
+              "primary": false
             }
           ]
         }
@@ -3923,6 +6355,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/oscarmerry",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -3952,6 +6390,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/benjaminbellamy.fr",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/benjaminbellamy",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/bellamy",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -4009,6 +6465,18 @@
               "platform": "Mastodon",
               "label": "activitypub.agates.io",
               "primary": true
+            },
+            {
+              "url": "https://github.com/agates",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/AlecksGates",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -4052,6 +6520,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/barryluijbregts",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -4082,23 +6556,8 @@
       "durationSeconds": 6801,
       "transcriptMinutes": 107.57,
       "transcriptWords": 17379,
-      "guestCount": 1,
-      "guests": [
-        {
-          "speakerId": "kyrin-down",
-          "displayName": "Kyrin Down",
-          "avatarUrl": "/speakers/kyrin-down.png",
-          "profileUrl": "https://podcastindex.social/@Meremortals",
-          "socialLinks": [
-            {
-              "url": "https://podcastindex.social/@Meremortals",
-              "platform": "Mastodon",
-              "label": "podcastindex.social",
-              "primary": true
-            }
-          ]
-        }
-      ]
+      "guestCount": 0,
+      "guests": []
     },
     {
       "episodeId": "pc20-160",
@@ -4124,6 +6583,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.instagram.com/meremortalspodcast",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://www.youtube.com/channel/UC8gCAdtOBmV4EmxRAlLDRCA",
+              "platform": "YouTube",
+              "label": "YouTube",
+              "primary": false
             }
           ]
         }
@@ -4237,6 +6708,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/mgdell",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/mgdell",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         },
@@ -4251,6 +6734,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/toddcochrane",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -4350,6 +6839,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/joksas",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/joksas",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -4393,6 +6894,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/betel.la",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/albertobetella",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         },
@@ -4492,6 +7005,18 @@
               "platform": "Mastodon",
               "label": "activitypub.agates.io",
               "primary": true
+            },
+            {
+              "url": "https://github.com/agates",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/AlecksGates",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         },
@@ -4506,6 +7031,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/dhk2",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -4549,6 +7080,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/stevencrader",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/stevencrader",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -4592,6 +7135,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.facebook.com/MartinMouritzen.dk",
+              "platform": "Facebook",
+              "label": "Facebook",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/mouritzen",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/MouritzenMartin",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -4649,6 +7210,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/mkadin",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/mike-kadin-a341571b",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -4692,6 +7265,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/samsethi.co.uk",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/samsethi",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -4735,6 +7320,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://x.com/rheedio",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         },
@@ -4749,6 +7340,12 @@
               "platform": "X",
               "label": "x.com",
               "primary": true
+            },
+            {
+              "url": "https://www.instagram.com/sammeans",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
             }
           ]
         }
@@ -4778,6 +7375,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/kmfinn.bsky.social",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/kfinn77",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         },
@@ -4792,6 +7401,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/tomrossi7",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -4877,6 +7492,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/kingonly",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/roy_breez",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -4906,6 +7533,48 @@
               "platform": "Mastodon",
               "label": "xoxo.zone",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/nathang.co",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/NathanGathright",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.instagram.com/NathanGathright",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/nathangathright",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://www.threads.com/@nathangathright",
+              "platform": "Threads",
+              "label": "Threads",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/NathanG",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            },
+            {
+              "url": "https://www.youtube.com/@NathanGathright",
+              "platform": "YouTube",
+              "label": "YouTube",
+              "primary": false
             }
           ]
         }
@@ -4949,6 +7618,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/mgdell",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/mgdell",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         },
@@ -4963,6 +7644,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/toddcochrane",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -5006,6 +7693,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/oscarmerry",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -5049,6 +7742,18 @@
               "platform": "Mastodon",
               "label": "activitypub.agates.io",
               "primary": true
+            },
+            {
+              "url": "https://github.com/agates",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/AlecksGates",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         },
@@ -5063,6 +7768,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/mitchdowney",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -5092,6 +7803,18 @@
               "platform": "Mastodon",
               "label": "bne.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/james.crid.land",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/jamescridland",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -5191,6 +7914,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/johnspurlock.com",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/johnspurlock",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/johnspurlock",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -5268,14 +8009,20 @@
         {
           "speakerId": "mike-van-heyde",
           "displayName": "Mike Van Heyde",
-          "avatarUrl": "/speakers/mike-van-heyde.png",
-          "profileUrl": "https://podcastindex.social/@ivy",
+          "avatarUrl": "/speakers/mike-van-heyde.jpeg",
+          "profileUrl": "https://www.linkedin.com/in/jamesmichaelvanheyde/",
           "socialLinks": [
+            {
+              "url": "https://www.linkedin.com/in/jamesmichaelvanheyde/",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": true
+            },
             {
               "url": "https://podcastindex.social/@ivy",
               "platform": "Mastodon",
               "label": "podcastindex.social",
-              "primary": true
+              "primary": false
             }
           ]
         }
@@ -5319,6 +8066,36 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/kylehebert.com",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.facebook.com/kylehebertvo",
+              "platform": "Facebook",
+              "label": "Facebook",
+              "primary": false
+            },
+            {
+              "url": "https://www.instagram.com/kylehebert",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/kylehebert",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            },
+            {
+              "url": "https://www.youtube.com/channel/UCuNj_9NgHIaRNCGYg85pkGw",
+              "platform": "YouTube",
+              "label": "YouTube",
+              "primary": false
             }
           ]
         }
@@ -5362,6 +8139,24 @@
               "platform": "Mastodon",
               "label": "engineered.space",
               "primary": true
+            },
+            {
+              "url": "https://github.com/JohnChidgey",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.patreon.com/johnchidgey",
+              "platform": "Patreon",
+              "label": "Patreon",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/johnchidgey",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -5405,6 +8200,30 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.instagram.com/jisaacbuchanan",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/jenniferisaacbuchanan",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/_justgirlfriday",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            },
+            {
+              "url": "https://www.youtube.com/c/AnimatedNoAgenda",
+              "platform": "YouTube",
+              "label": "YouTube",
+              "primary": false
             }
           ]
         }
@@ -5441,8 +8260,27 @@
           "speakerId": "michael-bumann",
           "displayName": "Michael Bumann",
           "avatarUrl": "/speakers/michael-bumann.jpeg",
-          "profileUrl": null,
-          "socialLinks": []
+          "profileUrl": "https://github.com/bumi",
+          "socialLinks": [
+            {
+              "url": "https://github.com/bumi",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/michaelbumann",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/bumi",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            }
+          ]
         },
         {
           "speakerId": "moritz-kaminski",
@@ -5455,6 +8293,18 @@
               "platform": "Mastodon",
               "label": "mastodon.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/MoritzKa",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/MoritzKaminski",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -5498,6 +8348,36 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/ChrisLAS",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.instagram.com/instachrislas",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/chriswfisher",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/chrislas",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            },
+            {
+              "url": "https://www.youtube.com/chrisfisher",
+              "platform": "YouTube",
+              "label": "YouTube",
+              "primary": false
             }
           ]
         }
@@ -5527,6 +8407,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/tomrossi7",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -5556,6 +8442,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/thebells1111",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://njump.me/npub1yvgrrzf4dnmu30qfhw95x87ruu0g2kpv3a64h8hpvqsre8qeuspsgd6pv9",
+              "platform": "Nostr",
+              "label": "Nostr",
+              "primary": false
             }
           ]
         }
@@ -5572,23 +8470,8 @@
       "durationSeconds": 7658,
       "transcriptMinutes": 112.12,
       "transcriptWords": 20568,
-      "guestCount": 1,
-      "guests": [
-        {
-          "speakerId": "josh-chen",
-          "displayName": "Josh Chen",
-          "avatarUrl": "/speakers/josh-chen.jpeg",
-          "profileUrl": "https://podcastindex.social/@montekaka",
-          "socialLinks": [
-            {
-              "url": "https://podcastindex.social/@montekaka",
-              "platform": "Mastodon",
-              "label": "podcastindex.social",
-              "primary": true
-            }
-          ]
-        }
-      ]
+      "guestCount": 0,
+      "guests": []
     },
     {
       "episodeId": "pc20-90",
@@ -5601,23 +8484,8 @@
       "durationSeconds": 8606,
       "transcriptMinutes": 134.89,
       "transcriptWords": 22416,
-      "guestCount": 1,
-      "guests": [
-        {
-          "speakerId": "josh-chen",
-          "displayName": "Josh Chen",
-          "avatarUrl": "/speakers/josh-chen.jpeg",
-          "profileUrl": "https://podcastindex.social/@montekaka",
-          "socialLinks": [
-            {
-              "url": "https://podcastindex.social/@montekaka",
-              "platform": "Mastodon",
-              "label": "podcastindex.social",
-              "primary": true
-            }
-          ]
-        }
-      ]
+      "guestCount": 0,
+      "guests": []
     },
     {
       "episodeId": "pc20-89",
@@ -5643,6 +8511,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/montekaka",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -5729,6 +8603,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/mitchdowney",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -5758,6 +8638,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/oscarmerry",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -5857,6 +8743,12 @@
               "platform": "GitHub",
               "label": "github.com",
               "primary": true
+            },
+            {
+              "url": "https://x.com/dergigi",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -5886,6 +8778,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/johnspurlock.com",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/johnspurlock",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/johnspurlock",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -5915,6 +8825,36 @@
               "platform": "Mastodon",
               "label": "mastodon.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/dan",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.instagram.com/danbenjamin",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/dan-benjamin",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://www.threads.com/@danbenjamin",
+              "platform": "Threads",
+              "label": "Threads",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/danbenjamin",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -5944,6 +8884,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/kingonly",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/roy_breez",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -5973,6 +8925,18 @@
               "platform": "Mastodon",
               "label": "activitypub.agates.io",
               "primary": true
+            },
+            {
+              "url": "https://github.com/agates",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/AlecksGates",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         },
@@ -5987,6 +8951,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.facebook.com/BrianOfLondonPage",
+              "platform": "Facebook",
+              "label": "Facebook",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/brianoflondon",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/brianoflondon",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -6016,6 +8998,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/kmfinn.bsky.social",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/kfinn77",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         },
@@ -6030,6 +9024,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/tomrossi7",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -6080,13 +9080,19 @@
           "speakerId": "thomas-barrasso",
           "displayName": "Thomas Barrasso",
           "avatarUrl": "/speakers/thomas-barrasso.jpeg",
-          "profileUrl": "https://github.com/masterial",
+          "profileUrl": "https://github.com/Tombarr",
           "socialLinks": [
             {
-              "url": "https://github.com/masterial",
+              "url": "https://github.com/Tombarr",
               "platform": "GitHub",
-              "label": "github.com",
+              "label": "GitHub",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/tombarrasso",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -6116,6 +9122,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/betel.la",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/albertobetella",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         },
@@ -6173,6 +9191,18 @@
               "platform": "Mastodon",
               "label": "bne.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/james.crid.land",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/jamescridland",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -6216,6 +9246,18 @@
               "platform": "X",
               "label": "X",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/josephhill.bsky.social",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/JosephHill",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -6273,6 +9315,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/francosolerio.com",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/francosolerio",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -6316,6 +9370,24 @@
               "platform": "X",
               "label": "X",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/craighewitt.com",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/craig-hewitt-78386a66",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://www.youtube.com/@thecraighewitt",
+              "platform": "YouTube",
+              "label": "YouTube",
+              "primary": false
             }
           ]
         },
@@ -6330,6 +9402,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/matthewmedeiros.bsky.social",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
             }
           ]
         }
@@ -6360,8 +9438,29 @@
       "durationSeconds": null,
       "transcriptMinutes": 107.04,
       "transcriptWords": 18384,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 1,
+      "guests": [
+        {
+          "speakerId": "oscar-merry",
+          "displayName": "Oscar Merry",
+          "avatarUrl": "/speakers/oscar-merry.jpeg",
+          "profileUrl": "https://podcastindex.social/@merryoscar",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@merryoscar",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/oscarmerry",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-58",
@@ -6401,6 +9500,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.facebook.com/BrianOfLondonPage",
+              "platform": "Facebook",
+              "label": "Facebook",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/brianoflondon",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/brianoflondon",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -6417,8 +9534,35 @@
       "durationSeconds": null,
       "transcriptMinutes": 78.83,
       "transcriptWords": 14514,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 1,
+      "guests": [
+        {
+          "speakerId": "graham-krizek",
+          "displayName": "Graham Krizek",
+          "avatarUrl": "/speakers/graham-krizek.jpeg",
+          "profileUrl": "https://x.com/gkrizek",
+          "socialLinks": [
+            {
+              "url": "https://x.com/gkrizek",
+              "platform": "X",
+              "label": "X",
+              "primary": true
+            },
+            {
+              "url": "https://github.com/gkrizek",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/grahamkrizek",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-55",
@@ -6458,6 +9602,12 @@
               "platform": "X",
               "label": "X",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/hassmccook",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -6488,8 +9638,29 @@
       "durationSeconds": null,
       "transcriptMinutes": 102.96,
       "transcriptWords": 19180,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 1,
+      "guests": [
+        {
+          "speakerId": "nikolai-tjongarero",
+          "displayName": "Nikolai Tjongarero",
+          "avatarUrl": "/speakers/nikolai-tjongarero.jpeg",
+          "profileUrl": "https://x.com/okin_17",
+          "socialLinks": [
+            {
+              "url": "https://x.com/okin_17",
+              "platform": "X",
+              "label": "X",
+              "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/okin",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-51",
@@ -6529,6 +9700,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://x.com/HillebrandMax",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -6558,6 +9735,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/thedanieljlewis.bsky.social",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/theDanielJLewis",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/theDanielJLewis",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -6587,6 +9782,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/thebells1111",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://njump.me/npub1yvgrrzf4dnmu30qfhw95x87ruu0g2kpv3a64h8hpvqsre8qeuspsgd6pv9",
+              "platform": "Nostr",
+              "label": "Nostr",
+              "primary": false
             }
           ]
         }
@@ -6743,8 +9950,67 @@
       "durationSeconds": null,
       "transcriptMinutes": 95.98,
       "transcriptWords": 17407,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 2,
+      "guests": [
+        {
+          "speakerId": "alecks-gates",
+          "displayName": "Alecks Gates",
+          "avatarUrl": "/speakers/alecks-gates.png",
+          "profileUrl": "https://activitypub.agates.io/users/agates",
+          "socialLinks": [
+            {
+              "url": "https://activitypub.agates.io/users/agates",
+              "platform": "Mastodon",
+              "label": "activitypub.agates.io",
+              "primary": true
+            },
+            {
+              "url": "https://github.com/agates",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/AlecksGates",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            }
+          ]
+        },
+        {
+          "speakerId": "martin-mouritzen",
+          "displayName": "Martin Mouritzen",
+          "avatarUrl": "/speakers/martin-mouritzen.jpeg",
+          "profileUrl": "https://podcastindex.social/@martin",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@martin",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://www.facebook.com/MartinMouritzen.dk",
+              "platform": "Facebook",
+              "label": "Facebook",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/mouritzen",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/MouritzenMartin",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-36",
@@ -6813,6 +10079,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/kieranmckeefery",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         },
@@ -6827,6 +10099,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/markasquith",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -6856,6 +10134,12 @@
               "platform": "X",
               "label": "X",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/bryanbarletta.bsky.social",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
             }
           ]
         }
@@ -6885,6 +10169,12 @@
               "platform": "X",
               "label": "X",
               "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/ryan-gentry-186a6a59",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -6901,8 +10191,35 @@
       "durationSeconds": null,
       "transcriptMinutes": 103.39,
       "transcriptWords": 18617,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 1,
+      "guests": [
+        {
+          "speakerId": "sam-sethi",
+          "displayName": "Sam Sethi",
+          "avatarUrl": "/speakers/sam-sethi.jpeg",
+          "profileUrl": "https://podcastindex.social/@samsethi",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@samsethi",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/samsethi.co.uk",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/samsethi",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-30",
@@ -6928,6 +10245,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/mitchdowney",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         }
@@ -6957,6 +10280,24 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/benjaminbellamy.fr",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/benjaminbellamy",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/bellamy",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -7000,6 +10341,12 @@
               "platform": "GitHub",
               "label": "GitHub",
               "primary": true
+            },
+            {
+              "url": "https://x.com/paulitoi",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -7043,6 +10390,24 @@
               "platform": "Mastodon",
               "label": "fosstodon.org",
               "primary": true
+            },
+            {
+              "url": "https://github.com/dellagustin",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/dellagustin",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/dellagustin",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -7073,8 +10438,29 @@
       "durationSeconds": null,
       "transcriptMinutes": 90.04,
       "transcriptWords": 16600,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 1,
+      "guests": [
+        {
+          "speakerId": "david-norman",
+          "displayName": "David Norman",
+          "avatarUrl": "/speakers/david-norman.png",
+          "profileUrl": "https://podcastindex.social/@hypercatcher",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@hypercatcher",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://x.com/hypercatcher",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-23",
@@ -7128,6 +10514,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/betel.la",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/albertobetella",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }
@@ -7144,8 +10542,55 @@
       "durationSeconds": null,
       "transcriptMinutes": 86.83,
       "transcriptWords": 15551,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 2,
+      "guests": [
+        {
+          "speakerId": "todd-cochrane",
+          "displayName": "Todd Cochrane",
+          "avatarUrl": "/speakers/todd-cochrane.jpeg",
+          "profileUrl": "https://podcastindex.social/@Todd_Blubrry",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@Todd_Blubrry",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/toddcochrane",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            }
+          ]
+        },
+        {
+          "speakerId": "mike-dell",
+          "displayName": "Mike Dell",
+          "avatarUrl": "/speakers/mike-dell.png",
+          "profileUrl": "https://podcastindex.social/@mgdell",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@mgdell",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://www.linkedin.com/in/mgdell",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/mgdell",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-20",
@@ -7172,8 +10617,41 @@
       "durationSeconds": null,
       "transcriptMinutes": 80.95,
       "transcriptWords": 14754,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 1,
+      "guests": [
+        {
+          "speakerId": "martin-mouritzen",
+          "displayName": "Martin Mouritzen",
+          "avatarUrl": "/speakers/martin-mouritzen.jpeg",
+          "profileUrl": "https://podcastindex.social/@martin",
+          "socialLinks": [
+            {
+              "url": "https://podcastindex.social/@martin",
+              "platform": "Mastodon",
+              "label": "podcastindex.social",
+              "primary": true
+            },
+            {
+              "url": "https://www.facebook.com/MartinMouritzen.dk",
+              "platform": "Facebook",
+              "label": "Facebook",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/mouritzen",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/MouritzenMartin",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-18",
@@ -7199,6 +10677,36 @@
               "platform": "Mastodon",
               "label": "mastodon.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/dan",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.instagram.com/danbenjamin",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/dan-benjamin",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://www.threads.com/@danbenjamin",
+              "platform": "Threads",
+              "label": "Threads",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/danbenjamin",
+              "platform": "X",
+              "label": "X",
+              "primary": false
             }
           ]
         }
@@ -7215,8 +10723,35 @@
       "durationSeconds": null,
       "transcriptMinutes": 100.25,
       "transcriptWords": 17280,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 1,
+      "guests": [
+        {
+          "speakerId": "james-cridland",
+          "displayName": "James Cridland",
+          "avatarUrl": "/speakers/james-cridland.jpeg",
+          "profileUrl": "https://bne.social/@james",
+          "socialLinks": [
+            {
+              "url": "https://bne.social/@james",
+              "platform": "Mastodon",
+              "label": "bne.social",
+              "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/james.crid.land",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/jamescridland",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-16",
@@ -7243,8 +10778,73 @@
       "durationSeconds": null,
       "transcriptMinutes": 93.79,
       "transcriptWords": 16744,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 2,
+      "guests": [
+        {
+          "speakerId": "jon-buda",
+          "displayName": "Jon Buda",
+          "avatarUrl": "/speakers/jon-buda.jpeg",
+          "profileUrl": "https://xoxo.zone/@jonbuda",
+          "socialLinks": [
+            {
+              "url": "https://xoxo.zone/@jonbuda",
+              "platform": "Mastodon",
+              "label": "xoxo.zone",
+              "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/jonbuda.com",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/jonbuda",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            }
+          ]
+        },
+        {
+          "speakerId": "justin-jackson",
+          "displayName": "Justin Jackson",
+          "avatarUrl": "/speakers/justin-jackson.jpeg",
+          "profileUrl": "https://mastodon.social/@mijustin",
+          "socialLinks": [
+            {
+              "url": "https://mastodon.social/@mijustin",
+              "platform": "Mastodon",
+              "label": "mastodon.social",
+              "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/justinjackson.ca",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://github.com/mijustin",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.instagram.com/mijustin",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://www.youtube.com/justinjackson",
+              "platform": "YouTube",
+              "label": "YouTube",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-14",
@@ -7271,8 +10871,53 @@
       "durationSeconds": null,
       "transcriptMinutes": 96.86,
       "transcriptWords": 18401,
-      "guestCount": 0,
-      "guests": []
+      "guestCount": 1,
+      "guests": [
+        {
+          "speakerId": "dan-benjamin",
+          "displayName": "Dan Benjamin",
+          "avatarUrl": "/speakers/dan-benjamin.jpeg",
+          "profileUrl": "https://mastodon.social/@danbenjamin",
+          "socialLinks": [
+            {
+              "url": "https://mastodon.social/@danbenjamin",
+              "platform": "Mastodon",
+              "label": "mastodon.social",
+              "primary": true
+            },
+            {
+              "url": "https://github.com/dan",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
+            },
+            {
+              "url": "https://www.instagram.com/danbenjamin",
+              "platform": "Instagram",
+              "label": "Instagram",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/dan-benjamin",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
+            },
+            {
+              "url": "https://www.threads.com/@danbenjamin",
+              "platform": "Threads",
+              "label": "Threads",
+              "primary": false
+            },
+            {
+              "url": "https://x.com/danbenjamin",
+              "platform": "X",
+              "label": "X",
+              "primary": false
+            }
+          ]
+        }
+      ]
     },
     {
       "episodeId": "pc20-12",
@@ -7326,6 +10971,12 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://github.com/tomrossi7",
+              "platform": "GitHub",
+              "label": "GitHub",
+              "primary": false
             }
           ]
         },
@@ -7340,6 +10991,18 @@
               "platform": "Mastodon",
               "label": "podcastindex.social",
               "primary": true
+            },
+            {
+              "url": "https://bsky.app/profile/kmfinn.bsky.social",
+              "platform": "Bluesky",
+              "label": "Bluesky",
+              "primary": false
+            },
+            {
+              "url": "https://www.linkedin.com/in/kfinn77",
+              "platform": "LinkedIn",
+              "label": "LinkedIn",
+              "primary": false
             }
           ]
         }

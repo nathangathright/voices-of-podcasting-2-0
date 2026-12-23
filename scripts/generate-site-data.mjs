@@ -108,6 +108,7 @@ const speakers = speakerFiles.map(({ fileName, payload }) => {
   return {
     speakerId: payload.speakerId,
     displayName: payload.displayName,
+    title: payload.title?.trim() || null,
     roleBucket: payload.roleBucket ?? "guest",
     avatarUrl: avatars.get(payload.speakerId) ?? payload.avatarUrl ?? null,
     primaryProfileUrl,
@@ -182,18 +183,7 @@ const episodes = episodeFiles
   })
   .sort(numericEpisodeSort);
 
-const guests = publicGuestSpeakers
-  .map((speaker) => {
-    return {
-      speakerId: speaker.speakerId,
-      displayName: speaker.displayName,
-      roleBucket: speaker.roleBucket,
-      avatarUrl: speaker.avatarUrl,
-      primaryProfileUrl: speaker.primaryProfileUrl,
-      socialLinks: speaker.socialLinks,
-    };
-  })
-  .sort((left, right) => left.displayName.localeCompare(right.displayName));
+const guests = publicGuestSpeakers.sort((left, right) => left.displayName.localeCompare(right.displayName));
 
 const episodeIndex = episodes.map((episode) => ({
   episodeId: episode.episodeId,

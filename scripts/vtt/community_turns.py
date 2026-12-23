@@ -5,8 +5,8 @@ import json
 from collections import Counter
 
 import numpy as np
-from community_refs import ROOT, roster, seconds
-from community_roster import EXTRA, INTRO, RECORDINGS, SAMPLES
+from community_refs import ROOT, roster, seconds, timeline_path
+from community_roster import GUEST_WINDOWS, INTRO, RECORDINGS, SAMPLES
 from scipy.optimize import linear_sum_assignment
 from turns import format_turns, parse_turns
 
@@ -62,6 +62,7 @@ def assign(words, ann, names, times, scores, n):
     switches = weak = 0
     # Exclude guests through the known host-only introductions.
     cutoff = INTRO.get(n, 0)
+    windows = {names.index(name): span for name, span in GUEST_WINDOWS.get(n, {}).items()}
     hosts = [r for r in ann if r[2] < 2]
 
     def distance(r):
@@ -85,11 +86,15 @@ def assign(words, ann, names, times, scores, n):
         )
         if a < cutoff and k >= 2:
             k = min(hosts, key=distance)[2]
+        excluded = [idx for idx, (lo, hi) in windows.items() if not lo <= a < hi]
+        if k in excluded:
+            k = min(hosts, key=distance)[2]
         i = np.searchsorted(times, (a + b) / 2)
         if 0 < i < len(times):
             s = (scores[i] + scores[i - 1]) / 2
             if a < cutoff:
                 s[2:] = -1
+            s[excluded] = -1
             best = int(s.argmax())
             if s[best] >= 0.35 and s[best] - s[k] >= 0.15:
                 k = best
@@ -111,10 +116,7 @@ def render(n, labels, vectors, baseline_text):
     key = f"pc20-{n}.vtt"
     words = list(parse_turns(baseline_text))
     names = roster(n)
-    if n in EXTRA:
-        names = names[:2] + EXTRA[n]
-    suffix = "-extra" if n in EXTRA else ""
-    data = json.loads((ROOT / f"features/{n}{suffix}.json").read_text())
+    data = json.loads(timeline_path(n).read_text())
     emb = norm(np.array(data["emb"]))
     if len(emb) != len(names):
         raise ValueError(

@@ -1,14 +1,21 @@
 {
   "speakerId": "mike-van-heyde",
   "displayName": "Mike Van Heyde",
-  "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/018/840/original/2cfcb5ddce59de1e.png",
-  "primaryProfileUrl": "https://podcastindex.social/@ivy",
+  "title": "Co-founder of Ivy",
+  "avatarUrl": "https://unavatar.io/linkedin/jamesmichaelvanheyde?fallback=false",
+  "primaryProfileUrl": "https://www.linkedin.com/in/jamesmichaelvanheyde/",
   "socialLinks": [
+    {
+      "url": "https://www.linkedin.com/in/jamesmichaelvanheyde/",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": true
+    },
     {
       "url": "https://podcastindex.social/@ivy",
       "platform": "Mastodon",
       "label": "podcastindex.social",
-      "primary": true
+      "primary": false
     }
   ]
 }

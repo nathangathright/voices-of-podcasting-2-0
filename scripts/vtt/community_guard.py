@@ -5,7 +5,7 @@ import fcntl
 import subprocess
 from pathlib import Path
 
-from community_roster import EXTRA
+from community_refs import timeline_path
 
 ROOT = Path(".cache/community")
 GIB = 1024**3
@@ -78,9 +78,6 @@ def guarded(command):
 
 def prepare(python, n):
     features = ROOT / "features"
-    suffix = "-extra" if n in EXTRA else ""
-    if (features / f"windows-{n}.npz").exists() and (
-        features / f"{n}{suffix}.json"
-    ).exists():
+    if (features / f"windows-{n}.npz").exists() and timeline_path(n, ROOT).exists():
         return
     guarded([python, "-u", "scripts/vtt/community_audio.py", "--worker", str(n)])

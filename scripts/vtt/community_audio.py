@@ -3,8 +3,7 @@
 import os
 import sys
 
-from community_roster import EXTRA
-from community_refs import episode_record
+from community_refs import roster, timeline_path
 
 os.environ.update(
     HF_HUB_OFFLINE="1", PYANNOTE_METRICS_ENABLED="0", PYTORCH_ENABLE_MPS_FALLBACK="1"
@@ -47,16 +46,13 @@ def tracks(annotation):
 
 
 def extract(p, n):
-    timeline = FEATURES / f"{n}.json"
+    timeline = timeline_path(n)
     windows = FEATURES / f"windows-{n}.npz"
-    if n in EXTRA:
-        timeline = FEATURES / f"{n}-extra.json"
     if timeline.exists() and windows.exists():
         return
     start = time.monotonic()
     wav = audio(n)
-    episode = episode_record(n)
-    count = 2 + len(EXTRA.get(n, episode["guestAppearances"]))
+    count = len(roster(n))
     print("start", n, count, time.ctime())
     if not timeline.exists():
         r = p({"waveform": wav, "sample_rate": 16000}, num_speakers=count)

@@ -22,9 +22,25 @@ def episode_record(n):
     return json.loads((draft if draft.exists() else path).read_text())
 
 
+def timeline_path(n, root=ROOT):
+    # Speaker count changes invalidate the clustering but not the voice windows.
+    count = len(roster(n))
+    features = root / "features"
+    path = features / f"{n}-{count}speakers.json"
+    if not path.exists():
+        for legacy in (features / f"{n}-extra.json", features / f"{n}.json"):
+            if legacy.exists() and len(json.loads(legacy.read_text())["emb"]) == count:
+                return legacy
+    return path
+
+
 def roster(n):
+    return record_roster(episode_record(n))
+
+
+def record_roster(record):
     source = Path("src/data/source")
-    guests = episode_record(n)["guestAppearances"]
+    guests = record["guestAppearances"]
     names = ["Adam Curry", "Dave Jones"]
     for guest in guests:
         speaker = source / "speakers" / (guest["speakerId"] + ".json")
@@ -33,6 +49,8 @@ def roster(n):
         if name in names or person.get("roleBucket", "guest") != "guest":
             raise ValueError(f"Invalid or duplicate guest {name}")
         names.append(name)
+    if record.get("hasRecordedAudio"):
+        names.append("Recorded audio")
     return names
 
 
@@ -47,12 +65,15 @@ def enroll():
         if not Path(f".cache/podcasting20/audio/pc20-{n}.mp3").exists():
             continue
         names = roster(n)
-        wanted = names[2:]
+        wanted = [name for name in names[2:] if name != "Recorded audio"]
         if n in (97, 185, 278, 279):
             wanted += names[:2]
         if not wanted:
             continue
         spans = {name: [] for name in wanted}
+        corrected = Path("src/data/corrections") / path.name
+        if corrected.is_file() and corrected.with_suffix(".json").is_file():
+            path = corrected
         words = parse_turns(path.read_text())
         for name, group in groupby(words, key=lambda w: w[2]):
             rows = list(group)

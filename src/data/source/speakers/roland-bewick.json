@@ -1,6 +1,7 @@
 {
   "speakerId": "roland-bewick",
   "displayName": "Roland Bewick",
+  "title": "Developer at Alby",
   "avatarUrl": "https://pbs.twimg.com/profile_images/2015654464833703936/dQHi7VI6_200x200.jpg",
   "primaryProfileUrl": "https://x.com/rolznz",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "X",
       "label": "X",
       "primary": true
+    },
+    {
+      "url": "https://github.com/rolznz",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://njump.me/npub1zk6u7mxlflguqteghn8q7xtu47hyerruv6379c36l8lxzzr4x90q0gl6ef",
+      "platform": "Nostr",
+      "label": "Nostr",
+      "primary": false
     }
   ]
 }

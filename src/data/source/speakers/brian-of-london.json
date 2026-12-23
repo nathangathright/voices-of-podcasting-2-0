@@ -1,6 +1,7 @@
 {
   "speakerId": "brian-of-london",
   "displayName": "Brian of London",
+  "title": "Podping developer",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/002/602/original/6ec9732b725688d3.png",
   "primaryProfileUrl": "https://podcastindex.social/@brianoflondon",
   "socialLinks": [
@@ -9,6 +10,24 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/brianoflondon",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/brianoflondon",
+      "platform": "X",
+      "label": "X",
+      "primary": false
+    },
+    {
+      "url": "https://www.facebook.com/BrianOfLondonPage",
+      "platform": "Facebook",
+      "label": "Facebook",
+      "primary": false
     }
   ]
 }

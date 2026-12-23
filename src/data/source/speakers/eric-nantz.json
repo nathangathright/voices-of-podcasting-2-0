@@ -1,6 +1,7 @@
 {
   "speakerId": "eric-nantz",
   "displayName": "Eric Nantz",
+  "title": "Podcasting 2.0 data scientist",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/107/601/971/264/856/832/original/d16113b281da8f9e.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@rpodcast",
   "socialLinks": [
@@ -9,6 +10,24 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/rpodcast",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://www.youtube.com/TheRPodcast",
+      "platform": "YouTube",
+      "label": "YouTube",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/thercast",
+      "platform": "X",
+      "label": "X",
+      "primary": false
     }
   ]
 }

@@ -31,6 +31,18 @@ class TestVoices(unittest.TestCase):
         )
         self.assertEqual([r[2] for r in rows], ["Dave", "Guest", "Outro"])
 
+    def test_guest_who_has_left_cannot_win_voice_verification(self):
+        names = ["Adam Curry", "Dave Jones", "Nick Malster", "Oscar Merry", "Dovydas Joksas"]
+        rows, _, _ = assign(
+            [("00:50:00.000", "00:50:00.100", "Adam Curry", "Word")],
+            [(2900, 2999, 0), (2999, 3010, 2)],
+            names,
+            np.array([2999, 3001]),
+            np.array([[0.1, 0.1, 0.99, 0.98, 0.8]] * 2),
+            186,
+        )
+        self.assertEqual(rows[0][2], "Dovydas Joksas")
+
     def test_margin_and_overlap(self):
         words = [("00:00:01.000", "00:00:01.400", "Dave", "Word")]
         ann = [(0, 1.3, 0), (1.3, 2, 1)]

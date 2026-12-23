@@ -1,11 +1,21 @@
 import { SpeakerAvatar } from './SpeakerAvatar'
-import { useEffect, useState } from 'react'
-import { Icon } from '@iconify/react'
-import { formatCompactWords, formatLastHeard, formatSpeakingTime, formatWords } from '../../lib/social'
+import { useState } from 'react'
+import { SortButton } from './SortButton'
+import { formatAppearances, formatCompactWords, formatSpeakingTime, formatWords } from '../../lib/social'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../catalyst/table'
+import { speakerMentions } from '../../lib/rankings'
 import type { LeaderboardRow } from './types'
 
-type LeaderboardSortKey = 'displayName' | 'minutesSpoken' | 'wordsSpoken' | 'wpm' | 'lastHeard'
+const columns = [
+  { key: 'displayName', label: 'Speaker' },
+  { key: 'episodesAppeared', label: 'Appearances' },
+  { key: 'minutesSpoken', label: 'Time' },
+  { key: 'wordsSpoken', label: 'Words' },
+  { key: 'wpm', label: 'WPM' },
+  { key: 'mentions', label: 'Mentions' },
+] as const
+
+type LeaderboardSortKey = typeof columns[number]['key']
 type SortDirection = 'asc' | 'desc'
 
 function StatLabel({ children }: { children: string }) {
@@ -13,57 +23,14 @@ function StatLabel({ children }: { children: string }) {
 }
 
 function speakerPath(speaker: LeaderboardRow) {
-  return `/episodes/?q=${encodeURIComponent(speaker.displayName)}`
+  return `/search/?q=${encodeURIComponent(speaker.displayName)}`
 }
 
-function SortButton({
-  label,
-  isActive,
-  direction,
-  onClick,
-  align = 'left',
-}: {
-  label: string
-  isActive: boolean
-  direction: SortDirection
-  onClick: () => void
-  align?: 'left' | 'right'
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`inline-flex w-full items-center gap-1.5 font-medium transition hover:text-zinc-950 dark:hover:text-white ${
-        align === 'right' ? 'justify-end text-right' : 'justify-start text-left'
-      }`}
-    >
-      <span>{label}</span>
-      {isActive ? (
-        <Icon
-          icon={direction === 'desc' ? 'hugeicons:arrow-down-02' : 'hugeicons:arrow-up-02'}
-          className="size-4"
-        />
-      ) : null}
-    </button>
-  )
+function mentionCount(speaker: LeaderboardRow) {
+  return speakerMentions.get(speaker.displayName)?.passages ?? 0
 }
 
-const showLastHeard = import.meta.env.DEV
-const dayMs = 86_400_000
-const dateLabel = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
-
-export default function LeaderboardTable({ leaderboard, builtAt }: { leaderboard: LeaderboardRow[]; builtAt: number }) {
-  const [today, setToday] = useState(Math.floor(builtAt / dayMs))
-  useEffect(() => {
-    if (!showLastHeard) return
-    function refreshDay() {
-      setToday(Math.floor(Date.now() / dayMs))
-    }
-    refreshDay()
-    const timer = window.setInterval(refreshDay, 60_000)
-    return () => window.clearInterval(timer)
-  }, [])
-
+export default function LeaderboardTable({ leaderboard }: { leaderboard: LeaderboardRow[] }) {
   const [sortKey, setSortKey] = useState<LeaderboardSortKey>('minutesSpoken')
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
   const sortedSpeakers = [...leaderboard].sort((left, right) => {
@@ -73,9 +40,11 @@ export default function LeaderboardTable({ leaderboard, builtAt }: { leaderboard
       case 'displayName':
         comparison = left.displayName.localeCompare(right.displayName)
         break
-      case 'lastHeard':
-        if (!left.lastHeard || !right.lastHeard) return Number(!left.lastHeard) - Number(!right.lastHeard)
-        comparison = left.lastHeard - right.lastHeard
+      case 'mentions':
+        comparison = mentionCount(left) - mentionCount(right)
+        break
+      case 'episodesAppeared':
+        comparison = left.episodesAppeared - right.episodesAppeared
         break
       case 'minutesSpoken':
         comparison = left.minutesSpoken - right.minutesSpoken
@@ -110,75 +79,32 @@ export default function LeaderboardTable({ leaderboard, builtAt }: { leaderboard
 
   return (
     <section className="overflow-hidden lg:rounded-xl lg:ring-1 lg:ring-zinc-950/10 lg:dark:ring-white/10">
-      {leaderboard.some((row) => row.unscored) && (
-        <p className="px-4 pt-4 text-sm text-zinc-500 dark:text-zinc-400">Appearances include episodes awaiting speaker analysis. Time, words, and WPM exclude them.</p>
-      )}
       <Table bleed className="leaderboard-table">
         <colgroup>
           <col />
-          <col span={showLastHeard ? 4 : 3} className="w-36 min-w-36" />
+          <col className="w-40" />
+          <col className="w-36" />
+          <col className="w-28" />
+          <col className="w-24" />
+          <col className="w-36" />
         </colgroup>
         <TableHead>
           <tr>
-            <TableHeader aria-sort={sortKey === 'displayName' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}>
-              <SortButton
-                label="Speaker"
-                isActive={sortKey === 'displayName'}
-                direction={sortDirection}
-                onClick={() => toggleSort('displayName')}
-              />
-            </TableHeader>
-            <TableHeader
-              aria-sort={sortKey === 'minutesSpoken' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
-              className="text-right text-zinc-700 dark:text-zinc-200"
-            >
-              <SortButton
-                label="Time"
-                isActive={sortKey === 'minutesSpoken'}
-                direction={sortDirection}
-                onClick={() => toggleSort('minutesSpoken')}
-                align="right"
-              />
-            </TableHeader>
-            <TableHeader
-              aria-sort={sortKey === 'wordsSpoken' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
-              className="text-right text-zinc-700 dark:text-zinc-200"
-            >
-              <SortButton
-                label="Words"
-                isActive={sortKey === 'wordsSpoken'}
-                direction={sortDirection}
-                onClick={() => toggleSort('wordsSpoken')}
-                align="right"
-              />
-            </TableHeader>
-            <TableHeader
-              title="Words per minute"
-              aria-sort={sortKey === 'wpm' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
-              className="text-right text-zinc-700 dark:text-zinc-200"
-            >
-              <SortButton
-                label="WPM"
-                isActive={sortKey === 'wpm'}
-                direction={sortDirection}
-                onClick={() => toggleSort('wpm')}
-                align="right"
-              />
-            </TableHeader>
-            {showLastHeard && (
-              <TableHeader
-                aria-sort={sortKey === 'lastHeard' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
-                className="text-right text-zinc-700 dark:text-zinc-200"
+            {columns.map(({ key, label }) => (
+              <TableHeader key={key}
+                title={key === 'wpm' ? 'Words per minute' : undefined}
+                aria-sort={sortKey === key ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                className={key === 'displayName' ? undefined : 'text-right text-zinc-700 dark:text-zinc-200'}
               >
                 <SortButton
-                  label="Last heard"
-                  isActive={sortKey === 'lastHeard'}
+                  label={label}
+                  isActive={sortKey === key}
                   direction={sortDirection}
-                  onClick={() => toggleSort('lastHeard')}
-                  align="right"
+                  onClick={() => toggleSort(key)}
+                  align={key === 'displayName' ? 'left' : 'right'}
                 />
               </TableHeader>
-            )}
+            ))}
           </tr>
         </TableHead>
         <TableBody>
@@ -191,15 +117,22 @@ export default function LeaderboardTable({ leaderboard, builtAt }: { leaderboard
                     <div className="max-sm:contents">
                       <a
                         href={speakerPath(speaker)}
-                        className="block max-sm:basis-full sm:max-lg:text-base sm:max-lg:font-semibold max-lg:whitespace-normal font-medium text-zinc-950 row-target dark:text-white"
+                        className="block max-sm:basis-full sm:max-lg:text-base sm:max-lg:font-semibold whitespace-normal font-medium text-zinc-950 row-target dark:text-white"
                       >
                         {speaker.displayName}
                       </a>
-                      <div className="lg:min-h-6 text-xs sm:max-lg:text-sm lg:leading-6 text-zinc-500 dark:text-zinc-400">
-                        {speaker.episodesAppeared} {speaker.episodesAppeared === 1 ? 'episode' : 'episodes'}
-                      </div>
+                      {speaker.title && (
+                        <div className="whitespace-normal text-xs text-zinc-500 max-sm:mb-1 max-sm:basis-full dark:text-zinc-400">
+                          {speaker.title}
+                        </div>
+                      )}
                     </div>
                   </div>
+                </TableCell>
+                <TableCell className="text-right font-medium tabular-nums text-zinc-950 dark:text-white">
+                  <StatLabel>Appearances</StatLabel>
+                  <span className="sm:hidden">{formatAppearances(speaker.episodesAppeared)}</span>
+                  <span className="max-sm:hidden">{speaker.episodesAppeared}</span>
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums text-zinc-950 dark:text-white">
                   <StatLabel>Time</StatLabel>
@@ -217,23 +150,15 @@ export default function LeaderboardTable({ leaderboard, builtAt }: { leaderboard
                   <StatLabel>WPM</StatLabel>
                   {speaker.wpm ?? '—'}<span className="sm:hidden"> WPM</span>
                 </TableCell>
-                {showLastHeard && (
-                  <TableCell className="text-right font-medium tabular-nums text-zinc-950 dark:text-white">
-                    <StatLabel>Last heard</StatLabel>
-                    {speaker.lastHeard ? (
-                      <a href={speakerPath(speaker)} tabIndex={-1} className="relative z-10" title={dateLabel.format(speaker.lastHeard)}>
-                        <time dateTime={new Date(speaker.lastHeard).toISOString()}>
-                          {formatLastHeard(speaker.lastHeard, today)}<span className="sm:hidden"> ago</span>
-                        </time>
-                      </a>
-                    ) : '—'}
-                  </TableCell>
-                )}
+                <TableCell className="text-right font-medium tabular-nums text-zinc-950 dark:text-white">
+                  <StatLabel>Mentions</StatLabel>
+                  {mentionCount(speaker)}<span className="sm:hidden"> {mentionCount(speaker) === 1 ? 'mention' : 'mentions'}</span>
+                </TableCell>
               </TableRow>
             ))
           ) : (
             <TableRow>
-              <TableCell colSpan={showLastHeard ? 5 : 4} className="px-6 py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
+              <TableCell colSpan={columns.length} className="px-6 py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
                 No speakers available.
               </TableCell>
             </TableRow>

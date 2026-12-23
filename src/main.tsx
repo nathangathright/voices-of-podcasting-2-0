@@ -2,7 +2,10 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { SkulletProvider } from 'skullet/react'
 import { DirectoryLoading, TranscriptLoading } from './components/react/Loading'
+import { useSiteSearch, type SiteSearch } from './components/react/useSiteSearch'
+import { Segments } from './components/react/Segments'
 import { Header } from './components/react/Header'
+import TopicsTable from './components/react/TopicsTable'
 import LeaderboardTable from './components/react/LeaderboardTable'
 import EpisodesTable from './components/react/EpisodesTable'
 import type { LeaderboardRow } from './components/react/types'
@@ -14,11 +17,16 @@ import { parseEnrichedVtt } from './lib/transcript'
 import './styles/global.css'
 
 const Editor = lazy(() => import('./components/react/EpisodeTranscriptEditor'))
-const path = location.pathname.replace(/\/+$/, '') + '/'
+const pathname = location.pathname.replace(/\/+$/, '') + '/'
+const path = pathname === '/entities/' ? '/topics/' : pathname
+const rankings = [
+  { href: '/', label: 'Speakers' },
+  { href: '/topics/', label: 'Topics' },
+]
+const ranking = rankings.find(item => item.href === path)
 const episode = directory.episodes.find(item => item.pagePath === path)
 const title = episode ? getEpisodeFullTitle(episode.episodeNumber, episode.title)
-  : path === '/episodes/' ? 'Episodes' : path === '/' ? '' : 'Page not found'
-document.title = title ? `${title} · ${siteTitle}` : siteTitle
+  : ranking?.label ?? 'Page not found'
 
 async function load(url: string) {
   const response = await fetch(url)
@@ -57,23 +65,33 @@ function Transcript({ item }: { item: typeof directory.episodes[number] }) {
   )
 }
 
-function Directory() {
+function Directory({ search }: { search: SiteSearch }) {
   const [rows, setRows] = useState<LeaderboardRow[] | null>(null)
   useEffect(() => {
     load('/leaderboard.json').then(r => r.json()).then(setRows).catch(() => setRows([]))
   }, [])
-  if (!rows) return <DirectoryLoading episodes={path === '/episodes/'} />
+  if (!rows) return <DirectoryLoading episodes={search.active} />
   if (!rows.length) return <p className="p-4">Speakers unavailable. <a className="underline" href={location.href}>Retry</a></p>
-  return path === '/' ? <LeaderboardTable leaderboard={rows} builtAt={Date.now()} />
-    : <EpisodesTable episodes={directory.episodes} speakers={rows} />
+  return !search.active ? <LeaderboardTable leaderboard={rows} />
+    : <EpisodesTable search={search} episodes={directory.episodes} speakers={rows} />
 }
 
 function App() {
+  const search = useSiteSearch()
+  useEffect(() => {
+    document.title = `${search.active ? 'Search' : title} · ${siteTitle}`
+  }, [search.active])
+
   return (
     <>
-      <Header path={path} />
+      <Header search={episode ? undefined : search} />
       <main className="mx-auto max-w-6xl lg:px-6 lg:py-8">
-        {episode ? <Transcript item={episode} /> : path === '/' || path === '/episodes/' ? <Directory /> :
+        {ranking && !search.active && (
+          <Segments label="Leaderboard" items={rankings} current={ranking.href} />
+        )}
+        {episode ? <Transcript item={episode} /> :
+          search.active || path === '/' ? <Directory search={search} /> :
+          path === '/topics/' ? <TopicsTable /> :
           <h1 className="p-4">Page not found</h1>}
       </main>
     </>

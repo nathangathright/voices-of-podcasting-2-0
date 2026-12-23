@@ -1,6 +1,7 @@
 {
   "speakerId": "mike-dell",
   "displayName": "Mike Dell",
+  "title": "Customer relations at Blubrry",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/000/960/original/e17e8b45e5300946.png",
   "primaryProfileUrl": "https://podcastindex.social/@mgdell",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/mgdell",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/mgdell",
+      "platform": "X",
+      "label": "X",
+      "primary": false
     }
   ]
 }

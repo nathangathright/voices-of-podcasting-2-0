@@ -63,6 +63,29 @@ class EpisodeReview(unittest.TestCase):
             processor.approve(501, *self.paths)
         self.assertFalse(self.record.exists())
 
+    def test_uncredited_voice_requires_review(self):
+        self.staged.write_text(self.staged.read_text().replace("Adam Curry", "Guest"))
+        with self.assertRaisesRegex(ValueError, "uncredited voices"):
+            processor.approve(501, *self.paths)
+        self.assertFalse(self.output.exists())
+
+    def test_missing_guest_turn_requires_review(self):
+        record = json.loads(self.draft.read_text())
+        record["guestAppearances"] = [{"speakerId": "oscar-merry"}]
+        self.draft.write_text(json.dumps(record))
+        self.report.write_text(json.dumps({
+            "draftHash": hashlib.sha256(self.draft.read_bytes()).hexdigest()
+        }))
+        with self.assertRaisesRegex(ValueError, "missing live turns.*Oscar Merry"):
+            processor.approve(501, *self.paths)
+        self.assertFalse(self.output.exists())
+
+    def test_clip_is_not_a_guest(self):
+        self.staged.write_text(self.staged.read_text().replace("Adam Curry", "Oscar Merry (recording)"))
+        with patch.object(processor.subprocess, "run"):
+            processor.approve(501, *self.paths)
+        self.assertEqual(json.loads(self.record.read_text())["guestAppearances"], [])
+
     def test_incomplete_transcript(self):
         self.staged.write_text(
             self.staged.read_text().replace("Adam Curry", "Unassigned")

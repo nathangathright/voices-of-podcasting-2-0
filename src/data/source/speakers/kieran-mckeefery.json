@@ -1,6 +1,7 @@
 {
   "speakerId": "kieran-mckeefery",
   "displayName": "Kieran McKeefery",
+  "title": "Co-founder of Captivate",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/003/958/original/a3eea6943e9fedd3.png",
   "primaryProfileUrl": "https://podcastindex.social/@kieranmckeefery",
   "socialLinks": [
@@ -9,6 +10,12 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/kieranmckeefery",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
     }
   ]
 }

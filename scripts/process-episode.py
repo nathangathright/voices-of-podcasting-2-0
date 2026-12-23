@@ -13,7 +13,7 @@ from pathlib import Path
 from analysis.inputs import CACHE_ROOT, TRANSCRIPT_CACHE, parse_srt
 
 sys.path.insert(0, str(Path(__file__).parent / "vtt"))
-from community_refs import ROOT, roster
+from community_refs import ROOT, record_roster, roster
 from community_guard import guarded, prepare
 from community_turns import norm, render
 from render import baseline
@@ -113,6 +113,16 @@ def approve(n, draft, source, staged, report, output):
     words = list(parse_turns(staged.read_text()))
     if any(w[2] == "Unassigned" for w in words):
         raise ValueError("Unassigned voices remain")
+    voices = {word[2] for word in words}
+    expected = set(record_roster(record))
+    live = {
+        name for name in voices
+        if name != "Recorded audio" and not name.endswith(" (recording)")
+    }
+    missing = expected - voices - {"Adam Curry", "Dave Jones", "Recorded audio"}
+    extra = live - expected
+    if missing or extra:
+        raise ValueError(f"Review guest credits: missing live turns {sorted(missing)}, uncredited voices {sorted(extra)}")
     if output.exists() or Path(f"src/data/corrections/pc20-{n}.json").exists():
         raise ValueError("Refusing to overwrite a baseline or corrections")
     record.update(transcriptStatus="local", transcriptWords=len(words))

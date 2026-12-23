@@ -1,6 +1,7 @@
 {
   "speakerId": "moritz-kaminski",
   "displayName": "Moritz Kaminski",
+  "title": "Co-founder of Alby",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/cache/accounts/avatars/109/954/290/838/444/857/original/f66222eb4a0f1ce3.png",
   "primaryProfileUrl": "https://mastodon.social/@moritzk",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "mastodon.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/MoritzKa",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/MoritzKaminski",
+      "platform": "X",
+      "label": "X",
+      "primary": false
     }
   ]
 }

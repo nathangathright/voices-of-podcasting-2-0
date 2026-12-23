@@ -1,6 +1,7 @@
 {
   "speakerId": "joseph-hill",
   "displayName": "Joseph Hill",
+  "title": "Marketing at Podcast Guru",
   "avatarUrl": "https://pbs.twimg.com/profile_images/1235285630638317569/Gr9_1tnu_400x400.png",
   "primaryProfileUrl": "https://x.com/JosephHill",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "X",
       "label": "X",
       "primary": true
+    },
+    {
+      "url": "https://github.com/JosephHill",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://bsky.app/profile/josephhill.bsky.social",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "speakerId": "kyrin-down",
   "displayName": "Kyrin Down",
+  "title": "Co-host of Mere Mortals",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/106/533/207/812/918/186/original/fa835b9dbc94380b.png",
   "primaryProfileUrl": "https://podcastindex.social/@Meremortals",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://www.instagram.com/meremortalspodcast",
+      "platform": "Instagram",
+      "label": "Instagram",
+      "primary": false
+    },
+    {
+      "url": "https://www.youtube.com/channel/UC8gCAdtOBmV4EmxRAlLDRCA",
+      "platform": "YouTube",
+      "label": "YouTube",
+      "primary": false
     }
   ]
 }

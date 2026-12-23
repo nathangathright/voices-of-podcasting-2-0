@@ -1,6 +1,7 @@
 {
   "speakerId": "alberto-betella",
   "displayName": "Alberto Betella",
+  "title": "Co-founder of RSS.com",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/003/465/original/a17e42a95fda600c.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@alberto",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/albertobetella",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
+    },
+    {
+      "url": "https://bsky.app/profile/betel.la",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
     }
   ]
 }

@@ -194,6 +194,7 @@ def parse_rss() -> dict[int, dict]:
             "episodeId": f"pc20-{number}",
             "title": (title or f"Episode {number}").strip(),
             "guid": guid,
+            "description": item.findtext("description") or "",
             "link": item.findtext("link"),
             "publishedAt": parse_pub_date(item.findtext("pubDate")),
             "durationSeconds": parse_duration(
