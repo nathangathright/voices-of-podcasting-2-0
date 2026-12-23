@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import guestData from '../../podcasting20_guests.json';
+
+type GuestEpisode = {
+  episode_number: number;
+  title: string;
+  link: string | null;
+  transcript_url: string | null;
+};
+
+type Guest = {
+  name: string;
+  mastodon_link: string | null;
+  img_url: string | null;
+  episodes: GuestEpisode[];
+  episode_count: number;
+};
+
+const guests = (guestData as Guest[])
+  .slice()
+  .sort((left, right) => right.episode_count - left.episode_count || left.name.localeCompare(right.name));
+
+const guestCount = guests.length;
+const appearanceCount = guests.reduce((total, guest) => total + guest.episode_count, 0);
+const formatter = new Intl.NumberFormat('en-US');
+
+const getInitials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+---
+
+<BaseLayout title="Podcasting 2.0 Guests">
+  <main class="mx-auto flex min-h-screen max-w-7xl flex-col gap-10 px-4 py-10 sm:px-6 lg:px-8">
+    <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <p class="text-sm font-medium text-sky-700">Podcasting 2.0 Archive</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+        Guest directory
+      </h1>
+      <p class="mt-3 max-w-3xl text-base text-slate-600">
+        This Astro site is generated directly from <code>podcasting20_guests.json</code> and
+        ready to deploy to Cloudflare Pages.
+      </p>
+
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <dt class="text-sm text-slate-500">Guests</dt>
+          <dd class="mt-1 text-2xl font-semibold text-slate-950">{formatter.format(guestCount)}</dd>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <dt class="text-sm text-slate-500">Guest appearances</dt>
+          <dd class="mt-1 text-2xl font-semibold text-slate-950">
+            {formatter.format(appearanceCount)}
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      {guests.map((guest) => (
+        <article class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex items-start gap-4">
+            {guest.img_url ? (
+              <img
+                src={guest.img_url}
+                alt={`Portrait of ${guest.name}`}
+                loading="lazy"
+                class="h-16 w-16 rounded-xl bg-slate-100 object-cover"
+              />
+            ) : (
+              <div class="flex h-16 w-16 items-center justify-center rounded-xl bg-slate-200 text-lg font-semibold text-slate-600">
+                {getInitials(guest.name)}
+              </div>
+            )}
+
+            <div class="min-w-0 flex-1">
+              <h2 class="text-xl font-semibold text-slate-950">{guest.name}</h2>
+              <p class="mt-1 text-sm text-slate-500">
+                {guest.episode_count} {guest.episode_count === 1 ? 'appearance' : 'appearances'}
+              </p>
+              {guest.mastodon_link && (
+                <a
+                  href={guest.mastodon_link}
+                  class="mt-3 inline-flex text-sm font-medium text-sky-700 underline underline-offset-4 hover:text-sky-800"
+                >
+                  Mastodon profile
+                </a>
+              )}
+            </div>
+          </div>
+
+          <details class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4" open={guest.episode_count <= 2}>
+            <summary class="cursor-pointer text-sm font-medium text-slate-700">
+              Episode history
+            </summary>
+            <ul class="mt-4 space-y-3">
+              {guest.episodes.map((episode) => (
+                <li class="rounded-lg border border-slate-200 bg-white p-3">
+                  <p class="text-sm font-semibold text-slate-950">
+                    Episode {episode.episode_number}: {episode.title}
+                  </p>
+                  <div class="mt-2 flex flex-wrap gap-3 text-sm">
+                    {episode.link && (
+                      <a
+                        href={episode.link}
+                        class="font-medium text-sky-700 underline underline-offset-4 hover:text-sky-800"
+                      >
+                        Episode page
+                      </a>
+                    )}
+                    {episode.transcript_url && (
+                      <a
+                        href={episode.transcript_url}
+                        class="font-medium text-sky-700 underline underline-offset-4 hover:text-sky-800"
+                      >
+                        Transcript
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </article>
+      ))}
+    </section>
+  </main>
+</BaseLayout>

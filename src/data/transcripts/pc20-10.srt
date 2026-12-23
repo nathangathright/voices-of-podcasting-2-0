@@ -1,0 +1,4412 @@
+1
+00:00:00,000 --> 00:00:06,440
+Podcasting 2.0 for November 6, 2020, episode 10, now entering phase two.
+
+2
+00:00:09,680 --> 00:00:25,040
+Yeah, Friday, once again. Dark in Austin, Texas. Winter is a-coming. And not one, not two, but three remote feeds today as we start with the Devs down south. Dave Jones, everybody.
+
+3
+00:00:25,680 --> 00:00:27,920
+What could go, what could possibly go wrong?
+
+4
+00:00:27,960 --> 00:00:38,840
+Three feeds over. Crazy Waffa. That's right. So we've got Dave, Dave Jones, and we have
+
+5
+00:00:38,840 --> 00:00:42,840
+two guests with us today who will be joining us for the show. We've got Tom and Kevin from
+
+6
+00:00:42,840 --> 00:00:48,600
+Buzzsprout. Guys, how are you doing? Doing well. Doing well. Yeah, glad to be here. All right,
+
+7
+00:00:48,600 --> 00:00:55,960
+excellent. This is Podcasting 2.0, where we are shepherding in a new era of podcasting. And
+
+8
+00:00:56,240 --> 00:01:11,280
+Before we really get underway and we're going to do this whole show with Tom and Kevin and talk about how things are, where we're at with namespaces, and also get a little insight into their company, Buzzsprout.
+
+9
+00:01:11,280 --> 00:01:24,780
+Get their ideas because that's really what we're what this has all been about on podcast index social who's really had an amazing high hive mind of ideas and development.
+
+10
+00:01:24,780 --> 00:01:31,660
+But we have the development of our own. Dave, you've been kind of in and out the past week.
+
+11
+00:01:33,660 --> 00:01:41,340
+Yeah, this is like the press release here for the fact that I've had... I was COVID positive
+
+12
+00:01:41,340 --> 00:01:47,900
+for Sunday. Yeah, we got... Yes, this just in, ladies and gentlemen. Yeah. COVID positive Sunday.
+
+13
+00:01:50,300 --> 00:01:56,740
+I felt like I was floating above my own body for about three days.
+
+14
+00:01:56,740 --> 00:01:57,740
+Oh man.
+
+15
+00:01:57,740 --> 00:01:58,740
+Yeah, yeah it sucked.
+
+16
+00:01:58,740 --> 00:02:04,740
+It's like I went to bed Saturday night feeling great.
+
+17
+00:02:04,740 --> 00:02:11,220
+We took the kids out for the trick or treats and all that and everything was awesome.
+
+18
+00:02:11,220 --> 00:02:15,540
+We had some dinner with friends and I wake up Sunday morning and I was like, oh crap,
+
+19
+00:02:15,540 --> 00:02:16,380
+I feel horrible.
+
+20
+00:02:16,800 --> 00:02:23,320
+And like that afternoon I was running a high fever and I got tested and it was like, yeah,
+
+21
+00:02:23,320 --> 00:02:24,320
+you got Rona.
+
+22
+00:02:24,320 --> 00:02:29,800
+And it was like, it was about three days of 102 fever.
+
+23
+00:02:29,800 --> 00:02:31,440
+But I'm on, but I'm over the hump.
+
+24
+00:02:31,440 --> 00:02:32,440
+I'm good.
+
+25
+00:02:32,440 --> 00:02:39,120
+But that's why I was, that's why I was sort of in and out, not making much sense or anything
+
+26
+00:02:39,120 --> 00:02:40,120
+on the...
+
+27
+00:02:40,120 --> 00:02:41,280
+No, you weren't making any sense.
+
+28
+00:02:41,280 --> 00:02:43,280
+You weren't, you were showing up at odd hours.
+
+29
+00:02:43,280 --> 00:02:44,480
+I knew what was going on.
+
+30
+00:02:44,810 --> 00:02:50,410
+And I'm like, and a couple of times I'm like, I was going to say, you know, Dave was taking
+
+31
+00:02:50,410 --> 00:02:51,410
+it easy today.
+
+32
+00:02:51,410 --> 00:02:52,410
+I'm like, I don't know.
+
+33
+00:02:52,410 --> 00:02:56,010
+I didn't know how to tell everybody without telling them.
+
+34
+00:02:56,010 --> 00:02:57,330
+Yeah, I had no idea.
+
+35
+00:02:57,330 --> 00:03:01,050
+I was, I was messaging you in the GitHub saying, is there a problem with my pull requests?
+
+36
+00:03:01,050 --> 00:03:03,050
+Why aren't they being accepted?
+
+37
+00:03:03,050 --> 00:03:04,050
+Yeah.
+
+38
+00:03:04,050 --> 00:03:08,570
+Why are you, why are you lazy piece of crap not approving this?
+
+39
+00:03:08,570 --> 00:03:13,050
+But it's, it's understandable because the last thing you need on the house, like
+
+40
+00:03:13,180 --> 00:03:18,820
+Have everyone sending you messages, DMs, how you doing, how you feeling, is it true, are
+
+41
+00:03:18,820 --> 00:03:21,300
+you dying, are you dead, you know, all that stuff.
+
+42
+00:03:21,300 --> 00:03:25,020
+Yeah, I was trying to avoid that because I was like, well, I just figured I'll just tell
+
+43
+00:03:25,020 --> 00:03:26,020
+everybody on the show.
+
+44
+00:03:26,020 --> 00:03:27,900
+But I'm good, I'm good.
+
+45
+00:03:27,900 --> 00:03:36,180
+I'm still like foggy and kind of weird-headed, but I'm on the firm upswing here, so we beat
+
+46
+00:03:36,180 --> 00:03:37,180
+it.
+
+47
+00:03:37,180 --> 00:03:38,180
+Nice.
+
+48
+00:03:38,180 --> 00:03:40,060
+We're very happy to have you here, Dave.
+
+49
+00:03:40,370 --> 00:03:53,075
+I'm happy to be here.
+
+50
+00:03:53,075 --> 00:04:09,620
+They have one of the larger hosting companies for podcasts in the US maybe the world i'm not sure not sure exactly what size but they really been incredibly open and helpful and progressive dare dare i say in a.
+
+51
+00:04:09,620 --> 00:04:23,035
+forward leaning type of way to really move things along and get stuff implemented and adopted. And from my personal point of view, as we talked about on the last show,
+
+52
+00:04:23,035 --> 00:04:37,110
+It was really hard when you're in kind of this catch twenty two chicken in the egg situation where you have features coming out and no one can really test them because because.
+
+53
+00:04:37,110 --> 00:04:43,230
+The commercial companies have to go slower, have to make choices, have to decide what
+
+54
+00:04:43,230 --> 00:04:45,910
+they're going to support, etc.
+
+55
+00:04:45,910 --> 00:04:48,230
+But there's really no other tools.
+
+56
+00:04:48,230 --> 00:04:53,450
+So I've been out there stomping my foot and messing up all my feeds multiple times and
+
+57
+00:04:53,450 --> 00:04:57,170
+finally things are starting to come into view.
+
+58
+00:04:57,170 --> 00:05:02,910
+And you guys at Buzzsprout have really been very, as I said, really leaning forward, moving
+
+59
+00:05:02,910 --> 00:05:03,630
+forward with...
+
+60
+00:05:04,000 --> 00:05:08,600
+With some of this namespace adoption, which I'm really great, which Dave and I are both grateful for.
+
+61
+00:05:09,840 --> 00:05:16,480
+But I think it'd be great if we could get a little introduction to the two of you and how you started,
+
+62
+00:05:17,080 --> 00:05:18,400
+how Buzzsprout got started.
+
+63
+00:05:18,400 --> 00:05:20,480
+Just any background, I think, would be good.
+
+64
+00:05:22,280 --> 00:05:24,880
+Yeah, I'll jump in and then I'll let Tom tell the story.
+
+65
+00:05:25,240 --> 00:05:27,360
+I'm Kevin Finn, partnered up with Tom Rossi.
+
+66
+00:05:27,800 --> 00:05:29,320
+Gosh, who knows how many years ago now?
+
+67
+00:05:29,360 --> 00:05:30,400
+Probably close to 14.
+
+68
+00:05:30,960 --> 00:05:35,960
+I always try to remember how old my daughter is because she was an infant when we first started up the company.
+
+69
+00:05:36,460 --> 00:05:44,840
+We started in 2006, stumbled into podcasting in 2009 because we were doing like website builder stuff and a bunch of people were saying,
+
+70
+00:05:44,840 --> 00:05:47,000
+hey, I want to be able to have these audio files.
+
+71
+00:05:47,000 --> 00:05:51,840
+We're working a lot in the nonprofit space, a lot of nonprofit people like churches and other stuff.
+
+72
+00:05:51,840 --> 00:05:55,440
+They created a ton of audio content and they couldn't figure out an easy way to get it online.
+
+73
+00:05:56,600 --> 00:06:01,640
+So Buzzsprout was born out of that, out of us, starting with, hey, here are some,
+
+74
+00:06:02,600 --> 00:06:05,960
+you don't know that they're called podcasts, but they are called podcasts and here's ways to host
+
+75
+00:06:05,960 --> 00:06:09,480
+them. And then coming back and telling us, well, that's too difficult. And then us creating help
+
+76
+00:06:09,480 --> 00:06:13,400
+articles for other people's software and them saying it's still too difficult. And us just saying,
+
+77
+00:06:13,400 --> 00:06:18,120
+all right, we got to make a tool that makes this easier. And so we got into podcasting,
+
+78
+00:06:18,120 --> 00:06:22,440
+introduced our existing customers to podcasting, and then slowly and surely,
+
+79
+00:06:22,820 --> 00:06:26,740
+Podcasting kept getting more and more exciting, and we started getting more and more interested
+
+80
+00:06:26,740 --> 00:06:27,740
+in it.
+
+81
+00:06:27,740 --> 00:06:30,580
+And at this point, it's pretty much the main thing that we work on.
+
+82
+00:06:30,580 --> 00:06:32,420
+It's pretty much all we do.
+
+83
+00:06:32,420 --> 00:06:35,580
+And I want to say, was it like 2016, Tom?
+
+84
+00:06:35,580 --> 00:06:36,580
+2017?
+
+85
+00:06:36,580 --> 00:06:39,380
+Podcasting started really exploding.
+
+86
+00:06:39,380 --> 00:06:41,300
+And we launched our own shows.
+
+87
+00:06:41,300 --> 00:06:45,420
+We started launching a ton of content around podcasting and have just kind of gone all
+
+88
+00:06:45,420 --> 00:06:50,260
+in and fallen in love with the independent open podcasting space.
+
+89
+00:06:51,140 --> 00:07:18,540
+Yeah, I like it. Yeah, that's it. Yeah, go ahead, Tom. Well, yeah, just that's it. That's how we got here. I think it speaks a lot to, you know, what Buzzsprout is. It came out of a place of making podcasting accessible to people who it was not accessible to because they didn't understand what's an RSS feed. What is a podcast? They didn't even know what that was. And so making it really clear, look, this is a way for you to get your message out to as many people as possible to the people that
+
+90
+00:07:18,540 --> 00:07:20,700
+You know, it might be hard for them to hear from you.
+
+91
+00:07:20,900 --> 00:07:23,180
+This provides a mechanism for you to be able to do that.
+
+92
+00:07:23,180 --> 00:07:28,060
+And that was where we were born out of and where it contains to drive us today.
+
+93
+00:07:28,660 --> 00:07:28,900
+Yeah.
+
+94
+00:07:28,900 --> 00:07:33,420
+What I, what I like about, um, the Buzzsprout story and what I noticed, you
+
+95
+00:07:33,420 --> 00:07:38,580
+know, I signed up and became a customer and, uh, then you, you kindly refunded me
+
+96
+00:07:38,580 --> 00:07:41,060
+my money that wasn't necessary, but it's appreciated.
+
+97
+00:07:41,460 --> 00:07:45,540
+And I immediately saw how, and this is your, the roots of the company.
+
+98
+00:07:45,540 --> 00:07:47,660
+I can, I understand that immediately now.
+
+99
+00:07:47,950 --> 00:07:55,230
+You came from a place of trying to help people understand what the hell they're doing and wound up making tools for it.
+
+100
+00:07:55,550 --> 00:07:58,150
+But you never stop with the education part.
+
+101
+00:07:58,150 --> 00:08:02,350
+And I think that's part of that your your sprout cast, your buzz cast.
+
+102
+00:08:04,030 --> 00:08:06,350
+It's a lot of the documentation.
+
+103
+00:08:06,350 --> 00:08:11,470
+I believe Melissa was I got an email from her from I had a support question.
+
+104
+00:08:11,990 --> 00:08:15,190
+I get regular emails with kind of industry stuff.
+
+105
+00:08:16,360 --> 00:08:27,320
+It's a it's a role that i think is very is very good. Is this something that other companies other hosting companies do they do this kind of stuff as well as a general.
+
+106
+00:08:27,320 --> 00:08:41,000
+role that podcast hosting companies fulfilled in the ecosystem? You know, I think it's a little bit of both. Yes and no. I would say that there has been a bit of
+
+107
+00:08:41,000 --> 00:08:56,490
+Uh, you know, podcasting is technology and it's intimidating for people who don't, who aren't into it and aren't excited about learning all the ins and outs of technology. There are a lot of people who just have a message that they want to get out to the world and they need somebody to help make that easy for them. And so I'm not necessarily interested in.
+
+108
+00:08:56,490 --> 00:09:10,420
+learning how to compress an audio file or learn how to hook up an audio interface or learn how to do all this stuff. But if you can make it fun and engaging and remove those barriers of entry for them, then they've got a message that's just as valid as somebody else who's into all the tech.
+
+109
+00:09:10,420 --> 00:09:13,620
+They just need a simple way to be able to do it.
+
+110
+00:09:13,620 --> 00:09:17,940
+We think there's a difference between just downloading an app and talking into your phone
+
+111
+00:09:17,940 --> 00:09:20,860
+while you're driving around in your car with your friend, and somebody who really wants
+
+112
+00:09:20,860 --> 00:09:23,900
+to put a professional touch or professional podcast together.
+
+113
+00:09:23,900 --> 00:09:27,380
+We think there's still an opportunity for them to be able to do a professional show
+
+114
+00:09:27,380 --> 00:09:32,020
+and take it seriously, but not necessarily have to go get a degree in audio engineering
+
+115
+00:09:32,020 --> 00:09:35,740
+and spend $5,000 in tech stuff to be able to do it.
+
+116
+00:09:36,140 --> 00:09:39,500
+That's where our education stuff comes in, is that we want to lower those barriers of
+
+117
+00:09:39,500 --> 00:09:40,500
+entry.
+
+118
+00:09:40,500 --> 00:09:43,700
+As, you know, to the question of do other hosts do it?
+
+119
+00:09:43,700 --> 00:09:48,700
+Some do, some don't, some definitely feels like this is kind of, you know, they take
+
+120
+00:09:48,700 --> 00:09:52,300
+the approach of, hey, if you're not all in and you want to learn everything, then this
+
+121
+00:09:52,300 --> 00:09:53,540
+might not be the right thing for you.
+
+122
+00:09:53,540 --> 00:09:56,500
+You have to control every little bit of it.
+
+123
+00:09:56,500 --> 00:09:59,380
+And then there's other people, you know, like, like the Anchor app is on the other end of
+
+124
+00:09:59,380 --> 00:10:01,880
+that spectrum, which is like, just download the app and talk into your phone.
+
+125
+00:10:01,880 --> 00:10:03,300
+And that's a fine podcast too.
+
+126
+00:10:05,330 --> 00:10:19,895
+What are your roles in the company? So this is Kevin and I do more like product development like front end stuff and then Tom leads our entire technical side.
+
+127
+00:10:19,895 --> 00:10:30,620
+Which I'll just call it technical side Tom will tell you all the details of it He Kevin's good at dreaming up stuff and then I make it happen
+
+128
+00:10:30,620 --> 00:10:34,380
+Oh, OK. Oh, that sounds like a familiar relationship to me.
+
+129
+00:10:34,380 --> 00:10:42,060
+Tom, Tom, Dave, Kevin McAdam. Yeah, exactly. Yeah, we can commiserate. I'm familiar with this
+
+130
+00:10:42,060 --> 00:10:49,820
+with this relationship. Except I can't I can't do code of my life depended on it,
+
+131
+00:10:49,820 --> 00:10:57,980
+other than an Apple script I did 16 years ago. So what is it? I get very excited again.
+
+132
+00:10:58,500 --> 00:11:12,025
+a commit to the GitHub, I really want it accepted because I rarely write code. So once in a while I get to update a document or something. I want to see my book in there. It's a dopamine hit. That's what it is.
+
+133
+00:11:12,025 --> 00:11:26,310
+So Dave said that y'all are like y'all are mostly Y'all had organic growth and y'all are mostly You know, I think that's the term you use mostly podcasts now. I mean like when did you decide?
+
+134
+00:11:26,310 --> 00:11:37,130
+When did you begin to consider yourself to be a podcasting company rather than a web company or whatever your origins were?
+
+135
+00:11:37,130 --> 00:11:51,570
+Well, we launched Buzzsprout in 2009. And at the time, it was like a sister product to this, you know, our larger product, which was this content management system for nonprofits. And it...
+
+136
+00:11:51,570 --> 00:12:00,690
+Tom, help me out and remember here, but I want to say it was within a year or two that that product was, Buzzsprout started outperforming the content management system.
+
+137
+00:12:00,690 --> 00:12:16,530
+And so that was a pretty easy transition for us at that point of saying, hey, this is, we're on to something here. And at the same time, there were a lot of new companies popping up in that website builder space that had larger teams and more funding and they were doing a really good job.
+
+138
+00:12:16,620 --> 00:12:21,500
+Tom and I have never been super interested in solving problems that other people were already solving really well.
+
+139
+00:12:21,500 --> 00:12:25,100
+Like we don't just want to jump into a market just because we think there's an opportunity there.
+
+140
+00:12:25,100 --> 00:12:30,540
+Like we wanted to really get into a space where we could fill a need that other people weren't fulfilling.
+
+141
+00:12:30,540 --> 00:12:34,700
+And so we felt that pull more in the podcasting space than we did in the website builder space.
+
+142
+00:12:34,700 --> 00:12:42,460
+So as soon as the product, like as soon as the market started justifying us to be able to move our focus over to podcasting,
+
+143
+00:12:42,460 --> 00:12:44,140
+we were super excited to do it.
+
+144
+00:12:44,220 --> 00:12:50,700
+I think it was definitely exciting because we have other products, but Buzzsprout is
+
+145
+00:12:50,700 --> 00:12:54,380
+probably the most fun to work on because it's podcasting.
+
+146
+00:12:54,380 --> 00:13:01,100
+And we used to just joke, like, could you imagine if one day this product made as much
+
+147
+00:13:01,100 --> 00:13:02,300
+as our other products?
+
+148
+00:13:02,300 --> 00:13:08,140
+And yeah, we were very happy, you know, when it started taking off because it's just so
+
+149
+00:13:08,140 --> 00:13:09,100
+much fun to work with.
+
+150
+00:13:09,680 --> 00:13:15,280
+So I'm assuming y'all still have, or I'm not gonna say legacy, I hate that term, but
+
+151
+00:13:15,280 --> 00:13:20,440
+y'all still have other stuff you're trying to support that is non-podcast related to
+
+152
+00:13:20,440 --> 00:13:21,960
+the company though, right?
+
+153
+00:13:21,960 --> 00:13:22,960
+Yeah.
+
+154
+00:13:22,960 --> 00:13:25,920
+Yeah, we have other products.
+
+155
+00:13:25,920 --> 00:13:28,440
+The reason I ask is because that's hard.
+
+156
+00:13:28,440 --> 00:13:34,400
+I mean, it's hard switching, you know, it's hard switching between two different, you
+
+157
+00:13:34,400 --> 00:13:36,320
+know, two, three, four different code bases.
+
+158
+00:13:36,320 --> 00:13:37,960
+I mean, that's a challenge.
+
+159
+00:13:39,100 --> 00:13:43,940
+Yeah, I think it's interesting, especially when you're talking about podcasting.
+
+160
+00:13:43,940 --> 00:13:48,780
+Kevin said this, I don't know, a couple months ago, and it really resonated with me, but
+
+161
+00:13:48,780 --> 00:13:52,300
+he was talking about the fact that we are a product development company that got into
+
+162
+00:13:52,300 --> 00:13:53,300
+podcasting.
+
+163
+00:13:53,300 --> 00:13:58,740
+Like, our core competency is being able to take complicated things and making it accessible
+
+164
+00:13:58,740 --> 00:14:03,340
+to people, making it understandable, and all of our products, they're all in that space
+
+165
+00:14:03,340 --> 00:14:03,660
+of
+
+166
+00:14:04,030 --> 00:14:09,470
+of making things easy for people, helping them do those things. Rather than being a podcasting
+
+167
+00:14:09,470 --> 00:14:15,230
+company that got into technology, you know, we were a technology product company that got into
+
+168
+00:14:15,230 --> 00:14:22,750
+podcasting. What other products do you have just from my edification? Oh, they're all over the place.
+
+169
+00:14:22,750 --> 00:14:26,350
+We have our content management system, which believe it or not, we still have, I think we have
+
+170
+00:14:26,350 --> 00:14:31,310
+less than 100 customers, but we still have people on that product. We have one that's in the time
+
+171
+00:14:32,870 --> 00:14:35,630
+Which is time tracking for people to track time against budgets.
+
+172
+00:14:35,630 --> 00:14:38,930
+We have one in the medical space called Streamcare,
+
+173
+00:14:38,930 --> 00:14:42,830
+which helps physicians run their own in-office pharmacy.
+
+174
+00:14:45,170 --> 00:14:49,610
+And we have Donor Tools, which is a nonprofit donor management system.
+
+175
+00:14:49,610 --> 00:14:54,070
+Wow. You guys are like a garage full of solutions.
+
+176
+00:14:54,670 --> 00:14:56,710
+Yeah, yeah. We have a lot of different products.
+
+177
+00:14:56,710 --> 00:14:59,230
+They're, you know, all products that we've rubbed up against it.
+
+178
+00:14:59,230 --> 00:14:59,820
+We're like, man, I'm not going to do that.
+
+179
+00:14:59,820 --> 00:15:04,460
+I think we could build something here that would really add value and solve something,
+
+180
+00:15:04,460 --> 00:15:06,060
+make it easy.
+
+181
+00:15:06,060 --> 00:15:09,300
+Where other people are saying it's too complicated, it's too hard, we're going to get in there
+
+182
+00:15:09,300 --> 00:15:11,100
+and we're going to make it easy.
+
+183
+00:15:11,100 --> 00:15:14,860
+You can see it in Buzzsprout, but you can see it in these other areas as well.
+
+184
+00:15:14,860 --> 00:15:17,620
+How do you market your podcast services?
+
+185
+00:15:17,620 --> 00:15:24,740
+Do you just have set budgets and you have a number of places where you buy space or...
+
+186
+00:15:24,740 --> 00:15:26,460
+I'm curious how you get the word out.
+
+187
+00:15:26,460 --> 00:15:27,460
+Is it word of mouth?
+
+188
+00:15:27,950 --> 00:15:32,110
+Well, let me tell you where we started and then let Kevin tell you where we are today.
+
+189
+00:15:32,110 --> 00:15:36,510
+Because when we first started, it was all word of mouth. So we were working with people
+
+190
+00:15:36,510 --> 00:15:40,030
+who were trying to solve that problem. So a lot of them were coming from our content
+
+191
+00:15:40,030 --> 00:15:44,030
+management system and they were struggling with it. But then they started telling people.
+
+192
+00:15:44,030 --> 00:15:50,190
+And then as they told people, it was just organic. And we really didn't do a lot at all
+
+193
+00:15:52,030 --> 00:15:53,710
+to grow the product. But then maybe
+
+194
+00:15:54,380 --> 00:15:59,820
+What, Kevin? Maybe three, four years ago, we started taking it very seriously and actually
+
+195
+00:15:59,820 --> 00:16:03,500
+put in the work to grow. And then Kevin can kind of tell you how that's worked out.
+
+196
+00:16:04,780 --> 00:16:07,100
+Yeah. So, and we touched on this a few minutes ago, but
+
+197
+00:16:08,220 --> 00:16:12,620
+our main path of growth has been through educational resources. So whether we,
+
+198
+00:16:12,620 --> 00:16:17,660
+whether it be a blog post or a video we put online or a podcast or an online course that we make
+
+199
+00:16:17,660 --> 00:16:21,340
+available for free, we want to educate people and get them excited about space and
+
+200
+00:16:21,760 --> 00:16:37,895
+remove those barriers of entry for them. And then they're, you know, as soon as they get to the point where they say, okay, we're ready to go. I mean, they could choose us or they could choose somebody else, but hopefully more times than not, they remember that we helped them get to this place and they at least check us out against competition. So
+
+201
+00:16:37,895 --> 00:16:51,090
+As far as advertising goes, we do some paid ads. I mean, I would love to get more and more out of that stuff because it just the more ad tech just keeps getting creepier and creepier. But it is a good channel for us.
+
+202
+00:16:51,090 --> 00:17:04,320
+We pay for advertising we pay. To advertise bus route we don't make money off of you know putting ads in our products right right right that.
+
+203
+00:17:04,320 --> 00:17:18,290
+It reminds me of digital ocean like what you're talking about it it's like. When if you if i go to google right now and just search for anything like how to. Install.
+
+204
+00:17:18,290 --> 00:17:22,290
+Some product on Ubuntu 20.
+
+205
+00:17:22,290 --> 00:17:28,290
+Like nine times out of ten, a DigitalOcean instruction, a tutorial article is probably going to come up.
+
+206
+00:17:28,290 --> 00:17:41,290
+And it seems like being the tutorial people or the help people, it really does create a funnel into your product because you're helping people.
+
+207
+00:17:41,290 --> 00:17:46,060
+You're onboarding them into the thing that they want to do to begin with.
+
+208
+00:17:46,060 --> 00:17:50,780
+But then you have this side effect of being able to say, oh, well, while you're here,
+
+209
+00:17:51,100 --> 00:17:55,140
+you might as well just, you know, our product is, you know, is available as well.
+
+210
+00:17:55,140 --> 00:17:57,740
+I mean, it's a great, it's sort of a great route to take.
+
+211
+00:17:58,580 --> 00:18:06,380
+Is, uh, is, I mean, having followed the hosting situations from day one and just
+
+212
+00:18:06,380 --> 00:18:09,140
+bandwidth and storage was a huge problem.
+
+213
+00:18:09,620 --> 00:18:13,820
+And I think it might've been Libsyn who I think first was.
+
+214
+00:18:14,230 --> 00:18:21,430
+Coming out with very low prices. Can you really make money off of this business is ultimately
+
+215
+00:18:21,430 --> 00:18:24,790
+the question I want to ask and has that changed throughout the years?
+
+216
+00:18:28,550 --> 00:18:31,590
+Yeah, I think Tom, you want to take this one?
+
+217
+00:18:32,390 --> 00:18:38,310
+Sure, sure. Yeah, I mean, it's, it definitely costs money to host. And that's what,
+
+218
+00:18:38,310 --> 00:18:41,750
+what people have to understand is that bandwidth and storage,
+
+219
+00:18:42,170 --> 00:18:48,690
+Even though it is much more affordable these days than it was 10 years ago, it still costs
+
+220
+00:18:48,690 --> 00:18:49,690
+something.
+
+221
+00:18:49,690 --> 00:18:53,570
+And I mean, we were just talking about some of our podcasters, we lose money on because
+
+222
+00:18:53,570 --> 00:18:55,410
+they use so much bandwidth.
+
+223
+00:18:55,410 --> 00:18:57,330
+They have episodes that go viral and things like that.
+
+224
+00:18:57,330 --> 00:19:03,690
+It's like even at a $12 a month subscription, we lose money on those.
+
+225
+00:19:03,690 --> 00:19:08,010
+And so when people say things like, well, it should be free, you're like, well, it costs
+
+226
+00:19:08,010 --> 00:19:09,010
+something.
+
+227
+00:19:09,010 --> 00:19:10,570
+So somebody's got to pay for it.
+
+228
+00:19:11,390 --> 00:19:16,190
+How is it going to happen? How is that exchange going to take place?
+
+229
+00:19:16,190 --> 00:19:19,950
+And so from the very beginning, we've always said, let's just be straight up.
+
+230
+00:19:19,950 --> 00:19:23,550
+Like you pay a monthly fee for a certain amount of storage.
+
+231
+00:19:23,550 --> 00:19:27,390
+And if you look at our buzzsprout pricing, we price based on hours of content.
+
+232
+00:19:27,390 --> 00:19:31,790
+Again, because we're targeting people that they don't understand a gigabyte of,
+
+233
+00:19:31,790 --> 00:19:37,390
+how long is a gigabyte? And so we say, well, it's so many hours and they don't have to worry
+
+234
+00:19:39,950 --> 00:19:42,710
+And that's how much storage that will actually be.
+
+235
+00:19:42,710 --> 00:19:44,750
+Because when they upload it to us, they can upload a wave,
+
+236
+00:19:44,750 --> 00:19:47,390
+and we'll go ahead and we'll automatically encode it
+
+237
+00:19:47,390 --> 00:19:49,850
+and optimize it and do everything that needs to happen.
+
+238
+00:19:49,850 --> 00:19:50,870
+Wow.
+
+239
+00:19:50,870 --> 00:19:52,870
+Most of our people don't understand.
+
+240
+00:19:52,870 --> 00:19:53,710
+Most of our-
+
+241
+00:19:53,710 --> 00:19:56,910
+There's entire seminars that teach people
+
+242
+00:19:56,910 --> 00:19:57,750
+how to do that stuff.
+
+243
+00:19:57,750 --> 00:19:59,230
+And you guys are just doing it for them.
+
+244
+00:19:59,230 --> 00:20:00,510
+That's nice.
+
+245
+00:20:00,510 --> 00:20:01,550
+Right, right.
+
+246
+00:20:01,550 --> 00:20:03,450
+And so, like Kevin was saying earlier,
+
+247
+00:20:03,450 --> 00:20:04,830
+when you talk about other hosts,
+
+248
+00:20:04,830 --> 00:20:07,980
+that's always been our position of, if you care,
+
+249
+00:20:07,980 --> 00:20:14,060
+If you're the guy that wants to be able to go and, oh, I want to actually edit my file
+
+250
+00:20:14,060 --> 00:20:18,420
+directly and I don't want you touching it and all those kinds of things.
+
+251
+00:20:18,420 --> 00:20:21,260
+We have some ways to accommodate that with Buzzsprout, but we might not be a good fit
+
+252
+00:20:21,260 --> 00:20:24,500
+because you sound like somebody who you don't want a simple solution.
+
+253
+00:20:24,500 --> 00:20:26,380
+You want to actually go build your own XML.
+
+254
+00:20:26,380 --> 00:20:33,860
+If you want to learn XML, Buzzsprout's not going to be a good fit for you.
+
+255
+00:20:34,630 --> 00:20:40,710
+Dave and I are big believers in the days of free coming to an end.
+
+256
+00:20:40,710 --> 00:20:44,230
+It has to end eventually.
+
+257
+00:20:44,230 --> 00:20:50,150
+So just looking at the incredible benefit we get from Podcastindex.social, there's a
+
+258
+00:20:50,150 --> 00:20:53,950
+couple of people who do Mastodon hosting.
+
+259
+00:20:53,950 --> 00:20:59,670
+And I found this kid in, I think, Denmark or Norway, and he said Masto.host.
+
+260
+00:21:00,020 --> 00:21:11,620
+for a small instance with a hundred people or so, it's nine euros a month and so I set it up on that and then we need a little more and you know we didn't need some search enabled and so I don't know now it's 29 euros which is fine.
+
+261
+00:21:11,620 --> 00:21:25,020
+But you get service and you can do whatever you want but yeah free has is kind of over i think people are seeing the issues and i didn't even had no idea how.
+
+262
+00:21:25,020 --> 00:21:31,340
+Prevalent tracking is in podcasting with all kinds of shenanigans that are going on.
+
+263
+00:21:31,340 --> 00:21:33,740
+It's really quite amazing.
+
+264
+00:21:33,740 --> 00:21:37,020
+If you think about it, you're forced into that, right?
+
+265
+00:21:37,020 --> 00:21:40,460
+Because they're trying to figure out if we're going to offer this for free,
+
+266
+00:21:40,460 --> 00:21:42,380
+we've got to figure out how to make money.
+
+267
+00:21:42,380 --> 00:21:48,620
+And so you as the podcast have no idea what strategies they're going to try to employ
+
+268
+00:21:48,620 --> 00:21:50,700
+to monetize your content.
+
+269
+00:21:50,700 --> 00:21:53,420
+And that's the cost of you getting it for free.
+
+270
+00:21:53,730 --> 00:22:09,285
+Hey, Tom, Tom, tech guys can't talk that smart. You're supposed to be in the back, man. You can't talk smart stuff like that. That's not how it works. Yeah, I don't know if you guys saw the article, but it was a couple of years ago before Anchor got acquired by Spotify and the CEO.
+
+271
+00:22:09,285 --> 00:22:22,080
+Post a blog post on Medium or something. And he was talking about how is Anchor able to provide these services for free and what does it really cost them to host a podcast. And they were saying for the typical Anchor podcast, it costs them
+
+272
+00:22:22,080 --> 00:22:25,280
+I don't know. I mean, it was ridiculously low. It was like, you know, a dollar a month or something
+
+273
+00:22:25,280 --> 00:22:29,920
+to host the show. And that's why they're able to do it for free. But the reality was, I mean,
+
+274
+00:22:29,920 --> 00:22:34,720
+I just felt like as I was reading that was the most disingenuous thing I had read in a long,
+
+275
+00:22:34,720 --> 00:22:39,760
+because you might be talking about a typical podcast that doesn't have a large reach.
+
+276
+00:22:39,760 --> 00:22:44,800
+And that you're talking about the bandwidth cost alone, that is like 5% of the equation.
+
+277
+00:22:44,800 --> 00:22:47,520
+I mean, you have staff, you have programmers, you have support people, you have
+
+278
+00:22:47,920 --> 00:23:01,820
+server costs, you have an office, you've got health care, you got taxes. There's so much that goes into running a business that it's not just a bandwidth is one bill out of 100 that come in every month. And so to boil it down to that and to try to make people believe that paying for hosting
+
+279
+00:23:01,820 --> 00:23:14,340
+is not worth it because the bandwidth bill is only a dollar a month for a typical show is just terrible. Like you've got to make up that money somewhere. And they had raised millions of dollars and then they stole for millions of dollars and there's a whole other business that's going on there.
+
+280
+00:23:14,340 --> 00:23:20,180
+And it's like attention economy stuff and profiting off of your listener base and tracking
+
+281
+00:23:20,180 --> 00:23:23,780
+people. And they are thinking, hey, let's build a huge audience. And at some point,
+
+282
+00:23:23,780 --> 00:23:28,260
+we'll figure out how to monetize the creations of other people and the listeners that they attract.
+
+283
+00:23:29,460 --> 00:23:30,580
+Not a dollar a month, guys.
+
+284
+00:23:30,580 --> 00:23:31,380
+Yeah. No.
+
+285
+00:23:31,380 --> 00:23:36,580
+That's an interesting thing. Like, I want to ask you about Anchor specifically, because they,
+
+286
+00:23:38,020 --> 00:23:38,740
+I was looking at,
+
+287
+00:23:39,030 --> 00:23:43,990
+Just the hosting stats, just how many feeds each hoster has and that kind of thing.
+
+288
+00:23:43,990 --> 00:23:46,510
+And I mean, a lot of it's just, you know, estimates.
+
+289
+00:23:46,510 --> 00:23:56,830
+I mean, none of this stuff is part science here, but I mean, like, clearly Anchor is the, you know, the big behemoth as far as the number of podcasts.
+
+290
+00:23:56,830 --> 00:24:06,830
+But is there any sense of how much of that is garbage and how much of it is what you would consider just like a legitimate?
+
+291
+00:24:07,230 --> 00:24:19,420
+Real podcast. I mean, I'm looking at it. I don't know. Is it like six hundred and fifty thousand shows or something like that? And I mean, is it half is half of that?
+
+292
+00:24:19,420 --> 00:24:32,370
+are, but I don't know. You get, do you have any sense of that? Yeah. I mean, there are people who are trying to answer that question, like Daniel J. Lewis. I love, I love that we have this eclectic group of people who are
+
+293
+00:24:32,370 --> 00:24:36,570
+Finding feeds and sorting through stuff and sleuthing.
+
+294
+00:24:36,570 --> 00:24:39,490
+I mean, this is a, I'm sorry, I just needed to say how much I love that.
+
+295
+00:24:39,810 --> 00:24:42,330
+We got everybody on podcastindex.social.
+
+296
+00:24:42,330 --> 00:24:43,690
+It's a, it's a gang, man.
+
+297
+00:24:43,690 --> 00:24:44,170
+I like it.
+
+298
+00:24:44,890 --> 00:24:45,290
+Yeah.
+
+299
+00:24:45,930 --> 00:24:46,170
+Yeah.
+
+300
+00:24:46,170 --> 00:24:49,210
+So he's, he's doing some great work and trying to figure out like, how do we
+
+301
+00:24:49,210 --> 00:24:50,570
+define an active podcast?
+
+302
+00:24:50,590 --> 00:24:53,530
+Because we know that there's, you know, hundreds of thousands of people who
+
+303
+00:24:53,530 --> 00:24:57,010
+are probably download that anchor app and load it up and said, Hey, this is my
+
+304
+00:24:57,010 --> 00:24:57,930
+first podcast.
+
+305
+00:24:57,930 --> 00:25:00,650
+I hope, uh, you know, everyone enjoys the show publish.
+
+306
+00:25:00,710 --> 00:25:05,750
+And then they never come back. Is that really a podcast? Count that? Well, it's listed in
+
+307
+00:25:05,750 --> 00:25:10,270
+the Apple Podcast directory, so I guess we did count it. I don't know. And so he seems
+
+308
+00:25:10,270 --> 00:25:14,550
+like every, it seems like every anchor podcast that gets created is automatically listed
+
+309
+00:25:14,550 --> 00:25:22,830
+in iTunes. Yeah. Unless they copy somebody else's. Until they do the locked feature.
+
+310
+00:25:22,830 --> 00:25:26,910
+I mean, come on. Yeah, sure. Yeah. Until they implement it. Day one, right?
+
+311
+00:25:26,990 --> 00:25:34,510
+Well, that's probably a good segue into the namespace and how you guys heard about
+
+312
+00:25:34,510 --> 00:25:43,550
+podcastindex.org and just what you think in general of the project and your thoughts and ideas.
+
+313
+00:25:44,990 --> 00:25:49,630
+Well, I'll tell you, we have been internally clamoring for something like this for a long
+
+314
+00:25:49,630 --> 00:25:53,390
+time. We've had multiple conversations about doing it ourselves. And
+
+315
+00:25:54,100 --> 00:26:02,260
+The problem with somebody like us doing it is that we are not independent, right?
+
+316
+00:26:02,260 --> 00:26:07,220
+And so anything that we do, any innovation that we try to do inside of a feed is not
+
+317
+00:26:07,220 --> 00:26:11,460
+for the benefit of the community, at least that's not how it's viewed from our competitors.
+
+318
+00:26:11,460 --> 00:26:17,500
+It's us trying to leverage something in the feed for a competitive advantage for our platform,
+
+319
+00:26:17,500 --> 00:26:22,260
+which isn't necessarily aligned with our intentions, but that's just the way that it's perceived.
+
+320
+00:26:22,480 --> 00:26:26,160
+And that's not to say anything negative about our competition. Like we would have a hard time
+
+321
+00:26:26,160 --> 00:26:28,960
+interpreting, you know, if they did something, we'd have a hard time just being like, oh,
+
+322
+00:26:28,960 --> 00:26:33,680
+that's actually good for the open community. Let's jump on board. And so there's been this
+
+323
+00:26:33,680 --> 00:26:37,840
+struggle to innovate because we're all competing with each other. And even though we see each other
+
+324
+00:26:37,840 --> 00:26:40,720
+at conferences and we're all friendly and everything, at the end of the day, we still
+
+325
+00:26:40,720 --> 00:26:45,280
+are trying to build the best products and then leverage those advantages to get the most customers.
+
+326
+00:26:46,240 --> 00:26:50,400
+And so to have someone like you guys come along and say, hey, we're not a hosting company. We're
+
+327
+00:26:50,840 --> 00:26:55,120
+We are just people who care about the space and we care about it remaining open and we
+
+328
+00:26:55,120 --> 00:26:57,880
+care about having a platform for free speech.
+
+329
+00:26:57,880 --> 00:27:01,800
+We care about all these good things that everyone can agree on regardless of whether your host
+
+330
+00:27:01,800 --> 00:27:04,960
+A or B or app C or D doesn't matter.
+
+331
+00:27:04,960 --> 00:27:09,720
+Let's come together and innovate because if we don't, so these platforms are going to
+
+332
+00:27:09,720 --> 00:27:14,000
+continue to move and then we're going to lose podcasting to these walled gardens and that's
+
+333
+00:27:14,000 --> 00:27:15,000
+not good for anybody.
+
+334
+00:27:15,000 --> 00:27:16,360
+Nobody wants that, right?
+
+335
+00:27:16,360 --> 00:27:17,720
+And that's what's happening.
+
+336
+00:27:17,720 --> 00:27:19,080
+That's what we're super excited about.
+
+337
+00:27:19,590 --> 00:27:25,030
+The only question I have at this point is why isn't everybody jumping in here?
+
+338
+00:27:25,030 --> 00:27:28,470
+Why isn't every podcast host participating at the level that we are?
+
+339
+00:27:28,470 --> 00:27:29,550
+I can tell you that.
+
+340
+00:27:29,550 --> 00:27:34,630
+Well, I can't speak definitively, but I can tell you that for really the only pushback
+
+341
+00:27:34,630 --> 00:27:42,110
+that we've gotten, I think is from sort of gatekeeper mentality.
+
+342
+00:27:42,110 --> 00:27:45,190
+There's a sense of, and I get it.
+
+343
+00:27:46,050 --> 00:27:56,050
+I mean, even though Adam's clearly been in the podcast space forever and invented it,
+
+344
+00:27:56,050 --> 00:28:04,290
+but there is a sense of just a couple of guys coming in and who are these guys? I mean,
+
+345
+00:28:05,730 --> 00:28:13,090
+we have boards and standards bodies and trade associations and all this kind of stuff.
+
+346
+00:28:13,860 --> 00:28:41,450
+Those all sound like innovator killers. Yeah, it's exactly right. And we've come up against that in the pot. I'm sure you've talked through email privately, Tom, about people that have said, come in and been, oh, you should do this. You should have a standard. This should be rigorous and all this kind of stuff. And it's like, well, I mean, standards bodies are fine, but we're not building HTML6 here. I mean,
+
+347
+00:28:41,450 --> 00:28:56,035
+This is just some podcast tags. And it really shouldn't take 10 years and a 501c3 and all this kind of stuff just to get it just to get maybe 10 podcast tags. And this was really a revelation for me.
+
+348
+00:28:56,035 --> 00:29:06,780
+as we were going down this path and i am all of a sudden i just saw the problem and i started looking into i've been a one i was on the original rss board.
+
+349
+00:29:06,780 --> 00:29:12,020
+And that, you know, there was never a meeting or anything. It was just a bunch of names and, okay, fine, whatever.
+
+350
+00:29:12,020 --> 00:29:16,300
+And I'm sure I got removed without them telling me.
+
+351
+00:29:16,300 --> 00:29:22,060
+But it just never made any sense why nothing had moved forward.
+
+352
+00:29:22,060 --> 00:29:27,220
+And then when I really started to look, I understood that Apple had become this behemoth.
+
+353
+00:29:27,220 --> 00:29:33,420
+And this is, I take that upon me, although, you know, it is what it is and 2020 is hindsight.
+
+354
+00:29:33,440 --> 00:29:39,920
+I gave them the index. They kind of became the default app in general, but also the index.
+
+355
+00:29:39,920 --> 00:29:46,960
+And so they have two pieces of the pie. They're not just an app. And without Apple support,
+
+356
+00:29:46,960 --> 00:29:53,040
+and they have no reason to do much more innovation, they really don't from a business perspective.
+
+357
+00:29:53,680 --> 00:29:58,960
+And I think a lot of hosting companies were suggesting things. And, but until,
+
+358
+00:29:59,530 --> 00:30:02,370
+And Apple said, yeah, OK, we're on board.
+
+359
+00:30:02,370 --> 00:30:03,330
+And now it's worse.
+
+360
+00:30:03,330 --> 00:30:06,170
+Now it has to be Apple and Spotify.
+
+361
+00:30:06,170 --> 00:30:10,530
+And that's when Dave and I went like, no, no.
+
+362
+00:30:10,530 --> 00:30:11,650
+This is backwards.
+
+363
+00:30:11,650 --> 00:30:13,810
+Come on, we're taking the index back.
+
+364
+00:30:13,810 --> 00:30:16,850
+And we're going to set up something
+
+365
+00:30:16,850 --> 00:30:20,730
+that is, for all intents and purposes, immutable.
+
+366
+00:30:20,730 --> 00:30:22,130
+Yeah, I don't know if y'all have that.
+
+367
+00:30:22,130 --> 00:30:24,250
+This is something that should unify all of us, all of us
+
+368
+00:30:26,240 --> 00:30:31,000
+You know, skin in the game for independent podcasting, whether we're hosts or players
+
+369
+00:30:31,000 --> 00:30:36,180
+or anything like this, we should all be excited about an independent organization helping
+
+370
+00:30:36,180 --> 00:30:44,320
+us innovate together because we can innovate quicker than any one of these behemoth companies
+
+371
+00:30:44,320 --> 00:30:46,600
+that are beholden to shareholders.
+
+372
+00:30:46,600 --> 00:30:49,560
+And so when you go and you look at what we've been able to do in a short period of time
+
+373
+00:30:49,560 --> 00:30:54,560
+and yeah, okay, so there's not every player supports it and not every podcast host supports
+
+374
+00:30:55,550 --> 00:31:01,390
+We can quickly do these things. Let's do that. Let's make a difference in this industry much
+
+375
+00:31:01,390 --> 00:31:06,430
+quicker than any of these other guys can. Yeah, I don't know if y'all seen it. I mean,
+
+376
+00:31:06,990 --> 00:31:15,870
+just having looked at some of the stuff that is coming out with the apps that are linking up on
+
+377
+00:31:15,870 --> 00:31:22,510
+podcastindex.social, that everybody is implementing the things like chapters and transcripts and now
+
+378
+00:31:23,890 --> 00:31:27,530
+People are implementing this stuff into their apps and then they're posting screenshots
+
+379
+00:31:27,530 --> 00:31:31,130
+and they're linking up where you can go and test them.
+
+380
+00:31:31,130 --> 00:31:38,930
+And just even with those few two or three tags, it's beautiful.
+
+381
+00:31:38,930 --> 00:31:43,690
+It's such a rich experience.
+
+382
+00:31:43,690 --> 00:31:52,210
+You can't get the experience that you get in Pod Friend or Hypercatcher or Podverse.
+
+383
+00:31:52,600 --> 00:31:57,960
+You forgot the one that was posted last night. Somebody posted a... Podbay.fm.
+
+384
+00:31:57,960 --> 00:32:04,520
+Podbay, yeah. Like those things, you can't get that experience in these silo apps right now.
+
+385
+00:32:04,520 --> 00:32:08,760
+They're not doing that. You know what's happened? Something really cool happened.
+
+386
+00:32:08,760 --> 00:32:14,920
+And I think it was partially between Hypercaster and Podfriend. And, you know,
+
+387
+00:32:17,510 --> 00:32:30,025
+And it really became more like a slideshow. So not just a place where you tap on something to go to a timecode, which is something I despise. I want people to be forced to listen to everything I say.
+
+388
+00:32:30,025 --> 00:32:45,000
+And no shortcuts, but now it's like, now I can put a picture up and then there's a link and then, you know, you can click through to the link and it's more like a multimedia presentation, which once we figure it out can be completely crowdsourced.
+
+389
+00:32:45,000 --> 00:32:52,520
+I mean, that's fantastic. We're using one guy's app, David, with Hypercatcher and Hypercatcher Studio.
+
+390
+00:32:52,520 --> 00:32:58,040
+So I can author the chapters in there. People can use his app to suggest chapters.
+
+391
+00:32:58,040 --> 00:33:03,480
+Yet it works over here on Podfriend. I mean, I don't think we've had that even in 16 years.
+
+392
+00:33:06,440 --> 00:33:08,760
+Yeah, that's hugely significant.
+
+393
+00:33:08,760 --> 00:33:09,000
+And
+
+394
+00:33:09,920 --> 00:33:19,080
+They exactly look at what you just said about the ability for the open podcast space to innovate and do things has been really, really hard.
+
+395
+00:33:19,080 --> 00:33:23,200
+Everybody who's building stuff, I mean, it's not easy to build this stuff.
+
+396
+00:33:23,200 --> 00:33:24,600
+Sometimes it takes large teams.
+
+397
+00:33:24,600 --> 00:33:25,280
+There's a lot of money.
+
+398
+00:33:25,280 --> 00:33:26,640
+There's a lot of risk that goes into it.
+
+399
+00:33:27,000 --> 00:33:29,200
+And then it's, we've talked about this plenty of times.
+
+400
+00:33:29,200 --> 00:33:30,360
+It's the chicken or the egg problem.
+
+401
+00:33:30,360 --> 00:33:37,120
+And so who is going to, you know, lay the first egg and hope that a chicken comes along and sits on it or wherever that analogy goes from there.
+
+402
+00:33:38,080 --> 00:33:38,440
+I like it.
+
+403
+00:33:39,040 --> 00:33:43,280
+Yeah, for years we could have put tons of stuff into the RSS tag.
+
+404
+00:33:43,280 --> 00:33:44,720
+But again, that would take us time.
+
+405
+00:33:44,720 --> 00:33:45,720
+It would take us development time.
+
+406
+00:33:45,720 --> 00:33:46,720
+It would cost us money to do that.
+
+407
+00:33:46,720 --> 00:33:51,600
+And also, if there's no apps out there to use it, I mean, you can't even get any...
+
+408
+00:33:51,600 --> 00:33:56,960
+I mean, I have 800,000 to a million downloads a week.
+
+409
+00:33:56,960 --> 00:34:01,040
+And yeah, so when I mess something up, it's monstrously cool.
+
+410
+00:34:01,040 --> 00:34:03,880
+I mean, people have double episodes.
+
+411
+00:34:03,880 --> 00:34:06,240
+They've got wrong album art showing up.
+
+412
+00:34:06,410 --> 00:34:18,230
+And that's all on me, because I just hack away, and I'll get it right eventually, and people know me by now, and I spend a lot of time on Twitter saying, oh, could you please resubscribe?
+
+413
+00:34:18,230 --> 00:34:32,950
+But once you bring users in and you guys are going to be will be amongst the first to have users that are taking advantage a lot of these authoring tools and there's others out there. I mean for sure. We've we've got to.
+
+414
+00:34:32,950 --> 00:34:48,115
+I think Castapod, who is kind of like a self-host situation, they're implementing tags. I think the namespace would be implemented by three or four, the locked tag, which is small, but it recognizes the namespace. I think that's a big deal.
+
+415
+00:34:48,115 --> 00:34:59,440
+Yeah, what what is on your roadmap? Well, let's get into the roadmap in one second. I would say, you know, what I what I'm excited about is that there is the people who are
+
+416
+00:34:59,440 --> 00:35:25,220
+participating the most right now in what's happening in the podcast index are smaller apps and smaller hosts. We're one of the bigger ones that are jumping on. But again, because I think we've just been wanting this for so long, we're super excited about it. And we have the team size that we're just able to do it. But for some reason, some of the larger hosts have been a little bit more reluctant. And so maybe they're waiting to see, you know, what's the adoption on this stuff? No, this is just a shout out to anybody listening to the show. Like you if you host
+
+417
+00:35:25,220 --> 00:35:39,035
+with somebody, may a larger host or somebody who's not on board with this stuff, you need to reach out to them and let them know that you want to use these tags for your show, that you're excited about not just like blocking tag and things like protecting your show, which is super important, but also, hey.
+
+418
+00:35:39,035 --> 00:35:51,450
+I need transcripts in my show. I need chapter markers in my show. I need, uh, I want, you know, hosting guest images in my show, all the stuff that's happening right now. Uh, I don't know what's going on with some of the big ads, but it seems like they're sitting back and waiting for
+
+419
+00:35:51,450 --> 00:35:54,970
+Who knows? Maybe we finalize the tag for the 15th and then they jump in.
+
+420
+00:35:54,970 --> 00:36:01,450
+You know, about in 1981 there was a campaign that was similar to this. It went like this.
+
+421
+00:36:02,010 --> 00:36:07,130
+Call up your cable company and say, I want my MTV. That's right. Yes.
+
+422
+00:36:08,970 --> 00:36:14,330
+That's it. And you know what's great about this? This is the part that can't be overlooked.
+
+423
+00:36:16,010 --> 00:36:18,170
+Because right now, you know, I've sent a tweet out.
+
+424
+00:36:18,330 --> 00:36:22,410
+Once or twice for people to do some chapters in Hypercatcher.
+
+425
+00:36:22,410 --> 00:36:25,130
+And, you know, so I get some, get some feedback through there.
+
+426
+00:36:25,610 --> 00:36:32,610
+Um, but once you have cool new features that you're authoring as a podcaster,
+
+427
+00:36:33,290 --> 00:36:36,330
+is you're, what you're going to do is you're going to say, and this is what I
+
+428
+00:36:36,330 --> 00:36:40,690
+fully intend to do once I have the workflow down is, uh, on my show, I'll say,
+
+429
+00:36:40,690 --> 00:36:45,250
+Hey, check out these five apps or I've made a page you can, uh, or go to this
+
+430
+00:36:45,290 --> 00:36:47,050
+place on podcastindex.org.
+
+431
+00:36:47,320 --> 00:36:49,480
+And you can see all these new features.
+
+432
+00:36:49,480 --> 00:36:53,240
+Now this drives listeners who say,
+
+433
+00:36:53,240 --> 00:36:56,480
+oh, either they don't care or, oh, okay, this is nice.
+
+434
+00:36:56,480 --> 00:36:58,960
+And maybe they like the app and some other features.
+
+435
+00:36:58,960 --> 00:37:01,320
+And that in turn drives them towards the,
+
+436
+00:37:01,320 --> 00:37:04,240
+because I've been in this game from the beginning.
+
+437
+00:37:04,240 --> 00:37:06,520
+I get like the chapters thing,
+
+438
+00:37:06,520 --> 00:37:08,560
+comic strip blogger has been,
+
+439
+00:37:08,560 --> 00:37:09,960
+I've known him for a long time.
+
+440
+00:37:09,960 --> 00:37:13,160
+He is my personal troll and CIA handler.
+
+441
+00:37:13,160 --> 00:37:15,240
+I'm not quite sure which comes first.
+
+442
+00:37:15,680 --> 00:37:21,200
+And he has been telling me I'm an idiot for not doing chapters for years and years and years.
+
+443
+00:37:21,920 --> 00:37:29,280
+People will hound podcasters to add features, to author features. I never saw the benefit of it
+
+444
+00:37:29,280 --> 00:37:34,720
+because it couldn't be crowd sourced and now, of course, I have that. So it fulfills itself.
+
+445
+00:37:34,720 --> 00:37:40,080
+The marketing of these features, if they're worth their salt, will propagate very quickly.
+
+446
+00:37:40,080 --> 00:37:43,200
+So, you know, when you get podcasters knocking at your door saying, hey,
+
+447
+00:37:43,780 --> 00:37:47,620
+I'd like these features, that's the time to listen.
+
+448
+00:37:47,620 --> 00:37:52,860
+And I think that's going to happen in kind of a snowball fashion, you know, once we get
+
+449
+00:37:52,860 --> 00:37:56,620
+some more things implemented, you know, these chapters and what you guys are already doing,
+
+450
+00:37:56,620 --> 00:37:57,620
+right?
+
+451
+00:37:57,620 --> 00:38:00,980
+You already have chapters and captions.
+
+452
+00:38:00,980 --> 00:38:04,460
+We've had chapters for years in the MP3.
+
+453
+00:38:04,460 --> 00:38:05,460
+Yeah, right.
+
+454
+00:38:05,460 --> 00:38:09,700
+And so now we've included them in the RSS feed using the spec that was adopted in Podcast
+
+455
+00:38:09,700 --> 00:38:10,700
+Index.
+
+456
+00:38:13,180 --> 00:38:17,740
+The things that are new, like transcripts are brand new. Whereas you could do chapters before,
+
+457
+00:38:18,460 --> 00:38:22,140
+but transcripts are brand new. So when you go and you look in like podcast addict or
+
+458
+00:38:22,140 --> 00:38:26,620
+pod friend or one of these guys that's actually showing the words while you're listening.
+
+459
+00:38:26,620 --> 00:38:27,100
+It's fun.
+
+460
+00:38:27,820 --> 00:38:34,300
+Yeah, that's amazing. When you look at the sound bites, the idea that Kevin really put forward
+
+461
+00:38:34,300 --> 00:38:39,020
+this idea that the podcaster can say, hey, if you're thinking of listening to this episode,
+
+462
+00:38:41,060 --> 00:38:53,195
+sell you on why you should listen to the whole thing. Something like that, it can be a massive feature, but it takes the host, the podcaster, and the app working together to make that happen.
+
+463
+00:38:53,195 --> 00:39:08,870
+Yeah, the soundbite idea is hopefully a solution to prevent us from having to go down the road of algorithms. People talk about podcasts having a discoverability problem all the time, right? And I feel like that's just...
+
+464
+00:39:08,870 --> 00:39:12,710
+I mean, that's just asking for trouble, right? Like if you want somebody to solve discoverability,
+
+465
+00:39:12,710 --> 00:39:15,590
+they'll build an algorithm that'll solve discoverability. But you know what it's going to do?
+
+466
+00:39:15,590 --> 00:39:18,710
+It's going to figure out what you're susceptible to and what holds your interest. And it's going
+
+467
+00:39:18,710 --> 00:39:25,670
+to start feeding you through that same garbage all the time. Totally. Yeah. Didn't Spotify just
+
+468
+00:39:25,670 --> 00:39:31,990
+change the compensation with their musicians? I read that. Yeah. And so the idea being,
+
+469
+00:39:34,460 --> 00:39:48,130
+being put in front of you is, hey, listen to this next. If there is some dollar attached to it, then they're obviously gonna push the thing that isn't necessarily the best thing for you to listen to, but the thing that's gonna make them the most money. So I love the idea of...
+
+470
+00:39:48,130 --> 00:40:03,200
+A way around algorithms as a way to solve that discoverability issue. And so we've seen two versions of that that like very much. One is the, and I always forget the name, Dave Help Me Caster.
+
+471
+00:40:03,200 --> 00:40:10,520
+Cast coverage, castcoverage.com, which dumps you into random episodes, a random spot in
+
+472
+00:40:10,520 --> 00:40:11,620
+the feed.
+
+473
+00:40:11,620 --> 00:40:17,880
+And I laugh my ass off and from time to time actually use the Podfrender feature of Podfriend,
+
+474
+00:40:17,880 --> 00:40:19,840
+which is like a Tinder.
+
+475
+00:40:19,840 --> 00:40:24,180
+And literally a podcast pops up and you swipe left and it's gone, you swipe right and it's
+
+476
+00:40:24,180 --> 00:40:26,720
+added to your favorites.
+
+477
+00:40:26,720 --> 00:40:27,880
+And I've used that a lot.
+
+478
+00:40:27,880 --> 00:40:31,200
+And just looking at album art and listening to a little bit, oh, I'll check that out.
+
+479
+00:40:31,590 --> 00:40:35,390
+I mean, so discoverability is taking place in different ways.
+
+480
+00:40:35,630 --> 00:40:42,070
+I think the biggest thing that we're coming up against now is how do we make a lot of
+
+481
+00:40:42,070 --> 00:40:44,990
+these audience participation features?
+
+482
+00:40:45,350 --> 00:40:47,550
+How do we make them work across apps?
+
+483
+00:40:47,910 --> 00:40:54,750
+So, because really, you know, what YouTube has over podcasting is the chat on the
+
+484
+00:40:54,750 --> 00:40:59,710
+sidebar where everybody can can jump in and chat along and they've got all kinds of
+
+485
+00:40:59,780 --> 00:41:12,305
+funky features you can use there. Comments that work across the system. This is where we're lacking and any centralized silo is always going to have a leg up initially.
+
+486
+00:41:12,305 --> 00:41:27,970
+To be able to provide that i think that that's where. To me human beings are still great and they and they will recommend the right things to the right people or at least you'll be your a i and your brain will know avoid this guy's suggestions.
+
+487
+00:41:27,970 --> 00:41:34,370
+Those are the things that I think we can really excel at if we figure out some of those issues.
+
+488
+00:41:34,370 --> 00:41:44,210
+Yeah, I think the algorithm problem is just never...you can't solve things always with an algorithm.
+
+489
+00:41:44,210 --> 00:41:54,370
+You can't...for instance, there's no way a music prediction algorithm is...I'm a huge Rush fan.
+
+490
+00:41:54,810 --> 00:42:01,130
+And so there's always going to be this prediction in the algorithm that says, oh, you like Rush,
+
+491
+00:42:01,130 --> 00:42:06,810
+so you're going to like this other power trio. Well, the fact is I don't like any of those.
+
+492
+00:42:06,810 --> 00:42:13,930
+I mean, there's just something unique about that one band that I like that you can't quantify.
+
+493
+00:42:13,930 --> 00:42:19,370
+You cannot put it into any parameters which properly inform an algorithm.
+
+494
+00:42:19,490 --> 00:42:21,770
+And I think it's the same way with Podcasting.
+
+495
+00:42:21,770 --> 00:42:28,010
+Like I heard, I think it was Marco Arment talking a few weeks ago.
+
+496
+00:42:28,010 --> 00:42:35,610
+He said, what people follow in podcasts is not like information or guests necessarily
+
+497
+00:42:35,610 --> 00:42:37,450
+or blah, blah, blah, blah, blah.
+
+498
+00:42:37,450 --> 00:42:41,170
+What they follow are personalities.
+
+499
+00:42:41,170 --> 00:42:45,450
+So like you, it's like I want to listen to Adam's podcast.
+
+500
+00:42:45,590 --> 00:42:49,430
+Or I want to listen to Kevin's podcast.
+
+501
+00:42:49,430 --> 00:42:57,110
+It's like you get connected to where you feel like you have a connection to the host,
+
+502
+00:42:57,110 --> 00:43:01,830
+and you begin to follow that person's podcasting.
+
+503
+00:43:01,830 --> 00:43:08,150
+And you can't necessarily quantify that into any sort of algorithm that's going to make a
+
+504
+00:43:08,150 --> 00:43:10,950
+prediction engine that feels right.
+
+505
+00:43:12,010 --> 00:43:19,670
+A good A-B comparison for algo, non-algo is Twitter and Podcastindex.social.
+
+506
+00:43:19,670 --> 00:43:24,890
+So Podcastindex.social, although things are obfuscated from view for you, depending on
+
+507
+00:43:24,890 --> 00:43:31,210
+who you're following, you can always pretty much start at the top and then eventually
+
+508
+00:43:31,210 --> 00:43:36,330
+you wind up, oh, I've already seen this, and then you're done.
+
+509
+00:43:37,540 --> 00:43:52,990
+shit's popping up from eight hours ago. It's like, Oh, what is this? It's a reply. Everything is weighted the same. It's not, you know, they're not, it's not threaded properly. And I find a lot of signal to the signal to noise on the mass
+
+510
+00:43:52,990 --> 00:44:06,400
+server is high, man. I get a lot out of that. Yeah, I mean, two totally different goals of those platforms, right? The server, the goal is to give people a place to communicate information. So I go there, I caught up on my information, and then I'm done.
+
+511
+00:44:06,400 --> 00:44:09,800
+The goal of Twitter is to keep me on that site as long as possible.
+
+512
+00:44:09,800 --> 00:44:15,420
+So like, you want to profitable way and never end like you will always find something new
+
+513
+00:44:15,420 --> 00:44:16,420
+to show me.
+
+514
+00:44:16,420 --> 00:44:17,920
+Yeah, what are you guys?
+
+515
+00:44:17,920 --> 00:44:22,520
+I was just saying, they want to keep you on the platform in the most profitable way.
+
+516
+00:44:22,520 --> 00:44:23,520
+Right?
+
+517
+00:44:23,520 --> 00:44:25,800
+Not only do they want to keep you on there, but they want to put this stuff in front of
+
+518
+00:44:25,800 --> 00:44:27,840
+you that's going to make them the most money.
+
+519
+00:44:27,840 --> 00:44:31,440
+And that's where that's where that's fine tuning an algorithm is.
+
+520
+00:44:31,500 --> 00:44:35,020
+First, they're going to get you addicted, and then they can start turning the screws
+
+521
+00:44:35,020 --> 00:44:39,020
+to make sure that the stuff that they're putting in front of you makes the most money for them.
+
+522
+00:44:39,020 --> 00:44:41,420
+That's the YouTube philosophy when I switched from...
+
+523
+00:44:41,420 --> 00:44:42,420
+Yeah, that's the YouTube.
+
+524
+00:44:42,420 --> 00:44:47,380
+Was it, yeah, click from, was it like clicks or likes to engagement time?
+
+525
+00:44:47,380 --> 00:44:48,380
+Engagement time.
+
+526
+00:44:48,380 --> 00:44:49,380
+What do you guys think?
+
+527
+00:44:49,380 --> 00:44:54,780
+And that's where, like, I don't even want to argue the validity of algorithms being
+
+528
+00:44:54,780 --> 00:44:57,650
+better at finding stuff or not, because even if they solve that
+
+529
+00:44:57,650 --> 00:45:10,475
+problem at the end of the day, the motivation is different. Like Kevin was saying, the motivation of YouTube is not to educate you, it's not to find the content, it's to keep you on the platform in the most profitable way possible.
+
+530
+00:45:10,475 --> 00:45:24,500
+So, well then I'll ask this question to you specifically then Tom, like the biggest to me, clearly we had podcast index we're doing, we're trying to
+
+531
+00:45:24,500 --> 00:45:39,900
+We're trying to do 2 things. We're trying to be an independent directory of podcasts. So that Apple is not the center of the universe and that's not again, you know, nothing against Apple. They're there. They've been great stewards of podcasting. It's just that.
+
+532
+00:45:39,900 --> 00:45:53,260
+That it shouldn't be that way it really really shouldn't and the other thing is running the API to try to give small podcast apps the ability to boot up without having to.
+
+533
+00:45:53,260 --> 00:46:06,975
+May launch thirty servers in a in a in a back in somewhere so like those are those are really two goals of the index. And what we spend our money and time on and so the big it in.
+
+534
+00:46:06,975 --> 00:46:21,470
+Most mostly that is running well and it's doing clearly there's always bugs and we're always fixing things but I mean There's a couple of things that are really just kind of on a technical level challenging and one of those things is
+
+535
+00:46:21,470 --> 00:46:36,670
+Search ranking and and I've just I spend a lot of mental cycles on this of how to get good search ranking without
+
+536
+00:46:36,670 --> 00:46:48,690
+having to fall back to the popularity scores of big silos and scraping and this kind of stuff because I don't, number one, I don't really trust.
+
+537
+00:46:48,690 --> 00:46:57,690
+Some of their numbers, like Spotify, for instance, they said that Michelle Obama was their top
+
+538
+00:46:57,690 --> 00:46:58,690
+podcast.
+
+539
+00:46:58,690 --> 00:47:05,650
+Okay, well maybe, but then they opened it up and made it not exclusive anymore, which
+
+540
+00:47:05,650 --> 00:47:08,570
+that makes me not trust those numbers.
+
+541
+00:47:08,570 --> 00:47:13,250
+So if you're just scraping popularity out of silos and saying, okay, well these are
+
+542
+00:47:14,210 --> 00:47:17,450
+And I'm going to await my ranking in the index that same way.
+
+543
+00:47:17,450 --> 00:47:18,530
+I don't like that.
+
+544
+00:47:18,530 --> 00:47:20,930
+I don't think that's accurate.
+
+545
+00:47:20,930 --> 00:47:27,050
+I feel like there needs to be something more organic and something more decentralized.
+
+546
+00:47:27,050 --> 00:47:30,210
+But I have not landed on anything.
+
+547
+00:47:30,210 --> 00:47:31,530
+Do you have any thoughts?
+
+548
+00:47:31,530 --> 00:47:34,770
+Well, I think you're going into it.
+
+549
+00:47:34,770 --> 00:47:38,850
+You're going into it with the goal of putting it.
+
+550
+00:47:38,920 --> 00:47:43,360
+Putting the algorithm together in such a way to accurately represent what's going on.
+
+551
+00:47:43,360 --> 00:47:50,400
+And just having that goal is different than somebody like Spotify who, again, their goal
+
+552
+00:47:50,400 --> 00:47:52,320
+is to make money.
+
+553
+00:47:52,320 --> 00:47:54,720
+And I think that's not a bad thing.
+
+554
+00:47:54,720 --> 00:47:55,720
+They have to make money.
+
+555
+00:47:55,720 --> 00:47:56,720
+They're a company.
+
+556
+00:47:56,720 --> 00:48:00,080
+But for Podcast Index, it's a nonprofit, it's an independent organization.
+
+557
+00:48:00,080 --> 00:48:03,200
+We're trying to solve this in a different way, value for value.
+
+558
+00:48:04,450 --> 00:48:08,290
+It's not necessarily what the solution is right now. That's the goal, and that's what we're trying.
+
+559
+00:48:09,170 --> 00:48:13,010
+Whatever we come up with right now is going to change in a month or six months or a year.
+
+560
+00:48:13,010 --> 00:48:19,010
+It's going to continue to iterate, but the goal is not going to be convoluted with money.
+
+561
+00:48:19,890 --> 00:48:24,050
+Yeah. Because when people search for things, so like Podcast,
+
+562
+00:48:24,770 --> 00:48:29,810
+it's just plenty of apps to use our search now. When they search for things, I want
+
+563
+00:48:30,800 --> 00:48:37,440
+Clearly there's going to be, there's a need for some sort of ranking or weighting or popularity
+
+564
+00:48:37,440 --> 00:48:44,960
+to inform the rank, inform the results, the order.
+
+565
+00:48:44,960 --> 00:48:53,200
+But I don't want to get caught into this trap of, oh well, these other silos want, this
+
+566
+00:48:53,200 --> 00:48:55,040
+is how they've ranked it.
+
+567
+00:48:55,040 --> 00:48:57,880
+Because I mean, you can't, I just can't trust that.
+
+568
+00:48:57,880 --> 00:48:58,880
+Yeah, you can't trust it.
+
+569
+00:48:59,750 --> 00:49:05,590
+But then you don't want to necessarily just discard it and say, well, it's of no value whatsoever.
+
+570
+00:49:05,590 --> 00:49:13,070
+I'm trying to find this middle ground between trusting the algorithms and having zero algorithm
+
+571
+00:49:13,070 --> 00:49:14,950
+at all, which also does not work.
+
+572
+00:49:14,950 --> 00:49:15,950
+Right.
+
+573
+00:49:15,950 --> 00:49:17,950
+Because you've got to do something.
+
+574
+00:49:17,950 --> 00:49:18,950
+Yeah.
+
+575
+00:49:18,950 --> 00:49:24,990
+Have you approached it from the perspective of where Google started off and years ago,
+
+576
+00:49:24,990 --> 00:49:26,550
+they came up with this idea of PageRank?
+
+577
+00:49:26,610 --> 00:49:31,810
+Where they would start scoring pages based on somebody searches for this term and then they click on this page.
+
+578
+00:49:31,810 --> 00:49:35,330
+How long do they stay on that page or do they come back and search for something else?
+
+579
+00:49:35,330 --> 00:49:40,530
+And the longer they would stay on that page or if that would end their session, then they knew that that was a pretty strong result.
+
+580
+00:49:40,530 --> 00:49:43,330
+And so they start promoting it and giving it higher and higher page rank.
+
+581
+00:49:43,330 --> 00:49:48,050
+It's evolved massively since then, but that's the basis of kind of where they started, right?
+
+582
+00:49:48,050 --> 00:49:50,210
+Yeah, that's an issue I did.
+
+583
+00:49:50,210 --> 00:49:54,690
+Yeah, giving people away. So when they hit your index and they do research and you give back these results,
+
+584
+00:49:54,760 --> 00:49:59,440
+Then also giving them a way to filter back, hey, okay, the person clicked on the third
+
+585
+00:49:59,440 --> 00:50:03,120
+result that you showed me and then they ended up listening to an episode or subscribing
+
+586
+00:50:03,120 --> 00:50:04,120
+to that podcast.
+
+587
+00:50:04,120 --> 00:50:05,120
+So just let me know that.
+
+588
+00:50:05,120 --> 00:50:07,880
+I don't need to know anything about who this person is, but let me know that the third
+
+589
+00:50:07,880 --> 00:50:09,640
+result was the result that they were actually looking for.
+
+590
+00:50:09,640 --> 00:50:12,880
+So then I can go to prioritize that for this keyword going forward.
+
+591
+00:50:12,880 --> 00:50:18,360
+Yeah, that makes a lot of sense because that's the, because you don't necessarily want, you
+
+592
+00:50:18,360 --> 00:50:20,680
+know, just a raw input where it can be.
+
+593
+00:50:20,690 --> 00:50:32,285
+I guess, gamed or misunderstood, where it's just like, okay, well I'm piping all the clicks into this one score. You need an extra, sort of an extra, like, arbitration layer there.
+
+594
+00:50:32,285 --> 00:50:46,080
+Not like it. Yeah, I like that's good place to start and that the you know, the other thing now that we actually have some apps It's a little it's a little easier than it was at the beginning because the beginning we had zero inputs whatsoever I mean, it was just like
+
+595
+00:50:46,080 --> 00:50:58,640
+There's nothing there. And so, I mean, like now that we have some apps and we actually have some inputs, the initial algorithms worked out pretty good just doing search misses.
+
+596
+00:50:58,640 --> 00:51:02,360
+It's like, okay, well, somebody searched for this and so let's rank up those things.
+
+597
+00:51:02,360 --> 00:51:06,520
+But I think it's time to take the next step. I appreciate that advice.
+
+598
+00:51:06,520 --> 00:51:15,190
+Yeah, I mean, I really don't like the idea of charts or especially charts from like wall of garden silos influencing search at all. With search, there's intent.
+
+599
+00:51:15,190 --> 00:51:19,030
+There's always a right answer. Somebody's searching for something because they're looking for something.
+
+600
+00:51:19,030 --> 00:51:21,670
+And even if I'm looking for a broad category, I could type in baseball.
+
+601
+00:51:21,670 --> 00:51:27,370
+I'm still looking for, you know, a specific baseball podcast that is talking about Little League Baseball or something,
+
+602
+00:51:27,370 --> 00:51:29,770
+even though I might have just typed in baseball.
+
+603
+00:51:29,770 --> 00:51:31,710
+But there's answers to these questions.
+
+604
+00:51:31,710 --> 00:51:38,190
+And the answer to what are the most popular podcasts in the world is by saying, tell me the most popular podcasts in the world.
+
+605
+00:51:38,190 --> 00:51:40,150
+It's not by going to a search and typing something in.
+
+606
+00:51:40,490 --> 00:51:45,690
+Right? It's like showing a chart. So Search, I feel like, should be a very different, you know,
+
+607
+00:51:45,690 --> 00:51:50,570
+like problem solution than just going to the charts or using chart data to influence our search results.
+
+608
+00:51:51,530 --> 00:51:56,330
+I don't think it's like Search and Discoverability. They're really different things. I don't know how
+
+609
+00:51:56,330 --> 00:52:03,610
+y'all feel about that, but like Discoverability, you don't, I think it's rare to discover a podcast
+
+610
+00:52:03,610 --> 00:52:08,010
+through a search. I think Search is to find something you already have an idea that you're
+
+611
+00:52:09,460 --> 00:52:22,460
+Right. Discoverability seems like a different animal to me. And I'm sure that we have some search gurus who will be listening who will jump in and we always encourage everybody to come to podcastindex.social.
+
+612
+00:52:22,460 --> 00:52:36,440
+That's where a lot of these things are fleshed out. And then of course the good stuff moves off to the GitHub. That's where I stop. I'll check in once every like maybe every three days, see what Daniel J. Lewis has posted.
+
+613
+00:52:36,440 --> 00:52:56,440
+Yeah. It's always fun to read. He's got interesting ideas. So to bring it back to the Podcasting 2.0, Dave, we have the namespace phase one locking down November 15th, if I'm correct.
+
+614
+00:52:56,440 --> 00:53:01,440
+Yeah. Yeah. And I think I don't know how Tom and Kevin feel, but I feel like it's...
+
+615
+00:53:01,640 --> 00:53:17,305
+Pretty much come into clarity now. I think we have a pretty good, pretty good finish line in front of us. Yeah, I think we're super excited. We can't wait for the 15th because I made it the 15th. We're locked. We have a spec. Like everyone get your apps together, get on board, start implementing this stuff.
+
+616
+00:53:17,305 --> 00:53:29,130
+Everyone excited for audience members excited about these new things like hey here's my podcast now and it does not just my podcast also has my picture and the picture of the guest that was on there so what are the tags we are that are.
+
+617
+00:53:29,130 --> 00:53:31,130
+Are good to go for phase one?
+
+618
+00:53:33,610 --> 00:53:39,610
+The transcript, the locked funding, chapters, soundbite,
+
+619
+00:53:40,330 --> 00:53:43,130
+and then the one that we're working on right now is person.
+
+620
+00:53:43,770 --> 00:53:44,610
+Ah, yes, right.
+
+621
+00:53:44,610 --> 00:53:48,450
+And could someone explain to me the use case of soundbite?
+
+622
+00:53:48,450 --> 00:53:51,570
+Because I've honestly, I've kind of missed that conversation.
+
+623
+00:53:52,770 --> 00:53:55,330
+Sure. I mean, I think about soundbite as...
+
+624
+00:53:55,430 --> 00:53:59,590
+I mean, you remember, what is it, 80s, 90s, you drive into a new town and you don't know
+
+625
+00:53:59,590 --> 00:54:02,790
+any of the radio stations and you hit that scan button on your FM radio.
+
+626
+00:54:02,790 --> 00:54:05,510
+You're like, show me all the cool stations in this town.
+
+627
+00:54:05,510 --> 00:54:06,510
+You had FM, huh?
+
+628
+00:54:06,510 --> 00:54:07,510
+Wow.
+
+629
+00:54:07,510 --> 00:54:08,510
+Okay.
+
+630
+00:54:08,510 --> 00:54:09,510
+Yeah.
+
+631
+00:54:09,510 --> 00:54:11,350
+So I mean, you could, that's one use case.
+
+632
+00:54:11,350 --> 00:54:12,630
+You could use it like that.
+
+633
+00:54:12,630 --> 00:54:17,910
+You could say, um, hey, I'm looking for a new sports podcast.
+
+634
+00:54:17,910 --> 00:54:21,970
+And now we go ahead and we play all these 30, 45, you know, minute and a half sound
+
+635
+00:54:22,710 --> 00:54:37,315
+from anybody who's pushing soundbites out. So this is a, so the way I just want to understand how to use it. So I use it by saying, here's a clip, I guess, I guess you can have more than one, but here's, here's a clip from this show.
+
+636
+00:54:37,315 --> 00:54:49,240
+And that just goes as an additional tag as if it were, um, and that that's for discoverability. So someone can just preview and listen to something from the show. And I've determined what that is. Is that correct?
+
+637
+00:54:49,240 --> 00:54:54,520
+Right. So you as the creator, you say, hey, this episode's two hours long, but at 23 minutes
+
+638
+00:54:54,520 --> 00:54:58,680
+and 30 seconds, here's a 45 second soundbite. That's really fun and interesting. So if you want
+
+639
+00:54:58,680 --> 00:55:02,200
+to kind of get a flavor for the show, just listen to this 45 seconds. And then after that, you can
+
+640
+00:55:02,200 --> 00:55:06,200
+decide if you want to subscribe or listen to the whole thing or whatever. And later on.
+
+641
+00:55:07,160 --> 00:55:13,400
+And so how does that function? Do I have to clip an actual soundbite or is it a piece from the file?
+
+642
+00:55:13,400 --> 00:55:15,640
+What is the idea? I've not followed the tag, so I'm not sure.
+
+643
+00:55:15,640 --> 00:55:16,520
+A piece from the file.
+
+644
+00:55:16,780 --> 00:55:19,980
+It's a piece from the file. It's not a set. It's just a time stamp and a duration.
+
+645
+00:55:19,980 --> 00:55:26,620
+Yeah, you just see at 45 seconds, play a 30 second clip and that's the soundbite that,
+
+646
+00:55:26,620 --> 00:55:29,260
+you know, we want to be able to highlight for that episode.
+
+647
+00:55:30,300 --> 00:55:31,820
+I like that. Whose idea was that?
+
+648
+00:55:33,420 --> 00:55:33,980
+That's Kevin.
+
+649
+00:55:33,980 --> 00:55:37,980
+It came from, yeah, well, it came from Buzzsprout. We've been letting people create soundbites for
+
+650
+00:55:37,980 --> 00:55:42,460
+their podcast for years, but then we had nothing to do. Like we couldn't stick them in the RSS feed
+
+651
+00:55:42,460 --> 00:55:43,580
+because no apps were doing it.
+
+652
+00:55:43,580 --> 00:55:43,980
+Right.
+
+653
+00:55:46,010 --> 00:55:57,840
+if we said everyone should be doing this. So we just created little video files and we're like, share them on your Twitter, share them on your Facebook, whatever you want to do with that. Now that we have that, we're like, oh my gosh, this is, this makes perfect sense. This is where it should have been all along.
+
+654
+00:55:57,840 --> 00:56:12,090
+Yeah, that makes it where you know, I don't know if y'all saw what I started putting in soundbite support in the index aggregators last night and what I mean one of the as soon as it's done one of the first
+
+655
+00:56:12,090 --> 00:56:16,810
+One of my first use cases for the index is going to be just a new API endpoint where it just says
+
+656
+00:56:16,810 --> 00:56:22,650
+recent sound bytes or sound bytes by category and it just basically just be a, you know, stream of
+
+657
+00:56:23,370 --> 00:56:28,810
+the latest sound bytes that are discovered. I think that'll be that's basically like your scan button.
+
+658
+00:56:28,810 --> 00:56:32,650
+But you got to have some buffering and stuff, don't you? How the hell does that work? Can you
+
+659
+00:56:32,650 --> 00:56:36,730
+do an HTTP request straight into the file at a certain point or how does that work?
+
+660
+00:56:38,140 --> 00:56:40,700
+Yeah, you can because of bite range requests. So you could just say,
+
+661
+00:56:41,660 --> 00:56:44,060
+the file I want and start at this bite range or whatever.
+
+662
+00:56:46,780 --> 00:56:51,180
+It should work, you know, quote unquote. And how do I author that? And are there any tools out there
+
+663
+00:56:51,180 --> 00:56:56,060
+to do that? Well, I guess I got to just move my whole feed over to Buzzsprout. What the hell,
+
+664
+00:56:56,060 --> 00:57:02,300
+man? It's like, I just need to, you want to take my traffic? I'll do it for 12 bucks a month. I
+
+665
+00:57:02,300 --> 00:57:04,700
+think that's a good deal for me.
+
+666
+00:57:04,880 --> 00:57:18,195
+I bet you do. Yeah, it's only a terabyte and a half of traffic. I bet someone at Buzzsprout saw me sign up to like, oh crap, oh no, oh no, we can't have that guy bringing his stuff over here. No.
+
+667
+00:57:18,195 --> 00:57:32,250
+No. He said, Adam just signed up. I upgraded him to three. I was like, Oh my gosh, we're going to lose it on this one. Well, hey man, Steve Jobs did it for me the first time around. So you're in good company.
+
+668
+00:57:32,250 --> 00:57:36,330
+You know, he upgraded my Mac drive to let me do all this stuff.
+
+669
+00:57:36,330 --> 00:57:40,570
+So, Dave and I talked about this before we started the show.
+
+670
+00:57:42,970 --> 00:57:48,490
+Because we wanted to show you guys some stuff that we've been working on, and we think that it's
+
+671
+00:57:48,490 --> 00:57:57,210
+probably in the tradition of Podcast Index to do it publicly and talk to you a little bit about
+
+672
+00:57:59,710 --> 00:58:04,710
+You know, when we started, it's always been on the website.
+
+673
+00:58:04,710 --> 00:58:06,990
+We have two main missions.
+
+674
+00:58:06,990 --> 00:58:10,630
+One, preserve podcasting as a platform for free speech.
+
+675
+00:58:10,630 --> 00:58:13,730
+And I think we're well on our way to doing that.
+
+676
+00:58:13,730 --> 00:58:15,750
+We have the index filled up.
+
+677
+00:58:15,750 --> 00:58:20,830
+We've got people contributing, keeping, and by the way, we'll be thanking people who donated
+
+678
+00:58:20,830 --> 00:58:22,190
+to sponsor a machine.
+
+679
+00:58:22,190 --> 00:58:24,670
+We'll be thanking you on the next episode.
+
+680
+00:58:24,810 --> 00:58:40,060
+We so it is to a degree self sustaining Dave not getting paid. I'm not getting paid. That's not the point. It's running and. I think we are seeing the adoption and people adding us now as an option.
+
+681
+00:58:40,060 --> 00:58:52,870
+For search and into their apps and some some big ones to me like podcast attic which is really nice and seeing all this plethora of new apps coming online with new experiences.
+
+682
+00:58:52,870 --> 00:59:00,750
+I think we are well on our way to achieving that goal and being able to maintain it.
+
+683
+00:59:00,750 --> 00:59:06,510
+The second part of the mission, which Dave and I were thinking about from day one, was
+
+684
+00:59:06,510 --> 00:59:11,510
+retooling podcasting as a platform of value.
+
+685
+00:59:11,510 --> 00:59:16,370
+And you guys are interesting because of your overall philosophy, which falls very much
+
+686
+00:59:16,370 --> 00:59:18,150
+in line with ours.
+
+687
+00:59:19,010 --> 00:59:23,730
+If I could sum it up, the days are free, have to end.
+
+688
+00:59:23,730 --> 00:59:36,330
+And I believe the podcast audiences are well primed and ready to look at a different value model than they've previously been using.
+
+689
+00:59:36,330 --> 00:59:42,810
+When I say value model, the one that is most known that people default to is advertising.
+
+690
+00:59:43,800 --> 00:59:53,800
+My personal view cut down real short is advertising is censorship, because it always leads to censorship one way or the other, probably self-censorship.
+
+691
+00:59:56,300 --> 01:00:08,730
+And we have seen that the value for value model as deployed on No Agenda, as deployed on Podcast Index, which is really whatever you're getting out of this,
+
+692
+01:00:08,730 --> 01:00:12,650
+Put something back in and we ask for your time, your talent, or your treasure.
+
+693
+01:00:12,650 --> 01:00:18,730
+A lot of people are very happy when it's open-ended and they can determine the value of how much
+
+694
+01:00:18,730 --> 01:00:20,290
+they want to give back.
+
+695
+01:00:20,290 --> 01:00:25,210
+It works a hell of a lot better than saying, tip us five bucks a month.
+
+696
+01:00:25,210 --> 01:00:26,210
+Why?
+
+697
+01:00:26,210 --> 01:00:28,450
+I don't know, but it's true.
+
+698
+01:00:28,450 --> 01:00:30,050
+We saw Patreon rise.
+
+699
+01:00:30,050 --> 01:00:36,170
+Patreon has a lot of pros versus the cons.
+
+700
+01:00:37,850 --> 01:00:43,770
+Support media properties, support their clubs, their groups, their tribes, the podcasts that
+
+701
+01:00:43,770 --> 01:00:47,450
+they center around has a lot of issues.
+
+702
+01:00:47,450 --> 01:00:55,930
+It's clearly, you can be de-platformed from it and maybe not even de-platformed by Patreon
+
+703
+01:00:55,930 --> 01:00:58,930
+alone but down the line at the credit card processing.
+
+704
+01:00:58,930 --> 01:01:02,050
+There's just a lot of different issues.
+
+705
+01:01:02,870 --> 01:01:09,910
+What I do know, and actually I'm gonna, are you guys able to access email, Tom and Kevin?
+
+706
+01:01:09,910 --> 01:01:10,410
+Yeah.
+
+707
+01:01:10,410 --> 01:01:14,710
+Hey, I'm sending you an email right now with a little presentation.
+
+708
+01:01:14,710 --> 01:01:16,790
+And Dave, you have it in front of you?
+
+709
+01:01:16,790 --> 01:01:18,150
+Yeah, I got it.
+
+710
+01:01:18,150 --> 01:01:23,190
+So the second part of our mission, which we haven't really spoken about that publicly,
+
+711
+01:01:23,190 --> 01:01:24,950
+is why are we doing this?
+
+712
+01:01:24,950 --> 01:01:30,710
+You know, what is for part two, for retooling podcasting as a platform of value?
+
+713
+01:01:31,820 --> 01:01:44,070
+Well, we really need to free podcasting from corporate control. And this is another thing that I think Kevin and Tom, you both identified this as being a very big issue. So how we're going to do that.
+
+714
+01:01:44,070 --> 01:01:56,900
+Is we have to continue to have decentralized content we have to integrate it. With decentralized money and i say decentralized money because we know that.
+
+715
+01:01:56,900 --> 01:02:03,700
+A platform for free speech is very difficult when you're using third parties and payment
+
+716
+01:02:03,700 --> 01:02:08,940
+processors and all these different places where you can just get removed from.
+
+717
+01:02:08,940 --> 01:02:15,100
+So we're thinking a step ahead, which is always going to be, is always going to take an adoption
+
+718
+01:02:15,100 --> 01:02:16,340
+process.
+
+719
+01:02:16,340 --> 01:02:20,660
+And what we're doing is we're building a self-sustaining ecosystem for podcasting.
+
+720
+01:02:20,660 --> 01:02:22,780
+Do you guys have this PDF that I sent?
+
+721
+01:02:23,460 --> 01:02:29,140
+Yep. Yeah, got it. So if you look at the second slide, and I'll post this on the podcastindex.social.
+
+722
+01:02:29,940 --> 01:02:36,900
+So this is the model that Dave and I looked at from the very beginning, that there are, and these
+
+723
+01:02:36,900 --> 01:02:43,300
+are interactive advertising bureau numbers. So this is just US numbers. There's 100 million US
+
+724
+01:02:43,300 --> 01:02:49,220
+podcast listeners who on average listen one hour per day. And as some listen a hell of a lot more,
+
+725
+01:02:51,230 --> 01:03:04,395
+you have a hundred million hours of content being consumed per day. Based on my experience over a decade with No Agenda Show, MoFacts, with Podcast Index, looking at
+
+726
+01:03:04,395 --> 01:03:18,940
+Patreon, I believe we can convert at least 1% of those 100 million listening hours per day to 100 million people. We should be able to get 1 million people to want to pledge
+
+727
+01:03:18,940 --> 01:03:23,780
+To a podcast instead of not pay for it or go through any other system.
+
+728
+01:03:23,780 --> 01:03:28,740
+So I'm thinking more model where, you know, this show is worth something to me and I'm
+
+729
+01:03:28,740 --> 01:03:31,940
+just pegging that to make it simple at $1 an hour.
+
+730
+01:03:31,940 --> 01:03:37,940
+So if in, then I know that if I ask my listeners and I say, what is the show worth to you?
+
+731
+01:03:37,940 --> 01:03:42,860
+They'll probably set it a lot higher than a dollar per hour, but it's a fair price.
+
+732
+01:03:42,860 --> 01:03:46,620
+And I think everybody can, can find themselves in that kind of range.
+
+733
+01:03:47,880 --> 01:03:52,200
+So now you're talking about a potential daily flow of $1 million.
+
+734
+01:03:53,400 --> 01:04:03,480
+And this is a stream of value that we have been able to capture into a self-sustaining system.
+
+735
+01:04:04,520 --> 01:04:10,360
+And it's a mind bender. So if you're already on slide three and four, you're probably going,
+
+736
+01:04:12,830 --> 01:04:20,270
+And Dave, jump in any time here. So I'm going to explain what the history of what happened in the background as we were building the index.
+
+737
+01:04:20,830 --> 01:04:34,510
+I dove in deep into digital money and how it would work and how we could basically stream that at the same time someone is streaming MP3 bits, ones and zeros.
+
+738
+01:04:34,750 --> 01:04:38,750
+I thought it would be entertaining and interesting to see if we could stream value.
+
+739
+01:04:38,970 --> 01:04:44,770
+So monetary value back to the creator and back to the app you're using and anyone else
+
+740
+01:04:44,770 --> 01:04:50,570
+who was in the chain of value that brought this program to you.
+
+741
+01:04:50,570 --> 01:04:57,250
+And there's a new protocol that is a part of, well it's a Bitcoin off-chain protocol
+
+742
+01:04:57,250 --> 01:04:59,550
+called Lightning.
+
+743
+01:04:59,550 --> 01:05:01,890
+This is developed by Lightning Labs.
+
+744
+01:05:01,890 --> 01:05:04,410
+That is the company that Jack Dorsey funded.
+
+745
+01:05:04,940 --> 01:05:09,420
+And this is really, I think it's been around since 2018.
+
+746
+01:05:09,420 --> 01:05:12,700
+It is on mainnet, so it's actually working.
+
+747
+01:05:12,700 --> 01:05:14,500
+It's functional.
+
+748
+01:05:14,500 --> 01:05:16,980
+And there's one- Let me stop at this, stop you, Adam, real
+
+749
+01:05:16,980 --> 01:05:17,980
+quick.
+
+750
+01:05:17,980 --> 01:05:23,860
+Just ask Kevin and Tom, I mean, how familiar are you guys with how Bitcoin and this kind
+
+751
+01:05:23,860 --> 01:05:24,860
+of stuff works?
+
+752
+01:05:24,860 --> 01:05:28,180
+Are y'all- What's your skill level there?
+
+753
+01:05:28,180 --> 01:05:29,620
+Mine is very high level.
+
+754
+01:05:29,650 --> 01:05:42,365
+I mean, I've bought some Bitcoins, I've played around with a few different digital currencies a little bit, but super high level. Never dug into the development side or how it all gets connected and just around.
+
+755
+01:05:42,365 --> 01:05:58,520
+Yeah, same here. Okay, all right, just checking. So you've at least had a wallet at one point and you've had Bitcoin in it or some kind of digital currency. Correct. What's interesting about the lightning protocol
+
+756
+01:05:58,520 --> 01:06:06,600
+Is it allows you to stream micro payments. So thousands of satoshi. So very, very small
+
+757
+01:06:07,720 --> 01:06:13,000
+amounts. And you can stream it directly without creating an invoice. As long as you have someone's
+
+758
+01:06:13,000 --> 01:06:22,680
+public key, you can send it in real time. And I was looking at this, I set up a full Bitcoin node.
+
+759
+01:06:23,160 --> 01:06:30,360
+Dave, and I was doing a lot more in the beginning because Dave was focusing on keeping the databases
+
+760
+01:06:30,360 --> 01:06:32,040
+and everything running.
+
+761
+01:06:32,040 --> 01:06:39,400
+And once we kind of were able to really dive in and understand what's happening, we met
+
+762
+01:06:39,400 --> 01:06:46,080
+these guys who also showed up on No Agenda Social on Podcastindex.social.
+
+763
+01:06:46,080 --> 01:06:48,240
+And that's the guys from Sphinx Chat.
+
+764
+01:06:48,720 --> 01:06:56,600
+And so they have, and I always kind of knew this would happen, they kind of have a peanut
+
+765
+01:06:56,600 --> 01:06:59,760
+butter and we're sticking our chocolate into it.
+
+766
+01:06:59,760 --> 01:07:04,800
+They've created a chat app that is very much like WeChat.
+
+767
+01:07:04,800 --> 01:07:07,840
+Are you familiar with WeChat, Kevin and Tom?
+
+768
+01:07:07,840 --> 01:07:08,840
+Yeah.
+
+769
+01:07:08,840 --> 01:07:11,760
+So, you know, WeChat basically does everything.
+
+770
+01:07:11,760 --> 01:07:14,360
+You can pay your bills, you can do all kinds of stuff with it.
+
+771
+01:07:14,880 --> 01:07:30,490
+And super app is what they call it. Super app, yeah. And everything costs a little bit of money. So even sending a message to someone costs one one hundredths of a penny, I think is what the lowest denominator is.
+
+772
+01:07:30,490 --> 01:07:42,260
+And they integrated with our help but it was quite easy because there's so much available on the GitHub etc that the roadmap is there.
+
+773
+01:07:42,260 --> 01:07:50,900
+They integrated podcasting into their app. And after we discussed the pledge idea, they now have
+
+774
+01:07:50,900 --> 01:07:59,140
+a working proof of concept where you get the app, you go to the podcast you want to listen to,
+
+775
+01:08:00,020 --> 01:08:04,980
+and the minute you hit play, every minute a little bit of money is streaming off,
+
+776
+01:08:04,980 --> 01:08:08,180
+and that money is streamed off to the podcaster.
+
+777
+01:08:08,790 --> 01:08:15,350
+With an automatic split to the podcast app they're using, and we've just set that at 1%.
+
+778
+01:08:15,350 --> 01:08:17,070
+We thought that would be fair to start off with.
+
+779
+01:08:17,070 --> 01:08:19,790
+The market will have to tell us what's right or wrong.
+
+780
+01:08:19,790 --> 01:08:26,630
+The podcast index receives 1% to keep everything running.
+
+781
+01:08:26,630 --> 01:08:32,870
+And the podcaster can then determine what other money they need to split up.
+
+782
+01:08:33,590 --> 01:08:39,030
+So if they have a co-host or if they have a hosting company or if they have promoters
+
+783
+01:08:39,030 --> 01:08:46,870
+or if they have an investor or anybody, they can personally go in, say, okay, I want 50%
+
+784
+01:08:46,870 --> 01:08:51,110
+of what I get to go to this person, 10% to that person, 10% to this service.
+
+785
+01:08:51,910 --> 01:09:00,950
+And the minute someone is using that podcast app, which is chat and it's also a digital wallet,
+
+786
+01:09:01,840 --> 01:09:16,085
+they are actually paying directly from their wallet to all those other people in real time at the value they determine. Does that make sense?
+
+787
+01:09:16,085 --> 01:09:30,830
+That makes sense. That sounds like a magical future though. Well the thing is, I'm having a hard time wrapping my head around this. This is huge. Yeah. Well, so to jump in real quick, the
+
+788
+01:09:30,830 --> 01:09:44,600
+So that idea here is first of all, none of this is proprietary. None of this depends on the index to function. Anybody can, as long as you have a public,
+
+789
+01:09:44,600 --> 01:09:59,030
+lightning node that can accept key send you can drop and the way the way the way this will ultimately be enough come to fruition is
+
+790
+01:09:59,030 --> 01:10:13,310
+In an open way is there will be a tag that will be put into the namespace that will define
+
+791
+01:10:13,310 --> 01:10:17,230
+these addresses and what the split percentages are.
+
+792
+01:10:17,230 --> 01:10:24,070
+So if I'm a podcaster and I have a Bitcoin Lightning node that can accept KeySend payments,
+
+793
+01:10:24,490 --> 01:10:30,490
+I'll take my NODES ID and I will just construct the XML for this.
+
+794
+01:10:30,490 --> 01:10:33,690
+We're calling it the value block or the value tag.
+
+795
+01:10:33,690 --> 01:10:44,130
+You can drop it into your XML feed in any podcast app that is aware of how to send KeySend payments.
+
+796
+01:10:44,130 --> 01:10:49,090
+You can read that and immediately know where to begin streaming payments to.
+
+797
+01:10:49,920 --> 01:11:04,120
+Now the so so it's not dependent on us the in the. We will we have already built support for it in a way to be able to make this a little bit easier.
+
+798
+01:11:04,120 --> 01:11:16,020
+And so anything that comes through us, we put a 1% split in there just to help us cover our cost and to help support the index. But this is where hosting...
+
+799
+01:11:16,020 --> 01:11:25,060
+Please. Please. Yeah. And I think you can see that in the in the PDF is what we envision is that hosting companies will be.
+
+800
+01:11:26,020 --> 01:11:29,780
+Will be payment hubs, essentially that the.
+
+801
+01:11:30,340 --> 01:11:34,500
+Because one thing that this one thing that's necessary here is to.
+
+802
+01:11:35,380 --> 01:11:39,700
+Allow your allow podcasters to have a.
+
+803
+01:11:40,420 --> 01:11:44,660
+A lightning node that can accept payments and that.
+
+804
+01:11:45,440 --> 01:11:51,040
+In order for one of the roles for a hosting company, it says you're already providing
+
+805
+01:11:51,040 --> 01:11:55,000
+the feed services and the tools.
+
+806
+01:11:55,000 --> 01:12:01,920
+You could also provide lightning nodes and spin those up.
+
+807
+01:12:01,920 --> 01:12:08,400
+And then you get a percentage, 1%, 2%, 5%, whatever you negotiate with your customers.
+
+808
+01:12:11,070 --> 01:12:16,310
+There's a percentage coming off to, just getting peeled off to the hoster.
+
+809
+01:12:16,310 --> 01:12:18,030
+And that could help.
+
+810
+01:12:18,030 --> 01:12:20,230
+That could cover costs.
+
+811
+01:12:20,230 --> 01:12:23,110
+That could be a profit.
+
+812
+01:12:23,110 --> 01:12:25,670
+However that plays out with your internal business.
+
+813
+01:12:25,670 --> 01:12:28,950
+Let me say a little bit more about this hub.
+
+814
+01:12:28,950 --> 01:12:33,630
+So what I think will happen, and by the way, all the code for this is available.
+
+815
+01:12:36,160 --> 01:12:42,480
+There's the code that can be dropped into existing pod—I mean, I say it, here's my non-developer voice.
+
+816
+01:12:42,480 --> 01:12:46,160
+You can drop that code right into your app and that shit will work overnight. Okay.
+
+817
+01:12:47,200 --> 01:12:55,680
+We know the reality of that. But there's code to make simple podcast apps that don't need to receive
+
+818
+01:12:55,680 --> 01:13:01,120
+keysend, they can just send. But the hub, because everything happens on blockchain,
+
+819
+01:13:01,680 --> 01:13:04,000
+the hubs become super interesting.
+
+820
+01:13:04,140 --> 01:13:14,300
+For community-based features. So in the demo, we'll show you guys and we're going to get as many people in as possible starting next week.
+
+821
+01:13:14,300 --> 01:13:20,900
+It depends on the Sphinx chat guys because it's their hub, their nodes, etc. They're spinning up.
+
+822
+01:13:20,900 --> 01:13:26,100
+And we have a whole claim your podcaster wallet process set up.
+
+823
+01:13:26,100 --> 01:13:31,100
+The hub has chat features, relay features.
+
+824
+01:13:31,200 --> 01:13:45,640
+All these community based features that when you see the app. They actually have a timeline and as the podcast is running very much like youtube. You can chat along with people at the same time and that.
+
+825
+01:13:45,640 --> 01:14:00,620
+is going to be on the Podcaster Hub, but obviously because it's blockchain that can be propagated to all hubs, which is I think very exciting because these are the interactive features that we've been looking for.
+
+826
+01:14:00,620 --> 01:14:07,960
+You can also do what we're calling a boost. So if you're listening and you hear something
+
+827
+01:14:07,960 --> 01:14:12,440
+really cool and you just want to hit it with a little boost, you get a whole animation
+
+828
+01:14:12,440 --> 01:14:18,320
+and 100 Satoshis goes down the chain through all of the splits. I don't know if they've
+
+829
+01:14:18,320 --> 01:14:22,540
+implemented it yet, but the idea is when you come back in, just like on YouTube, and you
+
+830
+01:14:22,540 --> 01:14:25,080
+play the show again, you can see the replay of the chat.
+
+831
+01:14:25,300 --> 01:14:32,900
+And you can add to that and participate in kind of that virtual comment slash chat timeline
+
+832
+01:14:32,900 --> 01:14:35,900
+that is just being added to with every person that comes in.
+
+833
+01:14:35,900 --> 01:14:41,860
+I mean, all of these features are all pretty much functional today, including the ability
+
+834
+01:14:41,860 --> 01:14:44,580
+to set how much value.
+
+835
+01:14:44,580 --> 01:14:48,740
+We have it, I think, max is 100 satoshis now, but you can set it to one per minute or whatever
+
+836
+01:14:48,740 --> 01:14:50,460
+you want.
+
+837
+01:14:50,460 --> 01:14:52,300
+And that should be able to go higher, obviously.
+
+838
+01:14:53,130 --> 01:15:06,325
+uh, seeing as that 12,000 satoshis is now $1. So you see this, there's a lot of things that are going to take people getting used to. Um, there's no doubt that there's an onboarding process for
+
+839
+01:15:06,325 --> 01:15:21,700
+people to even have Bitcoin and understand how to get it from point A to point B. There's a ton of very well-funded companies who are doing that. But we feel this hub role, which is the last page,
+
+840
+01:15:21,700 --> 01:15:37,010
+That is something that you guys could do and other hosting companies as well. And just to point out to reiterate what Dave said, just like Podcast Index, all of this, you don't need us to do this. We'd love to be included in everybody's
+
+841
+01:15:37,010 --> 01:15:49,320
+Ecosystem because we have a lot you know set up and good to go but it's you know anybody can set up an index and do this but The this to me is turbo charging
+
+842
+01:15:49,320 --> 01:16:05,120
+podcasting with a defined market defined value stream, the same PR works, you know, hey, I'd be willing to give you money, Mr. Podcaster, if I can use this app with your podcast.
+
+843
+01:16:05,120 --> 01:16:17,860
+The onboarding for that is very simple. We've got that licked and hopefully it will feed upon itself. But what we'll need is companies that.
+
+844
+01:16:17,860 --> 01:16:29,185
+Want to provide these extra services which are all established type of server services that are, you know, I don't know exactly what.
+
+845
+01:16:29,185 --> 01:16:43,430
+what it all entails but I have a node running at my house so if I can do something then you guys may be able to do many more of those somethings.
+
+846
+01:16:43,430 --> 01:16:44,430
+No.
+
+847
+01:16:44,430 --> 01:16:47,670
+You'd have to have some type of cryptocurrency.
+
+848
+01:16:47,670 --> 01:16:53,510
+Yeah, so you have an app and that app will basically just have a wallet strapped onto
+
+849
+01:16:53,510 --> 01:17:00,550
+it and there's code for that available already, which can be done in a web app, Android, or
+
+850
+01:17:00,550 --> 01:17:02,830
+iOS.
+
+851
+01:17:02,830 --> 01:17:09,550
+And once you have that set up, then essentially once you get the value block from the RSS
+
+852
+01:17:11,320 --> 01:17:18,040
+You can immediately start participating in this and your player, you just hit play and it all goes.
+
+853
+01:17:19,800 --> 01:17:25,000
+You will have to configure my player to connect to that app to be able to pull.
+
+854
+01:17:26,120 --> 01:17:29,480
+As an app developer, let's take Podfriend as an example.
+
+855
+01:17:30,360 --> 01:17:32,920
+Podfriend would function exactly the way it does today.
+
+856
+01:17:33,960 --> 01:17:39,160
+Only there would be an additional configuration where you go into your wallet,
+
+857
+01:17:39,920 --> 01:17:53,560
+So you can receive money, put money in there, and then the equivalent of subscribe to a podcast and it'll just work. If there's no money in your wallet,
+
+858
+01:17:53,560 --> 01:18:08,360
+it'll still work. This is a pledge. It's not a pay to play. It's actually the opposite. It's play to pay. So you've got, you've got, you know, even, yeah, I mean, even if the podcaster does not have
+
+859
+01:18:08,360 --> 01:18:14,680
+A wallet set up, it'll still function as regular, but we may, or a pod friend who would have
+
+860
+01:18:15,320 --> 01:18:22,040
+an incentive to say, hey, you could be paying this podcaster and click here to make that happen.
+
+861
+01:18:22,840 --> 01:18:29,000
+Because that app, pod friend in this case, would get a 1% of the value stream for someone who's
+
+862
+01:18:29,000 --> 01:18:34,280
+using their app to listen to the podcast. Yeah, there's a, there's a,
+
+863
+01:18:35,400 --> 01:18:40,680
+The thing we've been talking about since the beginning, and I'll try to clarify one thing,
+
+864
+01:18:40,680 --> 01:18:45,000
+is one of the things we've been talking about from the beginning is that app developers
+
+865
+01:18:45,000 --> 01:18:51,240
+have been left out of the podcast ecosystem in a big way since the beginning.
+
+866
+01:18:51,240 --> 01:19:00,040
+And those guys are hosting companies that can make enough money to survive and pay young's
+
+867
+01:19:00,040 --> 01:19:01,040
+bills.
+
+868
+01:19:02,210 --> 01:19:16,350
+I may not be making a fortune but those guys are making and making some good money too. But podcast app developers really are let have been left to sell their stuff for in app purchases or ninety nine cents on an app store for years.
+
+869
+01:19:16,350 --> 01:19:28,050
+And so, like, wanted to declare by the way that that works and the way this gets them into the flow of so that they can make a living also is that.
+
+870
+01:19:28,050 --> 01:19:39,965
+The cap apps potentially will be the same as they are now but they become a wallet. So basically they are a.
+
+871
+01:19:39,965 --> 01:19:54,220
+They just strap on a Bitcoin wallet to the sale. A very smart wallet. Yeah. They put a Lightning Wallet function into their app so that now I can transfer some Bitcoin over to my podcast app.
+
+872
+01:19:54,220 --> 01:20:01,500
+From Cash App or PayPal or wherever I'm getting my Bitcoin from, I send some Bitcoin over to my podcast player.
+
+873
+01:20:01,900 --> 01:20:13,900
+And now I see that this favorite podcast that I'm listening to supports the value block and it shows a lightning payment address.
+
+874
+01:20:14,140 --> 01:20:18,620
+And I just say, oh, yeah, I'll give them, you know, a dollar an hour that I listen to.
+
+875
+01:20:19,220 --> 01:20:21,860
+Boom, boom, boom, it just starts happening in the background.
+
+876
+01:20:21,860 --> 01:20:29,020
+So basically that's the idea is that podcast players, podcast apps become wallets.
+
+877
+01:20:29,020 --> 01:20:35,580
+We've been working with Paul and Evan from Sphinx Chat and you'll see Paul show up on
+
+878
+01:20:35,580 --> 01:20:38,820
+Podcast Index on social for sure.
+
+879
+01:20:38,820 --> 01:20:46,260
+And the vibe in the Bitcoin development community is very analogous to podcasting.
+
+880
+01:20:46,440 --> 01:20:49,400
+And I'll sum it up with something Paul said to us.
+
+881
+01:20:49,400 --> 01:20:53,040
+He said, there should be no billionaires coming out of this.
+
+882
+01:20:53,040 --> 01:20:55,680
+Everybody should be able to make money fair,
+
+883
+01:20:55,680 --> 01:20:59,640
+compete on features, compete on price, compete on speed,
+
+884
+01:20:59,640 --> 01:21:01,400
+whatever it is.
+
+885
+01:21:01,400 --> 01:21:03,760
+If anyone walks out a billionaire
+
+886
+01:21:03,760 --> 01:21:05,160
+because they've siloed something,
+
+887
+01:21:05,160 --> 01:21:08,320
+then we fucked it up, we did something wrong.
+
+888
+01:21:08,320 --> 01:21:12,360
+What I love about it is all the code is made available.
+
+889
+01:21:12,360 --> 01:21:14,000
+It's updated, it's fresh.
+
+890
+01:21:14,220 --> 01:21:24,620
+They cannot single-handedly do this. We can't single-handedly do this. We've got to drive adoption.
+
+891
+01:21:24,620 --> 01:21:30,340
+And getting this value block into the next phase of the namespace.
+
+892
+01:21:30,340 --> 01:21:39,940
+But just developing with it now, at a point where I think we're all... we've got a lot of excitement, a lot of momentum.
+
+893
+01:21:40,050 --> 01:21:52,950
+where people are now seeing, hey, we've got these great features, but now if you use my tool, you got tags over here. If you use that tool, you got tags over there. Now, all of a sudden we have a reason to
+
+894
+01:21:52,950 --> 01:22:04,910
+to expand the ecosystem and have these podcaster hubs which will allow for these community features to not only happen
+
+895
+01:22:04,910 --> 01:22:10,990
+In a way that is completely anonymous, completely secure, is cryptographically
+
+896
+01:22:10,990 --> 01:22:19,470
+insured for trust, but also provides built-in spam protection because you could make things
+
+897
+01:22:19,470 --> 01:22:23,550
+very expensive for somebody trying to spam if you're just charging little amounts.
+
+898
+01:22:24,350 --> 01:22:29,950
+You know, that's always... if an email costs you one cent, there would be no spammers anymore.
+
+899
+01:22:31,360 --> 01:22:37,360
+So that's kind of built into the protocol. Tom, I hear you tapping away on your keyboard.
+
+900
+01:22:37,360 --> 01:22:40,360
+Are you sending a message to have me arrested or what are you doing?
+
+901
+01:22:40,360 --> 01:22:46,360
+I'm Googling some of this stuff. I have not heard a lot of this.
+
+902
+01:22:46,360 --> 01:22:49,360
+Let me know.
+
+903
+01:22:49,360 --> 01:22:53,360
+Go ahead, Tom. Kevin.
+
+904
+01:22:53,360 --> 01:22:59,360
+I was just saying that I was looking at different lightning nodes and what it takes to integrate with one because as the host side, we would be,
+
+905
+01:22:59,670 --> 01:23:05,350
+And so we would be, the integration on our side would be to make sure that we could provide
+
+906
+01:23:05,350 --> 01:23:11,670
+that in the RSS feed so that the money can get routed appropriately.
+
+907
+01:23:11,670 --> 01:23:18,590
+As a hoster, yeah, so hosting a full node for receiving lightning.
+
+908
+01:23:18,590 --> 01:23:23,550
+And then there's these additional bits that Sphinx chat has made available.
+
+909
+01:23:23,550 --> 01:23:25,150
+And that's the chat.
+
+910
+01:23:27,330 --> 01:23:35,010
+For GIFs and images, etc. And again, all of this rides on the blockchain is really phenomenal because
+
+911
+01:23:35,010 --> 01:23:42,850
+you know, you can join in just with your public key. I mean, it is very, very exciting.
+
+912
+01:23:42,850 --> 01:23:51,490
+So all of that stuff, all those services are built within the LND node, which is the lightning node.
+
+913
+01:23:52,950 --> 01:24:03,350
+You know, there's an obvious cost per month to host that, which could be something that
+
+914
+01:24:03,350 --> 01:24:07,550
+you guys could provide in that manner.
+
+915
+01:24:07,550 --> 01:24:12,990
+But I'll leave that up to you because obviously any podcaster could set up their own node.
+
+916
+01:24:12,990 --> 01:24:17,650
+I mean, I have one at home and I could do my own node services, but that's me.
+
+917
+01:24:17,650 --> 01:24:19,310
+And I also do my own RSS feed.
+
+918
+01:24:19,650 --> 01:24:31,030
+So I'm not your typical guy. Yeah, I think the thing to lightning, if you're only partially familiar with Bitcoin,
+
+919
+01:24:31,030 --> 01:24:45,910
+The lightning is going to make your head explode. I mean, I'll just go ahead and say that. I mean, it's not some it is once somebody can explains it to you. It makes perfect sense. It's not it's not magic and it's not a mystery, but it's just.
+
+920
+01:24:45,910 --> 01:25:01,095
+It really is a head twister when you first sort of get familiar with it because it allows Bitcoin. So, well, the problem with Bitcoin now is that the transaction time is so long and the fees are so expensive.
+
+921
+01:25:01,095 --> 01:25:14,020
+So, I mean, you can take, you know, the fees are large if you want something less than a 6 hour confirmation time to send Bitcoin from 1 wallet to another lightning solves that. By making all the transactions off chain.
+
+922
+01:25:14,020 --> 01:25:21,620
+So the transactions get sent in real time in small amounts for no fee or very little fee.
+
+923
+01:25:21,620 --> 01:25:29,940
+And then all those transactions are batched together later and then brought back on chain
+
+924
+01:25:29,940 --> 01:25:32,100
+at one time so that you have minimum fees.
+
+925
+01:25:32,100 --> 01:25:39,860
+It's a mind-f. I mean, it's impossible to explain in words. And honestly, for the
+
+926
+01:25:42,170 --> 01:25:56,610
+It shouldn't be difficult. All it is is put money in the top, press play. That's it. That's it. And then enjoy all the features that come along with that. Yeah. So what we're trying to do is just put the plumbing together.
+
+927
+01:25:56,610 --> 01:26:11,430
+For it to make this to make it all flow because the in and I say plumbing I mean like the plumbing in the decentralized plumbing that goes through all of RSS and that kind of thing because the the way that
+
+928
+01:26:11,430 --> 01:26:26,715
+This will get adoption is when people begin to have. You have nodes available to them and that kind of thing, which is not hard. I mean, I have a node Adams running his node Sphinx to Sphinx chat guys. They spin up nodes for you.
+
+929
+01:26:26,715 --> 01:26:39,260
+It's there's these services are out there. It's did but it is very new and so this is a long-term vision that we have but when I say long-term, I mean I I think that this
+
+930
+01:26:39,260 --> 01:26:43,580
+I'm not talking five years long term. I'm talking about six months.
+
+931
+01:26:45,340 --> 01:26:48,940
+Other transactions would take place like that, right? Decentralized.
+
+932
+01:26:49,900 --> 01:26:57,340
+Right. Well, and we're going to get you guys access to the app so you can see it in action.
+
+933
+01:26:58,220 --> 01:27:04,060
+We have two or three podcasts that we've enabled this way. And
+
+934
+01:27:04,940 --> 01:27:11,820
+The whole process is really, you look at this, you're like, this is a whole new podcasting
+
+935
+01:27:11,820 --> 01:27:12,820
+app.
+
+936
+01:27:12,820 --> 01:27:19,300
+And my hope has always been that, you know, with these two worlds, we have hundreds, if
+
+937
+01:27:19,300 --> 01:27:21,540
+not thousands of wallets.
+
+938
+01:27:21,540 --> 01:27:24,700
+Everyone's got a wallet and you can use it as a point of sale.
+
+939
+01:27:24,700 --> 01:27:28,820
+You know, it's got a little, oh, I can use it like I'm charging people money and then,
+
+940
+01:27:28,820 --> 01:27:31,660
+you know, like a little credit card thing.
+
+941
+01:27:33,510 --> 01:27:48,995
+Marketplace you can go buy server space or some wires or solder whatever this is not a lot of things not like an amazon you can also be a cash your bitcoin in for
+
+942
+01:27:48,995 --> 01:28:00,740
+gift cards, which you can then use on Amazon, but wait until these guys see the podcasting opportunity. They're going to turn their wallets into podcast apps.
+
+943
+01:28:00,740 --> 01:28:05,700
+And I think that we have this interesting, I hope to see some cross collaboration too.
+
+944
+01:28:05,700 --> 01:28:12,580
+I think we have an interesting mix of podcast app developers and wallet developers, and we can come
+
+945
+01:28:12,580 --> 01:28:18,900
+together and we can create some kick-ass stuff. And it doesn't have to be. This is, you know, this,
+
+946
+01:28:19,540 --> 01:28:24,740
+another beauty of this thing is it does not in any way exclude traditional advertising based funding.
+
+947
+01:28:24,740 --> 01:28:25,140
+No.
+
+948
+01:28:25,140 --> 01:28:28,180
+I mean, you can continue to have ads and do whatever you want to.
+
+949
+01:28:28,530 --> 01:28:36,770
+But then you also drop this thing into your feed, and that enables Lightning Aware Podcast
+
+950
+01:28:36,770 --> 01:28:43,730
+apps to begin to send you money on a streaming basis.
+
+951
+01:28:43,730 --> 01:28:49,970
+And that's an extra source of income that can give you protection from possibly BND platformed.
+
+952
+01:28:49,970 --> 01:28:54,130
+Can you guys help me understand the difference between a node and a wallet?
+
+953
+01:28:55,210 --> 01:29:10,145
+Yeah, the node is the back end just to make it simple. So the wallet holds your keys, has all the logic in it. But your wallet is on your phone. Typically, it's not going to be online 24 seven. So you need what they call a watchtower.
+
+954
+01:29:10,145 --> 01:29:22,880
+So there's a little process running in on the server. That is making sure you're receiving, you know, whatever, whatever needs to be done so that when you reconnect your, your wallet, you can then.
+
+955
+01:29:22,880 --> 01:29:28,700
+See how much money you've received, but you can also make payments and do other things.
+
+956
+01:29:28,700 --> 01:29:30,720
+So the note is, am I saying that right, Dave?
+
+957
+01:29:30,720 --> 01:29:34,640
+The note is basically you're always on presence?
+
+958
+01:29:34,640 --> 01:29:39,960
+Yeah, the note is what is communicating, the Lightning note is what's communicating with
+
+959
+01:29:39,960 --> 01:29:47,060
+the Bitcoin client at all times in order to manage connections between the Lightning network
+
+960
+01:29:47,060 --> 01:29:50,960
+and the Bitcoin network and open and close channels and do all this kind of stuff.
+
+961
+01:29:52,090 --> 01:29:57,450
+It's just sort of, it's almost a virtual construct on top of that, just so that you can see your money
+
+962
+01:29:57,450 --> 01:30:00,410
+and make transactions and that kind of thing.
+
+963
+01:30:00,410 --> 01:30:03,370
+And use the node for chat and other things.
+
+964
+01:30:04,250 --> 01:30:11,210
+Yeah, yeah. Yeah, the Lightning LND is the main implementation. There's a couple others,
+
+965
+01:30:11,210 --> 01:30:15,210
+CLightning, but I think LND may be the only one that supports KeySend right now.
+
+966
+01:30:15,770 --> 01:30:16,270
+Yeah.
+
+967
+01:30:16,650 --> 01:30:19,530
+Is everybody who wants to be able to send currency?
+
+968
+01:30:19,990 --> 01:30:34,720
+through lightning need their own node or can you share nodes? No, there's actually, there's a lot of node providers or that's they call lightning service providers and
+
+969
+01:30:34,720 --> 01:30:48,570
+Breeze be are easy he seems to be leading the pack right now and they have code on github and they have pretty much. A full lightning node running on the wallet.
+
+970
+01:30:48,570 --> 01:30:53,210
+And I believe they have a watchtower in the background that they provide to people.
+
+971
+01:30:53,210 --> 01:30:57,370
+So they have, you know, kind of like a split service, but you hold your keys in your wallet.
+
+972
+01:30:58,890 --> 01:31:06,890
+And they have enabled key send payments from that. So you really only need, you really just need
+
+973
+01:31:06,890 --> 01:31:14,890
+whatever infrastructure they're providing to send your payments to any receiving node.
+
+974
+01:31:17,190 --> 01:31:23,910
+All the time with your Breeze wallet, you reconnect. It's re-syncing. It resyncs real fast. It's a Neutrino
+
+975
+01:31:26,470 --> 01:31:33,750
+wallet. So as Dave was explaining, it grabs a much smaller slice of the blockchain to make sure it has payment confirmation.
+
+976
+01:31:35,270 --> 01:31:42,070
+But it can't receive. I can't do Key Send Receive unless it's online. So that's just basically not functional.
+
+977
+01:31:42,590 --> 01:31:47,030
+So in order to receive, you need the node, the full node to send.
+
+978
+01:31:47,030 --> 01:31:52,070
+It can be just a temporary client that has enough knowledge to make those payments when
+
+979
+01:31:52,070 --> 01:31:53,070
+connected.
+
+980
+01:31:53,070 --> 01:31:54,070
+Yeah.
+
+981
+01:31:54,070 --> 01:32:01,230
+It's an interesting, like, you know, what we've been working with the Sphinx guys with,
+
+982
+01:32:01,230 --> 01:32:05,150
+they provide nodes and they also provide, and they also had the Sphinx app.
+
+983
+01:32:05,150 --> 01:32:06,150
+Yeah.
+
+984
+01:32:07,380 --> 01:32:23,090
+It was a good combination because they could provide both in order for us to do this like proof of concept. Let's see if this thing even works type of deal. And because they had an app that they essentially turned their thinks, excuse me, their Lightning Wallet app.
+
+985
+01:32:23,090 --> 01:32:34,960
+Into a podcast in the course of about a month and so that that kind of tells you what? What that entails? I mean it tells you what? kind of how
+
+986
+01:32:34,960 --> 01:32:38,520
+I don't want to use the word simple because it is not simple, but what I'm trying to say
+
+987
+01:32:38,520 --> 01:32:44,080
+is like it tells you that it's not, there's a good integration there that exists already.
+
+988
+01:32:44,080 --> 01:32:50,920
+Now the node hosting is something that is just going to be a, it's going to be a learning
+
+989
+01:32:50,920 --> 01:32:56,160
+curve and I think the Sphinx guys will be happy to lend Derek's titties to.
+
+990
+01:32:56,160 --> 01:33:01,600
+Yeah, Paul is going to be on the Mastodon server as much as he can and is,
+
+991
+01:33:01,740 --> 01:33:06,220
+You know, we'll have pointers and all kinds of stuff for anybody who's interested.
+
+992
+01:33:06,220 --> 01:33:08,220
+Evan is one of their developers.
+
+993
+01:33:08,220 --> 01:33:11,740
+I don't know if he'll have time, but he'll certainly be available.
+
+994
+01:33:11,740 --> 01:33:16,020
+And what we'd like to do is right after we're done here, Kevin and Tom, we'd like to get
+
+995
+01:33:16,020 --> 01:33:23,460
+you suited up on the app and walk through it with us so you have a little better idea.
+
+996
+01:33:23,460 --> 01:33:25,820
+And then you can explain to the next guy how it works.
+
+997
+01:33:27,550 --> 01:33:32,430
+Yeah. Yeah. So, I mean, I think I have my head wrapped around the vision. The implementation
+
+998
+01:33:32,430 --> 01:33:38,670
+part is still a little fuzzy, but that'll get clear. The vision, right? Like, I should be able to
+
+999
+01:33:38,670 --> 01:33:44,350
+open up my podcast app, Player of Choice. So, let's say it's Podfriend, and I've got this digital
+
+1000
+01:33:44,350 --> 01:33:50,590
+currency, Lightning, something or other. It's basically Bitcoin. Okay. And I say, hey, I want
+
+1001
+01:33:50,590 --> 01:33:54,990
+to pay $10 a month to my favorite podcaster, right? So, first of every month, go ahead and drop
+
+1002
+01:33:55,440 --> 01:34:11,240
+10 bucks in my pod friend wallet. And I can figure a pod friend that says, hey, for the first, I got $10 a month coming in here. So, and I want to do a dollar a minute for the first 600 minutes of podcasts I listen to in pod friend every month. Dish that out to my favorite podcasts. And that's it. Exactly. That's it. And then.
+
+1003
+01:34:11,240 --> 01:34:24,480
+While you're doing that, you're supporting everybody all the way down the chain. You're supporting the app you're using, Podfriend. You're supporting the index and anything else that the podcaster
+
+1004
+01:34:24,480 --> 01:34:39,020
+And this is kind of as a podcast, I really like this feature that automatically half of it can go to my co-host and it goes straight to my co-host wallet. You know, we don't have to have any conversation about it after that. 10% can go to my investors who.
+
+1005
+01:34:39,020 --> 01:34:53,380
+who supported me in getting my gear, et cetera. And that is all control. That's all completely transparent in two ways. One is you don't see it happening, but you do get all the receipts for it.
+
+1006
+01:34:53,380 --> 01:34:57,820
+But you can see it all goes in one fell swoop.
+
+1007
+01:34:57,820 --> 01:34:59,100
+And that is amazing.
+
+1008
+01:34:59,100 --> 01:35:01,500
+We have that part actually working.
+
+1009
+01:35:03,500 --> 01:35:04,940
+It's like also transparent, right?
+
+1010
+01:35:04,940 --> 01:35:08,220
+If I'm understanding it is because you could always view the source of the RSS feed.
+
+1011
+01:35:08,220 --> 01:35:09,300
+And there's that value.
+
+1012
+01:35:09,660 --> 01:35:10,180
+Exactly.
+
+1013
+01:35:10,180 --> 01:35:12,500
+Right there, telling you how it's being distributed.
+
+1014
+01:35:12,900 --> 01:35:13,700
+That's exactly right.
+
+1015
+01:35:13,700 --> 01:35:15,300
+And that's why we put.
+
+1016
+01:35:17,300 --> 01:35:21,020
+If you if you go through the index to get.
+
+1017
+01:35:21,110 --> 01:35:28,310
+When we start exposing the value block stuff that we aggregate, if we expose it through the API,
+
+1018
+01:35:28,310 --> 01:35:35,510
+we'll have our split in there at 1%. And that's for the same thing, transparency. We're just
+
+1019
+01:35:35,510 --> 01:35:41,590
+asking for essentially a donation. And that would be something that a hoster could do. You could say,
+
+1020
+01:35:41,590 --> 01:35:48,390
+well, here's your feed. You're producing the feed. And then you have a node. Buzzsprout has a
+
+1021
+01:35:50,360 --> 01:35:57,960
+And you say, OK, well, you know, you can here's your we produce your feed and we're going to add our one percent to your value block.
+
+1022
+01:35:58,040 --> 01:36:01,760
+And so we get we get a piece of one percent of that as well.
+
+1023
+01:36:02,200 --> 01:36:07,280
+And maybe, you know, it can is a sliding scale.
+
+1024
+01:36:07,280 --> 01:36:10,400
+I mean, there's a market for it. So who knows what those prices are supposed to be right now.
+
+1025
+01:36:10,640 --> 01:36:15,280
+But the other the other thing, but it's like you said, yes, it's all transparent.
+
+1026
+01:36:15,280 --> 01:36:17,720
+It's right there in the XML feed. You can just that you can see it all.
+
+1027
+01:36:17,760 --> 01:36:19,000
+You see where the money's going.
+
+1028
+01:36:19,620 --> 01:36:23,620
+And the other thing, though, that's not to complicate things, but is a little...
+
+1029
+01:36:27,140 --> 01:36:30,260
+thinking beyond the digital currency part of it, is that...
+
+1030
+01:36:31,300 --> 01:36:37,220
+And one of the reasons why Adam had the idea of doing it on a minute-by-minute basis instead of
+
+1031
+01:36:37,220 --> 01:36:44,900
+just as lump sums is because this gives you insight into what's happening during the playing of your app.
+
+1032
+01:36:45,730 --> 01:37:00,265
+Excuse me playing of your of your episode i mean if all the sudden you start you start seeing payments drop off at a certain point in your episode and it's courses bitcoin so it's all anonymous anyway there's no user exposure.
+
+1033
+01:37:00,265 --> 01:37:12,460
+Yeah, but it can give you insight into, well, maybe that's not a very good part of your episode. Or if people begin to give you boost payments, they're like, oh, bing, bing, bing, this was great.
+
+1034
+01:37:12,460 --> 01:37:14,740
+Well, maybe you want to, that informs you in a different way.
+
+1035
+01:37:14,740 --> 01:37:16,540
+Oh, well that, they like that segment.
+
+1036
+01:37:17,020 --> 01:37:22,100
+So, I mean, it has more than just a funding function.
+
+1037
+01:37:22,100 --> 01:37:27,460
+It's also a very valuable information tool when you're having, uh,
+
+1038
+01:37:27,460 --> 01:37:30,260
+sequenced payments coming in on a minute by minute basis.
+
+1039
+01:37:30,780 --> 01:37:36,140
+And I will mention that in all this testing, and we've had the
+
+1040
+01:37:36,140 --> 01:37:37,500
+money at a very low level.
+
+1041
+01:37:37,740 --> 01:37:42,540
+So I'm getting, you know, what is a one Satoshi is one, one hundredth of a penny, I think.
+
+1042
+01:37:44,620 --> 01:37:50,300
+Just to see that streaming in, I'm looking at this log and like in an app on my phone, like,
+
+1043
+01:37:50,300 --> 01:37:55,100
+oh, boom, boom, boom. And so I know that someone's listening. Now, of course, it's either Dave or
+
+1044
+01:37:55,100 --> 01:38:00,300
+Evan or Paul, and they're developing in their testing, but it's exciting. It doesn't matter how
+
+1045
+01:38:00,300 --> 01:38:05,260
+much it is like, oh my God. So I can actually see listeners coming in. It's, it's, it's an
+
+1046
+01:38:06,900 --> 01:38:10,980
+Yeah, and you're not having to rely on IAB certified download stats and all this kind of stuff.
+
+1047
+01:38:10,980 --> 01:38:11,620
+None of that.
+
+1048
+01:38:11,620 --> 01:38:12,020
+None of that.
+
+1049
+01:38:12,020 --> 01:38:12,180
+Yeah.
+
+1050
+01:38:16,580 --> 01:38:17,460
+First impressions?
+
+1051
+01:38:19,220 --> 01:38:20,340
+That's a mind bender, man.
+
+1052
+01:38:24,420 --> 01:38:26,580
+I may have said that once or twice myself.
+
+1053
+01:38:27,300 --> 01:38:28,420
+Yeah. Yeah. Yeah.
+
+1054
+01:38:28,420 --> 01:38:29,460
+It took me quite a while.
+
+1055
+01:38:30,500 --> 01:38:31,860
+I've been harping on this for a while.
+
+1056
+01:38:33,360 --> 01:38:38,640
+And I don't care if it's Bitcoin or a FedNow digital dollar or a digital euro, you got
+
+1057
+01:38:38,640 --> 01:38:41,800
+to think differently about it and you can.
+
+1058
+01:38:41,800 --> 01:38:42,800
+Especially this...
+
+1059
+01:38:42,800 --> 01:38:43,800
+Yeah.
+
+1060
+01:38:43,800 --> 01:38:44,800
+Well, go ahead.
+
+1061
+01:38:44,800 --> 01:38:51,920
+There's no, I mean, there has to be a way, right, for an open ecosystem like a, what am
+
+1062
+01:38:51,920 --> 01:38:57,680
+I going to call it, like a protocol instead of a platform being able to distribute money.
+
+1063
+01:38:57,680 --> 01:38:58,090
+Mm-hmm.
+
+1064
+01:38:58,090 --> 01:39:03,610
+We want to be able to support our podcasters. I'm happy to give Netflix my $12 a month,
+
+1065
+01:39:03,610 --> 01:39:07,410
+but how do I give my 10 or 15 favorite podcasters my $12 a month?
+
+1066
+01:39:07,410 --> 01:39:11,970
+Well, this is the example that I like the most because what we're seeing now after everyone
+
+1067
+01:39:11,970 --> 01:39:23,010
+being home a lot for Corona, Miss Rona paying her visit is you're paying $15 for Netflix,
+
+1068
+01:39:23,010 --> 01:39:23,810
+$15 a month.
+
+1069
+01:39:23,810 --> 01:39:40,260
+for Hulu, you got your Amazon purchases, and of course you really only use a few from each of these silos. Whereas the way we look at it is you determine what you want to listen to and you route right around or right through those silos, means however people are
+
+1070
+01:39:40,260 --> 01:39:53,230
+and whatever app people are listening in and you determine where your money goes. There should be no reason and by the way Spotify can easily put this into their system if they're interested in it. Easily.
+
+1071
+01:39:53,230 --> 01:40:07,505
+Yeah, this is what hurt me. Hold her laughter. I said hold for laughter. I don't know. No, but I'm just saying that it's that open.
+
+1072
+01:40:07,505 --> 01:40:17,940
+Yeah, I mean we would all love that right? I don't know that I Don't know. I feel very optimistic
+
+1073
+01:40:17,940 --> 01:40:24,580
+The bottom line is it doesn't matter. I'm not making money off of Spotify. It comes directly
+
+1074
+01:40:24,580 --> 01:40:31,220
+from the producers who produce the show. People figured out Patreon. So I really don't have any
+
+1075
+01:40:31,220 --> 01:40:38,580
+doubt that if people like the concept, which is pledging, here's what I'm going to pay for my
+
+1076
+01:40:38,580 --> 01:40:44,180
+listening. And instead of $100 at the end of the month, if we let the silos grow,
+
+1077
+01:40:44,560 --> 01:40:48,200
+I'll have $30 at the end of the month and that's what I spend on my podcast.
+
+1078
+01:40:48,200 --> 01:40:55,200
+And oh, by the way, if I run out, I can just feel bad about it and not care where I can
+
+1079
+01:40:55,200 --> 01:40:56,200
+top it up.
+
+1080
+01:40:56,200 --> 01:40:57,200
+It doesn't matter.
+
+1081
+01:40:57,200 --> 01:40:58,800
+It won't stop your listening experience.
+
+1082
+01:40:58,800 --> 01:40:59,800
+Yeah.
+
+1083
+01:40:59,800 --> 01:41:05,480
+You know, there's a, here's the thing is let McSpotify and Apple Podcasts, these are not
+
+1084
+01:41:05,480 --> 01:41:07,080
+great podcasting apps anyway.
+
+1085
+01:41:07,080 --> 01:41:08,080
+No, they're not.
+
+1086
+01:41:08,080 --> 01:41:09,080
+They're not.
+
+1087
+01:41:09,080 --> 01:41:12,760
+Because once you become a podcast fan, you're probably going to find something else.
+
+1088
+01:41:12,760 --> 01:41:13,760
+Right?
+
+1089
+01:41:13,810 --> 01:41:18,690
+And especially if you get podcasters who start talking about this, like, hey, this show isn't
+
+1090
+01:41:18,690 --> 01:41:23,890
+free from your produce. There's this way that you can support me and other podcasts you love,
+
+1091
+01:41:23,890 --> 01:41:27,250
+and it's available in these apps, and they're excellent apps. So if you're discovering this
+
+1092
+01:41:27,250 --> 01:41:30,530
+show here or here that doesn't support that, I would encourage you to check this out. Like,
+
+1093
+01:41:30,530 --> 01:41:36,610
+if we can start getting that message out, yeah, you absolutely don't need a Spotify to adopt
+
+1094
+01:41:38,910 --> 01:41:51,915
+I can't wait to start pushing this on my shows because I think people will give it a shot. And again, we only need 1%. You get 1% then all of a sudden.
+
+1095
+01:41:51,915 --> 01:42:04,420
+We've got the pump is primed and stuff is moving through and who knows who will come in with another idea. I mean, this is the beauty of it. We don't have all the answers. We spent an inordinate amount of time trying to get a demo together.
+
+1096
+01:42:04,420 --> 01:42:18,715
+because I know if anyone listening to this is probably scratching their head like how the what the heh? So I'm going to post this PDF on podcastindex.social and so when we put this show up so people can see that.
+
+1097
+01:42:18,715 --> 01:42:29,170
+And if you guys can hang on, then we'd like to guide you through, get you up and running so you can take a look at this in action. How does that sound? Sounds great. Yeah.
+
+1098
+01:42:29,170 --> 01:42:41,210
+All right, Tom, Kevin, the Buzzsprouters, thank you so much for being with us on this seminal episode of Podcasting 2.0, episode number 10. Dave.
+
+1099
+01:42:41,210 --> 01:42:56,610
+Thank you for coming from your deathbed and your airlock. I know that you've, how long will you be, continue to be quarantined there another week or so? I'm going to be locked in my bedroom for an additional five days. So I'm going to, as well as telling Adam earlier, not.
+
+1100
+01:42:56,610 --> 01:43:11,570
+My family's in one side of the house, there's a hallway, and then I'm in my bedroom on the other side of the house. So there's like this space airlock between us, you know. My wife will drop like...
+
+1101
+01:43:11,570 --> 01:43:24,830
+lunch into the hallway and shut the door and just like, you know, just get well, there could not be a better time to start exposing people to something when you've got lots of time on your hands, David, you can just sit at home on your death
+
+1102
+01:43:24,830 --> 01:43:36,730
+bed and watch along as it all starts to unfold.
+
+1103
+01:43:36,730 --> 01:43:51,790
+podcasting 2.0 will return next Friday and we'll see if we can push this thing to yet another level. See you then everybody. Take care.
+

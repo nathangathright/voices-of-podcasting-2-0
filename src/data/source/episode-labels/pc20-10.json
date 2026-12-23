@@ -1,0 +1,1405 @@
+{
+  "episodeId": "pc20-10",
+  "note": "Pyannote speaker shares, with guest speech limited to 43–6150 seconds. Kevin identifies himself at 5:25 and 10:05. He hands the question to Tom at 18:29, who answers at 18:32.",
+  "anonymousSpeakers": [
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "durationSeconds": 2779.369,
+      "share": 0.463519,
+      "segmentCount": 346,
+      "firstStartSeconds": 0.622,
+      "existingSpeakerId": "adam-curry"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_03",
+      "durationSeconds": 1499.501,
+      "share": 0.250074,
+      "segmentCount": 221,
+      "firstStartSeconds": 1.229,
+      "existingSpeakerId": "dave-jones"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "durationSeconds": 1096.485,
+      "share": 0.182862,
+      "segmentCount": 180,
+      "firstStartSeconds": 62.873,
+      "existingSpeakerId": "kevin-finn"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "durationSeconds": 620.884,
+      "share": 0.103546,
+      "segmentCount": 85,
+      "firstStartSeconds": 117.987,
+      "existingSpeakerId": "tom-rossi"
+    }
+  ],
+  "transcriptBlocks": [
+    {
+      "startSeconds": 0.0,
+      "endSeconds": 6.44,
+      "text": "Podcasting 2.0 for November 6, 2020, episode 10, now entering phase two.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 9.68,
+      "endSeconds": 25.04,
+      "text": "Yeah, Friday, once again. Dark in Austin, Texas. Winter is a-coming. And not one, not two, but three remote feeds today as we start with the Devs down south. Dave Jones, everybody.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 25.68,
+      "endSeconds": 27.92,
+      "text": "What could go, what could possibly go wrong?",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 27.96,
+      "endSeconds": 91.66,
+      "text": "Three feeds over. Crazy Waffa. That's right. So we've got Dave, Dave Jones, and we have two guests with us today who will be joining us for the show. We've got Tom and Kevin from Buzzsprout. Guys, how are you doing? Doing well. Doing well. Yeah, glad to be here. All right, excellent. This is Podcasting 2.0, where we are shepherding in a new era of podcasting. And Before we really get underway and we're going to do this whole show with Tom and Kevin and talk about how things are, where we're at with namespaces, and also get a little insight into their company, Buzzsprout. Get their ideas because that's really what we're what this has all been about on podcast index social who's really had an amazing high hive mind of ideas and development. But we have the development of our own. Dave, you've been kind of in and out the past week.",
+      "cueCount": 7,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 93.66,
+      "endSeconds": 101.34,
+      "text": "Yeah, this is like the press release here for the fact that I've had... I was COVID positive",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 101.34,
+      "endSeconds": 107.9,
+      "text": "for Sunday. Yeah, we got... Yes, this just in, ladies and gentlemen. Yeah. COVID positive Sunday.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 110.3,
+      "endSeconds": 160.12,
+      "text": "I felt like I was floating above my own body for about three days. Oh man. Yeah, yeah it sucked. It's like I went to bed Saturday night feeling great. We took the kids out for the trick or treats and all that and everything was awesome. We had some dinner with friends and I wake up Sunday morning and I was like, oh crap, I feel horrible. And like that afternoon I was running a high fever and I got tested and it was like, yeah, you got Rona. And it was like, it was about three days of 102 fever. But I'm on, but I'm over the hump. I'm good. But that's why I was, that's why I was sort of in and out, not making much sense or anything on the...",
+      "cueCount": 14,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 160.12,
+      "endSeconds": 164.48,
+      "text": "No, you weren't making any sense. You weren't, you were showing up at odd hours. I knew what was going on.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 164.81,
+      "endSeconds": 170.41,
+      "text": "And I'm like, and a couple of times I'm like, I was going to say, you know, Dave was taking",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 170.41,
+      "endSeconds": 183.05,
+      "text": "it easy today. I'm like, I don't know. I didn't know how to tell everybody without telling them. Yeah, I had no idea. I was, I was messaging you in the GitHub saying, is there a problem with my pull requests? Why aren't they being accepted?",
+      "cueCount": 6,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 183.05,
+      "endSeconds": 188.57,
+      "text": "Yeah. Why are you, why are you lazy piece of crap not approving this?",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 188.57,
+      "endSeconds": 201.3,
+      "text": "But it's, it's understandable because the last thing you need on the house, like Have everyone sending you messages, DMs, how you doing, how you feeling, is it true, are you dying, are you dead, you know, all that stuff.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 201.3,
+      "endSeconds": 216.18,
+      "text": "Yeah, I was trying to avoid that because I was like, well, I just figured I'll just tell everybody on the show. But I'm good, I'm good. I'm still like foggy and kind of weird-headed, but I'm on the firm upswing here, so we beat",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 216.18,
+      "endSeconds": 320.48,
+      "text": "it. Nice. We're very happy to have you here, Dave. I'm happy to be here. They have one of the larger hosting companies for podcasts in the US maybe the world i'm not sure not sure exactly what size but they really been incredibly open and helpful and progressive dare dare i say in a. forward leaning type of way to really move things along and get stuff implemented and adopted. And from my personal point of view, as we talked about on the last show, It was really hard when you're in kind of this catch twenty two chicken in the egg situation where you have features coming out and no one can really test them because because. The commercial companies have to go slower, have to make choices, have to decide what they're going to support, etc. But there's really no other tools. So I've been out there stomping my foot and messing up all my feeds multiple times and finally things are starting to come into view. And you guys at Buzzsprout have really been very, as I said, really leaning forward, moving forward with... With some of this namespace adoption, which I'm really great, which Dave and I are both grateful for. But I think it'd be great if we could get a little introduction to the two of you and how you started, how Buzzsprout got started. Just any background, I think, would be good.",
+      "cueCount": 18,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 322.28,
+      "endSeconds": 410.26,
+      "text": "Yeah, I'll jump in and then I'll let Tom tell the story. I'm Kevin Finn, partnered up with Tom Rossi. Gosh, who knows how many years ago now? Probably close to 14. I always try to remember how old my daughter is because she was an infant when we first started up the company. We started in 2006, stumbled into podcasting in 2009 because we were doing like website builder stuff and a bunch of people were saying, hey, I want to be able to have these audio files. We're working a lot in the nonprofit space, a lot of nonprofit people like churches and other stuff. They created a ton of audio content and they couldn't figure out an easy way to get it online. So Buzzsprout was born out of that, out of us, starting with, hey, here are some, you don't know that they're called podcasts, but they are called podcasts and here's ways to host them. And then coming back and telling us, well, that's too difficult. And then us creating help articles for other people's software and them saying it's still too difficult. And us just saying, all right, we got to make a tool that makes this easier. And so we got into podcasting, introduced our existing customers to podcasting, and then slowly and surely, Podcasting kept getting more and more exciting, and we started getting more and more interested in it. And at this point, it's pretty much the main thing that we work on. It's pretty much all we do. And I want to say, was it like 2016, Tom? 2017? Podcasting started really exploding. And we launched our own shows. We started launching a ton of content around podcasting and have just kind of gone all in and fallen in love with the independent open podcasting space.",
+      "cueCount": 25,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 411.14,
+      "endSeconds": 448.06,
+      "text": "Yeah, I like it. Yeah, that's it. Yeah, go ahead, Tom. Well, yeah, just that's it. That's how we got here. I think it speaks a lot to, you know, what Buzzsprout is. It came out of a place of making podcasting accessible to people who it was not accessible to because they didn't understand what's an RSS feed. What is a podcast? They didn't even know what that was. And so making it really clear, look, this is a way for you to get your message out to as many people as possible to the people that You know, it might be hard for them to hear from you. This provides a mechanism for you to be able to do that. And that was where we were born out of and where it contains to drive us today.",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 448.66,
+      "endSeconds": 482.35,
+      "text": "Yeah. What I, what I like about, um, the Buzzsprout story and what I noticed, you know, I signed up and became a customer and, uh, then you, you kindly refunded me my money that wasn't necessary, but it's appreciated. And I immediately saw how, and this is your, the roots of the company. I can, I understand that immediately now. You came from a place of trying to help people understand what the hell they're doing and wound up making tools for it. But you never stop with the education part. And I think that's part of that your your sprout cast, your buzz cast.",
+      "cueCount": 9,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 484.03,
+      "endSeconds": 507.32,
+      "text": "It's a lot of the documentation. I believe Melissa was I got an email from her from I had a support question. I get regular emails with kind of industry stuff. It's a it's a role that i think is very is very good. Is this something that other companies other hosting companies do they do this kind of stuff as well as a general.",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 507.32,
+      "endSeconds": 603.3,
+      "text": "role that podcast hosting companies fulfilled in the ecosystem? You know, I think it's a little bit of both. Yes and no. I would say that there has been a bit of Uh, you know, podcasting is technology and it's intimidating for people who don't, who aren't into it and aren't excited about learning all the ins and outs of technology. There are a lot of people who just have a message that they want to get out to the world and they need somebody to help make that easy for them. And so I'm not necessarily interested in. learning how to compress an audio file or learn how to hook up an audio interface or learn how to do all this stuff. But if you can make it fun and engaging and remove those barriers of entry for them, then they've got a message that's just as valid as somebody else who's into all the tech. They just need a simple way to be able to do it. We think there's a difference between just downloading an app and talking into your phone while you're driving around in your car with your friend, and somebody who really wants to put a professional touch or professional podcast together. We think there's still an opportunity for them to be able to do a professional show and take it seriously, but not necessarily have to go get a degree in audio engineering and spend $5,000 in tech stuff to be able to do it. That's where our education stuff comes in, is that we want to lower those barriers of entry. As, you know, to the question of do other hosts do it? Some do, some don't, some definitely feels like this is kind of, you know, they take the approach of, hey, if you're not all in and you want to learn everything, then this might not be the right thing for you. You have to control every little bit of it. And then there's other people, you know, like, like the Anchor app is on the other end of that spectrum, which is like, just download the app and talk into your phone. And that's a fine podcast too.",
+      "cueCount": 20,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 605.33,
+      "endSeconds": 619.895,
+      "text": "What are your roles in the company? So this is Kevin and I do more like product development like front end stuff and then Tom leads our entire technical side.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 619.895,
+      "endSeconds": 630.62,
+      "text": "Which I'll just call it technical side Tom will tell you all the details of it He Kevin's good at dreaming up stuff and then I make it happen",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 630.62,
+      "endSeconds": 634.38,
+      "text": "Oh, OK. Oh, that sounds like a familiar relationship to me.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 634.38,
+      "endSeconds": 642.06,
+      "text": "Tom, Tom, Dave, Kevin McAdam. Yeah, exactly. Yeah, we can commiserate. I'm familiar with this",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 642.06,
+      "endSeconds": 657.98,
+      "text": "with this relationship. Except I can't I can't do code of my life depended on it, other than an Apple script I did 16 years ago. So what is it? I get very excited again.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 658.5,
+      "endSeconds": 672.025,
+      "text": "a commit to the GitHub, I really want it accepted because I rarely write code. So once in a while I get to update a document or something. I want to see my book in there. It's a dopamine hit. That's what it is.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 672.025,
+      "endSeconds": 697.13,
+      "text": "So Dave said that y'all are like y'all are mostly Y'all had organic growth and y'all are mostly You know, I think that's the term you use mostly podcasts now. I mean like when did you decide? When did you begin to consider yourself to be a podcasting company rather than a web company or whatever your origins were?",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 697.13,
+      "endSeconds": 764.14,
+      "text": "Well, we launched Buzzsprout in 2009. And at the time, it was like a sister product to this, you know, our larger product, which was this content management system for nonprofits. And it... Tom, help me out and remember here, but I want to say it was within a year or two that that product was, Buzzsprout started outperforming the content management system. And so that was a pretty easy transition for us at that point of saying, hey, this is, we're on to something here. And at the same time, there were a lot of new companies popping up in that website builder space that had larger teams and more funding and they were doing a really good job. Tom and I have never been super interested in solving problems that other people were already solving really well. Like we don't just want to jump into a market just because we think there's an opportunity there. Like we wanted to really get into a space where we could fill a need that other people weren't fulfilling. And so we felt that pull more in the podcasting space than we did in the website builder space. So as soon as the product, like as soon as the market started justifying us to be able to move our focus over to podcasting, we were super excited to do it.",
+      "cueCount": 9,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 764.22,
+      "endSeconds": 789.1,
+      "text": "I think it was definitely exciting because we have other products, but Buzzsprout is probably the most fun to work on because it's podcasting. And we used to just joke, like, could you imagine if one day this product made as much as our other products? And yeah, we were very happy, you know, when it started taking off because it's just so much fun to work with.",
+      "cueCount": 6,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 789.68,
+      "endSeconds": 801.96,
+      "text": "So I'm assuming y'all still have, or I'm not gonna say legacy, I hate that term, but y'all still have other stuff you're trying to support that is non-podcast related to the company though, right?",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 801.96,
+      "endSeconds": 805.92,
+      "text": "Yeah. Yeah, we have other products.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 805.92,
+      "endSeconds": 817.96,
+      "text": "The reason I ask is because that's hard. I mean, it's hard switching, you know, it's hard switching between two different, you know, two, three, four different code bases. I mean, that's a challenge.",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 819.1,
+      "endSeconds": 855.23,
+      "text": "Yeah, I think it's interesting, especially when you're talking about podcasting. Kevin said this, I don't know, a couple months ago, and it really resonated with me, but he was talking about the fact that we are a product development company that got into podcasting. Like, our core competency is being able to take complicated things and making it accessible to people, making it understandable, and all of our products, they're all in that space of of making things easy for people, helping them do those things. Rather than being a podcasting company that got into technology, you know, we were a technology product company that got into",
+      "cueCount": 9,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 855.23,
+      "endSeconds": 862.75,
+      "text": "podcasting. What other products do you have just from my edification? Oh, they're all over the place.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 862.75,
+      "endSeconds": 871.31,
+      "text": "We have our content management system, which believe it or not, we still have, I think we have less than 100 customers, but we still have people on that product. We have one that's in the time",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 872.87,
+      "endSeconds": 882.83,
+      "text": "Which is time tracking for people to track time against budgets. We have one in the medical space called Streamcare, which helps physicians run their own in-office pharmacy.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 885.17,
+      "endSeconds": 889.61,
+      "text": "And we have Donor Tools, which is a nonprofit donor management system.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 889.61,
+      "endSeconds": 894.07,
+      "text": "Wow. You guys are like a garage full of solutions.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 894.67,
+      "endSeconds": 914.86,
+      "text": "Yeah, yeah. We have a lot of different products. They're, you know, all products that we've rubbed up against it. We're like, man, I'm not going to do that. I think we could build something here that would really add value and solve something, make it easy. Where other people are saying it's too complicated, it's too hard, we're going to get in there and we're going to make it easy. You can see it in Buzzsprout, but you can see it in these other areas as well.",
+      "cueCount": 8,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 914.86,
+      "endSeconds": 927.46,
+      "text": "How do you market your podcast services? Do you just have set budgets and you have a number of places where you buy space or... I'm curious how you get the word out. Is it word of mouth?",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 927.95,
+      "endSeconds": 950.19,
+      "text": "Well, let me tell you where we started and then let Kevin tell you where we are today. Because when we first started, it was all word of mouth. So we were working with people who were trying to solve that problem. So a lot of them were coming from our content management system and they were struggling with it. But then they started telling people. And then as they told people, it was just organic. And we really didn't do a lot at all",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 952.03,
+      "endSeconds": 963.5,
+      "text": "to grow the product. But then maybe What, Kevin? Maybe three, four years ago, we started taking it very seriously and actually put in the work to grow. And then Kevin can kind of tell you how that's worked out.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 964.78,
+      "endSeconds": 1011.09,
+      "text": "Yeah. So, and we touched on this a few minutes ago, but our main path of growth has been through educational resources. So whether we, whether it be a blog post or a video we put online or a podcast or an online course that we make available for free, we want to educate people and get them excited about space and remove those barriers of entry for them. And then they're, you know, as soon as they get to the point where they say, okay, we're ready to go. I mean, they could choose us or they could choose somebody else, but hopefully more times than not, they remember that we helped them get to this place and they at least check us out against competition. So As far as advertising goes, we do some paid ads. I mean, I would love to get more and more out of that stuff because it just the more ad tech just keeps getting creepier and creepier. But it is a good channel for us.",
+      "cueCount": 6,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 1011.09,
+      "endSeconds": 1024.32,
+      "text": "We pay for advertising we pay. To advertise bus route we don't make money off of you know putting ads in our products right right right that.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 1024.32,
+      "endSeconds": 1077.74,
+      "text": "It reminds me of digital ocean like what you're talking about it it's like. When if you if i go to google right now and just search for anything like how to. Install. Some product on Ubuntu 20. Like nine times out of ten, a DigitalOcean instruction, a tutorial article is probably going to come up. And it seems like being the tutorial people or the help people, it really does create a funnel into your product because you're helping people. You're onboarding them into the thing that they want to do to begin with. But then you have this side effect of being able to say, oh, well, while you're here, you might as well just, you know, our product is, you know, is available as well. I mean, it's a great, it's sort of a great route to take.",
+      "cueCount": 8,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 1078.58,
+      "endSeconds": 1104.79,
+      "text": "Is, uh, is, I mean, having followed the hosting situations from day one and just bandwidth and storage was a huge problem. And I think it might've been Libsyn who I think first was. Coming out with very low prices. Can you really make money off of this business is ultimately the question I want to ask and has that changed throughout the years?",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 1108.55,
+      "endSeconds": 1111.59,
+      "text": "Yeah, I think Tom, you want to take this one?",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 1112.39,
+      "endSeconds": 1177.39,
+      "text": "Sure, sure. Yeah, I mean, it's, it definitely costs money to host. And that's what, what people have to understand is that bandwidth and storage, Even though it is much more affordable these days than it was 10 years ago, it still costs something. And I mean, we were just talking about some of our podcasters, we lose money on because they use so much bandwidth. They have episodes that go viral and things like that. It's like even at a $12 a month subscription, we lose money on those. And so when people say things like, well, it should be free, you're like, well, it costs something. So somebody's got to pay for it. How is it going to happen? How is that exchange going to take place? And so from the very beginning, we've always said, let's just be straight up. Like you pay a monthly fee for a certain amount of storage. And if you look at our buzzsprout pricing, we price based on hours of content. Again, because we're targeting people that they don't understand a gigabyte of, how long is a gigabyte? And so we say, well, it's so many hours and they don't have to worry",
+      "cueCount": 17,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 1179.95,
+      "endSeconds": 1193.71,
+      "text": "And that's how much storage that will actually be. Because when they upload it to us, they can upload a wave, and we'll go ahead and we'll automatically encode it and optimize it and do everything that needs to happen. Wow. Most of our people don't understand. Most of our-",
+      "cueCount": 7,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 1193.71,
+      "endSeconds": 1200.51,
+      "text": "There's entire seminars that teach people how to do that stuff. And you guys are just doing it for them. That's nice.",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 1200.51,
+      "endSeconds": 1233.86,
+      "text": "Right, right. And so, like Kevin was saying earlier, when you talk about other hosts, that's always been our position of, if you care, If you're the guy that wants to be able to go and, oh, I want to actually edit my file directly and I don't want you touching it and all those kinds of things. We have some ways to accommodate that with Buzzsprout, but we might not be a good fit because you sound like somebody who you don't want a simple solution. You want to actually go build your own XML. If you want to learn XML, Buzzsprout's not going to be a good fit for you.",
+      "cueCount": 10,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 1234.63,
+      "endSeconds": 1293.74,
+      "text": "Dave and I are big believers in the days of free coming to an end. It has to end eventually. So just looking at the incredible benefit we get from Podcastindex.social, there's a couple of people who do Mastodon hosting. And I found this kid in, I think, Denmark or Norway, and he said Masto.host. for a small instance with a hundred people or so, it's nine euros a month and so I set it up on that and then we need a little more and you know we didn't need some search enabled and so I don't know now it's 29 euros which is fine. But you get service and you can do whatever you want but yeah free has is kind of over i think people are seeing the issues and i didn't even had no idea how. Prevalent tracking is in podcasting with all kinds of shenanigans that are going on. It's really quite amazing.",
+      "cueCount": 9,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 1293.74,
+      "endSeconds": 1313.42,
+      "text": "If you think about it, you're forced into that, right? Because they're trying to figure out if we're going to offer this for free, we've got to figure out how to make money. And so you as the podcast have no idea what strategies they're going to try to employ to monetize your content. And that's the cost of you getting it for free.",
+      "cueCount": 6,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 1313.73,
+      "endSeconds": 1411.38,
+      "text": "Hey, Tom, Tom, tech guys can't talk that smart. You're supposed to be in the back, man. You can't talk smart stuff like that. That's not how it works. Yeah, I don't know if you guys saw the article, but it was a couple of years ago before Anchor got acquired by Spotify and the CEO. Post a blog post on Medium or something. And he was talking about how is Anchor able to provide these services for free and what does it really cost them to host a podcast. And they were saying for the typical Anchor podcast, it costs them I don't know. I mean, it was ridiculously low. It was like, you know, a dollar a month or something to host the show. And that's why they're able to do it for free. But the reality was, I mean, I just felt like as I was reading that was the most disingenuous thing I had read in a long, because you might be talking about a typical podcast that doesn't have a large reach. And that you're talking about the bandwidth cost alone, that is like 5% of the equation. I mean, you have staff, you have programmers, you have support people, you have server costs, you have an office, you've got health care, you got taxes. There's so much that goes into running a business that it's not just a bandwidth is one bill out of 100 that come in every month. And so to boil it down to that and to try to make people believe that paying for hosting is not worth it because the bandwidth bill is only a dollar a month for a typical show is just terrible. Like you've got to make up that money somewhere. And they had raised millions of dollars and then they stole for millions of dollars and there's a whole other business that's going on there. And it's like attention economy stuff and profiting off of your listener base and tracking people. And they are thinking, hey, let's build a huge audience. And at some point, we'll figure out how to monetize the creations of other people and the listeners that they attract. Not a dollar a month, guys. Yeah. No.",
+      "cueCount": 15,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 1411.38,
+      "endSeconds": 1416.58,
+      "text": "That's an interesting thing. Like, I want to ask you about Anchor specifically, because they,",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 1418.02,
+      "endSeconds": 1459.42,
+      "text": "I was looking at, Just the hosting stats, just how many feeds each hoster has and that kind of thing. And I mean, a lot of it's just, you know, estimates. I mean, none of this stuff is part science here, but I mean, like, clearly Anchor is the, you know, the big behemoth as far as the number of podcasts. But is there any sense of how much of that is garbage and how much of it is what you would consider just like a legitimate? Real podcast. I mean, I'm looking at it. I don't know. Is it like six hundred and fifty thousand shows or something like that? And I mean, is it half is half of that?",
+      "cueCount": 6,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 1459.42,
+      "endSeconds": 1472.37,
+      "text": "are, but I don't know. You get, do you have any sense of that? Yeah. I mean, there are people who are trying to answer that question, like Daniel J. Lewis. I love, I love that we have this eclectic group of people who are",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 1472.37,
+      "endSeconds": 1482.33,
+      "text": "Finding feeds and sorting through stuff and sleuthing. I mean, this is a, I'm sorry, I just needed to say how much I love that. We got everybody on podcastindex.social.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 1482.33,
+      "endSeconds": 1510.27,
+      "text": "It's a, it's a gang, man. I like it. Yeah. Yeah. So he's, he's doing some great work and trying to figure out like, how do we define an active podcast? Because we know that there's, you know, hundreds of thousands of people who are probably download that anchor app and load it up and said, Hey, this is my first podcast. I hope, uh, you know, everyone enjoys the show publish. And then they never come back. Is that really a podcast? Count that? Well, it's listed in the Apple Podcast directory, so I guess we did count it. I don't know. And so he seems",
+      "cueCount": 12,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 1510.27,
+      "endSeconds": 1514.55,
+      "text": "like every, it seems like every anchor podcast that gets created is automatically listed",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 1514.55,
+      "endSeconds": 1522.83,
+      "text": "in iTunes. Yeah. Unless they copy somebody else's. Until they do the locked feature.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 1522.83,
+      "endSeconds": 1526.91,
+      "text": "I mean, come on. Yeah, sure. Yeah. Until they implement it. Day one, right?",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 1526.99,
+      "endSeconds": 1543.55,
+      "text": "Well, that's probably a good segue into the namespace and how you guys heard about podcastindex.org and just what you think in general of the project and your thoughts and ideas.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 1544.99,
+      "endSeconds": 1648.47,
+      "text": "Well, I'll tell you, we have been internally clamoring for something like this for a long time. We've had multiple conversations about doing it ourselves. And The problem with somebody like us doing it is that we are not independent, right? And so anything that we do, any innovation that we try to do inside of a feed is not for the benefit of the community, at least that's not how it's viewed from our competitors. It's us trying to leverage something in the feed for a competitive advantage for our platform, which isn't necessarily aligned with our intentions, but that's just the way that it's perceived. And that's not to say anything negative about our competition. Like we would have a hard time interpreting, you know, if they did something, we'd have a hard time just being like, oh, that's actually good for the open community. Let's jump on board. And so there's been this struggle to innovate because we're all competing with each other. And even though we see each other at conferences and we're all friendly and everything, at the end of the day, we still are trying to build the best products and then leverage those advantages to get the most customers. And so to have someone like you guys come along and say, hey, we're not a hosting company. We're We are just people who care about the space and we care about it remaining open and we care about having a platform for free speech. We care about all these good things that everyone can agree on regardless of whether your host A or B or app C or D doesn't matter. Let's come together and innovate because if we don't, so these platforms are going to continue to move and then we're going to lose podcasting to these walled gardens and that's not good for anybody. Nobody wants that, right? And that's what's happening. That's what we're super excited about. The only question I have at this point is why isn't everybody jumping in here? Why isn't every podcast host participating at the level that we are?",
+      "cueCount": 26,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 1648.47,
+      "endSeconds": 1684.29,
+      "text": "I can tell you that. Well, I can't speak definitively, but I can tell you that for really the only pushback that we've gotten, I think is from sort of gatekeeper mentality. There's a sense of, and I get it. I mean, even though Adam's clearly been in the podcast space forever and invented it, but there is a sense of just a couple of guys coming in and who are these guys? I mean,",
+      "cueCount": 6,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 1685.73,
+      "endSeconds": 1736.035,
+      "text": "we have boards and standards bodies and trade associations and all this kind of stuff. Those all sound like innovator killers. Yeah, it's exactly right. And we've come up against that in the pot. I'm sure you've talked through email privately, Tom, about people that have said, come in and been, oh, you should do this. You should have a standard. This should be rigorous and all this kind of stuff. And it's like, well, I mean, standards bodies are fine, but we're not building HTML6 here. I mean, This is just some podcast tags. And it really shouldn't take 10 years and a 501c3 and all this kind of stuff just to get it just to get maybe 10 podcast tags. And this was really a revelation for me.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 1736.035,
+      "endSeconds": 1822.13,
+      "text": "as we were going down this path and i am all of a sudden i just saw the problem and i started looking into i've been a one i was on the original rss board. And that, you know, there was never a meeting or anything. It was just a bunch of names and, okay, fine, whatever. And I'm sure I got removed without them telling me. But it just never made any sense why nothing had moved forward. And then when I really started to look, I understood that Apple had become this behemoth. And this is, I take that upon me, although, you know, it is what it is and 2020 is hindsight. I gave them the index. They kind of became the default app in general, but also the index. And so they have two pieces of the pie. They're not just an app. And without Apple support, and they have no reason to do much more innovation, they really don't from a business perspective. And I think a lot of hosting companies were suggesting things. And, but until, And Apple said, yeah, OK, we're on board. And now it's worse. Now it has to be Apple and Spotify. And that's when Dave and I went like, no, no. This is backwards. Come on, we're taking the index back. And we're going to set up something that is, for all intents and purposes, immutable. Yeah, I don't know if y'all have that.",
+      "cueCount": 19,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 1822.13,
+      "endSeconds": 1824.25,
+      "text": "This is something that should unify all of us, all of us",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 1826.24,
+      "endSeconds": 1866.43,
+      "text": "You know, skin in the game for independent podcasting, whether we're hosts or players or anything like this, we should all be excited about an independent organization helping us innovate together because we can innovate quicker than any one of these behemoth companies that are beholden to shareholders. And so when you go and you look at what we've been able to do in a short period of time and yeah, okay, so there's not every player supports it and not every podcast host supports We can quickly do these things. Let's do that. Let's make a difference in this industry much quicker than any of these other guys can. Yeah, I don't know if y'all seen it. I mean,",
+      "cueCount": 8,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 1866.99,
+      "endSeconds": 1882.51,
+      "text": "just having looked at some of the stuff that is coming out with the apps that are linking up on podcastindex.social, that everybody is implementing the things like chapters and transcripts and now",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 1883.89,
+      "endSeconds": 1924.52,
+      "text": "People are implementing this stuff into their apps and then they're posting screenshots and they're linking up where you can go and test them. And just even with those few two or three tags, it's beautiful. It's such a rich experience. You can't get the experience that you get in Pod Friend or Hypercatcher or Podverse. You forgot the one that was posted last night. Somebody posted a... Podbay.fm. Podbay, yeah. Like those things, you can't get that experience in these silo apps right now.",
+      "cueCount": 7,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 1924.52,
+      "endSeconds": 1934.92,
+      "text": "They're not doing that. You know what's happened? Something really cool happened. And I think it was partially between Hypercaster and Podfriend. And, you know,",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 1937.51,
+      "endSeconds": 1983.48,
+      "text": "And it really became more like a slideshow. So not just a place where you tap on something to go to a timecode, which is something I despise. I want people to be forced to listen to everything I say. And no shortcuts, but now it's like, now I can put a picture up and then there's a link and then, you know, you can click through to the link and it's more like a multimedia presentation, which once we figure it out can be completely crowdsourced. I mean, that's fantastic. We're using one guy's app, David, with Hypercatcher and Hypercatcher Studio. So I can author the chapters in there. People can use his app to suggest chapters. Yet it works over here on Podfriend. I mean, I don't think we've had that even in 16 years.",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 1986.44,
+      "endSeconds": 2031.6,
+      "text": "Yeah, that's hugely significant. And They exactly look at what you just said about the ability for the open podcast space to innovate and do things has been really, really hard. Everybody who's building stuff, I mean, it's not easy to build this stuff. Sometimes it takes large teams. There's a lot of money. There's a lot of risk that goes into it. And then it's, we've talked about this plenty of times. It's the chicken or the egg problem. And so who is going to, you know, lay the first egg and hope that a chicken comes along and sits on it or wherever that analogy goes from there. I like it. Yeah, for years we could have put tons of stuff into the RSS tag. But again, that would take us time. It would take us development time. It would cost us money to do that. And also, if there's no apps out there to use it, I mean, you can't even get any...",
+      "cueCount": 16,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 2031.6,
+      "endSeconds": 2088.115,
+      "text": "I mean, I have 800,000 to a million downloads a week. And yeah, so when I mess something up, it's monstrously cool. I mean, people have double episodes. They've got wrong album art showing up. And that's all on me, because I just hack away, and I'll get it right eventually, and people know me by now, and I spend a lot of time on Twitter saying, oh, could you please resubscribe? But once you bring users in and you guys are going to be will be amongst the first to have users that are taking advantage a lot of these authoring tools and there's others out there. I mean for sure. We've we've got to. I think Castapod, who is kind of like a self-host situation, they're implementing tags. I think the namespace would be implemented by three or four, the locked tag, which is small, but it recognizes the namespace. I think that's a big deal.",
+      "cueCount": 7,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 2088.115,
+      "endSeconds": 2154.97,
+      "text": "Yeah, what what is on your roadmap? Well, let's get into the roadmap in one second. I would say, you know, what I what I'm excited about is that there is the people who are participating the most right now in what's happening in the podcast index are smaller apps and smaller hosts. We're one of the bigger ones that are jumping on. But again, because I think we've just been wanting this for so long, we're super excited about it. And we have the team size that we're just able to do it. But for some reason, some of the larger hosts have been a little bit more reluctant. And so maybe they're waiting to see, you know, what's the adoption on this stuff? No, this is just a shout out to anybody listening to the show. Like you if you host with somebody, may a larger host or somebody who's not on board with this stuff, you need to reach out to them and let them know that you want to use these tags for your show, that you're excited about not just like blocking tag and things like protecting your show, which is super important, but also, hey. I need transcripts in my show. I need chapter markers in my show. I need, uh, I want, you know, hosting guest images in my show, all the stuff that's happening right now. Uh, I don't know what's going on with some of the big ads, but it seems like they're sitting back and waiting for Who knows? Maybe we finalize the tag for the 15th and then they jump in.",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 2154.97,
+      "endSeconds": 2167.13,
+      "text": "You know, about in 1981 there was a campaign that was similar to this. It went like this. Call up your cable company and say, I want my MTV. That's right. Yes.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 2168.97,
+      "endSeconds": 2174.33,
+      "text": "That's it. And you know what's great about this? This is the part that can't be overlooked.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 2176.01,
+      "endSeconds": 2284.46,
+      "text": "Because right now, you know, I've sent a tweet out. Once or twice for people to do some chapters in Hypercatcher. And, you know, so I get some, get some feedback through there. Um, but once you have cool new features that you're authoring as a podcaster, is you're, what you're going to do is you're going to say, and this is what I fully intend to do once I have the workflow down is, uh, on my show, I'll say, Hey, check out these five apps or I've made a page you can, uh, or go to this place on podcastindex.org. And you can see all these new features. Now this drives listeners who say, oh, either they don't care or, oh, okay, this is nice. And maybe they like the app and some other features. And that in turn drives them towards the, because I've been in this game from the beginning. I get like the chapters thing, comic strip blogger has been, I've known him for a long time. He is my personal troll and CIA handler. I'm not quite sure which comes first. And he has been telling me I'm an idiot for not doing chapters for years and years and years. People will hound podcasters to add features, to author features. I never saw the benefit of it because it couldn't be crowd sourced and now, of course, I have that. So it fulfills itself. The marketing of these features, if they're worth their salt, will propagate very quickly. So, you know, when you get podcasters knocking at your door saying, hey, I'd like these features, that's the time to listen. And I think that's going to happen in kind of a snowball fashion, you know, once we get some more things implemented, you know, these chapters and what you guys are already doing, right? You already have chapters and captions. We've had chapters for years in the MP3.",
+      "cueCount": 30,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 2284.46,
+      "endSeconds": 2290.7,
+      "text": "Yeah, right. And so now we've included them in the RSS feed using the spec that was adopted in Podcast Index.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 2293.18,
+      "endSeconds": 2319.02,
+      "text": "The things that are new, like transcripts are brand new. Whereas you could do chapters before, but transcripts are brand new. So when you go and you look in like podcast addict or pod friend or one of these guys that's actually showing the words while you're listening. It's fun. Yeah, that's amazing. When you look at the sound bites, the idea that Kevin really put forward this idea that the podcaster can say, hey, if you're thinking of listening to this episode,",
+      "cueCount": 6,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 2321.06,
+      "endSeconds": 2333.195,
+      "text": "sell you on why you should listen to the whole thing. Something like that, it can be a massive feature, but it takes the host, the podcaster, and the app working together to make that happen.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 2333.195,
+      "endSeconds": 2365.67,
+      "text": "Yeah, the soundbite idea is hopefully a solution to prevent us from having to go down the road of algorithms. People talk about podcasts having a discoverability problem all the time, right? And I feel like that's just... I mean, that's just asking for trouble, right? Like if you want somebody to solve discoverability, they'll build an algorithm that'll solve discoverability. But you know what it's going to do? It's going to figure out what you're susceptible to and what holds your interest. And it's going to start feeding you through that same garbage all the time. Totally. Yeah. Didn't Spotify just",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 2365.67,
+      "endSeconds": 2371.99,
+      "text": "change the compensation with their musicians? I read that. Yeah. And so the idea being,",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 2374.46,
+      "endSeconds": 2388.13,
+      "text": "being put in front of you is, hey, listen to this next. If there is some dollar attached to it, then they're obviously gonna push the thing that isn't necessarily the best thing for you to listen to, but the thing that's gonna make them the most money. So I love the idea of...",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 2388.13,
+      "endSeconds": 2494.37,
+      "text": "A way around algorithms as a way to solve that discoverability issue. And so we've seen two versions of that that like very much. One is the, and I always forget the name, Dave Help Me Caster. Cast coverage, castcoverage.com, which dumps you into random episodes, a random spot in the feed. And I laugh my ass off and from time to time actually use the Podfrender feature of Podfriend, which is like a Tinder. And literally a podcast pops up and you swipe left and it's gone, you swipe right and it's added to your favorites. And I've used that a lot. And just looking at album art and listening to a little bit, oh, I'll check that out. I mean, so discoverability is taking place in different ways. I think the biggest thing that we're coming up against now is how do we make a lot of these audience participation features? How do we make them work across apps? So, because really, you know, what YouTube has over podcasting is the chat on the sidebar where everybody can can jump in and chat along and they've got all kinds of funky features you can use there. Comments that work across the system. This is where we're lacking and any centralized silo is always going to have a leg up initially. To be able to provide that i think that that's where. To me human beings are still great and they and they will recommend the right things to the right people or at least you'll be your a i and your brain will know avoid this guy's suggestions. Those are the things that I think we can really excel at if we figure out some of those issues.",
+      "cueCount": 18,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 2494.37,
+      "endSeconds": 2590.95,
+      "text": "Yeah, I think the algorithm problem is just never...you can't solve things always with an algorithm. You can't...for instance, there's no way a music prediction algorithm is...I'm a huge Rush fan. And so there's always going to be this prediction in the algorithm that says, oh, you like Rush, so you're going to like this other power trio. Well, the fact is I don't like any of those. I mean, there's just something unique about that one band that I like that you can't quantify. You cannot put it into any parameters which properly inform an algorithm. And I think it's the same way with Podcasting. Like I heard, I think it was Marco Arment talking a few weeks ago. He said, what people follow in podcasts is not like information or guests necessarily or blah, blah, blah, blah, blah. What they follow are personalities. So like you, it's like I want to listen to Adam's podcast. Or I want to listen to Kevin's podcast. It's like you get connected to where you feel like you have a connection to the host, and you begin to follow that person's podcasting. And you can't necessarily quantify that into any sort of algorithm that's going to make a prediction engine that feels right.",
+      "cueCount": 17,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 2592.01,
+      "endSeconds": 2632.99,
+      "text": "A good A-B comparison for algo, non-algo is Twitter and Podcastindex.social. So Podcastindex.social, although things are obfuscated from view for you, depending on who you're following, you can always pretty much start at the top and then eventually you wind up, oh, I've already seen this, and then you're done. shit's popping up from eight hours ago. It's like, Oh, what is this? It's a reply. Everything is weighted the same. It's not, you know, they're not, it's not threaded properly. And I find a lot of signal to the signal to noise on the mass",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 2632.99,
+      "endSeconds": 2657.92,
+      "text": "server is high, man. I get a lot out of that. Yeah, I mean, two totally different goals of those platforms, right? The server, the goal is to give people a place to communicate information. So I go there, I caught up on my information, and then I'm done. The goal of Twitter is to keep me on that site as long as possible. So like, you want to profitable way and never end like you will always find something new to show me. Yeah, what are you guys?",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 2657.92,
+      "endSeconds": 2679.02,
+      "text": "I was just saying, they want to keep you on the platform in the most profitable way. Right? Not only do they want to keep you on there, but they want to put this stuff in front of you that's going to make them the most money. And that's where that's where that's fine tuning an algorithm is. First, they're going to get you addicted, and then they can start turning the screws to make sure that the stuff that they're putting in front of you makes the most money for them.",
+      "cueCount": 7,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 2679.02,
+      "endSeconds": 2689.38,
+      "text": "That's the YouTube philosophy when I switched from... Yeah, that's the YouTube. Was it, yeah, click from, was it like clicks or likes to engagement time? Engagement time. What do you guys think?",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 2689.38,
+      "endSeconds": 2710.475,
+      "text": "And that's where, like, I don't even want to argue the validity of algorithms being better at finding stuff or not, because even if they solve that problem at the end of the day, the motivation is different. Like Kevin was saying, the motivation of YouTube is not to educate you, it's not to find the content, it's to keep you on the platform in the most profitable way possible.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 2710.475,
+      "endSeconds": 2851.53,
+      "text": "So, well then I'll ask this question to you specifically then Tom, like the biggest to me, clearly we had podcast index we're doing, we're trying to We're trying to do 2 things. We're trying to be an independent directory of podcasts. So that Apple is not the center of the universe and that's not again, you know, nothing against Apple. They're there. They've been great stewards of podcasting. It's just that. That it shouldn't be that way it really really shouldn't and the other thing is running the API to try to give small podcast apps the ability to boot up without having to. May launch thirty servers in a in a in a back in somewhere so like those are those are really two goals of the index. And what we spend our money and time on and so the big it in. Most mostly that is running well and it's doing clearly there's always bugs and we're always fixing things but I mean There's a couple of things that are really just kind of on a technical level challenging and one of those things is Search ranking and and I've just I spend a lot of mental cycles on this of how to get good search ranking without having to fall back to the popularity scores of big silos and scraping and this kind of stuff because I don't, number one, I don't really trust. Some of their numbers, like Spotify, for instance, they said that Michelle Obama was their top podcast. Okay, well maybe, but then they opened it up and made it not exclusive anymore, which that makes me not trust those numbers. So if you're just scraping popularity out of silos and saying, okay, well these are And I'm going to await my ranking in the index that same way. I don't like that. I don't think that's accurate. I feel like there needs to be something more organic and something more decentralized. But I have not landed on anything. Do you have any thoughts?",
+      "cueCount": 18,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 2851.53,
+      "endSeconds": 2899.01,
+      "text": "Well, I think you're going into it. You're going into it with the goal of putting it. Putting the algorithm together in such a way to accurately represent what's going on. And just having that goal is different than somebody like Spotify who, again, their goal is to make money. And I think that's not a bad thing. They have to make money. They're a company. But for Podcast Index, it's a nonprofit, it's an independent organization. We're trying to solve this in a different way, value for value. It's not necessarily what the solution is right now. That's the goal, and that's what we're trying. Whatever we come up with right now is going to change in a month or six months or a year. It's going to continue to iterate, but the goal is not going to be convoluted with money.",
+      "cueCount": 13,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 2899.89,
+      "endSeconds": 2954.95,
+      "text": "Yeah. Because when people search for things, so like Podcast, it's just plenty of apps to use our search now. When they search for things, I want Clearly there's going to be, there's a need for some sort of ranking or weighting or popularity to inform the rank, inform the results, the order. But I don't want to get caught into this trap of, oh well, these other silos want, this is how they've ranked it. Because I mean, you can't, I just can't trust that. Yeah, you can't trust it. But then you don't want to necessarily just discard it and say, well, it's of no value whatsoever. I'm trying to find this middle ground between trusting the algorithms and having zero algorithm at all, which also does not work.",
+      "cueCount": 11,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 2954.95,
+      "endSeconds": 2957.95,
+      "text": "Right. Because you've got to do something.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 2957.95,
+      "endSeconds": 3012.88,
+      "text": "Yeah. Have you approached it from the perspective of where Google started off and years ago, they came up with this idea of PageRank? Where they would start scoring pages based on somebody searches for this term and then they click on this page. How long do they stay on that page or do they come back and search for something else? And the longer they would stay on that page or if that would end their session, then they knew that that was a pretty strong result. And so they start promoting it and giving it higher and higher page rank. It's evolved massively since then, but that's the basis of kind of where they started, right? Yeah, that's an issue I did. Yeah, giving people away. So when they hit your index and they do research and you give back these results, Then also giving them a way to filter back, hey, okay, the person clicked on the third result that you showed me and then they ended up listening to an episode or subscribing to that podcast. So just let me know that. I don't need to know anything about who this person is, but let me know that the third result was the result that they were actually looking for. So then I can go to prioritize that for this keyword going forward.",
+      "cueCount": 17,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 3012.88,
+      "endSeconds": 3066.52,
+      "text": "Yeah, that makes a lot of sense because that's the, because you don't necessarily want, you know, just a raw input where it can be. I guess, gamed or misunderstood, where it's just like, okay, well I'm piping all the clicks into this one score. You need an extra, sort of an extra, like, arbitration layer there. Not like it. Yeah, I like that's good place to start and that the you know, the other thing now that we actually have some apps It's a little it's a little easier than it was at the beginning because the beginning we had zero inputs whatsoever I mean, it was just like There's nothing there. And so, I mean, like now that we have some apps and we actually have some inputs, the initial algorithms worked out pretty good just doing search misses. It's like, okay, well, somebody searched for this and so let's rank up those things. But I think it's time to take the next step. I appreciate that advice.",
+      "cueCount": 7,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 3066.52,
+      "endSeconds": 3110.57,
+      "text": "Yeah, I mean, I really don't like the idea of charts or especially charts from like wall of garden silos influencing search at all. With search, there's intent. There's always a right answer. Somebody's searching for something because they're looking for something. And even if I'm looking for a broad category, I could type in baseball. I'm still looking for, you know, a specific baseball podcast that is talking about Little League Baseball or something, even though I might have just typed in baseball. But there's answers to these questions. And the answer to what are the most popular podcasts in the world is by saying, tell me the most popular podcasts in the world. It's not by going to a search and typing something in. Right? It's like showing a chart. So Search, I feel like, should be a very different, you know, like problem solution than just going to the charts or using chart data to influence our search results.",
+      "cueCount": 10,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 3111.53,
+      "endSeconds": 3128.01,
+      "text": "I don't think it's like Search and Discoverability. They're really different things. I don't know how y'all feel about that, but like Discoverability, you don't, I think it's rare to discover a podcast through a search. I think Search is to find something you already have an idea that you're",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 3129.46,
+      "endSeconds": 3176.44,
+      "text": "Right. Discoverability seems like a different animal to me. And I'm sure that we have some search gurus who will be listening who will jump in and we always encourage everybody to come to podcastindex.social. That's where a lot of these things are fleshed out. And then of course the good stuff moves off to the GitHub. That's where I stop. I'll check in once every like maybe every three days, see what Daniel J. Lewis has posted. Yeah. It's always fun to read. He's got interesting ideas. So to bring it back to the Podcasting 2.0, Dave, we have the namespace phase one locking down November 15th, if I'm correct.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3176.44,
+      "endSeconds": 3181.44,
+      "text": "Yeah. Yeah. And I think I don't know how Tom and Kevin feel, but I feel like it's...",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 3181.64,
+      "endSeconds": 3209.13,
+      "text": "Pretty much come into clarity now. I think we have a pretty good, pretty good finish line in front of us. Yeah, I think we're super excited. We can't wait for the 15th because I made it the 15th. We're locked. We have a spec. Like everyone get your apps together, get on board, start implementing this stuff. Everyone excited for audience members excited about these new things like hey here's my podcast now and it does not just my podcast also has my picture and the picture of the guest that was on there so what are the tags we are that are.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 3209.13,
+      "endSeconds": 3211.13,
+      "text": "Are good to go for phase one?",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3213.61,
+      "endSeconds": 3223.13,
+      "text": "The transcript, the locked funding, chapters, soundbite, and then the one that we're working on right now is person.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 3223.77,
+      "endSeconds": 3231.57,
+      "text": "Ah, yes, right. And could someone explain to me the use case of soundbite? Because I've honestly, I've kind of missed that conversation.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3232.77,
+      "endSeconds": 3261.97,
+      "text": "Sure. I mean, I think about soundbite as... I mean, you remember, what is it, 80s, 90s, you drive into a new town and you don't know any of the radio stations and you hit that scan button on your FM radio. You're like, show me all the cool stations in this town. You had FM, huh? Wow. Okay. Yeah. So I mean, you could, that's one use case. You could use it like that. You could say, um, hey, I'm looking for a new sports podcast. And now we go ahead and we play all these 30, 45, you know, minute and a half sound",
+      "cueCount": 12,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 3262.71,
+      "endSeconds": 3289.24,
+      "text": "from anybody who's pushing soundbites out. So this is a, so the way I just want to understand how to use it. So I use it by saying, here's a clip, I guess, I guess you can have more than one, but here's, here's a clip from this show. And that just goes as an additional tag as if it were, um, and that that's for discoverability. So someone can just preview and listen to something from the show. And I've determined what that is. Is that correct?",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3289.24,
+      "endSeconds": 3306.2,
+      "text": "Right. So you as the creator, you say, hey, this episode's two hours long, but at 23 minutes and 30 seconds, here's a 45 second soundbite. That's really fun and interesting. So if you want to kind of get a flavor for the show, just listen to this 45 seconds. And then after that, you can decide if you want to subscribe or listen to the whole thing or whatever. And later on.",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 3307.16,
+      "endSeconds": 3319.98,
+      "text": "And so how does that function? Do I have to clip an actual soundbite or is it a piece from the file? What is the idea? I've not followed the tag, so I'm not sure. A piece from the file. It's a piece from the file. It's not a set. It's just a time stamp and a duration.",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3319.98,
+      "endSeconds": 3329.26,
+      "text": "Yeah, you just see at 45 seconds, play a 30 second clip and that's the soundbite that, you know, we want to be able to highlight for that episode.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 3330.3,
+      "endSeconds": 3331.82,
+      "text": "I like that. Whose idea was that?",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 3333.42,
+      "endSeconds": 3343.98,
+      "text": "That's Kevin. It came from, yeah, well, it came from Buzzsprout. We've been letting people create soundbites for their podcast for years, but then we had nothing to do. Like we couldn't stick them in the RSS feed because no apps were doing it. Right.",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 3346.01,
+      "endSeconds": 3357.84,
+      "text": "if we said everyone should be doing this. So we just created little video files and we're like, share them on your Twitter, share them on your Facebook, whatever you want to do with that. Now that we have that, we're like, oh my gosh, this is, this makes perfect sense. This is where it should have been all along.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 3357.84,
+      "endSeconds": 3388.81,
+      "text": "Yeah, that makes it where you know, I don't know if y'all saw what I started putting in soundbite support in the index aggregators last night and what I mean one of the as soon as it's done one of the first One of my first use cases for the index is going to be just a new API endpoint where it just says recent sound bytes or sound bytes by category and it just basically just be a, you know, stream of the latest sound bytes that are discovered. I think that'll be that's basically like your scan button.",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 3388.81,
+      "endSeconds": 3396.73,
+      "text": "But you got to have some buffering and stuff, don't you? How the hell does that work? Can you do an HTTP request straight into the file at a certain point or how does that work?",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3398.14,
+      "endSeconds": 3404.06,
+      "text": "Yeah, you can because of bite range requests. So you could just say, the file I want and start at this bite range or whatever.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 3406.78,
+      "endSeconds": 3438.195,
+      "text": "It should work, you know, quote unquote. And how do I author that? And are there any tools out there to do that? Well, I guess I got to just move my whole feed over to Buzzsprout. What the hell, man? It's like, I just need to, you want to take my traffic? I'll do it for 12 bucks a month. I think that's a good deal for me. I bet you do. Yeah, it's only a terabyte and a half of traffic. I bet someone at Buzzsprout saw me sign up to like, oh crap, oh no, oh no, we can't have that guy bringing his stuff over here. No.",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3438.195,
+      "endSeconds": 3452.25,
+      "text": "No. He said, Adam just signed up. I upgraded him to three. I was like, Oh my gosh, we're going to lose it on this one. Well, hey man, Steve Jobs did it for me the first time around. So you're in good company.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 3452.25,
+      "endSeconds": 3460.57,
+      "text": "You know, he upgraded my Mac drive to let me do all this stuff. So, Dave and I talked about this before we started the show.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3462.97,
+      "endSeconds": 3477.21,
+      "text": "Because we wanted to show you guys some stuff that we've been working on, and we think that it's probably in the tradition of Podcast Index to do it publicly and talk to you a little bit about",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3479.71,
+      "endSeconds": 3593.8,
+      "text": "You know, when we started, it's always been on the website. We have two main missions. One, preserve podcasting as a platform for free speech. And I think we're well on our way to doing that. We have the index filled up. We've got people contributing, keeping, and by the way, we'll be thanking people who donated to sponsor a machine. We'll be thanking you on the next episode. We so it is to a degree self sustaining Dave not getting paid. I'm not getting paid. That's not the point. It's running and. I think we are seeing the adoption and people adding us now as an option. For search and into their apps and some some big ones to me like podcast attic which is really nice and seeing all this plethora of new apps coming online with new experiences. I think we are well on our way to achieving that goal and being able to maintain it. The second part of the mission, which Dave and I were thinking about from day one, was retooling podcasting as a platform of value. And you guys are interesting because of your overall philosophy, which falls very much in line with ours. If I could sum it up, the days are free, have to end. And I believe the podcast audiences are well primed and ready to look at a different value model than they've previously been using. When I say value model, the one that is most known that people default to is advertising. My personal view cut down real short is advertising is censorship, because it always leads to censorship one way or the other, probably self-censorship.",
+      "cueCount": 19,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3596.3,
+      "endSeconds": 3636.17,
+      "text": "And we have seen that the value for value model as deployed on No Agenda, as deployed on Podcast Index, which is really whatever you're getting out of this, Put something back in and we ask for your time, your talent, or your treasure. A lot of people are very happy when it's open-ended and they can determine the value of how much they want to give back. It works a hell of a lot better than saying, tip us five bucks a month. Why? I don't know, but it's true. We saw Patreon rise. Patreon has a lot of pros versus the cons.",
+      "cueCount": 9,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3637.85,
+      "endSeconds": 3662.05,
+      "text": "Support media properties, support their clubs, their groups, their tribes, the podcasts that they center around has a lot of issues. It's clearly, you can be de-platformed from it and maybe not even de-platformed by Patreon alone but down the line at the credit card processing. There's just a lot of different issues.",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3662.87,
+      "endSeconds": 3670.41,
+      "text": "What I do know, and actually I'm gonna, are you guys able to access email, Tom and Kevin? Yeah.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 3670.41,
+      "endSeconds": 3769.22,
+      "text": "Hey, I'm sending you an email right now with a little presentation. And Dave, you have it in front of you? Yeah, I got it. So the second part of our mission, which we haven't really spoken about that publicly, is why are we doing this? You know, what is for part two, for retooling podcasting as a platform of value? Well, we really need to free podcasting from corporate control. And this is another thing that I think Kevin and Tom, you both identified this as being a very big issue. So how we're going to do that. Is we have to continue to have decentralized content we have to integrate it. With decentralized money and i say decentralized money because we know that. A platform for free speech is very difficult when you're using third parties and payment processors and all these different places where you can just get removed from. So we're thinking a step ahead, which is always going to be, is always going to take an adoption process. And what we're doing is we're building a self-sustaining ecosystem for podcasting. Do you guys have this PDF that I sent? Yep. Yeah, got it. So if you look at the second slide, and I'll post this on the podcastindex.social. So this is the model that Dave and I looked at from the very beginning, that there are, and these are interactive advertising bureau numbers. So this is just US numbers. There's 100 million US podcast listeners who on average listen one hour per day. And as some listen a hell of a lot more,",
+      "cueCount": 18,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3771.23,
+      "endSeconds": 3826.62,
+      "text": "you have a hundred million hours of content being consumed per day. Based on my experience over a decade with No Agenda Show, MoFacts, with Podcast Index, looking at Patreon, I believe we can convert at least 1% of those 100 million listening hours per day to 100 million people. We should be able to get 1 million people to want to pledge To a podcast instead of not pay for it or go through any other system. So I'm thinking more model where, you know, this show is worth something to me and I'm just pegging that to make it simple at $1 an hour. So if in, then I know that if I ask my listeners and I say, what is the show worth to you? They'll probably set it a lot higher than a dollar per hour, but it's a fair price. And I think everybody can, can find themselves in that kind of range.",
+      "cueCount": 8,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3827.88,
+      "endSeconds": 3850.36,
+      "text": "So now you're talking about a potential daily flow of $1 million. And this is a stream of value that we have been able to capture into a self-sustaining system. And it's a mind bender. So if you're already on slide three and four, you're probably going,",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3852.83,
+      "endSeconds": 3914.5,
+      "text": "And Dave, jump in any time here. So I'm going to explain what the history of what happened in the background as we were building the index. I dove in deep into digital money and how it would work and how we could basically stream that at the same time someone is streaming MP3 bits, ones and zeros. I thought it would be entertaining and interesting to see if we could stream value. So monetary value back to the creator and back to the app you're using and anyone else who was in the chain of value that brought this program to you. And there's a new protocol that is a part of, well it's a Bitcoin off-chain protocol called Lightning. This is developed by Lightning Labs. That is the company that Jack Dorsey funded. And this is really, I think it's been around since 2018. It is on mainnet, so it's actually working. It's functional.",
+      "cueCount": 12,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 3914.5,
+      "endSeconds": 3928.18,
+      "text": "And there's one- Let me stop at this, stop you, Adam, real quick. Just ask Kevin and Tom, I mean, how familiar are you guys with how Bitcoin and this kind of stuff works? Are y'all- What's your skill level there?",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 3928.18,
+      "endSeconds": 3942.365,
+      "text": "Mine is very high level. I mean, I've bought some Bitcoins, I've played around with a few different digital currencies a little bit, but super high level. Never dug into the development side or how it all gets connected and just around.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 3942.365,
+      "endSeconds": 4156.085,
+      "text": "Yeah, same here. Okay, all right, just checking. So you've at least had a wallet at one point and you've had Bitcoin in it or some kind of digital currency. Correct. What's interesting about the lightning protocol Is it allows you to stream micro payments. So thousands of satoshi. So very, very small amounts. And you can stream it directly without creating an invoice. As long as you have someone's public key, you can send it in real time. And I was looking at this, I set up a full Bitcoin node. Dave, and I was doing a lot more in the beginning because Dave was focusing on keeping the databases and everything running. And once we kind of were able to really dive in and understand what's happening, we met these guys who also showed up on No Agenda Social on Podcastindex.social. And that's the guys from Sphinx Chat. And so they have, and I always kind of knew this would happen, they kind of have a peanut butter and we're sticking our chocolate into it. They've created a chat app that is very much like WeChat. Are you familiar with WeChat, Kevin and Tom? Yeah. So, you know, WeChat basically does everything. You can pay your bills, you can do all kinds of stuff with it. And super app is what they call it. Super app, yeah. And everything costs a little bit of money. So even sending a message to someone costs one one hundredths of a penny, I think is what the lowest denominator is. And they integrated with our help but it was quite easy because there's so much available on the GitHub etc that the roadmap is there. They integrated podcasting into their app. And after we discussed the pledge idea, they now have a working proof of concept where you get the app, you go to the podcast you want to listen to, and the minute you hit play, every minute a little bit of money is streaming off, and that money is streamed off to the podcaster. With an automatic split to the podcast app they're using, and we've just set that at 1%. We thought that would be fair to start off with. The market will have to tell us what's right or wrong. The podcast index receives 1% to keep everything running. And the podcaster can then determine what other money they need to split up. So if they have a co-host or if they have a hosting company or if they have promoters or if they have an investor or anybody, they can personally go in, say, okay, I want 50% of what I get to go to this person, 10% to that person, 10% to this service. And the minute someone is using that podcast app, which is chat and it's also a digital wallet, they are actually paying directly from their wallet to all those other people in real time at the value they determine. Does that make sense?",
+      "cueCount": 32,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 4156.085,
+      "endSeconds": 4328.4,
+      "text": "That makes sense. That sounds like a magical future though. Well the thing is, I'm having a hard time wrapping my head around this. This is huge. Yeah. Well, so to jump in real quick, the So that idea here is first of all, none of this is proprietary. None of this depends on the index to function. Anybody can, as long as you have a public, lightning node that can accept key send you can drop and the way the way the way this will ultimately be enough come to fruition is In an open way is there will be a tag that will be put into the namespace that will define these addresses and what the split percentages are. So if I'm a podcaster and I have a Bitcoin Lightning node that can accept KeySend payments, I'll take my NODES ID and I will just construct the XML for this. We're calling it the value block or the value tag. You can drop it into your XML feed in any podcast app that is aware of how to send KeySend payments. You can read that and immediately know where to begin streaming payments to. Now the so so it's not dependent on us the in the. We will we have already built support for it in a way to be able to make this a little bit easier. And so anything that comes through us, we put a 1% split in there just to help us cover our cost and to help support the index. But this is where hosting... Please. Please. Yeah. And I think you can see that in the in the PDF is what we envision is that hosting companies will be. Will be payment hubs, essentially that the. Because one thing that this one thing that's necessary here is to. Allow your allow podcasters to have a. A lightning node that can accept payments and that. In order for one of the roles for a hosting company, it says you're already providing the feed services and the tools. You could also provide lightning nodes and spin those up. And then you get a percentage, 1%, 2%, 5%, whatever you negotiate with your customers.",
+      "cueCount": 21,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 4331.07,
+      "endSeconds": 4343.11,
+      "text": "There's a percentage coming off to, just getting peeled off to the hoster. And that could help. That could cover costs. That could be a profit.",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 4343.11,
+      "endSeconds": 4353.63,
+      "text": "However that plays out with your internal business. Let me say a little bit more about this hub. So what I think will happen, and by the way, all the code for this is available.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 4356.16,
+      "endSeconds": 4604.43,
+      "text": "There's the code that can be dropped into existing pod—I mean, I say it, here's my non-developer voice. You can drop that code right into your app and that shit will work overnight. Okay. We know the reality of that. But there's code to make simple podcast apps that don't need to receive keysend, they can just send. But the hub, because everything happens on blockchain, the hubs become super interesting. For community-based features. So in the demo, we'll show you guys and we're going to get as many people in as possible starting next week. It depends on the Sphinx chat guys because it's their hub, their nodes, etc. They're spinning up. And we have a whole claim your podcaster wallet process set up. The hub has chat features, relay features. All these community based features that when you see the app. They actually have a timeline and as the podcast is running very much like youtube. You can chat along with people at the same time and that. is going to be on the Podcaster Hub, but obviously because it's blockchain that can be propagated to all hubs, which is I think very exciting because these are the interactive features that we've been looking for. You can also do what we're calling a boost. So if you're listening and you hear something really cool and you just want to hit it with a little boost, you get a whole animation and 100 Satoshis goes down the chain through all of the splits. I don't know if they've implemented it yet, but the idea is when you come back in, just like on YouTube, and you play the show again, you can see the replay of the chat. And you can add to that and participate in kind of that virtual comment slash chat timeline that is just being added to with every person that comes in. I mean, all of these features are all pretty much functional today, including the ability to set how much value. We have it, I think, max is 100 satoshis now, but you can set it to one per minute or whatever you want. And that should be able to go higher, obviously. uh, seeing as that 12,000 satoshis is now $1. So you see this, there's a lot of things that are going to take people getting used to. Um, there's no doubt that there's an onboarding process for people to even have Bitcoin and understand how to get it from point A to point B. There's a ton of very well-funded companies who are doing that. But we feel this hub role, which is the last page, That is something that you guys could do and other hosting companies as well. And just to point out to reiterate what Dave said, just like Podcast Index, all of this, you don't need us to do this. We'd love to be included in everybody's Ecosystem because we have a lot you know set up and good to go but it's you know anybody can set up an index and do this but The this to me is turbo charging podcasting with a defined market defined value stream, the same PR works, you know, hey, I'd be willing to give you money, Mr. Podcaster, if I can use this app with your podcast. The onboarding for that is very simple. We've got that licked and hopefully it will feed upon itself. But what we'll need is companies that. Want to provide these extra services which are all established type of server services that are, you know, I don't know exactly what. what it all entails but I have a node running at my house so if I can do something then you guys may be able to do many more of those somethings. No.",
+      "cueCount": 32,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 4604.43,
+      "endSeconds": 4607.67,
+      "text": "You'd have to have some type of cryptocurrency.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 4607.67,
+      "endSeconds": 4629.55,
+      "text": "Yeah, so you have an app and that app will basically just have a wallet strapped onto it and there's code for that available already, which can be done in a web app, Android, or iOS. And once you have that set up, then essentially once you get the value block from the RSS",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 4631.32,
+      "endSeconds": 4638.04,
+      "text": "You can immediately start participating in this and your player, you just hit play and it all goes.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 4639.8,
+      "endSeconds": 4645.0,
+      "text": "You will have to configure my player to connect to that app to be able to pull.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 4646.12,
+      "endSeconds": 4714.28,
+      "text": "As an app developer, let's take Podfriend as an example. Podfriend would function exactly the way it does today. Only there would be an additional configuration where you go into your wallet, So you can receive money, put money in there, and then the equivalent of subscribe to a podcast and it'll just work. If there's no money in your wallet, it'll still work. This is a pledge. It's not a pay to play. It's actually the opposite. It's play to pay. So you've got, you've got, you know, even, yeah, I mean, even if the podcaster does not have A wallet set up, it'll still function as regular, but we may, or a pod friend who would have an incentive to say, hey, you could be paying this podcaster and click here to make that happen. Because that app, pod friend in this case, would get a 1% of the value stream for someone who's using their app to listen to the podcast. Yeah, there's a, there's a,",
+      "cueCount": 9,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 4715.4,
+      "endSeconds": 4829.02,
+      "text": "The thing we've been talking about since the beginning, and I'll try to clarify one thing, is one of the things we've been talking about from the beginning is that app developers have been left out of the podcast ecosystem in a big way since the beginning. And those guys are hosting companies that can make enough money to survive and pay young's bills. I may not be making a fortune but those guys are making and making some good money too. But podcast app developers really are let have been left to sell their stuff for in app purchases or ninety nine cents on an app store for years. And so, like, wanted to declare by the way that that works and the way this gets them into the flow of so that they can make a living also is that. The cap apps potentially will be the same as they are now but they become a wallet. So basically they are a. They just strap on a Bitcoin wallet to the sale. A very smart wallet. Yeah. They put a Lightning Wallet function into their app so that now I can transfer some Bitcoin over to my podcast app. From Cash App or PayPal or wherever I'm getting my Bitcoin from, I send some Bitcoin over to my podcast player. And now I see that this favorite podcast that I'm listening to supports the value block and it shows a lightning payment address. And I just say, oh, yeah, I'll give them, you know, a dollar an hour that I listen to. Boom, boom, boom, it just starts happening in the background. So basically that's the idea is that podcast players, podcast apps become wallets.",
+      "cueCount": 14,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 4829.02,
+      "endSeconds": 4949.95,
+      "text": "We've been working with Paul and Evan from Sphinx Chat and you'll see Paul show up on Podcast Index on social for sure. And the vibe in the Bitcoin development community is very analogous to podcasting. And I'll sum it up with something Paul said to us. He said, there should be no billionaires coming out of this. Everybody should be able to make money fair, compete on features, compete on price, compete on speed, whatever it is. If anyone walks out a billionaire because they've siloed something, then we fucked it up, we did something wrong. What I love about it is all the code is made available. It's updated, it's fresh. They cannot single-handedly do this. We can't single-handedly do this. We've got to drive adoption. And getting this value block into the next phase of the namespace. But just developing with it now, at a point where I think we're all... we've got a lot of excitement, a lot of momentum. where people are now seeing, hey, we've got these great features, but now if you use my tool, you got tags over here. If you use that tool, you got tags over there. Now, all of a sudden we have a reason to to expand the ecosystem and have these podcaster hubs which will allow for these community features to not only happen In a way that is completely anonymous, completely secure, is cryptographically insured for trust, but also provides built-in spam protection because you could make things very expensive for somebody trying to spam if you're just charging little amounts. You know, that's always... if an email costs you one cent, there would be no spammers anymore.",
+      "cueCount": 22,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 4951.36,
+      "endSeconds": 4960.36,
+      "text": "So that's kind of built into the protocol. Tom, I hear you tapping away on your keyboard. Are you sending a message to have me arrested or what are you doing?",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 4960.36,
+      "endSeconds": 4969.36,
+      "text": "I'm Googling some of this stuff. I have not heard a lot of this. Let me know.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 4969.36,
+      "endSeconds": 4973.36,
+      "text": "Go ahead, Tom. Kevin.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 4973.36,
+      "endSeconds": 4991.67,
+      "text": "I was just saying that I was looking at different lightning nodes and what it takes to integrate with one because as the host side, we would be, And so we would be, the integration on our side would be to make sure that we could provide that in the RSS feed so that the money can get routed appropriately.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 4991.67,
+      "endSeconds": 5005.15,
+      "text": "As a hoster, yeah, so hosting a full node for receiving lightning. And then there's these additional bits that Sphinx chat has made available. And that's the chat.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5007.33,
+      "endSeconds": 5031.49,
+      "text": "For GIFs and images, etc. And again, all of this rides on the blockchain is really phenomenal because you know, you can join in just with your public key. I mean, it is very, very exciting. So all of that stuff, all those services are built within the LND node, which is the lightning node.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5032.95,
+      "endSeconds": 5059.31,
+      "text": "You know, there's an obvious cost per month to host that, which could be something that you guys could provide in that manner. But I'll leave that up to you because obviously any podcaster could set up their own node. I mean, I have one at home and I could do my own node services, but that's me. And I also do my own RSS feed.",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5059.65,
+      "endSeconds": 5132.1,
+      "text": "So I'm not your typical guy. Yeah, I think the thing to lightning, if you're only partially familiar with Bitcoin, The lightning is going to make your head explode. I mean, I'll just go ahead and say that. I mean, it's not some it is once somebody can explains it to you. It makes perfect sense. It's not it's not magic and it's not a mystery, but it's just. It really is a head twister when you first sort of get familiar with it because it allows Bitcoin. So, well, the problem with Bitcoin now is that the transaction time is so long and the fees are so expensive. So, I mean, you can take, you know, the fees are large if you want something less than a 6 hour confirmation time to send Bitcoin from 1 wallet to another lightning solves that. By making all the transactions off chain. So the transactions get sent in real time in small amounts for no fee or very little fee. And then all those transactions are batched together later and then brought back on chain at one time so that you have minimum fees.",
+      "cueCount": 7,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 5132.1,
+      "endSeconds": 5139.86,
+      "text": "It's a mind-f. I mean, it's impossible to explain in words. And honestly, for the",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5142.17,
+      "endSeconds": 5203.58,
+      "text": "It shouldn't be difficult. All it is is put money in the top, press play. That's it. That's it. And then enjoy all the features that come along with that. Yeah. So what we're trying to do is just put the plumbing together. For it to make this to make it all flow because the in and I say plumbing I mean like the plumbing in the decentralized plumbing that goes through all of RSS and that kind of thing because the the way that This will get adoption is when people begin to have. You have nodes available to them and that kind of thing, which is not hard. I mean, I have a node Adams running his node Sphinx to Sphinx chat guys. They spin up nodes for you. It's there's these services are out there. It's did but it is very new and so this is a long-term vision that we have but when I say long-term, I mean I I think that this I'm not talking five years long term. I'm talking about six months.",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 5205.34,
+      "endSeconds": 5208.94,
+      "text": "Other transactions would take place like that, right? Decentralized.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 5209.9,
+      "endSeconds": 5251.66,
+      "text": "Right. Well, and we're going to get you guys access to the app so you can see it in action. We have two or three podcasts that we've enabled this way. And The whole process is really, you look at this, you're like, this is a whole new podcasting app. And my hope has always been that, you know, with these two worlds, we have hundreds, if not thousands of wallets. Everyone's got a wallet and you can use it as a point of sale. You know, it's got a little, oh, I can use it like I'm charging people money and then, you know, like a little credit card thing.",
+      "cueCount": 9,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5253.51,
+      "endSeconds": 5292.58,
+      "text": "Marketplace you can go buy server space or some wires or solder whatever this is not a lot of things not like an amazon you can also be a cash your bitcoin in for gift cards, which you can then use on Amazon, but wait until these guys see the podcasting opportunity. They're going to turn their wallets into podcast apps. And I think that we have this interesting, I hope to see some cross collaboration too. I think we have an interesting mix of podcast app developers and wallet developers, and we can come",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5292.58,
+      "endSeconds": 5329.97,
+      "text": "together and we can create some kick-ass stuff. And it doesn't have to be. This is, you know, this, another beauty of this thing is it does not in any way exclude traditional advertising based funding. No. I mean, you can continue to have ads and do whatever you want to. But then you also drop this thing into your feed, and that enables Lightning Aware Podcast apps to begin to send you money on a streaming basis. And that's an extra source of income that can give you protection from possibly BND platformed.",
+      "cueCount": 7,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 5329.97,
+      "endSeconds": 5334.13,
+      "text": "Can you guys help me understand the difference between a node and a wallet?",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 5335.21,
+      "endSeconds": 5374.64,
+      "text": "Yeah, the node is the back end just to make it simple. So the wallet holds your keys, has all the logic in it. But your wallet is on your phone. Typically, it's not going to be online 24 seven. So you need what they call a watchtower. So there's a little process running in on the server. That is making sure you're receiving, you know, whatever, whatever needs to be done so that when you reconnect your, your wallet, you can then. See how much money you've received, but you can also make payments and do other things. So the note is, am I saying that right, Dave? The note is basically you're always on presence?",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5374.64,
+      "endSeconds": 5400.41,
+      "text": "Yeah, the note is what is communicating, the Lightning note is what's communicating with the Bitcoin client at all times in order to manage connections between the Lightning network and the Bitcoin network and open and close channels and do all this kind of stuff. It's just sort of, it's almost a virtual construct on top of that, just so that you can see your money and make transactions and that kind of thing.",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 5400.41,
+      "endSeconds": 5403.37,
+      "text": "And use the node for chat and other things.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5404.25,
+      "endSeconds": 5416.27,
+      "text": "Yeah, yeah. Yeah, the Lightning LND is the main implementation. There's a couple others, CLightning, but I think LND may be the only one that supports KeySend right now. Yeah.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 5416.65,
+      "endSeconds": 5419.53,
+      "text": "Is everybody who wants to be able to send currency?",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 5419.99,
+      "endSeconds": 5457.37,
+      "text": "through lightning need their own node or can you share nodes? No, there's actually, there's a lot of node providers or that's they call lightning service providers and Breeze be are easy he seems to be leading the pack right now and they have code on github and they have pretty much. A full lightning node running on the wallet. And I believe they have a watchtower in the background that they provide to people. So they have, you know, kind of like a split service, but you hold your keys in your wallet.",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5458.89,
+      "endSeconds": 5474.89,
+      "text": "And they have enabled key send payments from that. So you really only need, you really just need whatever infrastructure they're providing to send your payments to any receiving node.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5477.19,
+      "endSeconds": 5483.91,
+      "text": "All the time with your Breeze wallet, you reconnect. It's re-syncing. It resyncs real fast. It's a Neutrino",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5486.47,
+      "endSeconds": 5493.75,
+      "text": "wallet. So as Dave was explaining, it grabs a much smaller slice of the blockchain to make sure it has payment confirmation.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5495.27,
+      "endSeconds": 5514.07,
+      "text": "But it can't receive. I can't do Key Send Receive unless it's online. So that's just basically not functional. So in order to receive, you need the node, the full node to send. It can be just a temporary client that has enough knowledge to make those payments when connected. Yeah.",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5514.07,
+      "endSeconds": 5521.23,
+      "text": "It's an interesting, like, you know, what we've been working with the Sphinx guys with,",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 5521.23,
+      "endSeconds": 5525.15,
+      "text": "they provide nodes and they also provide, and they also had the Sphinx app.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_02"
+    },
+    {
+      "startSeconds": 5525.15,
+      "endSeconds": 5576.16,
+      "text": "Yeah. It was a good combination because they could provide both in order for us to do this like proof of concept. Let's see if this thing even works type of deal. And because they had an app that they essentially turned their thinks, excuse me, their Lightning Wallet app. Into a podcast in the course of about a month and so that that kind of tells you what? What that entails? I mean it tells you what? kind of how I don't want to use the word simple because it is not simple, but what I'm trying to say is like it tells you that it's not, there's a good integration there that exists already. Now the node hosting is something that is just going to be a, it's going to be a learning curve and I think the Sphinx guys will be happy to lend Derek's titties to.",
+      "cueCount": 7,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 5576.16,
+      "endSeconds": 5605.82,
+      "text": "Yeah, Paul is going to be on the Mastodon server as much as he can and is, You know, we'll have pointers and all kinds of stuff for anybody who's interested. Evan is one of their developers. I don't know if he'll have time, but he'll certainly be available. And what we'd like to do is right after we're done here, Kevin and Tom, we'd like to get you suited up on the app and walk through it with us so you have a little better idea. And then you can explain to the next guy how it works.",
+      "cueCount": 7,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5607.55,
+      "endSeconds": 5651.24,
+      "text": "Yeah. Yeah. So, I mean, I think I have my head wrapped around the vision. The implementation part is still a little fuzzy, but that'll get clear. The vision, right? Like, I should be able to open up my podcast app, Player of Choice. So, let's say it's Podfriend, and I've got this digital currency, Lightning, something or other. It's basically Bitcoin. Okay. And I say, hey, I want to pay $10 a month to my favorite podcaster, right? So, first of every month, go ahead and drop 10 bucks in my pod friend wallet. And I can figure a pod friend that says, hey, for the first, I got $10 a month coming in here. So, and I want to do a dollar a minute for the first 600 minutes of podcasts I listen to in pod friend every month. Dish that out to my favorite podcasts. And that's it. Exactly. That's it. And then.",
+      "cueCount": 6,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 5651.24,
+      "endSeconds": 5701.5,
+      "text": "While you're doing that, you're supporting everybody all the way down the chain. You're supporting the app you're using, Podfriend. You're supporting the index and anything else that the podcaster And this is kind of as a podcast, I really like this feature that automatically half of it can go to my co-host and it goes straight to my co-host wallet. You know, we don't have to have any conversation about it after that. 10% can go to my investors who. who supported me in getting my gear, et cetera. And that is all control. That's all completely transparent in two ways. One is you don't see it happening, but you do get all the receipts for it. But you can see it all goes in one fell swoop. And that is amazing. We have that part actually working.",
+      "cueCount": 6,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5703.5,
+      "endSeconds": 5712.5,
+      "text": "It's like also transparent, right? If I'm understanding it is because you could always view the source of the RSS feed. And there's that value. Exactly. Right there, telling you how it's being distributed.",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 5712.9,
+      "endSeconds": 5715.3,
+      "text": "That's exactly right. And that's why we put.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 5717.3,
+      "endSeconds": 5748.39,
+      "text": "If you if you go through the index to get. When we start exposing the value block stuff that we aggregate, if we expose it through the API, we'll have our split in there at 1%. And that's for the same thing, transparency. We're just asking for essentially a donation. And that would be something that a hoster could do. You could say, well, here's your feed. You're producing the feed. And then you have a node. Buzzsprout has a",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 5750.36,
+      "endSeconds": 5783.62,
+      "text": "And you say, OK, well, you know, you can here's your we produce your feed and we're going to add our one percent to your value block. And so we get we get a piece of one percent of that as well. And maybe, you know, it can is a sliding scale. I mean, there's a market for it. So who knows what those prices are supposed to be right now. But the other the other thing, but it's like you said, yes, it's all transparent. It's right there in the XML feed. You can just that you can see it all. You see where the money's going. And the other thing, though, that's not to complicate things, but is a little...",
+      "cueCount": 8,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 5787.14,
+      "endSeconds": 5850.26,
+      "text": "thinking beyond the digital currency part of it, is that... And one of the reasons why Adam had the idea of doing it on a minute-by-minute basis instead of just as lump sums is because this gives you insight into what's happening during the playing of your app. Excuse me playing of your of your episode i mean if all the sudden you start you start seeing payments drop off at a certain point in your episode and it's courses bitcoin so it's all anonymous anyway there's no user exposure. Yeah, but it can give you insight into, well, maybe that's not a very good part of your episode. Or if people begin to give you boost payments, they're like, oh, bing, bing, bing, this was great. Well, maybe you want to, that informs you in a different way. Oh, well that, they like that segment. So, I mean, it has more than just a funding function. It's also a very valuable information tool when you're having, uh, sequenced payments coming in on a minute by minute basis.",
+      "cueCount": 10,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 5850.78,
+      "endSeconds": 5862.54,
+      "text": "And I will mention that in all this testing, and we've had the money at a very low level. So I'm getting, you know, what is a one Satoshi is one, one hundredth of a penny, I think.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5864.62,
+      "endSeconds": 5885.26,
+      "text": "Just to see that streaming in, I'm looking at this log and like in an app on my phone, like, oh, boom, boom, boom. And so I know that someone's listening. Now, of course, it's either Dave or Evan or Paul, and they're developing in their testing, but it's exciting. It doesn't matter how much it is like, oh my God. So I can actually see listeners coming in. It's, it's, it's an",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5886.9,
+      "endSeconds": 5890.98,
+      "text": "Yeah, and you're not having to rely on IAB certified download stats and all this kind of stuff.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5890.98,
+      "endSeconds": 5892.18,
+      "text": "None of that. None of that. Yeah.",
+      "cueCount": 3,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 5896.58,
+      "endSeconds": 5897.46,
+      "text": "First impressions?",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5899.22,
+      "endSeconds": 5900.34,
+      "text": "That's a mind bender, man.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5904.42,
+      "endSeconds": 5911.86,
+      "text": "I may have said that once or twice myself. Yeah. Yeah. Yeah. It took me quite a while. I've been harping on this for a while.",
+      "cueCount": 4,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5913.36,
+      "endSeconds": 5924.8,
+      "text": "And I don't care if it's Bitcoin or a FedNow digital dollar or a digital euro, you got to think differently about it and you can. Especially this... Yeah. Well, go ahead.",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5924.8,
+      "endSeconds": 5947.41,
+      "text": "There's no, I mean, there has to be a way, right, for an open ecosystem like a, what am I going to call it, like a protocol instead of a platform being able to distribute money. Mm-hmm. We want to be able to support our podcasters. I'm happy to give Netflix my $12 a month, but how do I give my 10 or 15 favorite podcasters my $12 a month?",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 5947.41,
+      "endSeconds": 5993.23,
+      "text": "Well, this is the example that I like the most because what we're seeing now after everyone being home a lot for Corona, Miss Rona paying her visit is you're paying $15 for Netflix, $15 a month. for Hulu, you got your Amazon purchases, and of course you really only use a few from each of these silos. Whereas the way we look at it is you determine what you want to listen to and you route right around or right through those silos, means however people are and whatever app people are listening in and you determine where your money goes. There should be no reason and by the way Spotify can easily put this into their system if they're interested in it. Easily.",
+      "cueCount": 5,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 5993.23,
+      "endSeconds": 6017.94,
+      "text": "Yeah, this is what hurt me. Hold her laughter. I said hold for laughter. I don't know. No, but I'm just saying that it's that open. Yeah, I mean we would all love that right? I don't know that I Don't know. I feel very optimistic",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 6017.94,
+      "endSeconds": 6058.8,
+      "text": "The bottom line is it doesn't matter. I'm not making money off of Spotify. It comes directly from the producers who produce the show. People figured out Patreon. So I really don't have any doubt that if people like the concept, which is pledging, here's what I'm going to pay for my listening. And instead of $100 at the end of the month, if we let the silos grow, I'll have $30 at the end of the month and that's what I spend on my podcast. And oh, by the way, if I run out, I can just feel bad about it and not care where I can top it up. It doesn't matter. It won't stop your listening experience.",
+      "cueCount": 9,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 6058.8,
+      "endSeconds": 6096.61,
+      "text": "Yeah. You know, there's a, here's the thing is let McSpotify and Apple Podcasts, these are not great podcasting apps anyway. No, they're not. They're not. Because once you become a podcast fan, you're probably going to find something else. Right? And especially if you get podcasters who start talking about this, like, hey, this show isn't free from your produce. There's this way that you can support me and other podcasts you love, and it's available in these apps, and they're excellent apps. So if you're discovering this show here or here that doesn't support that, I would encourage you to check this out. Like, if we can start getting that message out, yeah, you absolutely don't need a Spotify to adopt",
+      "cueCount": 12,
+      "sourceSpeakerKey": "SPEAKER_00"
+    },
+    {
+      "startSeconds": 6098.91,
+      "endSeconds": 6176.61,
+      "text": "I can't wait to start pushing this on my shows because I think people will give it a shot. And again, we only need 1%. You get 1% then all of a sudden. We've got the pump is primed and stuff is moving through and who knows who will come in with another idea. I mean, this is the beauty of it. We don't have all the answers. We spent an inordinate amount of time trying to get a demo together. because I know if anyone listening to this is probably scratching their head like how the what the heh? So I'm going to post this PDF on podcastindex.social and so when we put this show up so people can see that. And if you guys can hang on, then we'd like to guide you through, get you up and running so you can take a look at this in action. How does that sound? Sounds great. Yeah. All right, Tom, Kevin, the Buzzsprouters, thank you so much for being with us on this seminal episode of Podcasting 2.0, episode number 10. Dave. Thank you for coming from your deathbed and your airlock. I know that you've, how long will you be, continue to be quarantined there another week or so? I'm going to be locked in my bedroom for an additional five days. So I'm going to, as well as telling Adam earlier, not.",
+      "cueCount": 6,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 6176.61,
+      "endSeconds": 6191.57,
+      "text": "My family's in one side of the house, there's a hallway, and then I'm in my bedroom on the other side of the house. So there's like this space airlock between us, you know. My wife will drop like...",
+      "cueCount": 1,
+      "sourceSpeakerKey": "SPEAKER_03"
+    },
+    {
+      "startSeconds": 6191.57,
+      "endSeconds": 6216.73,
+      "text": "lunch into the hallway and shut the door and just like, you know, just get well, there could not be a better time to start exposing people to something when you've got lots of time on your hands, David, you can just sit at home on your death bed and watch along as it all starts to unfold.",
+      "cueCount": 2,
+      "sourceSpeakerKey": "SPEAKER_01"
+    },
+    {
+      "startSeconds": 6216.73,
+      "endSeconds": 6231.79,
+      "text": "podcasting 2.0 will return next Friday and we'll see if we can push this thing to yet another level. See you then everybody. Take care.",
+      "cueCount": 1,
+      "sourceSpeakerKey": "UNASSIGNED"
+    }
+  ]
+}

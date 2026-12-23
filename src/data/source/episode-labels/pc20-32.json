@@ -1,0 +1,4001 @@
+{
+  "episodeId": "pc20-32",
+  "note": "Auto-generated from local VibeVoice-ASR chunked diarization. Chunks: 2; window 50m with 75s overlap. Speaker IDs were aligned across chunks heuristically and must be reviewed before promotion.",
+  "anonymousSpeakers": [
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "durationSeconds": 2677.83,
+      "share": 0.454567,
+      "segmentCount": 275,
+      "firstStartSeconds": 95.34,
+      "suggestedSpeakerId": null,
+      "existingSpeakerId": null
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "durationSeconds": 2217,
+      "share": 0.37634,
+      "segmentCount": 284,
+      "firstStartSeconds": 0,
+      "suggestedSpeakerId": null,
+      "existingSpeakerId": null
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "durationSeconds": 996.12,
+      "share": 0.169093,
+      "segmentCount": 102,
+      "firstStartSeconds": 30.95,
+      "suggestedSpeakerId": null,
+      "existingSpeakerId": null
+    }
+  ],
+  "transcriptBlocks": [
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 0,
+      "endSeconds": 7.5,
+      "text": "Podcasting 2.0 for April 9th, 2021, episode 32. Oh yeah, we got lightning in a bottle, baby."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 7.5,
+      "endSeconds": 10.28,
+      "text": "[Music]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 10.28,
+      "endSeconds": 20.74,
+      "text": "Don't worry, all will become apparent. Friday once again, time for a board meeting of Podcasting 2.0, podcastindex.org."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 20.9,
+      "endSeconds": 30.95,
+      "text": "It's well past lunchtime for once. I'm Adam Curry here in Austin, Texas, and in Alabama, the Tsar of Rebalancing Channels, Dave Jones, everybody."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 30.95,
+      "endSeconds": 34.52,
+      "text": "That is not me. That is not me. You're the channel guy."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 34.52,
+      "endSeconds": 39.87,
+      "text": "I couldn't think of anything that fast. I just needed some C. I tried to do alliteration. I failed horribly on this."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 39.87,
+      "endSeconds": 42.77,
+      "text": "Yeah, I'm not. You don't want me rebalancing your channels."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 42.77,
+      "endSeconds": 50.97,
+      "text": "You know, that could be a good pickup line, though. Baby, do you need your channel channels rebalanced? Because, uh, I could come over and show you how to do that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 50.97,
+      "endSeconds": 55.47,
+      "text": "Yeah, that's, that's, I don't think that's going to get you very far. You're going to get the drink in the face."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 55.47,
+      "endSeconds": 58.56,
+      "text": "I am, I am feeling another jingle coming on, though."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 58.56,
+      "endSeconds": 59.8,
+      "text": "Yeah, we can."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 59.8,
+      "endSeconds": 63.35,
+      "text": "Companion to our hot, hot namespace talk."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 63.35,
+      "endSeconds": 64.7,
+      "text": "Hot channel talk."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 64.7,
+      "endSeconds": 95.34,
+      "text": "So, this is a, this is a very, uh, special show. Uh, we're, we're used to having a guest in the boardroom. Uh, sometimes they're just assessors, sometimes they are full-fledged board members. We'd like to have them hang out. Usually it's, uh, it's via remote connection, but today, for the first time, and also for the first time in the actual studio, which I think is the first time I've had someone in the studio doing a show for real, uh, we welcome the major domo of the Lightning Network, Ryan Gentry."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 95.34,
+      "endSeconds": 97.82,
+      "text": "Hey, guys. Uh, big fan of your work."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 97.82,
+      "endSeconds": 100.84,
+      "text": "No, no. Love your work. Big fan. Love your work."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 100.84,
+      "endSeconds": 104.55,
+      "text": "Big fan. Love your work. Especially, I think my favorite was, was the last one."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 104.55,
+      "endSeconds": 110.98,
+      "text": "Yes, that was, oh my God, that was really, really good. Ryan, it's so good to have you here, man. Nice to have you at the, at the board meeting."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 110.98,
+      "endSeconds": 126.94,
+      "text": "Absolutely. I'm really happy to be here. I mean, huge, huge fan, uh, of what you guys are doing with, with Lightning Technology. I think it's, it's, it's fascinating. I'm, I'm really excited. Uh, it's been great, kind of jolt of energy, um, the last six months or so that you guys have been working on this."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 126.94,
+      "endSeconds": 148.26,
+      "text": "Um, and it's kind of, it's kind of interesting because you, I don't know if you know how much, well, you must, uh, how much of a role you've played in, in what's been going on with our connection into Lightning. Um, so first, maybe just for people who don't know who you are, you, uh, work at Lightning Labs. You are, are you the SVP of Business Development?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 148.26,
+      "endSeconds": 155.19,
+      "text": "I'm just the, the Business Development Lead is, is the title. Um, we have a lot of leads, um, on the team, infrastructure lead."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 155.19,
+      "endSeconds": 156.89,
+      "text": "Assistant to the regional manager."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 156.89,
+      "endSeconds": 157.49,
+      "text": "There you go."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 157.49,
+      "endSeconds": 158.44,
+      "text": "That's exactly right. That's me."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 158.44,
+      "endSeconds": 160.24,
+      "text": "Do you have to do TPS reports and shit?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 160.24,
+      "endSeconds": 163.88,
+      "text": "I do not have to do TPS reports. I get to come here instead. How great is this job?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 163.88,
+      "endSeconds": 190.92,
+      "text": "Well, so that's really what I want to point out is that you have been, wherever I turn, as we started this, this adventure, I bump into you, uh, which is a really good thing because you are, you are really. Some, you know, I say major domo, major domo, and I mean that. Somehow, you are the one that communicates with everybody, and you could not have a better business development person in this, in this place where we're all at right now. I mean, you're really kicking ass, because you hooked us up with everybody."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 190.92,
+      "endSeconds": 191.85,
+      "text": "That's the job."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 191.85,
+      "endSeconds": 226.27,
+      "text": "I mean, like, it's, it's easy to do, right? Because, I mean, just, when I, when I got started, kind of, in my Bitcoin adventure, kind of, before I really got into Bitcoin, what I was obsessed with, and what I studied at my, uh, in my master's degree was, um, like, telecommunications and trying to find, like, what's going to be the next big network, right? Like, you know, we had, you know, the, you know, the internet itself. Then we had social networks. What's next? What's going to be the next big network? And I have full conviction it's going to be the Lightning Network."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 226.27,
+      "endSeconds": 249.42,
+      "text": "And so, just being a part of growing this thing and seeing it get bigger and bigger, seeing it get traction, have people find uses for it, like, I would. I would do this stuff even if I wasn't getting paid. So, it's just, it's, it's fun to be able to connect to people working on things. It's fun to figure out what certain people are doing, what's working, what's not working, spread the word. Um, it's, it's a, it's a really easy job. Um, I really enjoy it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 249.42,
+      "endSeconds": 254.78,
+      "text": "Yeah, I think, I think Dave and I feel the same way, except we actually aren't getting paid, which is kind of interesting."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 254.78,
+      "endSeconds": 257.29,
+      "text": "Well, but that's the problem I'm solving for you, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 257.29,
+      "endSeconds": 262.66,
+      "text": "If you wanted to know what that feels like, Ryan, I can let you know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 262.88,
+      "endSeconds": 292.47,
+      "text": "It's funny, like, there's three, there's three, uh, there's, there's sort of three people that always, like, jazz me up about Bitcoin and Lightning stuff, um, and are like, you're like, uh, like the first base coach, you know, like, just, you know, just getting you fired up, and it's, it's you, uh, Paul Ittoy, and Jack Mallers. It's like, I can listen to either, any one of you guys, and just get the fire back under me if I've all of a sudden, you know, it's like, everything's dwindling, I'm like, oh, God, this is annoying."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 292.47,
+      "endSeconds": 296.75,
+      "text": "That's high praise, man. That's, that's, that's rarefied air I'm breathing in. I really appreciate that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 296.75,
+      "endSeconds": 300.77,
+      "text": "No, I'm, I'm serious. You, yeah, you three guys just know how to bring, just bring the fire."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 300.77,
+      "endSeconds": 336.26,
+      "text": "So, what's really important for people listening to this is to know, um, how you brought in some really good pieces together. So, uh, um, nine months ago now, I think it was when Dave and I had this idea and we started to implement it. And then somewhere, you know, last week of August, we, we did this first show and we started getting the index going. And we, and, and our mind was always, A namespace, and there's going to be a value block in there, and we're going to do streaming payments through, um, through KeySend on the Lightning Network, which is what, and you've now seen it, the Curry Cash, uh, Raspy, Raspy Blitz sitting there, that's what I learned how to do everything on."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 336.26,
+      "endSeconds": 350.08,
+      "text": "Um, and so it was, uh, so I sent a, like, an email to info at Sphinx.chat, which Paul picked up, and he replied, and so we got connected, and that started to go very fast. And then,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 351.03,
+      "endSeconds": 356.36,
+      "text": "Did, did Paul put me in contact with you? It must have been that way. Because you're on their board, right? I think, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 356.36,
+      "endSeconds": 357.66,
+      "text": "I'm not on their board, but I'm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 357.66,
+      "endSeconds": 358.9,
+      "text": "You're not on their board? You should be."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 358.9,
+      "endSeconds": 360.94,
+      "text": "I mean, yeah. Paul, if you're listening."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 360.94,
+      "endSeconds": 366.08,
+      "text": "Hey, Paul, we all want to be on your board. What the hell is that? Just give me some stock. Who gives a shit? Give me some sats, baby."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 366.08,
+      "endSeconds": 368.35,
+      "text": "Yeah, give me some sats. I'll do it for sats."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 368.35,
+      "endSeconds": 395.06,
+      "text": "Okay, so, and then you hooked me up with, uh, a number of people, including Roy from, uh, from Breeze. I mean, that's, that connection. I just want everyone to understand that was huge because here we are really no more than five months after, after that connection and we have another app released, you know, app store, you know, iOS, Android, uh, working. Working front to back all the way through."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 395.06,
+      "endSeconds": 412.02,
+      "text": "I mean, and, and again, my part of that was very small, uh, and, and not really all that hard. It's, it's really easy, uh, when you have a great team like Breeze and a great entrepreneur like Roy. That you know, um, I can give him, like, hey, I think this is interesting. You should talk to this guy."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 412.02,
+      "endSeconds": 414.4,
+      "text": "And he can just go do his due diligence."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 414.4,
+      "endSeconds": 415.76,
+      "text": "Blowing a horn for you."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 416.28,
+      "endSeconds": 428.09,
+      "text": "He can do his diligence and then just run with it. Another life. And it's working and it's beautiful. And I knew that they would just do a great job with it and knock it out of the park. And I'm thrilled to see that it's really working for him."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 428.09,
+      "endSeconds": 429.8,
+      "text": "Well, it's not just working for him."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 429.8,
+      "endSeconds": 430.35,
+      "text": "That's right."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 430.35,
+      "endSeconds": 436.68,
+      "text": "I mean, how many, how many podcasts do we have using the value block, Dave? Now, what have we, what's a conversion ratio?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 437.22,
+      "endSeconds": 439.1,
+      "text": "Like, 71?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 439.1,
+      "endSeconds": 440.2,
+      "text": "Wow, really?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 440.2,
+      "endSeconds": 442.7,
+      "text": "Yeah, yeah, yeah, this is going fast."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 442.7,
+      "endSeconds": 444.2,
+      "text": "Wow, I didn't realize it was that many."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 444.2,
+      "endSeconds": 467.7,
+      "text": "And it's been, it's, it's been really, it's been such an interesting ride to see this meld between, you know, wallet developers and podcast developers, um, because it's so separate and they, you know, I appreciate Roy so much. Contacted me after launch and said, boy, I really apologize. I know nothing about podcasting. I apologize, man. I didn't set you up. I should have warned you about a lot of stuff."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 467.74,
+      "endSeconds": 478.5,
+      "text": "Um, so what, so where do you, where do you think the growth is going to come from besides just more podcasters? Do you think that more wallet developers will see an opportunity here?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 478.5,
+      "endSeconds": 479.64,
+      "text": "It's a really good question."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 479.64,
+      "endSeconds": 498.66,
+      "text": "Um, I mean, I certainly think that there's tons of room to run, um, with podcasters. Uh, I definitely think. Wallet developers being able to just get, you know, being able to skim, you know, being able to skim just a little bit off the top of financial transactions is like, you know, one of the oldest businesses in the book."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 498.66,
+      "endSeconds": 500.3,
+      "text": "Oh, it's what the business is."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 500.3,
+      "endSeconds": 502.28,
+      "text": "Yeah, exactly. It is the business."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 502.28,
+      "endSeconds": 502.89,
+      "text": "It is the business."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 502.89,
+      "endSeconds": 521.45,
+      "text": "And so if you can get to where you're, you're sitting right on top of the money, right? You're, you're right on top of the value flow. You own the user and you're, you know, part of the connection to them and the value that they're paying for. It's very easy to be able to start skimming just a few. Few sats in your pockets every, every, every transaction, right? I think that that's."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 521.45,
+      "endSeconds": 523.94,
+      "text": "And when you say skim, I mean openly and transparently."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 523.94,
+      "endSeconds": 532.18,
+      "text": "Not, not nefarious at all. Just that, you know, you're providing value. Like, yeah, you deserve to be paid a little bit for all the hard work you're doing. So I think it makes, it makes, it makes too much sense."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 532.18,
+      "endSeconds": 533.2,
+      "text": "And all those guys, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 533.2,
+      "endSeconds": 559.04,
+      "text": "And then, and then, yes, and then it flows to the ecosystem, right? I think, um, the guy, not everybody's going to want to run a node. Um, you know, we, there's this constant tension, um, and on the Lightning Labs side, which is, you know, we are both building, uh, the protocol. Which the protocol needs to be trustless and needs to be decentralized, needs to be built for the sovereign individual. Like, it's very important for the protocol to be able to spread to, you know, billions of devices all over the planet that it is totally neutral."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 559.04,
+      "endSeconds": 560.62,
+      "text": "While you're doing the corporate pitch."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 560.62,
+      "endSeconds": 561.15,
+      "text": "I know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 561.15,
+      "endSeconds": 565.88,
+      "text": "I'd like to understand a little bit more about the history because I really, honestly, don't know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 565.98,
+      "endSeconds": 601.4,
+      "text": "Jack Dorsey has a huge, uh, uh, good token with me for what he's done. But I, because I believe that he had. foresight and said, okay, this, this company needs to be there and whether he created it, funded, I don't really know what the connection is there. I'd like to know that. I just like to know where it came from because if anyone's a detractor of what we're doing and these are people I ignore no matter what, like, well, you know, who owns it really? Okay, I can see the protocol. No, but tell me about lightning itself, where the lightning labs came from and the, and the whole genesis of it because that's a little fuzzy to me."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 601.4,
+      "endSeconds": 602.53,
+      "text": "That's a great question."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 602.53,
+      "endSeconds": 640.13,
+      "text": "And honestly, I'm probably not going to do it justice because I joined, you know, relatively late, but this goes all the way back to, you know, 2000, probably 13, 2014, right? Um, and really it goes all the way back to, you know, like Hal Finney on Bitcoin talk forums in the early, early, early days, you know, it's very obvious to anybody with any sort of network experience that the Bitcoin network is, is not going to scale, right? You got one block every 10 minutes, um, that block can only be one megabyte, right? 13 kilobits per second of throughput. That's, you know, four times, uh, or 25% of the old AOL, um, dial-up modems, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 640.13,
+      "endSeconds": 644.77,
+      "text": "64k, right? It's not very good, right? We're going to need another way."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 644.77,
+      "endSeconds": 648.63,
+      "text": "We live that life, Ryan Gentry. Who do you think you are, young man?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 648.63,
+      "endSeconds": 680.03,
+      "text": "So people for a very long time, and the Bitcoin community, people much smarter, uh, and much, much more talented than me, were trying to figure out what's the right way to scale this network, right? How can we get it to where billions of people can use this on a daily basis? Um, while maintaining its property. So, there's tons of great research that went into it. Uh, a lot of really great ideas. A lot of people that kind of pioneered the idea of, you know, using payment channels. So, like, uh, Balaji Srinivasan, his company, um, 21.co, I think, earn.com is what it turned into."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 680.03,
+      "endSeconds": 682.24,
+      "text": "Uh, one, one, one, one ML?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 682.24,
+      "endSeconds": 685.42,
+      "text": "Mm-mm. Uh, 21.co was, was, was the company name."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 685.42,
+      "endSeconds": 685.88,
+      "text": "Oh, oh, oh, yes, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 685.88,
+      "endSeconds": 723.66,
+      "text": "So, it was like, you know, um, you would get paid in these little, you know, micro transactions, uh, for doing work, which is, you know, not dissimilar to what we're seeing from a routing node, but it was with, like, a little, uh, Bitcoin miner, uh, in the device, and that just, it, it didn't work, right? So, they had to pivot and sell to Coinbase and all this sort of stuff. But, like, people were thinking about these ideas very early on, but it wasn't until, um, the Lightning Network white paper, um, got written, which, by a guy named Joseph Poon, um, and a guy named Tad Jiraja. Tad is at MIT, uh, the Digital Currency Institute. Um, Joseph Poon, I think, is on a, uh, beach in Thailand somewhere."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 723.66,
+      "endSeconds": 725.19,
+      "text": "Were these old crypto guys?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 725.19,
+      "endSeconds": 731.99,
+      "text": "Like, um, like the old, uh, not, Joseph was, was kind of a younger guy. I don't know him very well."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 731.99,
+      "endSeconds": 742.89,
+      "text": "Um, Tad is a, is a researcher. I don't know, he's, he's older than me, but, um, uh, he's a really talented researcher at, uh, at MIT. So they released the white paper, Elizabeth Stark, the Lightning Labs co-founder."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 742.89,
+      "endSeconds": 744.19,
+      "text": "Yeah, where'd she come from?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 744.19,
+      "endSeconds": 748.72,
+      "text": "She, she edited the white, she was a part of, uh, developing the white paper and publishing it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 748.72,
+      "endSeconds": 752.72,
+      "text": "Because we'd love to have more women down in the trenches with us on the developer side."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 752.72,
+      "endSeconds": 758.38,
+      "text": "She's a, she's a, you know, a warrior. Um, she's, she's in the trenches fighting and slugging this out for, you know, eight years."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 758.38,
+      "endSeconds": 762.21,
+      "text": "She needs to send some, uh, some lieutenants and stuff down our way. Some foot soldiers."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 762.21,
+      "endSeconds": 762.96,
+      "text": "I hear you."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 762.96,
+      "endSeconds": 771.94,
+      "text": "That's one thing I've brought up with Adam before is that the Lightning Labs, um, just the Lightning Labs staff, if you go to your about page or, or whatever it is."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 771.94,
+      "endSeconds": 773.82,
+      "text": "It's like Benetton commercial, baby."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 773.82,
+      "endSeconds": 776.58,
+      "text": "Yeah, it is. I mean, it's like the most diverse."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 777.14,
+      "endSeconds": 792.43,
+      "text": "Um, group of people I've ever seen. I mean, it's, it's, it's amazing that, you know, we, we talked about that early on. Adam was like, uh, you know, uh, podcasting doesn't have a diversity problem. Like, you know, Bitcoin doesn't have a diversity problem. I mean, just look around. I mean, everybody's already doing it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 792.43,
+      "endSeconds": 803.28,
+      "text": "Uh, well, I will, I, that's, that's 100% of that credit. Well, I don't know about 100, a vast amount of that credit goes to Elizabeth and I'm sure she'll be thrilled to hear. Um, that it was noticed. Um, yeah. And so, so."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 803.28,
+      "endSeconds": 804.44,
+      "text": "Not just noticed, admired."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 804.44,
+      "endSeconds": 805.18,
+      "text": "Admired, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 805.18,
+      "endSeconds": 806.05,
+      "text": "It's inspirational."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 806.05,
+      "endSeconds": 807,
+      "text": "Absolutely, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 807,
+      "endSeconds": 814.62,
+      "text": "And so when I say we'd like some developers, you know, we'd love to see more female developers just for the energy too, man. Different insight. That'd be really good."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 814.62,
+      "endSeconds": 816.35,
+      "text": "Yeah, straight up. Preaching to the choir."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 816.35,
+      "endSeconds": 820.84,
+      "text": "Um, we got lots of female testers, by the way. This is a, this is a very good thing."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 820.84,
+      "endSeconds": 821.62,
+      "text": "That is a very good thing."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 821.62,
+      "endSeconds": 822.74,
+      "text": "Very good thing."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 822.74,
+      "endSeconds": 834.09,
+      "text": "Um, so the white paper got released. People were very excited about it. Um, and, you know, Elizabeth. Uh, and, and, and Lalu, who goes by, our CTO, goes by Rose Beef. Um, that's his, his."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 834.09,
+      "endSeconds": 835.22,
+      "text": "Oh, that's Rose Beef."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 835.22,
+      "endSeconds": 838.3,
+      "text": "Oh, connection. Okay, gotcha. Oh, interesting."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 838.3,
+      "endSeconds": 851.61,
+      "text": "Um, so, they teamed up and said, you know, like, the only way that this network is really going to get built, um, is if we raise the money and go and build it. Um, so, you know, I think, uh, um."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 851.61,
+      "endSeconds": 855.07,
+      "text": "And they had no prior, uh, company experience?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 855.07,
+      "endSeconds": 874.05,
+      "text": "Elizabeth is, you know, was a, was a former professor of law. Um, copyright law in particular, um, at, you know, Stanford. Um, and, uh, yeah, Lalu at the time was, I don't know, he's, like, 21 maybe? Um, like, uh, I think just coming out of a master's degree at UC Santa Barbara. I mean."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 874.05,
+      "endSeconds": 876.89,
+      "text": "So they went together and they, they raised the money together?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 876.89,
+      "endSeconds": 889.82,
+      "text": "They raised, they raised the money from, from, uh, um, David Sachs, I think, was involved in the seed. And, and maybe Jack Dorsey's in the seed as well. This is all public information, so you can fact check me after the fact."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 889.82,
+      "endSeconds": 896.42,
+      "text": "Um, but, you know, I do, you know, you said, I think, multiple times that, that Jack is like, you know, the mastermind behind all of it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 896.42,
+      "endSeconds": 899.76,
+      "text": "Um, I'm wrong. Here to prove me wrong. Fact check false."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 899.76,
+      "endSeconds": 914.7,
+      "text": "He's, I mean, he was, he is a seed investor and he's an investor in Lightning Labs for sure, but this is very much, you know, um, kind of Bitcoin community coming up with the protocol idea, uh, Elizabeth and Lalu running with it. Raising the money and then going out and building the team."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 914.7,
+      "endSeconds": 915.72,
+      "text": "There you go."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 915.72,
+      "endSeconds": 919.37,
+      "text": "Thank you for correcting us on that. No, that's good. That's good to know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 919.37,
+      "endSeconds": 920.24,
+      "text": "So then they went out."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 920.24,
+      "endSeconds": 927.18,
+      "text": "So it was really them, the two of them. They had, oh, well, holy moly. I have a whole new perception of everything. I'm glad we straightened that out."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 927.18,
+      "endSeconds": 940,
+      "text": "And so, you know, and then it took, like, you know, the thing that's tough about Bitcoin is, you know, a large part of the value prop of Bitcoin, the value prop of Bitcoin, is that the rules don't change. There's 21 million coins, blocks for every 10 minutes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 940,
+      "endSeconds": 946.75,
+      "text": "Everybody's. Uh, dealing with the same rules, you know, they may not be fair or anything, but it's quality of opportunity, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 946.75,
+      "endSeconds": 953.3,
+      "text": "Interesting that a copyright lawyer, uh, co-authored the white paper of, of, of the Lightning Network. That's very interesting."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 953.3,
+      "endSeconds": 957.56,
+      "text": "It is pretty interesting. She, she brings like a really unique perspective to just about everything."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 957.56,
+      "endSeconds": 989.19,
+      "text": "Because this is the thing that people don't understand. This is where podcasters fall down. This is where I think our developers, um, and it's not because, you know, they just, they're not up to speed. They've been focused on other things, you know? Uh, once you, I mean, for me, it was right off the bat, understanding that in a, in a, in a decentralized, uh, network where you want to pay, when you want to get paid, you have to send an invoice. Already, that by itself is counterintuitive to Venmo. Um, which of course, what Jack Mallers went to solve, I think, very successfully."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 989.19,
+      "endSeconds": 1014.08,
+      "text": "You know, um, so that, once you get past that, then the idea of, uh, channels and liquidity is, I mean, it took me months. To really, I mean, I saw it, I knew what had to be done, but I didn't get it until, okay, now it's finally all fall into place. And that, and what I always say to people is, um, freedom takes effort. I have no other answer."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1014.08,
+      "endSeconds": 1039.88,
+      "text": "Well, and also the other part of it that is really hard for people to understand is, is a lot of people come and look at this technology from the top down, right? Saying like, I want this thing to work like the thing I'm used to in the past, like Venmo, right? But the way this technology was built, From the bottom up, right? This is working within the constraints of the Bitcoin protocol. And, like, you know, everybody wishes the Bitcoin protocol had, like, different knobs and widgets and things that we could twist. But, you know, like, this is a thing that belongs to everybody."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1039.88,
+      "endSeconds": 1040.4,
+      "text": "That is what it is."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1040.4,
+      "endSeconds": 1051.62,
+      "text": "And you just have to, you have to build from the ground up. We're building, like, brand, a brand new system, right? This is like, you know. The telecom people in the 80s were probably like, well, I wish the internet could do this because TCP/IP is shitty and blah, blah, blah, blah, blah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1051.62,
+      "endSeconds": 1053.14,
+      "text": "Novell Network is the way to go."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1053.14,
+      "endSeconds": 1063.78,
+      "text": "It's like, well, but no, like, we just, we got to work within these constraints and I'm sorry it's going to take a little bit longer and it's going to be counterintuitive, but like the kid, the people that are really going to get this and are going to run with it, right, they're in like seventh grade right now."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1063.78,
+      "endSeconds": 1079.48,
+      "text": "Well, let me ask you about, about something along those lines about just kind of like misunderstanding fundamental. Like, I saw somebody on the Mastodon posted today, I think it was Christopher Icing. Posted a Twitter thread where, uh, Eric Wall had a bet with you."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1079.48,
+      "endSeconds": 1083.28,
+      "text": "Can you just explain, uh, I, I was, I missed this."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1083.28,
+      "endSeconds": 1085.22,
+      "text": "I can't wait to hear it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1085.22,
+      "endSeconds": 1093.36,
+      "text": "So, but what, who, who posted, the guy who posted it was, like, clearly, like, a Lightning hater."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1093.36,
+      "endSeconds": 1096.84,
+      "text": "And, Eric, Eric's a really, I wouldn't say he's a Lightning hater."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1096.84,
+      "endSeconds": 1099.02,
+      "text": "No, not him, the guy that posted the screenshot."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1099.02,
+      "endSeconds": 1100.2,
+      "text": "Oh, gotcha. Okay, okay, okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1100.2,
+      "endSeconds": 1115.69,
+      "text": "And I was trying to figure out, like, I was trying to follow along with this thread and it seemed like it was just different versions of the same argument I've heard about lightning, which basically to me seems to always boil down to a misunderstanding of liquidity."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1115.69,
+      "endSeconds": 1153.85,
+      "text": "I think you're exactly right. Um, so for background, um, in, I think, mid-summer of last year, um, before I'd started Lightning Labs. Probably, I would not have engaged in this public activity if I was already employed by Lightning Labs when I did it. Um, but, you know, ETH was running, ETH was running against Bitcoin in a big way. Um, you know, there was, like, tons of people talking about how ETH layer twos were right around the corner and they were going to blow the Lightning Network out of the water, blah, blah, blah, blah, blah. And I was just, you know, wanted to call Eric in particular, uh, and Eric's, Eric's a nice guy, like, we're friends."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1153.85,
+      "endSeconds": 1155,
+      "text": "What does he do? I don't know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1155,
+      "endSeconds": 1178.38,
+      "text": "He's, uh, he used to work for the Human Rights Foundation. Um, and now he works for a fund. I think he's either in Sweden or Norway. He's Scandinavian. So he works for a fund up there that, um, you know, it's kind of a weird kind of European conglomerate where they do invest in a lot of lightning stuff. So, like, he's very familiar with the tech. He's not a hater, but he is also kind of, like, um, intellectually more curious about the Ethereum, um, ecosystem."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1178.38,
+      "endSeconds": 1184.78,
+      "text": "Well, that's, that is kind of. Yeah, I mean, that's, that's, it's, uh, it's, it's Aggies versus, uh, Longhorns."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1184.78,
+      "endSeconds": 1188.22,
+      "text": "I made this, I made this comparison on the Marty Bent podcast and got it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1188.22,
+      "endSeconds": 1191.92,
+      "text": "Oh, yeah, that's right. Yeah, that's probably where I picked it up from. Yeah, that's totally what it is."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1191.92,
+      "endSeconds": 1197.54,
+      "text": "Yeah, it, it's very true. I mean, you know, yeah, Auburn versus Alabama. It's the same story over and over and over."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1197.54,
+      "endSeconds": 1202.18,
+      "text": "Except, you know, we all know Longhorns are better. It doesn't matter what your fight is."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1202.18,
+      "endSeconds": 1211.41,
+      "text": "Um, but so, uh, so I challenged, I was like, you know, I, one, I don't think that Ethereum is going to continue running against Bitcoin. Like, it's, this is just a momentary blip."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1211.41,
+      "endSeconds": 1220.06,
+      "text": "I'm sorry, I take it back. Ethereum is not equatable to Bitcoin. A thousand percent. Not possible. I just wanted to make sure people know of my maxi status."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1220.06,
+      "endSeconds": 1221.29,
+      "text": "Absolutely. Thank you for that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1221.29,
+      "endSeconds": 1223.08,
+      "text": "You're throwing your creds at me."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1223.08,
+      "endSeconds": 1225.05,
+      "text": "That was a point of personal privilege."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1225.05,
+      "endSeconds": 1230.94,
+      "text": "You don't, you don't need, you don't need to turn in your card. I'm glad you said that. This is a test. Yeah, this is a test."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1230.94,
+      "endSeconds": 1270.28,
+      "text": "Um, no, but the, uh, so, you know, I just, I wanted to be, um, you know, kind of short. ETH, BTC, and, uh, I wanted to short the expectations of these new layer twos that we're going to launch, because as you see, like, this is really hard technology. Like, it's not, it's not that the Lightning developers, like, don't know what they're doing. It's that this is really hard, right? Protocol development is, uh, it's, it's, it's like an academic exercise, right? You got to think of all the ways in which this can fail, and not only, like, people using it wrong, but, like, you know, what happens if this bit gets flipped because, you know, the network connection is spotty or, like, you know, gamma radiation comes down and hits the, you know, server in the wrong way or something like that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1270.28,
+      "endSeconds": 1276.76,
+      "text": "Or a bunch of Yahoo's come along and start doing 15,000 transactions a month into channels not prepared."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1276.76,
+      "endSeconds": 1277.97,
+      "text": "Exactly right. Right."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1277.97,
+      "endSeconds": 1279.88,
+      "text": "Y'all had that in your initial plan, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1279.88,
+      "endSeconds": 1280.72,
+      "text": "100%."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1280.72,
+      "endSeconds": 1284.82,
+      "text": "Invite douchebags from podcasting to fill up our channels."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1284.82,
+      "endSeconds": 1287.16,
+      "text": "That's literally a unit test in their code."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1287.16,
+      "endSeconds": 1307.88,
+      "text": "So there were just all these inflated expectations. So I bet Eric, or I said, you know, I bet by, you know, uh, you know, March of, of next year, um, the kind of total value locked in these ETH layer twos will not be more than, um, you know, 10x, uh, that of the Lightning Network. Um, and I want to be clear, and I tweeted kind of a notification."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1307.88,
+      "endSeconds": 1310.03,
+      "text": "Say it again, I want to understand the bet."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1310.03,
+      "endSeconds": 1328.69,
+      "text": "So the ETH, ETH layer twos, the total public capacity of the Lightning Network right now is like $60 million, and at the time it was something like, I don't know, $10 million or something like that. Um, and so saying that, that the total value, uh, in public network capacity of the ETH layer twos was not going to be more than 10x what was in Lightning."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1328.69,
+      "endSeconds": 1330.08,
+      "text": "What is the ETH layer two?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1330.08,
+      "endSeconds": 1331.34,
+      "text": "Uh, there's a bunch of them."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1331.34,
+      "endSeconds": 1331.93,
+      "text": "Oh, there are."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1331.93,
+      "endSeconds": 1336.3,
+      "text": "And we shouldn't dignify them with an on-air discussion."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1336.3,
+      "endSeconds": 1339.08,
+      "text": "I'm getting on you there, Dave."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1339.08,
+      "endSeconds": 1340.62,
+      "text": "You work for Lightning Labs."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1340.62,
+      "endSeconds": 1341.28,
+      "text": "I know, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1341.28,
+      "endSeconds": 1344.7,
+      "text": "But they're, they're very, like, you know, you're not the cowboy anymore, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1344.7,
+      "endSeconds": 1348.61,
+      "text": "I know. Like, you know, I, I, I won the, I won the bet, which I'm happy with."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1348.61,
+      "endSeconds": 1349.14,
+      "text": "Clearly, yes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1349.14,
+      "endSeconds": 1355.3,
+      "text": "I was right. So I made, I made a thousand bucks off of him and he paid me over Lightning, which is, which is good, and we can get around to the difficulties with that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1355.3,
+      "endSeconds": 1356.08,
+      "text": "Who had the capacity?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1356.08,
+      "endSeconds": 1364.98,
+      "text": "Yeah, that's what I wanted to talk about, was the difficult, because that seemed to be the whole circus, was the how do you get paid, and it felt, it felt a little, it felt a little played up to me, I'll be honest."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1364.98,
+      "endSeconds": 1365.82,
+      "text": "It was, it was."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1365.82,
+      "endSeconds": 1380.34,
+      "text": "Um, but like, before we get into that, I want to make the point that like, this was very much a bet that was just like, shorting overinflated expectations of these people who were overly exuberant. Total value locked of the, of the Lightning Network is like a meaningless metric."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1380.34,
+      "endSeconds": 1391.42,
+      "text": "It's, it's, it's, It doesn't, it's not important. It's not indicative of everything. Cause as you guys well know, right, private channels are all over the place. Tons of people have private channels and that, that capacity doesn't show up."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1391.42,
+      "endSeconds": 1392.2,
+      "text": "Correct."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1392.2,
+      "endSeconds": 1395.68,
+      "text": "It's like, it's like GDP. It's a meaningless number."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1396.7,
+      "endSeconds": 1407.1,
+      "text": "Damn. Dave actually has quite a financial exposure. Be careful. He knows what he's talking about. It's very good one, Dave. You got me on that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1407.1,
+      "endSeconds": 1429.68,
+      "text": "So, um, so like it's, it's, it's not important. Um, and, and the most important reason why is like the whole point of Lightning, as you guys know, is recycling capital. Like you want to keep the capital in channels and you want to send it back and forth as much as possible. You want like as high velocity as possible so you can make those fees, right? So you don't want to put a bunch of capital onto the network that's not doing anything."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1429.68,
+      "endSeconds": 1430.82,
+      "text": "That's the exact opposite."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1430.82,
+      "endSeconds": 1451.72,
+      "text": "You want to put all of these coins in the places where they're being used all the time. So capital efficiency is like really the driving goal here. And capital efficiency is like exactly opposite. Total value locked. So, like, just to be clear, listeners, if anybody comes up to you and says, oh, the total value locked to Lightning, like, hasn't grown, like, you can just point at them and know, like, that person doesn't know what they're talking about."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1451.72,
+      "endSeconds": 1458.39,
+      "text": "About private channels and all that. I know of at least $50,000 in private channels, just me, just from mucking around, I know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1458.39,
+      "endSeconds": 1465.8,
+      "text": "And then it's everywhere, right? So, it's just, it's a stupid metric, and it was kind of a stupid bet, but I won and I made a thousand bucks, so, like, whatever."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1465.8,
+      "endSeconds": 1466.47,
+      "text": "So."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1466.47,
+      "endSeconds": 1468.24,
+      "text": "So, back to Dave's question."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1468.24,
+      "endSeconds": 1468.8,
+      "text": "Yes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1468.8,
+      "endSeconds": 1495.05,
+      "text": "Which is, what was actually the argument about? So the argument was, um, you know, Eric lost the bet and in kind of a very Eric way, um, of settling the bet, um, he decided to, you know, find all of the sats that he had in Lightning wallets on, you know, old phones that hadn't been touched or synced in like a year on old unsupported wallets and try to send me those sats."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1495.05,
+      "endSeconds": 1507.84,
+      "text": "Right. So, these are nodes that hadn't been synced to the graph in a year and a half, right? You know, like, they were old channels. They're, like, literally the Eclair wallet is, like, no longer, like, really supported by sync. They moved over to the Phoenix wallet."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1507.84,
+      "endSeconds": 1508.32,
+      "text": "The Phoenix wallet, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1508.32,
+      "endSeconds": 1521.47,
+      "text": "Yeah, and, like, the Bitcoin Lightning wallet, like, you know, Anton has moved on to a new project and, like, hasn't supported. So, those are, like, the first two that he started with. So, he's, like, tweeting about how he's solving all these problems. It's like, well, yeah, dude, like, of course you're having problems."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1521.47,
+      "endSeconds": 1528.16,
+      "text": "Like, you haven't used these in two years. I'm like, this is, Cutting edge technology. It's moved, it's moved very quickly. Like, of course, of course it's not working."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1528.16,
+      "endSeconds": 1531.78,
+      "text": "I pulled my Pixel 2 out of my bed, bed, side table drawer."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1531.78,
+      "endSeconds": 1533.7,
+      "text": "Pixel 2, it's like, I pulled up my..."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1533.7,
+      "endSeconds": 1537.7,
+      "text": "Dave understands this type of support, too. He understands these issues."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1537.7,
+      "endSeconds": 1544.38,
+      "text": "Yeah, so it's like, yeah, it's more like, I, I, I got my PlayStation 2 out and, like, my VR game isn't working. What the hell?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1544.38,
+      "endSeconds": 1545.39,
+      "text": "What's up with that, man?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1545.39,
+      "endSeconds": 1553.1,
+      "text": "So, you know, like, I think. So, he had all the, he tweeted out all these problems and was very, you know, theatrical, played it up, all that sort of stuff."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1553.1,
+      "endSeconds": 1556.13,
+      "text": "So, you jumped into action as a good corporate man, right on, way to go."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1556.13,
+      "endSeconds": 1573.78,
+      "text": "And so, but I think what's important, though, is eventually, he did get all the funds over to a new Breeze Lightning wallet, um, and he was able to send me in one shot, um, $1,000 on the Lightning Network from a non-custodial Breeze node to my personal routing node."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1573.78,
+      "endSeconds": 1576.12,
+      "text": "Which is like, well, and what was the fee?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1576.12,
+      "endSeconds": 1579.77,
+      "text": "I mean, it was, I don't actually, I can, I could look it up. Let me see."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1579.77,
+      "endSeconds": 1594.62,
+      "text": "And by the way, while Ryan is looking that up, all of you listening to us on PodStation, Sphinx, or Breeze, crank up those value sliders, give us max sats per minute, boost a little bit, will ya? You cheapskates."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1594.98,
+      "endSeconds": 1608.92,
+      "text": "Hey, Dave, I was telling, Ryan and I had lunch earlier, but we didn't talk about anything, really. It was quite difficult. Okay. So, here's what I've noticed as I've been looking at the, because, you know, I have my own node and the index node I've been looking at."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1608.92,
+      "endSeconds": 1609.54,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1609.54,
+      "endSeconds": 1635.14,
+      "text": "So, when it comes to per minute satoshis, I, I guesstimate, because I don't have any, I mean, I have the data, but I, you know, I only have portions of it. Uh, I guesstimate that on Breeze, most people are averaging 50 sats per minute, somewhere between 50 sats or 100 sats on minute streaming, but the boosts are per minute, but the boosts are very low. Not a lot of boosts coming from Breeze."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1635.14,
+      "endSeconds": 1636.02,
+      "text": "Oh, okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1636.02,
+      "endSeconds": 1646.1,
+      "text": "On the other hand, on Sphinx, we pretty much only see the standard five sats per minute, which is the default, which is hidden away in preferences."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1646.7,
+      "endSeconds": 1678.66,
+      "text": "Contrarily, the boosts, uh, outweigh almost the, the Breeze payments because people can interact and show boosts to each other and, you know, like, oh, here's my numerology boost or here's my big baller boost or any of that and so that. That gamifies that part of the process inside the tribe. So, if somehow we could get Sphinx to put the value slider on the outside and get Breeze to figure out how to show all users, including the Sphinx users, what boosts are coming."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1678.98,
+      "endSeconds": 1682.3,
+      "text": "The psychology of this is so fascinating."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1682.3,
+      "endSeconds": 1697.48,
+      "text": "That's what it, that's, you know, the value for value. We learned that numerology is such a big deal and, and I think it's, it's almost a problem on Breeze that you can't. It's a, it's a, you know, step by step. You can't enter, uh, your own custom amount. It's, it's a rounded number."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1697.48,
+      "endSeconds": 1698.27,
+      "text": "Yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1698.27,
+      "endSeconds": 1718.19,
+      "text": "Which is an interface choice, but therefore people don't use it because you can't send your little code. You're like, oh, here's 6969. I've learned all this in 14 years. I just wanted to say that it's, it's phenomenal to see these types of things which they've never been able to research in podcasting before. Listener behavior. We have, we have download behavior of phones."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1718.19,
+      "endSeconds": 1723.98,
+      "text": "That's it. Phones. We don't know shit about listeners. You're advertising to phones, people."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1723.98,
+      "endSeconds": 1728.1,
+      "text": "Well, that all started, I mean, that started with no agenda way, way a long time ago."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1728.1,
+      "endSeconds": 1729.69,
+      "text": "Y'all pioneered that whole thing. 14 years ago, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1729.69,
+      "endSeconds": 1748.03,
+      "text": "Yeah, of trying to figure, like, because when y'all opened up donations and opened up the value for value, uh, payment, then you had immediately people starting to send you numerology and, you know, custom things, and that became their, their way of expressing themselves with, you know, financially. It's like sending a message."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1748.03,
+      "endSeconds": 1748.93,
+      "text": "What I realized."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1748.93,
+      "endSeconds": 1750.5,
+      "text": "There's so much power in that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1750.5,
+      "endSeconds": 1763.52,
+      "text": "What I realized after, um, watching, uh, Max and Stacey talk about it, that we've a lot, because of the open nature, and, um, uh, Justin, Resneki?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1763.52,
+      "endSeconds": 1764.32,
+      "text": "Rozvani."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1764.32,
+      "endSeconds": 1769.62,
+      "text": "Rozvani. We had lunch with. Uh, he coined the term playwall."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1769.62,
+      "endSeconds": 1770.48,
+      "text": "So good."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1770.48,
+      "endSeconds": 1772.32,
+      "text": "And I'm like, holy shit."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1772.32,
+      "endSeconds": 1809.99,
+      "text": "Holy shit. Like, playwall. Like, playwall.com already taken, by the way. Uh, not, not the, um, so play wall and the minute you enable that, uh, and this is, it's hard to, I mean, there has been no, no price discovery on creative content since, um, Apple unbundled the album and made tracks 99 cents and app, it's the same thing, by the way. You put together a song track, you put together an app, just as much love, passion, work goes into it. It can be lots of, you know, you understand the parameters. But that was not price discovery. That was price fixing. And it's hurt."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1809.99,
+      "endSeconds": 1810.89,
+      "text": "It's hurt."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1810.89,
+      "endSeconds": 1822.49,
+      "text": "The music business has been destroyed. Um, and, and it's, it's created a mindset of, um, which I think is not accepted, by the way, by, um, uh, by this generation."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1822.49,
+      "endSeconds": 1823.1,
+      "text": "I love it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1823.1,
+      "endSeconds": 1828.76,
+      "text": "Yeah, you know, and, and hopefully you see that the same way I do. It's like, this is not, this is not a price discovery. This is a fucking ripoff."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1828.76,
+      "endSeconds": 1843.15,
+      "text": "And you take how much? So, the minute you say, by the way, this value for value thing is how much you think it's worth, it's 10x, if not 100x. It's, it's just scary because we're not educated that way."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1843.15,
+      "endSeconds": 1876.47,
+      "text": "And now the, now they're just trying, now like the, uh, the players within podcasting, the big players like Spotify, now they're just exploring just different versions of the same price locking mechanism, but as before, 99, you know, 299, 499, 799, like that, that stuff, it's still, it just punts, it's, it's just a rehash of the same, of the same thing of divorcing, Of the, the sense of value, the subjective value of the listener from the actual, you know, content, what they think it's worth. They literally can't pay you more."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1876.47,
+      "endSeconds": 1901.42,
+      "text": "They literally can, they're prohibited from paying you more money, you know, unless they just drop a check in the mail, literally, you know. So it's like that, that whole idea, you've, bringing the value for value thing, it brings the price, uh, brings the value in line with the price. In the subjective mind of the, of the consumer. I mean, there's nothing else that I know that's, like, nothing else does that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1901.42,
+      "endSeconds": 1902.24,
+      "text": "Yeah, no."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1902.24,
+      "endSeconds": 1916.35,
+      "text": "Value is subjective. That's, like, the number one question I get from, from especially the finance bros about Bitcoin. It's like, well, but what's the, what's the intrinsic value of a Bitcoin? It's like, well, I reject the premise of the question. All value is subjective. What else you got?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1916.35,
+      "endSeconds": 1922.08,
+      "text": "And by the way, that question is very invaluable. It has zero value to me, that question. Just go away."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1922.08,
+      "endSeconds": 1924.03,
+      "text": "I hate the premise of your question."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1924.03,
+      "endSeconds": 1927.14,
+      "text": "Who are these, who are these, uh, these bros who you talk about? You know them?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1927.14,
+      "endSeconds": 1930.2,
+      "text": "I mean, I was in a fraternity. My, my world is, is filled with them."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1930.2,
+      "endSeconds": 1932.87,
+      "text": "UT or? What fraternity?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1932.87,
+      "endSeconds": 1939.38,
+      "text": "Delta Tau Delta. Same as, uh, Matthew McConaughey and Governor Abbott. They were both Delta UT."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1939.38,
+      "endSeconds": 1940.25,
+      "text": "Okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1940.25,
+      "endSeconds": 1947.34,
+      "text": "Fun story about, uh, Matthew McConaughey. His, uh, we had the, the same house mother, like the, the live-in lady who."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1947.34,
+      "endSeconds": 1948.14,
+      "text": "Like the RA?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1948.14,
+      "endSeconds": 1953.83,
+      "text": "No, but like, like, you had to have like a live-in house mother for like insurance purposes and dealing with the fire department and all that sort of stuff."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1953.83,
+      "endSeconds": 1954.76,
+      "text": "How misogynistic."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1954.76,
+      "endSeconds": 1956.74,
+      "text": "Uh, well, you know, it's fraternity."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1957.44,
+      "endSeconds": 1976.12,
+      "text": "So, apparently, Matthew McConaughey's freshman year, he's from, you know, Longview, which is East Texas. Um, apparently his freshman year, he, for the whole first semester while he was pledging, um, he convinced the entire fraternity and all the, all of his friends that he was from Australia and was a foreign exchange student. Spoke with an Australian accent."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1976.12,
+      "endSeconds": 1977.42,
+      "text": "I bet he could do that. I bet he could do that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1977.42,
+      "endSeconds": 1982.14,
+      "text": "And then he came, and then he came back in the spring and was like, idiots, I'm from Longview."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1982.14,
+      "endSeconds": 1984.6,
+      "text": "[Human Sounds]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1984.6,
+      "endSeconds": 1987.68,
+      "text": "He seems like a nice guy. I've never, never encountered him."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1987.68,
+      "endSeconds": 1988.49,
+      "text": "I never have either."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1988.49,
+      "endSeconds": 1990.82,
+      "text": "So, what was the, so, go ahead."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 1990.82,
+      "endSeconds": 1991.8,
+      "text": "No, go ahead."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 1991.8,
+      "endSeconds": 1994.8,
+      "text": "Yeah, I was just gonna say, what was the fee? What was the fee on your fee?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 1994.8,
+      "endSeconds": 2006.88,
+      "text": "So, Zap doesn't pull up the fee, unfortunately. Sorry, yeah, that was a, but I will, I'll look it up when I get back to like the actual, uh, the, the command line. Um, I mean, I bet it was, you know, 50 bips or something like that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2006.88,
+      "endSeconds": 2010.07,
+      "text": "And it went from Breeze Wallet to your Voltage Node?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2010.07,
+      "endSeconds": 2021.39,
+      "text": "Uh, not to my Voltage Node, to my, my, I run too many nodes. Um, this is my, my routing node, my, the one with like all the inbound, cause like, you know, this payment had to succeed. Right, so I, I, the one that has."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2021.39,
+      "endSeconds": 2026.92,
+      "text": "Oh, this is intriguing. Now, do you have this, like, is it like a work thing? You have a huge routing node? Uh, do you manage?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2026.92,
+      "endSeconds": 2035.14,
+      "text": "It's not a, I mean, it's, it's more of, yeah, it's not, it's not a work thing. It's more just like, I mean, it kind of is a work thing because I want the experience of wanting to run."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2035.14,
+      "endSeconds": 2037.52,
+      "text": "Just like me, you're using your own node to fix shit."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2037.52,
+      "endSeconds": 2047.03,
+      "text": "Yes, to fix shit and learn how it all works and doing the upgrades and feeling, you know, the pain points that everybody else is feeling, right? Um, but this is like, you know, like a significant amount of money on it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2047.03,
+      "endSeconds": 2054.45,
+      "text": "So, that kind of begs the question. Um, what is, uh, uh, Lightning Labs' goal? What is their mission in life?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2054.45,
+      "endSeconds": 2056.32,
+      "text": "To bring Bitcoin to the next billion people."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2056.32,
+      "endSeconds": 2059.56,
+      "text": "And how do they expect to, uh, make a living doing that?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2059.56,
+      "endSeconds": 2071.72,
+      "text": "So, our, right now, like, our, the products that we offer, right, is liquidity services. So, as you well know, channel management and liquidity management is just a bear. It's, it's hard. It's, it's really tough."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2071.72,
+      "endSeconds": 2111.84,
+      "text": "So, we've been kind of laser focused on that, um, for. Last couple years with first the loop product and second the pool product. Um, but it's really important to like put an asterisk on that and say that the only way that those, like, this was a purposeful decision from, um, from Lalu and from Elizabeth to pick this business model because the only way we make money by managing liquidity for nodes is if there's billions of nodes out there. So, like, our incentives are directly aligned with growing the network. So, growing the network has to happen first, and then we will backfill the growth of the network with these problems that we expect that all the node operators are going to have. And largely, that's played out."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2111.84,
+      "endSeconds": 2133.28,
+      "text": "I think, like, the one way that, um, the one way that it maybe has kind of shifted a little bit, uh, that hasn't aligned with our expectations is there's been a lot, like, problems have been so bad that, uh, a lot of people have gone more with the custodial node vision. Um, and if you're, you know, running a custodial node, you don't really need to use loop or pool. You just, like, throw more money at the problem. Um, and that's okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2133.28,
+      "endSeconds": 2143.34,
+      "text": "Uh, we kind of broke that open then because we're kind of, we're kind of dependent upon, uh, upon fully noted or at least key send enabled, which is almost the same thing."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2143.34,
+      "endSeconds": 2145.73,
+      "text": "And so, so that's fantastic, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2145.73,
+      "endSeconds": 2146.21,
+      "text": "You're welcome."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2146.21,
+      "endSeconds": 2151.18,
+      "text": "Which is, thank you. That's one of the reasons why I was so excited about this because like. In our, in our vision."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2151.18,
+      "endSeconds": 2156.18,
+      "text": "We tricked one of them. Look, he's a fucking VJ. He thinks this key send thing will work."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2157.8,
+      "endSeconds": 2187.68,
+      "text": "Um, but so, you know, like, it's, it's, it's, again, it's, like you said, it's the only business model, right? Like, we think that there's eventually going to be billions of dollars a day, you know, which, you know, in our terms is billions of sats per day, um, transacted on the Lightning Network. And we just want to get, you know, 50 bips or 25 bips of all that traffic. Uh, and we think the best way to do that is to provide these really easy to use APIs, um, for managing your liquidity. Um, and I think there, there will be more that comes down the road."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2187.68,
+      "endSeconds": 2190.22,
+      "text": "So you mean like, uh, like pool? That's, that's an example."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2190.22,
+      "endSeconds": 2222.8,
+      "text": "So, and you and I know this because we've talked about this. So it's not really easy yet. You know, the thing is, I mean, it's just not easy. And I would love to be able to, um, what I would love to be able to do is when someone fires up a node, um, You know, cause they're a podcaster typically and they want to receive and they'll be receiving quite a bit and, you know, and they have, um, you know, they have, uh, people they want to share with. So they need multiple nodes, you know, like a podcaster would set up at a hosting company. And I'm just saying podcaster as a, as a, um, as a bookmark for musician."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2222.8,
+      "endSeconds": 2223.74,
+      "text": "Author."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2223.74,
+      "endSeconds": 2253.7,
+      "text": "I mean, it's all coming. Um, is, is exactly that point. It's just, I, it should be known, like, here's my cost for the node. It's, you know, which is simple to kind of figure out. But then the, the actual, not just the liquidity, but the quality of liquidity. It's going to be very, very key. For so many reasons that I'm now just discovering as we start to see real, you know, we have real flow, Ryan. We're, we're going to be 40,000 transactions this month that we're seeing. It's crazy."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2253.7,
+      "endSeconds": 2289.84,
+      "text": "I hear you. Yeah, and, and this is, I mean, we are, trust me, we are keenly, keenly aware of this. Um, and it is, I think, the general. Lightning Labs MO, like, if you've been around using Loop, um, like a full year and a half ago, um, like, we like to ship very early, get these products into people's hands when they're still ugly and unboarded and don't really work and, like, iterate with the market, right? Which is why I think so many people run, um, LND versus the other protocols is because, you know, we really. respond to the market and, and build in accordance with, with our users and with our customers, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2289.84,
+      "endSeconds": 2297.88,
+      "text": "Well, thank you, because I think that the, the virtual nodes has come out of some of the demand that was created through podcasting at Sphinx. That came, yeah, it's really good."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2297.88,
+      "endSeconds": 2309.58,
+      "text": "Right, uh, and so that's, it's, you know, it's, it's something that it's, it's kind of uncomfortable in the moment, knowing that you've put something out that, you know, is, is, is a little janky and, and doesn't really solve all your customers' problems."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2309.58,
+      "endSeconds": 2312,
+      "text": "Hey, Dave, what does that sound like?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2312,
+      "endSeconds": 2325.65,
+      "text": "Yeah, I knew that was coming. No, that, that's, uh, we share that same philosophy, uh, Ron. We, uh, we ship things that are, uh, that are ugly as, ugly as sin, and then we, uh, fix them later in, in panic mode."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2325.65,
+      "endSeconds": 2327.72,
+      "text": "And so, and so, it's one of those things."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2327.72,
+      "endSeconds": 2329.99,
+      "text": "Ship and panic. Ship and panic. That's what we do."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2329.99,
+      "endSeconds": 2333.45,
+      "text": "Episode, episode title, damn it. Ship and panic."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2333.45,
+      "endSeconds": 2372.49,
+      "text": "Um, so, you know, like, we launched, we launched the pool marketplace, um, for channels in, uh, in November, right? So, it's coming up on, on four months. Um, out. We, we launched, like, the UI for it, I think, just in either December or, uh, or no, I think it was in January. Um, so that's only been a couple months. Like, we're, we're iterating on it. We've got, like, a lot of ideas, um, on how to improve it. We're getting a lot of really good feedback from people on what works and what doesn't. Um, and I think the goal, though, of course, like, the vision for this is, you know how, with Breeze, right, if you're looking to receive money and you don't have enough inbound, liquidity."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2372.49,
+      "endSeconds": 2395.24,
+      "text": "If you don't, you can't receive enough, they will just on the fly open a channel to you. Like, the goal is that there are a thousand nodes like Breeze, right? And they're all, they all have the same capabilities. They all are, like, roughly equivalent in terms of, you know, their, um, uh, the services they can provide. Um, we're able to kind of score them and, and make sure that, you know, their incentives are aligned to try and."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2395.24,
+      "endSeconds": 2397.93,
+      "text": "Is that the, is that the boss score? Is that the basis of it, yeah?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2397.93,
+      "endSeconds": 2409.29,
+      "text": "So that, you know, you can, you can know that. You know, they have some skin in the game regarding either this score or maybe down the road, like they actually have to like lock up some, some Bitcoin and put it at risk in case they go offline."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2409.29,
+      "endSeconds": 2434.46,
+      "text": "I find it disappointing or from our perspective that that is based, it appears based on, uh, as a big factor amount of liquidity. Whereas we're dealing in such micro payments that, but we are doing, we are doing a lot of activity, um, yet don't qualify for the boss score for certain other types of, Um, financial incentives that we could participate in and make use of."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2434.46,
+      "endSeconds": 2435.48,
+      "text": "Well, so."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2435.48,
+      "endSeconds": 2437.66,
+      "text": "It's racist, quite frankly."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2439.06,
+      "endSeconds": 2441.43,
+      "text": "Is there like a mini, is there like a mini ball score?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2441.43,
+      "endSeconds": 2459.09,
+      "text": "Well, so I think, like, again, this is one of those things that's going to be continually evolving for sure, and it's something that we're working on because it's such an integral point. Um, however, one of the things I think is really interesting is kind of the next addition to, uh, to pool is the concept of, of sidecar channels. So right now."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2459.09,
+      "endSeconds": 2460.15,
+      "text": "Sidecar channels."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2460.15,
+      "endSeconds": 2461.04,
+      "text": "It sounds sexy, doesn't it?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2461.04,
+      "endSeconds": 2461.88,
+      "text": "Yeah, it does."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2461.88,
+      "endSeconds": 2463.34,
+      "text": "So, right now."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2463.34,
+      "endSeconds": 2464.96,
+      "text": "Sexy sidecar talk."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2464.96,
+      "endSeconds": 2486.93,
+      "text": "So, right now, uh, pool is just, you know, buyer to seller. Um, I, I want to buy a channel. I'm a podcaster, right? I'm receiving, like, all sorts of flow. I'm getting tons of people who are listening and I need to, like, increase my inbound liquidity. I want to buy a channel from somebody. Um, right now, I have to buy direct from the source. Um, I, and I have to, like, run pool myself. I have to have a pool account."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2486.93,
+      "endSeconds": 2489.72,
+      "text": "Um, I have to be able to fund all that sort of stuff, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2489.72,
+      "endSeconds": 2491.58,
+      "text": "It's, it's, you gotta do command line, Ryan."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2491.58,
+      "endSeconds": 2494.49,
+      "text": "There's over, no, you can, there's a UI for it now."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2494.49,
+      "endSeconds": 2494.94,
+      "text": "Oh, oh."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2494.94,
+      "endSeconds": 2495.98,
+      "text": "You can do it on the UI."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2495.98,
+      "endSeconds": 2497.9,
+      "text": "Graham, where's my UI?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2497.9,
+      "endSeconds": 2510.59,
+      "text": "Um, so, uh, this, this next concept is, is sidecar channels is allowing it to where Voltage could manage pool for you. You could just ping Graham and say, hey, Graham, buy me a channel."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2510.59,
+      "endSeconds": 2511,
+      "text": "Right."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2511,
+      "endSeconds": 2516.34,
+      "text": "I'll pay you sats over Lightning and you buy me a channel from somebody in pool."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2516.62,
+      "endSeconds": 2550.32,
+      "text": "Philosophical question. Do you think that this should be abstracted to a layer that no one ever really knows what channel means? Or do you think that for the overall understanding of freedom and forward movement of life as an active participant in a new global financial system, it is, and I, and I ask this for a specific reason, it is important to understand how this works and do you think that it's important to expose that to users? Because the biggest pushback I get is, you know, it's, my mom can't do it. Which, to which I say, you know, what's wrong with your mom?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2550.68,
+      "endSeconds": 2555.48,
+      "text": "Learning disability. Um, because it's very rude to moms, by the way."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2555.48,
+      "endSeconds": 2557.48,
+      "text": "Think better of your mom. She's a smart lady."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2557.48,
+      "endSeconds": 2579.6,
+      "text": "But on the other hand, um, I also don't want to create a world of people who think that a browser is, uh, the internet, or that Google is the internet, or DuckDuckGo. Hey, I got privacy on the internet. This is, I think it's important. But I don't know what, what the philosophy is. I don't even know if there is a right answer to it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2579.6,
+      "endSeconds": 2594.85,
+      "text": "I don't really know if there's a right answer either. Um, because I think, on the one hand, I very much sympathize with you on wanting everybody to be an expert and understanding the nuts and bolts and like being a truly self-sovereign citizen, right? Like, I, I agree with you."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2594.85,
+      "endSeconds": 2596.17,
+      "text": "At my core, at my core."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2596.17,
+      "endSeconds": 2610.75,
+      "text": "Of course, I want that to happen. But on the other side, we, like, we have tons of lessons throughout the history of technology that, like, that attitude just, That's the attitude that got nobody to use PGP, right? But you know what got a bunch of people to use end-to-end encryption?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2610.75,
+      "endSeconds": 2611.75,
+      "text": "The Signal."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2611.75,
+      "endSeconds": 2630.7,
+      "text": "Because Signal is just really easy to use, right? And, and I think that there's a really delicate balancing act there and, um, there's a problem with trying to prematurely optimize for UX and, like, sacrificing some of these core properties. It's really more of a timing issue as the technology develops."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2630.7,
+      "endSeconds": 2663.07,
+      "text": "I whole, I whole, a hundred percent agree with that because we, like, That's one of the things that we, that we are struggling with right now. You know, we have podcastwallet.com that we're to get, bring people on board. And there's this, there's this threshold where you get your, you try to get things more and more simple, more and more simple, but then you hit a realism point where it's like, okay, um, we, we can spend a monumental amount of effort to get an extra 5% ease of use here, but."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2663.07,
+      "endSeconds": 2677.18,
+      "text": "Once you get that, then what you, what you end up, what you end up with is that you've, you've onboarded a user who doesn't understand what they've just done. And that opens up a new set of support problems."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2677.18,
+      "endSeconds": 2682.47,
+      "text": "Which is unbelievably complicated. Those secondaries, when they do weird shit. Oh my God."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2682.47,
+      "endSeconds": 2688.76,
+      "text": "I mean, it's as much, like, Dave, you're exactly right. It's as much about self-protection, uh, as it is the ideology."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2688.98,
+      "endSeconds": 2704.74,
+      "text": "We have people that are putting, you know, going to Podcast Wallet. Um, and we ask for, uh, your podcast, uh, feed URL and, and the email address that's listed as the owner inside. And on a daily, you know, on a regular basis, I see people putting in an email address."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2704.74,
+      "endSeconds": 2714.29,
+      "text": "Anchor. And, uh, yes, exactly. Anchor.fm or PodcastIndex.org is a media bar. They really have no idea what they're doing."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2714.29,
+      "endSeconds": 2722.07,
+      "text": "But Dave, as we've, as we've pulled together now almost one, you know, two million podcasts in the index, what have we found people put in the damn feeds?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2722.07,
+      "endSeconds": 2725.45,
+      "text": "Oh, every bit, every kind of crazy thing you can imagine."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2725.45,
+      "endSeconds": 2731.98,
+      "text": "Or, or 12,000 replicas of the same feed. Or one feed with 12,000 episodes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2731.98,
+      "endSeconds": 2732.88,
+      "text": "People do weird stuff."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2732.88,
+      "endSeconds": 2737.12,
+      "text": "Or a PDF of 24 megabyte PDF instead of an image."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2737.12,
+      "endSeconds": 2740.78,
+      "text": "Yeah. Or a Photoshop file is there."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2740.78,
+      "endSeconds": 2746.4,
+      "text": "But that's killing, you know, it's so, it's, it's just killing someone on the bandwidth and it's just crazy."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2746.4,
+      "endSeconds": 2746.86,
+      "text": "So I know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2746.86,
+      "endSeconds": 2783.12,
+      "text": "So there's, there's a really, there's a really difficult balancing act with that. Um, and I think it's also important, like, you look at, again, like, like, uh, we go back to what I was saying, I don't know, 30 minutes ago, or, or something, like, the Lightning Network was born out of the constraints of the Bitcoin protocol, right? The Bitcoin protocol is, like, largely fixed, but there are still tweaks that we can make to it, and so, like, you know, we don't have to get into details here, but, like, you know, there's a big change coming, hopefully this year, the Taproot, right? And so that enables, like, a bunch of, it makes Lightning way better, it makes Lightning way more private, it makes Lightning way more scalable. It allows for, like, really cool, more programmable things to be done."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2783.12,
+      "endSeconds": 2794.7,
+      "text": "Is that going to, because I, I only know, you know, I've heard a little bit about it. Uh, the adoption, isn't there a time where we're going to do phase one, test if everyone likes it, then adopt it? I'm not quite familiar with how this process works."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2794.7,
+      "endSeconds": 2832.86,
+      "text": "I think there is not a process, which is one of the reasons why it takes so long. But it's also, you know, it's just a temporalization, right? Um, but so, like, you know, one of the, one of the problems with, um, with wanting to, like, abstract all of this difficulty away from the user and stuff is, like, one, there's not really, like, a ton of people clamoring for this technology right now, like, like, like, in the, in the billions, right, where we need to make this so simple that your grandma can use it. So, like, we have time where we can still try and focus on making it safe and decentralized and educating people and all that sort of stuff. But also, too, is the Bitcoin protocol and, like, therefore, Lightning itself is going to change."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2832.86,
+      "endSeconds": 2866.14,
+      "text": "Um, and we are going to, like, we don't want to prematurely optimize for Lightning today because we may miss that, you know, in a couple years, all of a sudden, Lightning will get really much easier and maybe you can be totally safe and not run your own node, right? And like, you know, like, if you're curious, um, the thing to look into would be a concept called channel factories, um, which is where, you know, 10 nodes are sharing a single really big UTXO and are making channels within channels, uh, and stuff like that. And so, like, that was actually."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2866.14,
+      "endSeconds": 2869.44,
+      "text": "That's where Kim Jong-un drops the, uh, the EMP."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2870.24,
+      "endSeconds": 2883.74,
+      "text": "So that was actually, I think, uh, I don't want to misquote this, but I know that, like, Lalu helped, Rose Beef helped with, with that paper that was like, oh, wait, like. Wait, you guys already launched the Lightning Network? Like, you should have built it this way instead."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2883.74,
+      "endSeconds": 2900.62,
+      "text": "Um, and, and so that's, you know, when that happens, like, it could be two years from now, it could be ten years from now. Like, when that happens, I think that really helps improve the UX of the Lightning Network in, like, a really big way, but it's, it's just, it's gonna take time."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2900.62,
+      "endSeconds": 2938.4,
+      "text": "Well, that, you know, that, that's the, uh, one thing I was thinking about earlier is when it comes to, uh, like, channel management and that kind of thing, some people may be, listening to this, especially podcasters, maybe listening to this, listening to you talk about buying a channel and loop and pool and all these things and they, your first thought is, well, I mean, oh my gosh, I mean, I don't make, you know, that's, that doesn't seem like it would apply to podcasters. That seems like it's more of like at a higher financial level, but really, I mean, if you think, and it may be for us, for a very, very small podcast, but I mean, take something like a New York Times, like The Daily or Serial, I mean,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2925,
+      "endSeconds": 2959.94,
+      "text": "That seems like it's more of, like, at a higher financial level. But really, I mean, if you think, and it may be for us, for a very, very small podcast, but I mean, take something like a New York Times, like The Daily, or Serial. I mean, now you're talking, I mean, they made 42 million in revenue last year. So now you're talking about, you know, that's, that is where this channel management becomes of, of high, you know, of extreme importance. Because there are big, there are big podcasts out there that command, you know, seven figures that are going to need, they're going to have to face these challenges."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2938.4,
+      "endSeconds": 2959.7,
+      "text": "Now you're talking, I mean, they made 42 million in revenue last year. So, now you're talking about, you know, that's, that is where this channel management becomes of, of high, you know, of extreme importance. Because there are big, there are big podcasts out there that command, you know, seven figures that are going to need, they're, they're going to have to face these challenges."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2959.7,
+      "endSeconds": 2960.24,
+      "text": "100%."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 2960.24,
+      "endSeconds": 2962.42,
+      "text": "So, there is a podcaster tie into it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2962.42,
+      "endSeconds": 2972.33,
+      "text": "Yep, 100%. And one, for, and I know, like, I get pushback from, uh, you know, people in the Lightning community every once in a while for using kind of these obscure terms. Let me, let me."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2962.67,
+      "endSeconds": 2972.57,
+      "text": "Yep, 100%. And one, and I know, like, I get pushback from, uh, you know, people in the Lightning community every once in a while for using kind of these obscure terms. So, let me, let me."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2972.33,
+      "endSeconds": 2973.92,
+      "text": "You're safe here. It's a safe space."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2973.92,
+      "endSeconds": 2991.49,
+      "text": "Let me, let me break down. I really like this metaphor for loop though, because I think this is really easy to understand and something that everybody has experience with. Um, all that loop really is, and especially in the podcast context where you're receiving, you're receiving money, all loop really is, is taking the cash that you have in your cash register and putting it in the bank."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2974.17,
+      "endSeconds": 2980.94,
+      "text": "Let me, let me break down. I really like this metaphor for loop, though, because I think this is really easy to understand and something that everybody has experience with."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2981.02,
+      "endSeconds": 3018.41,
+      "text": "All that loop really is, and especially in the podcast context where you're receiving, you're receiving money, all loop really is, is taking the cash that you have in your cash register and putting it in the bank, right? But you had, you know, everybody who ran a store for forever had to do that at the end of the day, right? Where they, you know, got a certain amount of cash in the cash register and had to take it to the bank before the bank closed. Luckily in Bitcoin, the bank never closes. Um, but your cash register is just your channel, right? So you're receiving sats, you're receiving sats, people are paying you, paying you, paying you. And eventually your cash register gets full and you need to go deposit it in the bank, so you just loop it out. You just swap it into on-chain Bitcoin. Um, and it's, it's really that easy."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 2991.49,
+      "endSeconds": 2999.99,
+      "text": "Right? Which you had, you know, everybody who ran a store for forever. Had to do that at the end of the day, right? Where they, you know, got a certain amount of cash in the cash register and had to."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3018.41,
+      "endSeconds": 3037.84,
+      "text": "It's not like, we do have some kind of obscure language that we've tried to use to get, particularly to try to educate developers about the mental model to use when they're building around this. But like, really, it's, it's no, it's still money. It's, it's no real different from the way that we've always interacted with it. It's all loop is, is just emptying your cash register. Um, that's, that's all there is to it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3037.84,
+      "endSeconds": 3039.62,
+      "text": "I think my mom could understand that, Ron."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3039.62,
+      "endSeconds": 3041.14,
+      "text": "That's not bad, isn't it?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3041.2,
+      "endSeconds": 3044.17,
+      "text": "Your mom has no learning disabilities."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3044.17,
+      "endSeconds": 3045.2,
+      "text": "That's true."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3045.2,
+      "endSeconds": 3049.14,
+      "text": "So, um, two things."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3049.24,
+      "endSeconds": 3071.92,
+      "text": "One, the state of, I'm gonna, my analogy for the state of where we're at right now, because it's the one I have, and it's so close. Um, I wanted to say pirate radio in a way. Um, but it's all, because I'm an amateur, a ham radio operator, and it's kind of like, you're working on HF, you know, you're relying on, kind of, atmospheric conditions."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3071.92,
+      "endSeconds": 3075.84,
+      "text": "Real quick, have you seen the, the guys that sent the Bitcoin transaction over here?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3075.84,
+      "endSeconds": 3077.16,
+      "text": "Did you know that I was one of them?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3077.16,
+      "endSeconds": 3077.6,
+      "text": "Oh, shit."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3077.6,
+      "endSeconds": 3079.65,
+      "text": "That was the first one. Did you know?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3079.65,
+      "endSeconds": 3081.58,
+      "text": "Plot twist. Plot twist."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3081.58,
+      "endSeconds": 3089.76,
+      "text": "Now, to be fair, it was just an invoice, so it wasn't like a, like a full on, it was just an invoice that I got offline, but I did get it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3089.76,
+      "endSeconds": 3092.05,
+      "text": "Was it from, from NBK? From the Quack Guy?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3092.05,
+      "endSeconds": 3096.02,
+      "text": "Yeah, yeah, yeah, yeah. No, it's okay. But that was here."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3096.02,
+      "endSeconds": 3096.6,
+      "text": "I thought that was awesome."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3096.6,
+      "endSeconds": 3098.25,
+      "text": "That was here in Austin. Was that?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3098.25,
+      "endSeconds": 3130.76,
+      "text": "With that little radio right over there. That, uh, KX2. Um, so, to me, it's like, um, your, your, your signal's reaching the other end, and it's kind of atmospheric because there's some skip and some things, and I'm bouncing, I'm arriving. But where we're moving towards is VHF, where we have repeaters all over Austin. You know, I'm a repeater up here in my house. And, um, you know, and, and, and everyone pitches in their particular piece to make their repeater work. And now we don't have a financial model, but boy, wouldn't that be interesting for that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3130.76,
+      "endSeconds": 3131.82,
+      "text": "It will."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3131.82,
+      "endSeconds": 3144.15,
+      "text": "Well, precisely. Well, this is much, much more exciting. I mean, forget about, uh, ham radio is dead. I'm sorry to say it because when Snowvid hit, I'm on all the channels and everyone's like, can you hear me? How's my mic check?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3144.15,
+      "endSeconds": 3151.94,
+      "text": "I'm like, where's all the, we're gonna, hams are gonna save the world. Like, no, that was dumb. Um, very disappointed. Very disappointed in the ham community."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3151.94,
+      "endSeconds": 3167.14,
+      "text": "But, but it's that combination with, with pirate radio, where we're still, you know, like, I'm balancing, I'm in the roof, I'm looking at Tim over at LMP, can you get my signal? Alright, you got anything, you know, got something from Breeze? And it, that to me is, this is one of the most exciting times of my life."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3167.14,
+      "endSeconds": 3167.72,
+      "text": "I hear you, man."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3167.72,
+      "endSeconds": 3188.45,
+      "text": "It's one, fucking, and I was, you know, 17 when I was on rooftops and doing transmitters and, you know, 150 watts meant a lot, which is just the liquidity of the day. That was our liquidity to send our, send our. Our, our energy out to the, to the people. Except now, you know, now people have to invest in a radio and, you know, it's a little different. It's not so ubiquitous yet, but it's coming."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3188.45,
+      "endSeconds": 3188.98,
+      "text": "It's coming."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3188.98,
+      "endSeconds": 3208.62,
+      "text": "So what, what we need is we need a services company and, and if there's the ones you, because I think in general it's called a lightning service provider, but even though several companies call themselves that, what we really need is a way to connect these two worlds where I can say to, you know, to Martin and, uh, uh,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3209.33,
+      "endSeconds": 3244.6,
+      "text": "to Mitch and to David Norman, I can say, here's the API that somehow does it all. And, and I know that's simplistic because of the nature of, uh, KeySend and being fully noted. Um, because no one has made that their business. Everyone has said, here's my open source code. Go ahead and do whatever you want with it. I would love for someone to be, because, you know, that's where the magic is going to happen. So companies like us, and we're just, you know, big, big word. We're a partnership, really. Um, we have, we're doing one core thing now."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3244.6,
+      "endSeconds": 3263.12,
+      "text": "We're aggregating. We're aggregating all the data, and we just want to get, um, whatever you think is, is worth it, but we're happy with 1% for our, our piece in the chain. So there's going to be, there has to be some companies that can do that who don't have the self-interest of their own wallet, et cetera. Is anyone doing that?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3263.12,
+      "endSeconds": 3268.8,
+      "text": "Well, so I think the closest, I mean, like, you're talking, you're working with two of them already. Um, they're just very early on, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3268.8,
+      "endSeconds": 3273.22,
+      "text": "It's LMP. Yeah, but they have no time for doing any of this because they're running their own stuff, of course."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3273.22,
+      "endSeconds": 3278.55,
+      "text": "I mean, it's, it's, the thing is."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3278.55,
+      "endSeconds": 3280.67,
+      "text": "LMP, by the way, you're right, comes very close."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3280.67,
+      "endSeconds": 3287.49,
+      "text": "Like, like, like, and Tim, Tim's fantastic, right? I've, I've, I've chatted with Tim about Lightning and he's been, like, on the edge, pushing the boundaries."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3287.49,
+      "endSeconds": 3291.19,
+      "text": "You know that these guys, like, Tim and Graham, they don't actually sleep."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3291.19,
+      "endSeconds": 3292.27,
+      "text": "I am aware of that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3292.27,
+      "endSeconds": 3293.2,
+      "text": "Yeah, they don't sleep."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3293.2,
+      "endSeconds": 3296.19,
+      "text": "Yeah, they've been struck by lightning, they don't need to sleep."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3296.19,
+      "endSeconds": 3297.95,
+      "text": "Struck by lightning."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3297.95,
+      "endSeconds": 3298.92,
+      "text": "Touche."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3298.92,
+      "endSeconds": 3299.54,
+      "text": "It's pretty good."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3299.54,
+      "endSeconds": 3305.48,
+      "text": "Well, you know, the, the other, the other one that comes close, and it's not necessarily API-ish, but Satoshi's dot stream."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3305.48,
+      "endSeconds": 3307.84,
+      "text": "I am blown away by this."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3307.84,
+      "endSeconds": 3311.83,
+      "text": "I am too. That thing came out of nowhere, and those guys are killing it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3311.83,
+      "endSeconds": 3329.58,
+      "text": "You know, so it's, I think it's a bunch of Dutch guys, and, and they've, and they've been, like, routing between themselves, and, uh, it was probably Marnix who, who drove that. Um, and, and once they got going, man, it was just, it was nonstop. They got, I'm sending, I'm saying, I will pay money to have this on my node."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3329.58,
+      "endSeconds": 3331.38,
+      "text": "It's unbelievable."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3331.38,
+      "endSeconds": 3350.63,
+      "text": "So that's what, that's what I think is, is interesting, uh, like a more meta point just about kind of decentralized communities and open source protocols is like, I've seen this happen kind of over and over again where there's this, like, there's this gap in the market, right? And the people that are trying to build stuff, like, I need somebody here filling this role."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3350.63,
+      "endSeconds": 3351.78,
+      "text": "This has to happen."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3351.78,
+      "endSeconds": 3380,
+      "text": "It's, I need this to happen. And there's always this period that's really uncomfortable where, like, nobody steps up, nobody steps up, nobody steps up. But eventually, like, somebody, some entrepreneur somewhere says, you know what, like, I can solve that problem. They step up and they fill the, and they fill the gap and all of a sudden, like, things just kind of accelerate. But there's always that uncomfortable period where just, like, nobody stepped up yet. And everybody starts wondering, like, is this going to work? Do we need to, like, go reach out to the big enterprises?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3380,
+      "endSeconds": 3384.94,
+      "text": "Well, LMP did that for us, for sure. Tim stepped in exactly the right place."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3384.94,
+      "endSeconds": 3391.42,
+      "text": "Those guys are doing the same thing with, with Satoshi's dot stream. Um, and I think, you know, this is, this is, um."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3391.42,
+      "endSeconds": 3401.94,
+      "text": "And thank you, by the way, for, uh, running support for us. I see you at 6:30 in the morning. Are you also, do you also run the, the Lightning Pool, the Twitter account?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3401.94,
+      "endSeconds": 3405.42,
+      "text": "I do not know. That's, so that's, uh, that's one of the, that's HBO."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3405.42,
+      "endSeconds": 3407.28,
+      "text": "Man, that smelled like you."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3407.28,
+      "endSeconds": 3412.04,
+      "text": "No, no, that was all him. That was all him. Again, like, this is, this is, this, this."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3412.04,
+      "endSeconds": 3416.97,
+      "text": "No, but thank you. It's appreciated. You know, and to see the CEO of Breeze doing it, you know, it's beautiful."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3416.97,
+      "endSeconds": 3418.05,
+      "text": "It's a labor of love."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3418.05,
+      "endSeconds": 3420.38,
+      "text": "Paul is always, is always doing support."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3420.38,
+      "endSeconds": 3447.47,
+      "text": "It's, it's, you know, one of the things that, on that note, kind of a similar thing that has been really sort of striking me lately, I was thinking about this yesterday, is, we, we kind of went, if you go back to the origins of open source, I mean, maybe not all the way back to the, to the, to the cobweb days, but I mean, like, if you go back to, you know, the nineties and, and Linux getting started and all these, sort of the birth of F, you know, Foss, and, you know, every, and that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3447.47,
+      "endSeconds": 3449.36,
+      "text": "Shareware. Remember Shareware?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3449.36,
+      "endSeconds": 3450.25,
+      "text": "Oh, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3450.25,
+      "endSeconds": 3490.56,
+      "text": "You know, if you go back to that whole, uh, to that, if you call that maybe a phase one, um, where people were just literally giving stuff away, they got nothing in return for it. And it was, you know, that's where you ended up with these sort of these problems of, uh, people, of these projects that became critical to the internet. And if they fell over, you know, the whole internet stopped working, you know. But then you had sort of, then you, then you went to sort of a phase two where you had companies like Red Hat who was saying, okay, we're going to give away all of our stuff, but we're also going to, but we're going to charge you more of like a freemium thing where if you want support for it, then you're going to, then you pay us and that's going to be our business model."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3490.56,
+      "endSeconds": 3520.28,
+      "text": "And, but then now I see sort of like this phase three emerging with Lightning Labs, Breeze, uh, LMPay, I mean, where, uh, Sphinx, where you got these, um, and I would, I would put us in that category as well. We have a new category of open source company where it's like, um, where the model is, yes, we're still going to give our software away. We're going to be radically transparent. We're going to give everything we have away, but we're just going to, um, but we're, our value is going to be as a participant."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3520.28,
+      "endSeconds": 3520.92,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3520.92,
+      "endSeconds": 3537.1,
+      "text": "Um, and, and the, and the thing is, like, what, what they're building, what Lightning Labs is building, what we're building, what Breeze is building, that, that sort, that open source stuff is building things that will last way beyond if that company were to disappear."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3537.1,
+      "endSeconds": 3548.35,
+      "text": "100%. Yeah. I mean, like, you know, one way that I, I don't want to cut you off at all, so please continue, but like, all I wanted to interject with is, we're just another node on the network, right? Well, another couple nodes on the network, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3548.4,
+      "endSeconds": 3585.49,
+      "text": "And when we're experiencing all the same problems that everybody else is, a lot of the stuff that makes it into, to LND, a lot of the work that gets prioritized is problems that, you know, we ourselves are having. And we notice and we're like, oh man, other people are going to have this problem too. Um, and then a lot of the other problems are things that, you know, like Breeze in particular is a great example where they've been pushing the ball forward on the zero conf channels and all that sort of stuff. But they say, hey, like, you know. I know you guys are uncomfortable with, you know, this sort of stuff making it into LND, but we need this. We're going to make the PR. We're going to make it easy to review. We're going to set it out there and we're going to push for this to make it in because we think it'll improve the network for everybody else."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3585.49,
+      "endSeconds": 3599.88,
+      "text": "Do you think that there will be a company like, um, well, let me just, let me just give you a guess, like Apple, who could integrate this into their products or is that counterintuitive to their current business and."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3599.88,
+      "endSeconds": 3607.25,
+      "text": "Actually, I think Apple is probably the, the most likely. Now, you know, probably years away, but like, Apple made a very interesting."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3607.25,
+      "endSeconds": 3614,
+      "text": "Why years away? Just because of the nature of the beast? It takes six days to move a, something out of Suez Canal idea?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3614,
+      "endSeconds": 3648.58,
+      "text": "So, kind of, um, kind of, like, uh, in 2017, so I, I really like how, and this, a lot of this comes from Elizabeth, of course, um, working behind the scenes, um, but how, uh, Ross Stevens, the executive chairman of 98, I don't know if y'all read his, um, shareholder letter talking about Bitcoin, but he, or, or, or, no, this is actually his interview with Michael Saylor, um, the MicroStrategy CEO. He talked about how there's Bitcoin the asset and people really get Bitcoin the asset, the store of value. But what people are sleeping on and what they don't really understand yet is Bitcoin the network. And that's, of course, is."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3648.58,
+      "endSeconds": 3650.84,
+      "text": "It's a communications network. It truly is."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3650.84,
+      "endSeconds": 3651.28,
+      "text": "100%."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3651.28,
+      "endSeconds": 3652.09,
+      "text": "That's exactly right."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3652.09,
+      "endSeconds": 3670.04,
+      "text": "Like, not a lot of people get that yet. In 2017, um, there were, you know, all of these, all of this overexuberance, all this talk about how, like, oh, the institutions are coming, like, you know, they're going to be buying, you know, billions of dollars of Bitcoin, putting it on their balance sheet. We're like, next step is nation states. We're almost there."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3670.04,
+      "endSeconds": 3672.96,
+      "text": "And all this, like, desktop, this is the year of desktop Linux."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3672.96,
+      "endSeconds": 3675.77,
+      "text": "100%, right? But they weren't wrong."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3675.77,
+      "endSeconds": 3684.33,
+      "text": "No, the mobile Linux, that's what, this is, and thousands of sealed indictments will be unveiled, my friend. All these crooked, all these crooked people are going to jail."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3684.33,
+      "endSeconds": 3695.7,
+      "text": "But, like, they weren't wrong. They were just, like, four years too early, right? Um, and so I think that was because, you know, these, these large companies, these large institutions, when they make a big decision on something core as, like, joining a new network, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3695.7,
+      "endSeconds": 3696.32,
+      "text": "It's a big deal."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3696.32,
+      "endSeconds": 3701.52,
+      "text": "It's a big deal. They don't, like, could Apple put a node in every phone today? Yeah, probably."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3701.52,
+      "endSeconds": 3740.58,
+      "text": "Like, are they going to wait until, you know, somebody else has tried and failed and looks stupid doing it so they can learn from it? Most likely, right? Um, and I think we'll probably get there, you know, we'll backdoor our way into it. You know, the future, I think, um, is everybody, like, you know, your little Raspi Blitz right there, which is a great product, and, and Rizal and OpenHoms and those guys have done a great job with it. I think the future is something that's, you know, like a slick, super sexy Apple or Square device. Um, it's your bank. You plug it in and you pair on your phone and it, you know, nobody's able to lose your money. You have customer support, you know, you got like private key management, super easy."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3740.58,
+      "endSeconds": 3755.24,
+      "text": "And it just holds your Bitcoin and you, like, slowly earn interest. And, you know, ideally, if you're a podcaster or a creator, and this is why I think Apple's actually a great fit for it, is because they're all about, you know, creative people. Um, if you're a creator, this is your, you know, your bank, your cash register."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3755.24,
+      "endSeconds": 3759.55,
+      "text": "And that's why they, uh, they, they did what they did with Final Cut Pro. All about creators."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3759.55,
+      "endSeconds": 3764.55,
+      "text": "Yeah, you know, like, there's this kind of two-faced side to it, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3764.55,
+      "endSeconds": 3767.15,
+      "text": "I was the strongest proponent of Apple."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3767.15,
+      "endSeconds": 3767.64,
+      "text": "I know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3767.64,
+      "endSeconds": 3768.8,
+      "text": "For a long, long time."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3768.8,
+      "endSeconds": 3787.67,
+      "text": "Don't you think Tesla changed that? Changed that narrative when they, when they pulled their Bitcoin purchase. I mean, like, I mean, cause it seems, it seems like that was, I think it was a little bit of a two-edged sword because some people can dismiss Tesla because, A, Elon's crazy, but then at the same time though, that's a humongous bet."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3787.67,
+      "endSeconds": 3789.64,
+      "text": "That's a really good, yeah, that's a really good point."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3789.64,
+      "endSeconds": 3827.57,
+      "text": "Um, you know, and, and Apple is, you know, if, if Apple is multiple Teslas, you know, I guess it comes to this point where we are financially, uh, or economically on a macro level. If you look at it, I mean, just take the U.S. for example. I mean, there's really no place to put your money to make anything. Um, and, and that goes, and that is trickle. It began with, you know, low interest rates at banks and that has trickled up now to, to large, it's, the problem is growing to larger institutions. And so if, and the way the U.S. treats Bitcoin is, you know, treating it as property is almost,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3827.57,
+      "endSeconds": 3832.6,
+      "text": "It's, it's like, it's, it's probably the best thing that could have ever happened to Bitcoin, honestly."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3832.6,
+      "endSeconds": 3833.88,
+      "text": "Yeah, yeah, 100%."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3833.88,
+      "endSeconds": 3835.16,
+      "text": "Thank you for saying that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3835.16,
+      "endSeconds": 3853.76,
+      "text": "If you could, it, like, like, I don't know these people personally, but I know people that know, like, you know, a bunch of the big Chinese miners who've been mining since 2010. Like, the flood of Bitcoin that has come out of Chinese pockets and into the hands of U.S. institutions over the last, like, three years in particular is just staggering."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3853.76,
+      "endSeconds": 3865.64,
+      "text": "You were telling me this morning about what Abbott was saying. This is old news by now. People are hearing this, but, uh, so, so the, the idea is that, uh, we're going to make Texas a crypto state. Mining friendly?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3865.64,
+      "endSeconds": 3871.97,
+      "text": "I mean, there's like a mine. I mean, Bitcoin is as Texan as it gets."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3871.97,
+      "endSeconds": 3878.54,
+      "text": "I agree. And have you ever been on to those guys out there, uh, at, at the, at the switch there beyond Taylor?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3878.54,
+      "endSeconds": 3879.66,
+      "text": "The Rockdale site?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3879.66,
+      "endSeconds": 3880.69,
+      "text": "Yeah, those guys."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3880.69,
+      "endSeconds": 3881.52,
+      "text": "I haven't been out there yet."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3881.52,
+      "endSeconds": 3882.06,
+      "text": "Oh my God."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3882.06,
+      "endSeconds": 3882.76,
+      "text": "I want to go."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3882.76,
+      "endSeconds": 3891.11,
+      "text": "Oh my God. It's like crypto, crypto cowboys in the desert. It is. They've, you know, they have a barn, literally. A barn."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3891.11,
+      "endSeconds": 3896.77,
+      "text": "It's incredible. And I mean, you're going to see, like, there's, there's, like, those guys, there's the flared gas guys."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3896.77,
+      "endSeconds": 3900.15,
+      "text": "Yeah, the flared gas is very interesting when they build little containers out there."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3900.15,
+      "endSeconds": 3908.96,
+      "text": "There's the Huddle Ranch guys. But then there's also, you know, like, you know, the Unchained Capital guys here in Austin. Like, they're one of the. Kind of foremost kind of Bitcoin banks, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3908.96,
+      "endSeconds": 3921.29,
+      "text": "It makes sense with this. It makes sense with this would happen in the South, too. I mean, you know, you saw Kentucky. Kentucky just passed laws to, uh, to make, you know, to incentivize Bitcoin miners to come to the state."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3921.29,
+      "endSeconds": 3930.99,
+      "text": "And so, so, so Abbott's tweet this morning, you know, he was, he was, he was pulling a Trump and, and tweeting from the, from the shitter. Um, 1237 a.m."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3930.99,
+      "endSeconds": 3932.77,
+      "text": "Nothing wrong with that, my friend."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3932.77,
+      "endSeconds": 3946.69,
+      "text": "Count me in as a crypto law proposal supporter. Is increasingly being used for transactions and is beginning to go mainstream as an investment. Fidelity, et cetera, trying to get a Bitcoin ETF. Texas should lead on this like we did with a gold depository."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3946.69,
+      "endSeconds": 3948.52,
+      "text": "That's so powerful."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3948.52,
+      "endSeconds": 3949.72,
+      "text": "Just send it into my bank."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3950.75,
+      "endSeconds": 3951.46,
+      "text": "Let's go."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3951.46,
+      "endSeconds": 3972.25,
+      "text": "Um, and so one, one like, like interesting little connection here is, uh, Wyoming is kind of leading the way right now, you know, thanks to Caitlin Long and a number of folks up there and, and now Senator Loomis, um, up there. Leading the way on, like, actual legislation that's been passed, that's Bitcoin friendly, that's regulating the asset the right way, um, that's making it safe to, to build a business there."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3972.25,
+      "endSeconds": 3975.79,
+      "text": "And to, and to hold, uh, crypto assets within the state."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3975.79,
+      "endSeconds": 3976.26,
+      "text": "Absolutely."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3976.26,
+      "endSeconds": 3977.26,
+      "text": "That's important."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3977.26,
+      "endSeconds": 3990.8,
+      "text": "And so, what's, the really cool thing that we have going here in Texas is one of, like, the key members on the blockchain task force up there that got this pushed is, uh, Will Cole, who is the head of product at Unchained Capital now."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3990.8,
+      "endSeconds": 3996.52,
+      "text": "Have I met Will? Did I meet him when I, when we did that meetup? I can't remember. I met, I met 18 guys named Parker."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 3996.52,
+      "endSeconds": 3997.58,
+      "text": "I remember that. Yeah, I know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3997.58,
+      "endSeconds": 4000,
+      "text": "I don't know where you are in Texas."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4000,
+      "endSeconds": 4003.38,
+      "text": "He's, he's, he's almost always there, but I actually don't know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4003.38,
+      "endSeconds": 4005.08,
+      "text": "I mean, he may not have been there. He might have been there."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4005.08,
+      "endSeconds": 4020.94,
+      "text": "I think he, I don't think he was, um, because, yeah, he's, uh, I mean, you know, got him, we got Christopher Callicott at, um, at, uh, Tremor Venture Partners, who's, who's helping kind of with the blockchain task force here in. Texas, Joe Kelly's the CEO."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4020.94,
+      "endSeconds": 4024.39,
+      "text": "Hey, how can I help? Is there anything I can do here? Anything, you know, like free marketing?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4024.39,
+      "endSeconds": 4028.99,
+      "text": "I mean, as I, as I, as I generally do, I'll, I'll connect you to the people that can help."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4028.99,
+      "endSeconds": 4032.24,
+      "text": "What am I even saying? How crazy are you to even think that?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4032.24,
+      "endSeconds": 4033.12,
+      "text": "You'll get the handoff."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4033.12,
+      "endSeconds": 4046.7,
+      "text": "Yeah, exactly. Um, cause I, I mean, like, that's one of the things that, you know, a lot of the crypto anarchists, people in Bitcoin, right, like, they say, like, you know, we need to build a system so that we don't need regulators. So that we, we can, they can exist outside of the state."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4046.7,
+      "endSeconds": 4048.31,
+      "text": "Yeah, that's, that's not the right way to do it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4048.31,
+      "endSeconds": 4060.66,
+      "text": "I largely agree philosophically, again, but like, you just gotta transition. I know, you gotta transition, and like, it would be so much easier if we could do this in a way where like, the rules were set in place to where like, it was, it was okay to do this and people felt comfortable."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4060.66,
+      "endSeconds": 4074.72,
+      "text": "It would be great, and what a way, what a way for our mayor in Austin to, uh, to rebuild a bridge and to reach out and to say, you know, we may disagree on some things. Um, but I like the idea of Austin being the crypto capital of the United States."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4074.72,
+      "endSeconds": 4077.18,
+      "text": "Put a billboard up in Cabo. Let them know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4077.18,
+      "endSeconds": 4079.96,
+      "text": "Yeah, so, it just feels like, to me."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4079.96,
+      "endSeconds": 4084.48,
+      "text": "Ted can put it up, you see. This is the beauty of it. Ted can put it up so Adler can see it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4084.48,
+      "endSeconds": 4085.94,
+      "text": "There we go. There we go."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4085.94,
+      "endSeconds": 4090.02,
+      "text": "It, it feels like, to me, I love the fact that states are doing this and leading this charge."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4090.02,
+      "endSeconds": 4091.79,
+      "text": "Oh, yeah, states' rights is going to be huge."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4091.79,
+      "endSeconds": 4094.22,
+      "text": "It feels like the return of wildcat banking."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4094.22,
+      "endSeconds": 4095.52,
+      "text": "Yeah, that's a great point."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4095.52,
+      "endSeconds": 4096.38,
+      "text": "Yeah, that's a great point."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4096.38,
+      "endSeconds": 4133.67,
+      "text": "And it's, it's all because it's. It's all because it's property and not currency. If this was currency, you would have immediate, well, you know, even, even so, I mean, like, to me, I think one thing people don't understand, at least here in the U.S., is that states' rights is probably the strongest right now that it has been since before World War I. I mean, it is so, and it has been a very slow, sort of silent progression that began with the, that began with California. And the West Coast challenging the feds on, on marijuana legalization. And that thing just died."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4133.67,
+      "endSeconds": 4140.44,
+      "text": "I mean, like, the feds initially were raiding California and they basically said, hey, you, you're gonna, you're gonna stop that right now."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4140.44,
+      "endSeconds": 4143.23,
+      "text": "Because we might have our National Guard, like, shoot back."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4143.23,
+      "endSeconds": 4168.06,
+      "text": "Exactly. And they did, and it has been like a resurgence of states, right? Now states, states are essentially nullifying in, not, maybe not in principle, but in action. They're nullifying federal laws just whenever they want to. And if, if you have a return, like a resurgence of sort of a wildcat banking, uh, alternative currency movement that happens among the states, that could get very interesting very quickly."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4168.06,
+      "endSeconds": 4178.25,
+      "text": "What can we learn from that history and mistakes that should not be remade? Or is, is it, is our genie so, so, like, when our genie got out of the bottle, the bottle ceased to exist?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4178.25,
+      "endSeconds": 4188.45,
+      "text": "So I think the really, the really interesting thing, there was an argument posed by, um, Ben Hunt, who writes, Uh, he's got, like, a financial blog that I'm blanking on, of course."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4188.45,
+      "endSeconds": 4189.51,
+      "text": "It's Mike's brother?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4189.51,
+      "endSeconds": 4190.74,
+      "text": "No, no."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4190.74,
+      "endSeconds": 4193.84,
+      "text": "Bad joke, I'm sorry. Really bad joke."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4193.84,
+      "endSeconds": 4234.22,
+      "text": "Epsilon Theory is his blog. Um, so he's a, he's a, he's a hedge fund guy, finance guy. Generally very smart, and a lot of Bitcoiners have been reading him for a long time, and he, like, has, they've been just flabbergasted that he, like, doesn't like Bitcoin. So he recently was, like, on a. You know, it was, it was on a podcast or clubhouse or something like that and kind of clarified his position a little bit, which I actually thought was very smart. And he's like, the, the, the way that this goes down, um, that it fails is he's, he's always been to like fudding about Wall Street kind of taking control and stuff. He's like, the way this goes down and goes sideways is if we get Facebooked. Just like kind of how Facebook did through the internet where they just made the experience so nice and so slick that before you knew it, billions of people."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4234.22,
+      "endSeconds": 4236.45,
+      "text": "Thought that they were using the free and open internet."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4236.45,
+      "endSeconds": 4250.86,
+      "text": "That's what I'm worried about with Apple, that they come in and do some kind of payment thing and Apple Pay, and then they make it so slick and so easy, everyone goes drooling over there until we go through another eight years and people get kicked off and defunded and deplatformed and they have to learn again. That's a fear."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4250.86,
+      "endSeconds": 4289.85,
+      "text": "So that's the argument. That's the argument for prioritizing education right now rather than prioritizing, um, you know, uh, UX is saying, like, you know, we need, as many people out there in the world that understand this stuff, that are capable of running their own nodes, that are capable of running nodes for their neighbors and for their friends and stuff like that, um, that they can make the experience easy enough for their, their community so that when Apple comes in or, you know, whoever comes in with their, like, nice, sleek, shiny, you know, almost Bitcoin, but not really Bitcoin, um, they can say, no thanks, like, we're good with our own thing."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4289.85,
+      "endSeconds": 4320.06,
+      "text": "There's, there's one, maybe weird piece of advice, wisdom I'll give to anyone who wants to start some development. From our own experience, we started nine months ago. Um, I put, you know, some savings onto my, uh, onto my home node here. Uh, put a couple grand in cuck bucks onto the podcast index node. And, uh, Dave, uh, pulled his card for the servers. And then we brought in Eric who, you know, made us all legal and appropriate and protected and bank accounts and all that stuff."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4320.06,
+      "endSeconds": 4321.22,
+      "text": "But,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4321.22,
+      "endSeconds": 4353.54,
+      "text": "Even though we've been, I've been spending money on voltage, I've been opening channels for people, we've set up nodes for people and pre-finance it, just, you know, because we felt it was important, uh, we still have more money than when we started with because of the intrinsic, the value, intrinsic is not the right word, but because the value of Bitcoin versus the US dollar has just exponentially gone up that we're running in the plus. Uh, while making expenses of a startup, which is, is a very, um, novel experience."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4353.54,
+      "endSeconds": 4354.49,
+      "text": "It's a superpower."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4354.49,
+      "endSeconds": 4364.28,
+      "text": "Yeah, yeah, and I don't think it'll stop, you know, it's, I mean, I'm, I'm like, I'm with Max Keiser, no matter what, whatever Max says, he called 50 right, called 62 right, I'm with Max."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4364.28,
+      "endSeconds": 4373.62,
+      "text": "Uh, it doesn't really matter, the fact that the money would not be stored in any better place. Is, uh, is a huge advantage."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4373.62,
+      "endSeconds": 4411.6,
+      "text": "That's a good point, because we, there's been an, uh, ongoing discussion over the last couple of days on the, on the mastodon about, like, with me, and I know, uh, Adam is the same way, and a lot of other, um, Bitcoin-centric people are this way, is, you know, I just leave, when, when money comes into my node, like, my, my split, my value split of this show, you know, sat stream in, and I just leave, I mean, it just stays there. I don't, I don't ever think about taking it out, because that's, I'm just gonna, just gonna do that, but. Then, there's been questions lately. It's like, well, okay, now I've got sats. Like, what do I do with this stuff? Like, how do I get it out?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4411.6,
+      "endSeconds": 4427.89,
+      "text": "You know, like, how do I, getting it out, meaning, how do I convert this back into fiat if I'm gonna, and, like, what is, what's the current thinking on that? What's the best way to sort of convert stuff back out of lightning without getting sort of destroyed on the way out?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4427.89,
+      "endSeconds": 4429.55,
+      "text": "Yeah, uh, it's a good question."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4429.55,
+      "endSeconds": 4435.95,
+      "text": "Um, I mean, like, that's, isn't that what, what, Jack Mauers is doing, in a way, or is that not quite the same?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4435.95,
+      "endSeconds": 4466.43,
+      "text": "So, I've never, I've only ever used Jack to go fiat into lightning. Um, I've never, I've never done the opposite way. I imagine it works fine there, but I just haven't done it. Um, but like, you know, the folks at River Financial, who we talked about today, um, you know, they, they're, uh, like a Bitcoin first kind of bank. Um, and so they have lightning deposits enabled, so you can go. You know, deposit straight to Rivers node and they'll, you know, you can swap, sell your Bitcoin, uh, your lightning Bitcoin for, for dollars directly there."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4466.43,
+      "endSeconds": 4467.52,
+      "text": "Have them do the swap."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4467.52,
+      "endSeconds": 4468.4,
+      "text": "Have them do the swap."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4468.4,
+      "endSeconds": 4470.61,
+      "text": "However they manage it, no one needs to know, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4470.61,
+      "endSeconds": 4486,
+      "text": "It's now, because, like, you're sending it into their custody. You know, it's theirs, but they will kind of credit you with it. Um, in general, kind of like the fiat to lightning bridges are, they've been slow to pop up, um, I think. But kind of like the more, the more customer demand that there is for it, um, the more."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4486,
+      "endSeconds": 4503.1,
+      "text": "But specifically in our case, it's, it's lightning to fiat because everyone's, you know, just wound up with, with lightning because they've set up a node and they're receiving and now it's getting out. And I think this is the, um, the, um, the education issue between, uh, on chain and off chain."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4503.1,
+      "endSeconds": 4515.26,
+      "text": "And I, and that's, it's, it's tough. I mean, like, ideally, uh, companies will just handle that for you. But there is just like. A lot of the fiat on ramps are also crypto exchanges."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4515.26,
+      "endSeconds": 4517.54,
+      "text": "Yeah, and they have all kinds of regulatory issues."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4517.54,
+      "endSeconds": 4549.25,
+      "text": "Not even regulatory. They have internal incentive issues where actually as much as they much would prefer you to swap your Bitcoin for, uh, another coin so that they can do, they can profit off the trade and then have you send out there. Than just have handled the Bitcoin swap for you. So, like, you know, there's, there's a GitHub repo of all the exchanges that support lightning right now. And, you know, like, it's, there's a bunch in. Like, Argentina. There's a bunch in, uh, there's a couple in Vietnam. There's some, like, in, you know, like, Sub-Saharan Africa. There's, you know, a handful in Eastern Europe."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4549.25,
+      "endSeconds": 4551.3,
+      "text": "Like, they're all over the place. It's just, the U.S."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4551.3,
+      "endSeconds": 4569.68,
+      "text": "has been a little bit slower to adopt. So, I think, like, your two best bets are either Stripe from Jack Mauers, um, or River Financial. Um, for going directly from Lightning to, to U.S. And both of, like, I use both of those products. Um, they're both, you know, run by good, solid Bitcoiners. I, I, you know, you can, you can depend on them."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4569.68,
+      "endSeconds": 4587.89,
+      "text": "It's really, it's really interesting that, um, the Cash App and Coinbase and some of these other, you know, mainstream, uh, fiat, fiat to Bitcoin conversion places have not put in a Lightning interface. I mean, it just doesn't seem, it seems fairly low risk to me. I'm not sure why that hasn't happened."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4587.89,
+      "endSeconds": 4590.72,
+      "text": "Isn't that a regulatory issue that they can't do that?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4590.72,
+      "endSeconds": 4596.43,
+      "text": "I mean, like, it's kind of, um, it really depends."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4596.43,
+      "endSeconds": 4608.59,
+      "text": "Like, the regulatory issue that you're talking about is real where it's much worse in the EU. We've had actually a lot harder problems with the EU. Where the EU regulators want to know, like, every amount that you get."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4608.59,
+      "endSeconds": 4613.48,
+      "text": "I'm Fifi Lagarde. We can't have Bitcoin as an off-ramp out of our prison."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4613.48,
+      "endSeconds": 4634.2,
+      "text": "You need to know where it came from and you also need to know where it's going. And so on Lightning, like, if somebody's paying an invoice, like, when I got paid by Eric Wall, actually, uh, last night, Um, like, I got the invoice paid, but I had posted the invoice on Twitter. And so, I didn't, like, really know if Eric had paid it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4634.2,
+      "endSeconds": 4635.78,
+      "text": "So, anyone could have paid it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4635.78,
+      "endSeconds": 4640.02,
+      "text": "Anybody could have paid it. And so, I didn't want to tell him, like, hey, the invoice got paid, in case, like."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4640.02,
+      "endSeconds": 4644.16,
+      "text": "In case he wanted it. Well, but if it's paid, then it's invalid. You can't use it again, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4644.16,
+      "endSeconds": 4645.5,
+      "text": "Um, but so, so."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4645.5,
+      "endSeconds": 4655.84,
+      "text": "So, so, he may be thinking, you're full of crap, because you said you got it, and he knows that he, that the, the, the invoice failed, so. You're just gonna be at each other's throats for decades over this."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4655.84,
+      "endSeconds": 4658.34,
+      "text": "Yeah, you just paid, you just paid from one of your nodes to the other nodes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4658.34,
+      "endSeconds": 4661.9,
+      "text": "That's right, that's right. I don't know what to talk about, Eric. Like, I got it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4662.2,
+      "endSeconds": 4690.14,
+      "text": "Um, yeah, so, so, uh, so, yes, there is a regulatory burden, but, like, there are tons of companies who've gotten over it, right? Because, like, you know, you can, you, if you're accepting, if you're doing a withdrawal and you're sending the Bitcoin out, right? You have custody of it. You can cancel a payment. You can have, like, a blacklist of nodes or something like that and say, this is not okay. Um, if you're receiving Bitcoin, that is, like, a little bit trickier. Um, but, um, generally, like, there's already rules."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4690.14,
+      "endSeconds": 4692.53,
+      "text": "You know, Jack Mauers got over it and he's, like, 20 years old."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4692.53,
+      "endSeconds": 4694.7,
+      "text": "I know, right? Like, like, that's the thing, is there."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4694.7,
+      "endSeconds": 4699.67,
+      "text": "Well, didn't he get Visa in to help financially and also with some regulatory stuff?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4699.67,
+      "endSeconds": 4713.1,
+      "text": "Well, I think it's, like, like, the, the, what he's actually doing is he's, like, live trading the difference. Like, he, it's, it's. You give him dollars, but you don't actually own Bitcoin, right? He's, he's live trading the difference and is sending Bitcoin for you."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4713.1,
+      "endSeconds": 4720.42,
+      "text": "Um, it's, I guess the one that bothers me the most is Cash App. I mean, like, Jack Dorsey, you would think that he would have that thing figured out by now."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4720.42,
+      "endSeconds": 4721.19,
+      "text": "Yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4721.19,
+      "endSeconds": 4729.48,
+      "text": "I don't, that's the one that boggles my mind is why does that thing. That Cash App is like a ten-headed hydra of ways to move money around."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4729.48,
+      "endSeconds": 4744.32,
+      "text": "Well, because I would guess, and Ryan would know better and doesn't have to say anything if he's uncomfortable, I would guess they know that they, that, okay, this is the AOL problem. America Online had everything tight, was beautiful, it was safe. You've got mail."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4744.32,
+      "endSeconds": 4752.08,
+      "text": "Everything was fantastic. And then they said, people said, well, we want the internet. We hear something's going on out there. It's not too dangerous. Be too dangerous."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4752.08,
+      "endSeconds": 4766.28,
+      "text": "You've got mail. And then, uh, they finally opened up a little portal and said, okay, you go through here. This is very dangerous. It could be weird shit out there at your own risk. Six months later, they were a dial-up company. And I think that's what Jack sees."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4766.94,
+      "endSeconds": 4795.68,
+      "text": "I don't disagree with you. I will also say I think he's keenly aware that that's a possibility. But I think you'll notice, um, like the latest move that they made, right, was Elizabeth has said this for a while, um, is they chose to scale via Layer SQL where they made internal Cash App transactions free, right? Which means they just said, like, in their internal SQL database, like, one Bitcoin used to belong to Adam and now it belongs to Ryan."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4795.68,
+      "endSeconds": 4799.29,
+      "text": "This is changing the, the, the, the ledger, basically."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4799.29,
+      "endSeconds": 4801.99,
+      "text": "Which is, like, you know, significantly, like, safer."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4801.99,
+      "endSeconds": 4803.8,
+      "text": "Antithetical to, uh, Bitcoin."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4803.8,
+      "endSeconds": 4840.88,
+      "text": "But antithetical, right? And so, like, they could have made each of those, uh, a Lightning transaction. But, like, you know. There's, I think that there, there are still legitimate, you know, they, they have millions of users and millions of very non-technical users. They do not, they do not want, like, they've made it a very clear point of making all the Bitcoin stuff incredibly simple on Cash App. I think it's, it's fair to say that Lightning is still a little too complicated for them. If they wanted to prioritize it and, like, really make it work and had, like, high demand from their customer base to integrate it, I think they could do it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4840.88,
+      "endSeconds": 4850.78,
+      "text": "However, still, it's just a fact that the dominant use for Bitcoin is buying and holding it, especially in the U.S., which I think is to Dave's point about it being property, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4850.78,
+      "endSeconds": 4870.72,
+      "text": "Like, I just, I just take that, like, I look at, I look at my Cash App and I look at my Stripe app and I'm at Dave something and over on both. It just seems like everything is poised to be able to just make that thing just go right back. I mean, it looks like, it looks like Mastodon is what it looks like. It looks like the Fediverse."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4870.72,
+      "endSeconds": 4875.37,
+      "text": "Right, right. We just need to learn how to federate into all of that. That's an interesting, interesting analogy."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4875.37,
+      "endSeconds": 4884.58,
+      "text": "Well, that's one of the things that, you know, I've been excited about for a while is, like, it's ridiculous that I can't send from Venmo to Cash App, right? That's, like, that's what Lightning enables."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4884.58,
+      "endSeconds": 4890.66,
+      "text": "Interestingly enough, I think both of them use Plaid as a back end and you could actually do it on the back end. Right, if you wanted to."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4890.66,
+      "endSeconds": 4919.94,
+      "text": "But that's, that's one of the things where, like, yeah, like, there is, you're absolutely right that there is, like, with traditional fintech and lightning and Bitcoin in general, there is just this, um, there's this incumbency problem where, you know, we're seeing a lot more people pushing the ball forward and really innovating on lightning, actually, internationally. Um, like, the guys at Moon Wallet, um, in Argentina. Like, they're fantastic. Their wallet is great. They have, like, a ton of users. They're using it all the time."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4919.94,
+      "endSeconds": 4929.65,
+      "text": "The Phoenix wallet is also very slick. And what I like about them is they've just figured out how they're going to make money. We're charging you this money here, this money there, this money here. It's a pretty good experience."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4929.65,
+      "endSeconds": 4932.05,
+      "text": "I mean, like, like, and that's, and, you know, Jack."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4932.05,
+      "endSeconds": 4936.14,
+      "text": "Couldn't convince them to do podcasting, but, you know, that's because the French hate me."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4936.14,
+      "endSeconds": 4936.88,
+      "text": "They'll come around."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4936.88,
+      "endSeconds": 4937.69,
+      "text": "Okay, I hope so."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4937.69,
+      "endSeconds": 4941.39,
+      "text": "They'll come around. Um, I think there's, yeah, like, like, it's, it's."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4941.39,
+      "endSeconds": 4942.98,
+      "text": "They can't let the Israelis show them up."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4942.98,
+      "endSeconds": 4948.98,
+      "text": "Right? I mean, seriously, another war in the desert, people. Come on, what's going on with you Frenchies?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4948.98,
+      "endSeconds": 4972.12,
+      "text": "Yeah, there's, uh, I think it's, uh, I don't know, I'm, I'm very optimistic. It's, it's a matter of time, like, the, the path dependence that it takes to actually get there, um, you know, there, there will be, it's one of those things where, like, there will be kind of pain points here, like I was saying earlier, that's, like, obvious to everyone where we need more fiat off ramps. All that is, is just an opportunity for an entrepreneur to, to step in, uh, and, and get a bunch of business."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4972.12,
+      "endSeconds": 4984.42,
+      "text": "Without a doubt. This is such an exciting place for entrepreneurs because you can do it at home with your existing PC, you know, set up a, a node, wait five days for you to have the blockchain synchronized."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4984.42,
+      "endSeconds": 4987.18,
+      "text": "Not five days. Well, maybe if you're on a Raspberry Pi."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4987.18,
+      "endSeconds": 4993.84,
+      "text": "Uh, no, the fast SSD. Well, it came shipped with it. That's what, that's what I liked about that. Send the ship."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4995.12,
+      "endSeconds": 4997.24,
+      "text": "Uh, question."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4997.72,
+      "endSeconds": 5013.64,
+      "text": "What do we do when Bitcoin sucks the entire global financial system into the black hole that Bitcoin is, and then the U.S. military shows up at Lightning Labs with their guns? At what point? I mean, do we, do we circumvent that?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5013.64,
+      "endSeconds": 5015.56,
+      "text": "No, no, no. I've got the answer to that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5015.56,
+      "endSeconds": 5016.57,
+      "text": "Okay, thank you, Dave."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5016.57,
+      "endSeconds": 5027.56,
+      "text": "I've got the answer to that. You're talking to the, you're talking to the guy who works for a company called Lightning Labs. And the CEO is named Elizabeth Stark."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5027.56,
+      "endSeconds": 5032.08,
+      "text": "Oh, my God. The superheroes. That's right. Why are we even worried at all?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5032.08,
+      "endSeconds": 5036.04,
+      "text": "I don't think they have to worry about the military. I think they have everything covered."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5036.04,
+      "endSeconds": 5040.2,
+      "text": "I was wondering why where Ryan had parked his suit that he flew in."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5040.2,
+      "endSeconds": 5044.42,
+      "text": "I'm going to have to come to Alabama right now and silence you, Dave. You know too much."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5044.42,
+      "endSeconds": 5046.38,
+      "text": "You got to flash him with the memory stick."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5046.38,
+      "endSeconds": 5048.62,
+      "text": "That's right. You know too much."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5048.62,
+      "endSeconds": 5063.71,
+      "text": "That's answered. Um, what else, man? What, what, uh, what for the, I mean, what? What are you doing? Is, is Bitcoin Miami the big thing? Or what's going on? Where, where are we focusing our energy is just build, build the way we have, which is fine by me, by the way."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5063.71,
+      "endSeconds": 5085.22,
+      "text": "So, I think, like, uh, my, a lot of, a lot of the cognitive dissonance, I think, that a lot of people have with, with Bitcoin and Lightning, like, I hear, you hear this all the time, is like, nobody's gonna spend their Bitcoin, right? And I think, uh, what I particularly like about what you guys are doing, more than anything else, is that you're focusing on the other side of the equation. Focusing on the people who want to earn Bitcoin, right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5085.22,
+      "endSeconds": 5089.58,
+      "text": "And, and the people who really want to send it to those people."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5089.58,
+      "endSeconds": 5091.11,
+      "text": "Well, but, but that's the thing, is it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5091.11,
+      "endSeconds": 5092.38,
+      "text": "It's another two-sided equation."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5092.38,
+      "endSeconds": 5101.38,
+      "text": "It is, it is a two-sided equation, but, like, the, the gravity of the people who are saying, pay me in Bitcoin, like, if they're creating valuable content, their users will figure out a way."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5101.38,
+      "endSeconds": 5107.24,
+      "text": "I just, I just want to say something. I'm going to disagree with you. The gravity of what we're doing is being pushed by listeners."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5107.24,
+      "endSeconds": 5107.99,
+      "text": "Really?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5107.99,
+      "endSeconds": 5109.02,
+      "text": "Fuck yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5109.02,
+      "endSeconds": 5148.97,
+      "text": "That's how, that's how podcast marketing works. Of course, we have, you know, 10 guys or gals who go, oh, I totally want this. But what happens is, and because I've been doing this from, you know, the beginning, and people will come to me and say, or they're listening, I've been listening to this show. They always say, you should listen to this guy. He has something interesting. There's this cool technology podcasters are using. They are the true push, or the gravity, as you say, of, of podcasting. Because this is not a listener relationship. It is a, it's, um, tribes is so appropriate because that's what we have."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5148.97,
+      "endSeconds": 5184.64,
+      "text": "We, we've gone into media tribes. You see it on mainstream. You have the MSNBC tribe and you have little tribes amongst that. And here we have, um, and I really noticed this with Joe Rogan back, you know, a year ago, March, we had the Joe Rogan tribe who were exposed to me there. And then they came over to the No Agenda tribe. They're, they're members of both. You know, and then they spread all these things and then Tom Woods came into this tribe. So that's all, all, as you would say, user. Um, I just prefer to say producer because that's what they turn out to be in, in this relationship."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5184.64,
+      "endSeconds": 5213.52,
+      "text": "So, um, that's what I'm seeing, but not discounting what you're saying about that pool being there, but it's, it was, so Stefan Molyneux, who is, you know, a controversial guy. His listeners kept telling him, you've got to get on this thing. You've got to get on this thing. He sends me an email, says, hey, it's Adam and Stefan. We've never spoken before, but what's this lightning, this lightning thing? And so, and then before you know it, a listener of his in New Hampshire has helped set him up."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5213.52,
+      "endSeconds": 5215.46,
+      "text": "Okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5215.46,
+      "endSeconds": 5218.88,
+      "text": "So, that's why it's exponential."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5218.88,
+      "endSeconds": 5236.08,
+      "text": "It's like, in that regard, it's like Venmo, because I had never, everybody, like, you, it, It's the people who want to pay you that force you to adopt a certain technology because everybody, everybody said, you know, do you want, hey, uh, do you, do you take Venmo? Do you take Venmo? Do you take Venmo?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5236.08,
+      "endSeconds": 5242.7,
+      "text": "It's like, oh, that's how Patreon rolled out. People are going like, you gotta get Patreon. You gotta get a Patreon. Get a Patreon. Get a Patreon. Get a Patreon."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5242.7,
+      "endSeconds": 5243.62,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5243.62,
+      "endSeconds": 5245.42,
+      "text": "Well, that's, eventually you just give in."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5245.42,
+      "endSeconds": 5283.32,
+      "text": "That's, that's super interesting because, like, one thing I always have in the back of my mind is, um, when is the time? To go and do another Bitcoin, like, merchant adoption push. Like, like, brick and mortar. Like, there was this, you know, in 2013, there was this huge push amongst the Bitcoin community for circular economy, merchant adoption. Like, we need to get, you know, Academy and Dick's Sporting Goods accepting Bitcoin. And, like, that's when, like, it'll be the time, right? But, like, of course, on-chain Bitcoin isn't a payment protocol. Like, it wasn't really designed for that. It wasn't really built for it. So, it's like one thing I kind of always have in the back of my mind is, like,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5283.32,
+      "endSeconds": 5299.32,
+      "text": "Is now the time to go and get a bunch of people and get the community to go out, like, your bars, your restaurants, your sporting goods stores, you know, wherever you spend money, and to say, why aren't you accepting Lightning? I want to pay you in Bitcoin. I want to pay you in Bitcoin. I want to pay you in Lightning."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5299.32,
+      "endSeconds": 5337.62,
+      "text": "Well, see, I think, Ryan, I think that's, I think that's happening right now. I mean, I think what you see with podcasting is, is that happening? Because what you're going to end up with is, at some point, like, you know, I'll use the, My Zap wallet and I, where I can just check what's coming into my node. I mean, at some point I've got a bunch of lightning sitting there and when, whenever I want to refill my wallet on Sphinx or Breeze, you know, I'll just shoot some, uh, you know, shoot some lightning stuff over there. And at some point I'm going to have, you know, some, just a decent chunk of money sitting there and I'm going to want to start paying my brother-in-law who does my taxes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5337.62,
+      "endSeconds": 5341.38,
+      "text": "I'm going to want to start paying him and I'm going to say, hey, do you have strike?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5341.4,
+      "endSeconds": 5375.24,
+      "text": "Um, and, and, Then it's like, it's going to, I don't think it'll ever, there's no push into merchant services necessarily that's going to make that traction happen. It's going to be person-to-person money transfers, just like Venmo, where your, you know, where your sister-in-law says, hey, do you have Venmo? And maybe she says, hey, do you have Strike? Or, hey, do you have, you know, can you take a lightning payment? And here's an invoice. I mean, like, I don't, I think that the podcasting stuff is the beginning of something that, creates that and self-perpetuates."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5375.24,
+      "endSeconds": 5376.88,
+      "text": "I agree with you on that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5377.38,
+      "endSeconds": 5378.55,
+      "text": "Proposal."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5378.55,
+      "endSeconds": 5379.28,
+      "text": "Shoot."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5379.28,
+      "endSeconds": 5383.26,
+      "text": "For Austin. Soon to be the crypto capital of the universe."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5383.26,
+      "endSeconds": 5388.19,
+      "text": "Bitcoin capital of the universe. This is the Bitcoin industry, not the crypto industry."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5388.19,
+      "endSeconds": 5398.68,
+      "text": "Yes. And I'm with you. I'm a little, I'm a little, I'm a little, uh, taken aback because I, I'm big into alliteration. So I have to figure out, uh, the B."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5398.7,
+      "endSeconds": 5402.86,
+      "text": "Bitcoin bubble? No, that's bad connotation."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5402.86,
+      "endSeconds": 5405.6,
+      "text": "Not quite that one. Bonanza."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5405.6,
+      "endSeconds": 5444.95,
+      "text": "How about this? Um, I will gladly, uh, get a few friends and I will personally put, uh, a 5% of my, my lightning earnings into, uh, an Austin node for the homeless, which are people also known as experiencing homelessness, um, which is being completely mismanaged by, uh, by city council and by Austin and by a bunch of dickheads. And, um, so one thing, I have dealt a lot with the homeless in Austin, and, you know, we have Community First Village, and we have a lot of different great programs that I think do work. What doesn't work is when you and I drove by on East Riverside just minutes ago. They all have, they all have smartphones. Um, I'd like to reintroduce faucets."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5444.95,
+      "endSeconds": 5483.78,
+      "text": "Uh, I'd like to, um, have people, uh, be on a subscription so you can get a portion. We're just gonna throw money at these people. But instead of saying, here's your free hotel room, you know, here's, Yeah, and we can also route your disability, we'll help you with that, get that into your lightning wallet, you check into your, into your homeless hotel, which is what we're doing in Austin, but you scan the QR code, and you're back in society with, and it can be small, you know, this is why it's so cool, because it can be variable small amounts, no one's really in the middle, no, no dickhead like Visa is making money off of the whole thing, like they do with SNAP, um, and, um,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5483.78,
+      "endSeconds": 5507.88,
+      "text": "Then I think you'll see vendors who will feel more comfortable with people because here's some proof that I have and there's, you know, there's contracts we can make and there's payments that we can agree upon and so maybe this person doesn't have the exact profile that I would want as a renter or a patron or someone buying something else but then you can really start an economy where we're not just pissing money away."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5508.7,
+      "endSeconds": 5515.1,
+      "text": "And you can, and by the way, this is a problem that would work for many places in the United States and around the world."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5515.1,
+      "endSeconds": 5516.38,
+      "text": "And sadly, places that are increasing."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5516.38,
+      "endSeconds": 5523.3,
+      "text": "Is that something that, that, uh, I mean, it's a political thing, possibly. It's a lot of work, but, um, I mean, I don't know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5523.3,
+      "endSeconds": 5525.09,
+      "text": "That's very interesting, because, I mean."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5525.09,
+      "endSeconds": 5530.92,
+      "text": "I'm just the idea guy, man. I don't, I don't implement this shit. Dave, Dave, when can we build this?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5532.3,
+      "endSeconds": 5535.16,
+      "text": "I've got things, I've got to go back to work."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5535.16,
+      "endSeconds": 5537.9,
+      "text": "But is that, is that, uh, you think something like that would help?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5537.9,
+      "endSeconds": 5541.92,
+      "text": "I think so, because I think, like, you know, that's, that's one thing that, uh."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5541.92,
+      "endSeconds": 5555.32,
+      "text": "By the way, and any podcaster, or content creator, but in our world, podcaster, can say, you know what, that's really cool, I want to add a 5% value block to the, to the Los Angeles node ID, or the, uh, you know, uh."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5555.32,
+      "endSeconds": 5557.92,
+      "text": "I think that's a really interesting idea. Because, because one thing, one thing."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5557.92,
+      "endSeconds": 5559.18,
+      "text": "Louisville, you know, whatever."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5559.18,
+      "endSeconds": 5561.64,
+      "text": "Paul, Paul from, uh, Sphinx."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5561.64,
+      "endSeconds": 5565.29,
+      "text": "Yo, the whole StackWorks thing is fantastic. I'm a big fan of that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5565.29,
+      "endSeconds": 5580.12,
+      "text": "He's chastised me a couple times about focusing on kind of like the exchanges and the big kind of like supply side, you know, the big market remittances, all that sort of stuff. And he's like, dude, no, like the people that are going to adopt this technology first are going to be people that absolutely need it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5580.12,
+      "endSeconds": 5580.75,
+      "text": "Poor people."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5580.75,
+      "endSeconds": 5584.38,
+      "text": "But, you know, podcasters can't receive money."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5585.82,
+      "endSeconds": 5587.55,
+      "text": "Podcasters are poor people."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5587.55,
+      "endSeconds": 5600.6,
+      "text": "They can't receive money from their audience right now, right? And, and his stack workers, they like, can't get paid for their work right now. And they're desperate for other things. And here's another group of people that's desperate for some connection to some financial system."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5600.6,
+      "endSeconds": 5610.32,
+      "text": "We're trying to connect that. We've already talked about this. Dave, we were talking about incentivizing stack workers to find duplicate feeds in the index."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5610.32,
+      "endSeconds": 5615.35,
+      "text": "That's a real problem that can be solved that, you know, that I'm willing to put money to."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5615.35,
+      "endSeconds": 5617.45,
+      "text": "We'll put money into that for sure."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5617.45,
+      "endSeconds": 5618.32,
+      "text": "For sure."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5618.32,
+      "endSeconds": 5626.37,
+      "text": "There's this whole push now in, you know, Congress with AOC and all this stuff about. Putting, uh, giving, letting people have checking accounts at the post office."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5626.37,
+      "endSeconds": 5629.66,
+      "text": "Well, that's the digital dollar. That's, that's the devil coming down, baby."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5629.66,
+      "endSeconds": 5641.79,
+      "text": "Yeah, that's what I'm saying. Like, there's this whole thing for the unbanked. It's like this big term that's going around now. I mean, this, like, you, we all know that Bitcoin allows you to be your own bank. I mean, just make people their own bank."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5641.79,
+      "endSeconds": 5648.97,
+      "text": "Yeah, absolutely. No, 100%. Yeah, I totally agree with that. Uh, and I think it's, um, now might be the time."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5648.97,
+      "endSeconds": 5668.94,
+      "text": "Well, you know, if, if Lightning Labs has any lobbyist or something or whatever you guys do over there to make, cause you gotta do more than just make great code. You know, you got something else going on there for you, but, you know, we have one, we have Mackenzie Kelly here in Austin who's now city council. I don't know much about her except she listens to my show, so pre-approved."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5668.94,
+      "endSeconds": 5670.4,
+      "text": "Yeah, yeah, good enough."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5670.4,
+      "endSeconds": 5681.09,
+      "text": "Good enough. And yet she wants to fix the, the, the homeless, or the. Quote, unquote, camping ban. You know, she wants to find a better solution because that's clearly not working for anybody."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5681.09,
+      "endSeconds": 5682.77,
+      "text": "Um, but yeah, I'm on wheels now."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5682.77,
+      "endSeconds": 5684.05,
+      "text": "Get the Unchained Capital guys in."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5684.05,
+      "endSeconds": 5684.75,
+      "text": "Exactly."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5684.75,
+      "endSeconds": 5686.19,
+      "text": "Set up a node and manage it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5686.19,
+      "endSeconds": 5715.68,
+      "text": "To me, I mean, even just, we park money with Unchained and then you can use that to leverage and give people some liquidity. It's all about the liquidity. And thank you for bringing up the unbanked because, yes, the government, scariest words, we're from the government here to help, are coming, you know. They're coming and it's going to be, That level of control where the freedom is here. And there's a ton of merchants and vendors in Austin who are very freedom oriented that way."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5715.68,
+      "endSeconds": 5724.18,
+      "text": "And they really, they keenly understand the problem. They know these people. These people are not, these are not monsters, right? They're people who are temporarily experiencing homelessness."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5724.18,
+      "endSeconds": 5763.78,
+      "text": "No, some, some not even temporarily. Some, for some, it's a lifestyle. Also cool, but we got to figure out a better way so it works with everybody. And if that means that we need to get, What I learned from, um, um, from Community First Village, which is just phenomenal, this is what, for people who don't know, it's the tiny homes, and the people there do pay rent, but they help you, it's 75 bucks a month, 100 bucks a month, it's 250 for a cabin, you get shared kitchen, but you know what, there's not there, there's no fighting, there's no, there's problems, but they solve it as a community, not by calling in the cops, which is, by the way, one of the things I love most about Bitcoin,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5763.78,
+      "endSeconds": 5798.22,
+      "text": "Is it, it removes something we've become very comfortable with in our lives in the United States is we always have a middleman. We don't go over to the neighbor anymore and say, hey man, turn it down. No, we call the cops. We call, you know, whoever it is, uh, uh, I don't like what you said to my kid at school. I'm suing the school. I'll get it. You know, that's, that is so un-American in its Americanism, actually, um, that, you know, by removing the middleman in all these different things and, um, and making it, Um, a community effort, which is what people who are homeless have lost their community."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5798.22,
+      "endSeconds": 5798.74,
+      "text": "Yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5798.74,
+      "endSeconds": 5835.38,
+      "text": "That's the number one reason people become homeless is because they, uh, uh, uh, uh, dramatic family loss. And then, you know, it doesn't take long, you know, four, four weeks, two months, you're out on the street, you know, you're living in your car. And then it's downhill from there. So it's just a matter of getting a community back. We, I have so many, I will say 15 different, uh, producers of the show who are, experiencing homelessness at various times. Um, but they have all caught on to the, uh, Satoshi's, because they're very literate. They, they understand phones and all that stuff. And they're like, hey, wait a minute. There's something here."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 5835.38,
+      "endSeconds": 5839.99,
+      "text": "Yeah. So, one, uh, unique life experience I have is."
+    }
+  ]
+}

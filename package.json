@@ -1,0 +1,59 @@
+{
+  "name": "voices-of-podcasting-2-0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22 <25"
+  },
+  "scripts": {
+    "transcripts": "node --experimental-strip-types scripts/prepare-transcripts.mjs",
+    "predev": "npm run transcripts",
+    "prebuild": "npm run transcripts",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "generate-data": "node scripts/generate-site-data.mjs",
+    "mirror-transcripts": "node scripts/mirror-transcripts-to-r2.mjs",
+    "check-launch-readiness": "node scripts/check-launch-readiness.mjs",
+    "vibevoice-rereview": "node scripts/vibevoice-rereview.mjs",
+    "vibevoice-rereview:queue": "node scripts/vibevoice-rereview.mjs --parallel 1",
+    "import-episodes": "python3 scripts/import-episodes.py",
+    "review": "pnpm --dir tools/boardroom --filter website dev",
+    "review:build": "pnpm --dir tools/boardroom --filter website build",
+    "review:install": "pnpm --dir tools/boardroom install --frozen-lockfile --ignore-scripts",
+    "review:generate": "python3 tools/boardroom/tools/podcasting20_leaderboard/generate.py",
+    "review:diarize": "sh tools/boardroom/tools/podcasting20_leaderboard/run_diarize.sh",
+    "review:export": "python3 tools/boardroom/tools/podcasting20_leaderboard/export_diarization_vtt.py",
+    "review:promote": "python3 tools/boardroom/tools/podcasting20_leaderboard/promote_diarization.py",
+    "review:sync": "python3 scripts/sync-review.py",
+    "test:consolidation": "python3 scripts/test-consolidation.py",
+    "preview:pages": "wrangler pages dev ./dist"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.1",
+    "@headlessui/react": "^2.2.10",
+    "@iconify/react": "^6.0.2",
+    "@tailwindcss/vite": "^4.1.13",
+    "@videojs/react": "^10.10.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.95.0",
+    "node-addon-api": "^8.5.0",
+    "node-gyp": "^11.4.2",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "simple-icons": "^16.41.0",
+    "skullet": "^0.0.3",
+    "tailwindcss": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^5.9.2",
+    "vite": "^6.4.2",
+    "wrangler": "^4.38.0"
+  }
+}

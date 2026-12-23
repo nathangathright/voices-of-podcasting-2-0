@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-04-14T03:25:59.824175Z",
+  "model": "pyannote/speaker-diarization-community-1",
+  "device": "mps",
+  "episodes": {
+    "pc20-237": {
+      "status": "completed",
+      "episodeNumber": 237,
+      "title": "Episode 237: FF-P-MEG",
+      "artifactPath": ".cache/podcasting20/diarization/pc20-237.json",
+      "participants": [
+        {
+          "speakerId": "adam-curry",
+          "displayName": "Adam Curry",
+          "roleBucket": "host"
+        },
+        {
+          "speakerId": "dave-jones",
+          "displayName": "Dave Jones",
+          "roleBucket": "host"
+        },
+        {
+          "speakerId": "daniel-j-lewis",
+          "displayName": "Daniel J Lewis",
+          "roleBucket": "guest"
+        },
+        {
+          "speakerId": "daniel-j-lewis",
+          "displayName": "Daniel J. Lewis",
+          "roleBucket": "guest"
+        }
+      ],
+      "speakerSummaries": [
+        {
+          "speaker": "SPEAKER_00",
+          "durationSeconds": 23.186,
+          "share": 0.417122,
+          "segmentCount": 4
+        },
+        {
+          "speaker": "SPEAKER_02",
+          "durationSeconds": 18.934,
+          "share": 0.340619,
+          "segmentCount": 6
+        },
+        {
+          "speaker": "SPEAKER_01",
+          "durationSeconds": 13.466,
+          "share": 0.242259,
+          "segmentCount": 5
+        }
+      ],
+      "labelMapping": {},
+      "generatedOverrideReady": false,
+      "elapsedSeconds": 3.322
+    }
+  }
+}

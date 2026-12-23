@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, sans-serif;
+}
+
+a,
+button {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+::selection {
+  background: rgb(161 161 170 / 0.28);
+}
+
+@media (width < 40rem) {
+  .episodes-table :is(th, td):nth-child(n + 3) {
+    display: none;
+  }
+
+  .episodes-table :is(th, td):nth-child(2) {
+    padding-right: 1.5rem;
+  }
+}
+
+@media (width < 64rem) {
+  .leaderboard-table > div,
+  .leaderboard-table :is(table, thead, tbody) {
+    display: block;
+    width: 100%;
+  }
+
+  .leaderboard-table colgroup {
+    display: none;
+  }
+
+  .leaderboard-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+    padding: 0.75rem 1.5rem;
+    gap: 0.25rem 1rem;
+  }
+
+  .leaderboard-table :is(th, td) {
+    border: 0;
+    padding: 0;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+}
+
+@media (40rem <= width < 64rem) {
+  .leaderboard-table thead tr {
+    justify-content: flex-end;
+  }
+
+  .leaderboard-table tbody tr {
+    flex-wrap: nowrap;
+    gap: 2rem;
+    padding-block: 1.25rem;
+  }
+
+  .leaderboard-table td {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .leaderboard-table td:first-child {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .leaderboard-table td:first-child > div {
+    max-width: 100%;
+  }
+}
+
+@media (width < 40rem) {
+  .leaderboard-table tbody tr:has(td:not([colspan])) {
+    position: relative;
+    padding-block: 1rem;
+    min-height: 5.5rem;
+    padding-left: 6rem;
+    column-gap: 0.75rem;
+  }
+
+  .leaderboard-table td:first-child:not([colspan]) {
+    display: contents;
+  }
+
+  .leaderboard-table td:first-child > div > span {
+    position: absolute;
+    left: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .leaderboard-table td:first-child a {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .leaderboard-table td:not(:first-child) {
+    font-weight: 400;
+    color: var(--color-zinc-500);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .leaderboard-table td:not(:first-child) {
+      color: var(--color-zinc-400);
+    }
+  }
+}
+
+/* Stretch the primary link to the row. Tooltip links stay above it. */
+.linked-row {
+  position: relative;
+  isolation: isolate;
+}
+
+.linked-row > td {
+  position: static;
+}
+
+.row-target::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.tap-tint {
+  @apply transition-colors hover:bg-zinc-950/5 active:bg-zinc-950/10 dark:hover:bg-white/5 dark:active:bg-white/10;
+}
+
+.tap-tint:focus-visible,
+.linked-row:has(:focus-visible) {
+  @apply bg-zinc-950/5 outline-2 -outline-offset-2 outline-blue-500 dark:bg-white/5;
+}
+
+.linked-row a:focus-visible {
+  outline: none;
+}
+
+[data-cue] [data-start-ms] {
+  @apply cursor-pointer rounded hover:bg-zinc-950/10 dark:hover:bg-white/15;
+}
+
+[data-cue] [aria-current="time"] {
+  @apply bg-amber-200 text-zinc-950;
+}

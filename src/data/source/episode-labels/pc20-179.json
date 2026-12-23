@@ -1,0 +1,2750 @@
+{
+  "episodeId": "pc20-179",
+  "note": "Auto-generated from local VibeVoice-ASR chunked diarization. Chunks: 3; window 50m with 75s overlap. Speaker IDs were aligned across chunks heuristically and must be reviewed before promotion.",
+  "anonymousSpeakers": [
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "durationSeconds": 2491.16,
+      "share": 0.539293,
+      "segmentCount": 231,
+      "firstStartSeconds": 3011.04,
+      "suggestedSpeakerId": null,
+      "existingSpeakerId": null
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "durationSeconds": 1316.15,
+      "share": 0.284924,
+      "segmentCount": 115,
+      "firstStartSeconds": 2925,
+      "suggestedSpeakerId": null,
+      "existingSpeakerId": null
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "durationSeconds": 740.1,
+      "share": 0.160219,
+      "segmentCount": 90,
+      "firstStartSeconds": 5865.16,
+      "suggestedSpeakerId": null,
+      "existingSpeakerId": null
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_05",
+      "durationSeconds": 56.81,
+      "share": 0.012298,
+      "segmentCount": 8,
+      "firstStartSeconds": 6250.6,
+      "suggestedSpeakerId": null,
+      "existingSpeakerId": null
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_03",
+      "durationSeconds": 11.12,
+      "share": 0.002407,
+      "segmentCount": 2,
+      "firstStartSeconds": 4733.19,
+      "suggestedSpeakerId": null,
+      "existingSpeakerId": null
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "durationSeconds": 3.97,
+      "share": 0.000859,
+      "segmentCount": 2,
+      "firstStartSeconds": 4694.38,
+      "suggestedSpeakerId": null,
+      "existingSpeakerId": null
+    }
+  ],
+  "transcriptBlocks": [
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2925,
+      "endSeconds": 2951.46,
+      "text": "And I know it definitely applies to AWS. You can have, um, so you still get charged for puts, for AWS object, uh, object storage put operations, even if they fail. So basically, somebody can just flood a bucket of yours with failed puts and rack up thousands of dollars in charges."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2951.74,
+      "endSeconds": 2957.66,
+      "text": "If on an open, even if the bucket's, even if the bucket's private."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2957.7,
+      "endSeconds": 2995.5,
+      "text": "Um, and I, I don't know if there's been any effective way to stop this yet, but, um, if you just basically just get, if you get targeted, you just have to have an uncomfortable conversation with, with Amazon and beg them to, to just, you know, kill the charges for you. Um, something to, something to watch out for, something to, something to keep in mind and watch out on your bill. Uh, yeah, that's right, Cotton Jan. The attacker, yeah, they don't even have to be an AWS customer. All they just, all they need is just some sort of library for object storage, like, uh, even S3 CMD or something like that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 2995.5,
+      "endSeconds": 3011.04,
+      "text": "And it doesn't matter if you've got all the privacy turned on, just the, just millions and billions of failed put transactions to the object storage will incur costs on your AWS bill."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3011.04,
+      "endSeconds": 3021.28,
+      "text": "Yeah. 2020. 2022. Helipad spreadsheet is 15 megs."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3022.04,
+      "endSeconds": 3025.25,
+      "text": "15 megs. That's not, no, that's not bad."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3025.25,
+      "endSeconds": 3038.46,
+      "text": "And let me see how many rows that is. Well, that's 2022. And it's 99,468 rows."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3039.77,
+      "endSeconds": 3044.62,
+      "text": "Oh, that's not, that's, that's nothing. Yeah, that's nothing."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3044.62,
+      "endSeconds": 3045.21,
+      "text": "It is."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3045.21,
+      "endSeconds": 3060.87,
+      "text": "That's nothing. It has been in the back of my mind. I've been worried about how big is this, you know, because Helipad is just a web server on top of SQLite that syncs with LND. And so I'm like, well, how big is this database going to get? I mean, when does it become a problem?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3060.87,
+      "endSeconds": 3075.46,
+      "text": "Where you really notice it is, um, uh, I had to reinstall, so not just upgrade, but reinstall Helipad. And then Helipad basically goes through your whole node and, and, and reads everything in again. And I'd say it took about 30 minutes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3075.46,
+      "endSeconds": 3085.29,
+      "text": "So, but it's, but it's reading back, you know, to 2022. So it's doing, you know, quite a bit there. I'll, I'll do, I'll do some work on it. I'll, I'll add to this conversation."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3085.29,
+      "endSeconds": 3086.84,
+      "text": "Oh, okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3087.24,
+      "endSeconds": 3090.18,
+      "text": "Uh, can we talk about publisher feeds?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3090.18,
+      "endSeconds": 3091.8,
+      "text": "Yeah, sure."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3093.3,
+      "endSeconds": 3107.78,
+      "text": "I have a, uh, I have a use case. I have an important use case. Which I'd like to talk about. Okay, so I've been, uh, invited to speak at the NRB. And the NRB."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3107.78,
+      "endSeconds": 3109.16,
+      "text": "National Religious Broadcasters."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3109.16,
+      "endSeconds": 3111.4,
+      "text": "That's correct. You nailed it. You nailed it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3111.4,
+      "endSeconds": 3112.64,
+      "text": "Total guess. That was a guess."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3112.64,
+      "endSeconds": 3120.48,
+      "text": "Well, you nailed it. Um, and that's a big, it's like, you know, it's like the National Broadcasters Association only for religious broadcasters."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3120.48,
+      "endSeconds": 3121.53,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3121.53,
+      "endSeconds": 3123.54,
+      "text": "Uh, which I have."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3123.54,
+      "endSeconds": 3124.52,
+      "text": "Nerbs."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3124.52,
+      "endSeconds": 3157.34,
+      "text": "It's a bunch of nerbs, which I've, uh, accepted. That's in February. But, uh, through this, you know, I said, well, what are you guys really dealing with? And, uh, they had, there's a huge problem, and I think we can solve some of that for them, and I have some people who want to try it with us. And I was thinking that perhaps the publisher feed works in this context. So here's the lay of the land. There are about 3,000, uh, religious broadcast radio stations in the U.S."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3157.68,
+      "endSeconds": 3197.18,
+      "text": "And, and these stations, as you can imagine, there's some that are doing quite well, but most of them are dying. And when I say dying, um, you know, they're, they're closing their off, they're basically just keeping the transmitters going. And, and, you know, they don't even have morning shows, their own shows anymore. There's, you know, what they do is they're really just selling their airtime. So you have, you know, big, uh, pastors and, then religious broadcast, uh, companies that make content and they buy airtime on these stations and then the, uh, the programming themselves, they solicit donations. They solicit, you know, they, they do the ask."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3197.18,
+      "endSeconds": 3223.72,
+      "text": "It's a complete value for value play. There's, there are some ads, stations with ads, but in general, that's kind of how it works. You have a, a religious show, a religious show. You got a show, a faith-based programming. And you buy the airtime on all these stations and then, uh, you do your pitch and then people, uh, send you the money so you can recycle and pay it back to the stations. So, they all know that they have to go digital."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3223.72,
+      "endSeconds": 3256.18,
+      "text": "And the biggest, and so, all of them have websites and they'll then put these, um, they'll put the, uh, you know, there's, there's some companies that offer. Like, you know, kind of like a web app so you can integrate, you know, the programming that you already have and then add your own programming. But the biggest problem, of course, is attribution. And that, then, when I say that, it's like, how do they know what station was responsible for somebody signing up or sending a donation in? You with me?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3256.18,
+      "endSeconds": 3260.75,
+      "text": "Yeah, like a, yeah, like a, because they don't have a, like a vanity URLs."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3260.75,
+      "endSeconds": 3265.4,
+      "text": "Yeah, yeah, there's a whole code, code Bongino. Yes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3265.4,
+      "endSeconds": 3291.33,
+      "text": "Okay, so, my pitch to the, the religious broadcasters is as follows. Uh, and of course, we're talking value for value here. Because, you know, and, and I, and I have to say, I, I leaned heavily on the, look how easy it is on true fans to, uh, top up your wallet. You don't even have to mention Bitcoin. You just need to buy five bucks. You, you, you know, you, you use your Google Pay or your Apple Pay and you're good to go."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3291.33,
+      "endSeconds": 3292.3,
+      "text": "Alright."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3292.3,
+      "endSeconds": 3293.52,
+      "text": "Um,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3294.23,
+      "endSeconds": 3329.45,
+      "text": "So, the question is, if I'm a station in Houston, and I have a publisher feed, let me see if I'm explaining this the right way. So, I would like to say, hey, because, of course, they have, they have their own, you know, their liners that the station runs, you know, hey, this is K-God in Houston, and, uh, you know, um, check out, uh, K-God on your, uh, your modern podcast app. And you go in there and they find K-God. It's a publisher feed. And this is the way I envision it. And I just want to know if it's possible."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3329.45,
+      "endSeconds": 3361.62,
+      "text": "So the publisher feed would then have, you know, Tony Evans and Focus on the Family and, you know, uh, Bill Higgs and, you know, anyone I can think of. The ones that they have on their station, but the ones that they have a relationship with. So that the radio station is essentially saying, you know, get any podcast app, find K-G-O-D, uh, in your app, and there will be all the stations that we endorse, including, this is my, my big pitch, including our new, our new local show, because it's so much cheaper to produce now."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3361.62,
+      "endSeconds": 3362.62,
+      "text": "Okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3362.62,
+      "endSeconds": 3386.06,
+      "text": "Can you have, uh, as a publisher, so if I'm Tony Evans, then I have a podcast that is running on K-God, in that, can I put that in their publisher feed? Can I have multiple, can I be in multiple publisher feeds if I have an agreed relationship with them? So, yes. How is that verified? How is that, how can you check if someone puts it in and they're not really there?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3386.06,
+      "endSeconds": 3407.54,
+      "text": "And the second part is, can I then also receive a portion of the value block because these are remote items so that I automatically get my, my vig the minute someone donates and that we don't have to go through that whole rigmarole of buying, of buying a piece of my presence in the apps. Does that make sense?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3408.49,
+      "endSeconds": 3429.89,
+      "text": "The first part makes sense. I'm not sure I followed a hundred percent on the second part. Uh, so the first, first part first. So the, the publisher feeds don't, you know, there's a difference between the technical implementation and this sort of conceptual implementation."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3429.97,
+      "endSeconds": 3444.78,
+      "text": "Conceptually, it's meant, it was, it was, we came up with it for one. It was, it was dreamed up for one, for one sort of use case. And it was, one person owns multiple podcasts."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3444.78,
+      "endSeconds": 3447.82,
+      "text": "I know. I understand. That was the original idea."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3447.82,
+      "endSeconds": 3456.62,
+      "text": "But that, but there's nothing, but that's just a concept. It doesn't mean that it cannot be used for other reasons. I mean, like."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3456.62,
+      "endSeconds": 3458.8,
+      "text": "So in this case, in my use case."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3458.8,
+      "endSeconds": 3472.58,
+      "text": "It also doesn't mean it's the, it also doesn't mean it's the appropriate use. Like, I, you know, it's kind of both ways. I mean, like, it doesn't, can you do it? Yes. Should you do it? I don't know. Like, there may be a better way to do it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3472.58,
+      "endSeconds": 3510.27,
+      "text": "Well, so, the idea is, if we have, basically, I'm looking at the publisher feed as a channel, but I also see that local Houston entity is a publisher, is not the creator, so now it comes to an interpretation of publisher, but forget about that, because we can make something else if this doesn't fit. But they're a publisher, they publish in their channel, Which they promote, they actively promote, hey, listen to all these, these cool shows in our channel and any podcast app. You want to go there because we also have our own podcast and, uh, you know, we have special offers, fill in the blank."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3510.27,
+      "endSeconds": 3533.66,
+      "text": "So then there has, so what I like about the publisher feed is you have a, uh, a verification so that, uh, you can check in the original, in this case, Tony Evans feed, you can check that, oh, yes, indeed. They really are, uh, a part of this publisher, but they can be part of multiple publishers around the country or around the world."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3534.94,
+      "endSeconds": 3552,
+      "text": "Uh, okay. So, uh, let me, let's see. So you would have, yeah, this is kind of where I've, this, I think I understood what you were saying because this, this is a little bit, it kind of flips what I, well, conceptually it flips it around."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3552,
+      "endSeconds": 3554.37,
+      "text": "Yes, it does. It does."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3554.37,
+      "endSeconds": 3568.57,
+      "text": "Instead of one publisher, many feeds, this is sort of like many feeds, one, or, this is sort of like many publishers, one feed. Um, like, there's, so you have Tony Evans' feed."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3568.57,
+      "endSeconds": 3569.12,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3569.12,
+      "endSeconds": 3571.37,
+      "text": "Who could exist in multiple publishers."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3571.37,
+      "endSeconds": 3607.97,
+      "text": "Yes, exactly. And the reason why it's important is because, I guess, technically, the app would verify. Or something, there's a verification. It's like, oh, okay, these two are indeed connected. Now, that connection is done by consensus between those two parties offline. You know, say, hey, you can put us in and we, and we will verify by putting in our feed that, yes, you are an official publisher, distributor, radio station, call it what you want. And then the critical part, the critical part is when someone sends value, can the station then right away,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3607.97,
+      "endSeconds": 3614.7,
+      "text": "get a prearranged split in the value block because they are an approved publisher."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3616.64,
+      "endSeconds": 3621.57,
+      "text": "I think what, I think what you're saying would work, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3621.57,
+      "endSeconds": 3627.04,
+      "text": "Um, the enthusiasm and the certainty of how you answered that has me worried."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3627.04,
+      "endSeconds": 3629.44,
+      "text": "[Human Sounds]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3629.44,
+      "endSeconds": 3637.64,
+      "text": "This, uh, I'm trying, I'm trying to think of downsides before I say, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3639.15,
+      "endSeconds": 3647.45,
+      "text": "And the reason why I ask is because I have stations and I have publishers who are very excited about the idea."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3647.47,
+      "endSeconds": 3660.73,
+      "text": "Okay, so what I'm thinking of, though, is that is it appropriate to have, is it the right thing to do to have a publisher feed for this scenario versus just a playlist?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3660.83,
+      "endSeconds": 3667.73,
+      "text": "Well, it's the verification part that I think is important. I mean, I figured you could also do it with a pod roll, technically."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3667.73,
+      "endSeconds": 3669.02,
+      "text": "Yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3669.02,
+      "endSeconds": 3706.82,
+      "text": "Um, but I don't know. I mean, I, I like the idea of being, go into a podcast app and search for K-G-O-D radio station and that will be a collection of feeds that, uh, that station endorses and they maintain that list. That list is verified so they can't just add people who aren't actually verified, uh, as, uh, as affiliates because they are going to then, as their broadcast towers slowly melt into the mud of climate change, they will be able to promote their channel in the modern podcast apps."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3706.82,
+      "endSeconds": 3741.25,
+      "text": "Because the thing is, they know they're not getting young people anymore. They know that's over. And so they're trying to figure, what do we do with this asset? Well, we move in, because they still want to broadcast, and they still want to keep their local flavor, which is important, which is what radio is good at. So, whatever the system is, That's what I need. Because I think there's a huge, particularly as radio is, is shifting, and you have, NPR could do this too, but, you know, NPR, but they could do the exact same thing with their local stations."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3741.25,
+      "endSeconds": 3776.75,
+      "text": "They could say, hey, go to K-U-T, this is the Austin NPR station, and. You know, normally they buy all the, all this programming. So you can hear Terry Gross, but you know, they may also have their local shows and you go to any modern podcast app, you search K-U-T and, and, and yes, you can get their local programming, but here is their, boom, there's their channel, there's their publisher feed, whatever we call it. There's that thing. And underneath it, it has all these feeds. The value block splits are all set up in the background and it's an approved verified system so that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3776.75,
+      "endSeconds": 3793.06,
+      "text": "You know, they should, they, they, in a perfect world, the app would only show, uh, uh, feeds that are verified through that, through that feed pointing back to that publisher when that, when that channel comes up. I hope I explained that right."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3793.24,
+      "endSeconds": 3802.86,
+      "text": "You're, I think what's throwing me off is the value flow part. Now, are you saying that there's value flowing through to the publisher?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3803.63,
+      "endSeconds": 3805.99,
+      "text": "Yeah, so, okay, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3805.99,
+      "endSeconds": 3816.51,
+      "text": "Automatically, because the publisher feed itself doesn't have a value block. There's no reason it can't, but it doesn't have one. Like, as of right now, that wasn't really."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3816.51,
+      "endSeconds": 3823.54,
+      "text": "Well, I guess, well, because when I looked at the, at the publisher feed spec, they're all remote items. Right?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3823.54,
+      "endSeconds": 3824.92,
+      "text": "Right, right, right, right."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3824.92,
+      "endSeconds": 3852.56,
+      "text": "So, I could then, I'm just presuming, I can then say, alright, I'm a publisher. I, these are my verified shows, so they're, they're, they're showing in my feed. When someone boosts, can we somehow tie in the value block for that station for a prearranged percentage, 10%, whatever, just like we do with value time split? Or is that, am I complicating things too much?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3852.56,
+      "endSeconds": 3854.94,
+      "text": "[Human Sounds]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3854.94,
+      "endSeconds": 3868.79,
+      "text": "It would be, it, It would be better if the publisher feed had the value block in it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3868.79,
+      "endSeconds": 3869.7,
+      "text": "Yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3869.7,
+      "endSeconds": 3876.08,
+      "text": "Which there's no reason it can't. Um."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3876.08,
+      "endSeconds": 3879.84,
+      "text": "I'm breaking your brain more than Eric. I love it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3881.2,
+      "endSeconds": 3883.6,
+      "text": "I don't, um."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3883.6,
+      "endSeconds": 3893.86,
+      "text": "I mean, Dovi Das is in, is rocking in the boardroom saying, yes, yes, yes, yes, yes, it's possible. Yes, yes, yes. But I mean, he's way deeper, deeper into it than I am. So I'm not sure."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3894.38,
+      "endSeconds": 3910.12,
+      "text": "No, I, there's, okay, so just be clear. There is no, look, there is no reason that a value block cannot be in the publisher feed and it should."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3910.12,
+      "endSeconds": 3924.95,
+      "text": "The only, The only thing is right now, that's not gonna, that's gonna go nowhere. At this point, I mean, this, the poster feed stuff is just, is so brand new."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3924.95,
+      "endSeconds": 3933.18,
+      "text": "Well, that's why I'm trying to insert everything now. Like, can we change something or is there something, if it needs to be something else, that's okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3933.54,
+      "endSeconds": 3947.22,
+      "text": "No, the way this stuff is all built is it's all built on, you know, they're, they're widgets, you know, they're plug, they're, These pieces plug together. I mean, the, the brilliant part of this that Alex came up with was a remote item."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3947.22,
+      "endSeconds": 3948.47,
+      "text": "Yes, yes, yes, yes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3948.47,
+      "endSeconds": 3971.62,
+      "text": "Which, you know, because once you have that piece, you can just plug things in. And so, a publisher feed is just an RSS feed. It's just a podcast feed. So, you can plug anything in it. But, but the, what you have to do in order for it to actually function in, in the way you intend. Is you have to have app level support."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3971.62,
+      "endSeconds": 3974.82,
+      "text": "Of course. Of course. Of course. I know. That's."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3974.82,
+      "endSeconds": 3981.24,
+      "text": "Yeah, so that when you're listening, it has, um, the app knows to look for these things."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 3981.68,
+      "endSeconds": 3990.4,
+      "text": "And if, if that's the, if that's the case, um, and you have that, yeah, there's no reason that wouldn't work."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 3990.4,
+      "endSeconds": 4018.3,
+      "text": "Is it maybe, because I can see so many, even with music, I can see, so, I can, I understand how, Publisher feeds work with music. And it's really just terminology because all versions of the same thing. So in this case, I'm really talking about a distributor feed. And what does that mean? That means that the distributor is promoting, actively promoting their channel, their distribution channel."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4018.38,
+      "endSeconds": 4051.28,
+      "text": "And they have relationship with the feeds that are provided in that channel. And what I'd like to. Add to that is that that relationship flows all the way through to value time split that the apps recognize that. So this is the attribution part I was talking about. So if, if, if K-G-O-D in Houston is promoting the crap out of their, their, uh, their K-G-O-D channel in the modern podcast apps, maybe they even, you know, do a deal with, um,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4051.28,
+      "endSeconds": 4078.5,
+      "text": "with TrueFans and with Fountain and with Podverse and say, hey, promote our, promote our K-God channel that then people go to the app, they hit it, and then as they're listening to any of those podcasts in it, so I, and I would presume that you would actually subscribe to the K-God distribution channel, one click subscribe and you get all of the new episodes from everything."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4078.84,
+      "endSeconds": 4093.34,
+      "text": "Underneath that. Now, you could always go and find Tony Evans yourself, but then when, when, when you, when you're playing, when you're listening, then automatically a piece goes back to the distribution channel because they promoted it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4093.34,
+      "endSeconds": 4104.56,
+      "text": "See, this is what, okay, this is what keeps bringing me back to the, to the idea that it may be better to just have this thing be a playlist."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4104.56,
+      "endSeconds": 4117.67,
+      "text": "This, this, in this sense, because, the, K-G-O-D, they're, they would have just a normal podcast feed."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4117.67,
+      "endSeconds": 4118.61,
+      "text": "Yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4118.61,
+      "endSeconds": 4136.1,
+      "text": "And they're gonna have, and they're gonna be, and what they would be publishing is remote items from, from Tony Evans feed or all these other feeds. And then they, built into that, they would have the value block in the item."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4136.1,
+      "endSeconds": 4138.54,
+      "text": "Just directly."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4138.54,
+      "endSeconds": 4140.22,
+      "text": "Go ahead."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4140.22,
+      "endSeconds": 4158.01,
+      "text": "And that, and that's already, that's already accounted for because you really don't need the two-way verification in this sense. Um, I mean, the two-way verification, because what, because what you're doing, you're going to K-G-O-D's feed."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4158.01,
+      "endSeconds": 4158.75,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4158.75,
+      "endSeconds": 4198.44,
+      "text": "They created that feed and they're not, they're not claiming, That they're owned by, that they own these other things. They're not making that claim. That's what the publisher feed concept does. Publisher feed concept makes an ownership claim. The, the, a playlist just makes, just makes an assertion that here is, um, I'm giving you a link to this other content and for that, for that, benefit, um, I, I want to get a piece of, of the action."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4198.44,
+      "endSeconds": 4225.72,
+      "text": "So, if K-G-O-D just has a playlist feed, but basically, public, uh, medium equals playlist, um, one of the playlist, uh, uh, categories, then, their podcast L is probably what it would be. Medium equals podcast L. They can then have a, uh, links to all the, to all these content, all this content. And they just control the split directly."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4225.72,
+      "endSeconds": 4229.03,
+      "text": "Now, just bear with me. I like it. So, one last question."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4229.03,
+      "endSeconds": 4229.74,
+      "text": "Okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4229.74,
+      "endSeconds": 4245.28,
+      "text": "So, the remote items, can the remote items just say any new episode from these feeds? Or does it have to be items individually? Do they have to go in and edit and say, okay, we want the latest Tony Evans. We want the latest this, the latest that, the latest this."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4245.72,
+      "endSeconds": 4263.1,
+      "text": "Um, it could, it would have to be specific. It would have to be specifically identified, but I would think any CM, you know, a CMS could be, could do that. Could pull the latest and, and, and insert that data in there. That doesn't sound like a barrier to me."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4264.84,
+      "endSeconds": 4269.29,
+      "text": "Okay. Oh, I got to think about it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4269.29,
+      "endSeconds": 4274.04,
+      "text": "I mean, we can mock it up, you know, like, like, um."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4274.04,
+      "endSeconds": 4276.62,
+      "text": "Yeah, we need a Jesus feed mock-up."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4276.62,
+      "endSeconds": 4279.74,
+      "text": "Yes, yes, yes. Um."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4279.74,
+      "endSeconds": 4311.88,
+      "text": "Yeah, mocking it up would actually be good just so we can get our heads around it. And I wouldn't be pushing this this hard if I didn't have a real world scenario and people actually excited about this who are in trouble and who want to move to a new realm and have big towers to broadcast and promote this stuff, promote our apps, promote value for value, promote the whole thing. And they want to play. You know, so I, I really, I'm very interested in trying to make this work."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4311.88,
+      "endSeconds": 4318.2,
+      "text": "Yeah, I think the, the, I just feel like the playlist is the best way to go."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4318.2,
+      "endSeconds": 4319.32,
+      "text": "Might be, yeah, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4319.32,
+      "endSeconds": 4329.48,
+      "text": "Because, uh, you know, yeah, Stephen B's right. Publisher feeds are expecting to be pointing to feeds, not, not items."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4329.92,
+      "endSeconds": 4348.78,
+      "text": "Um, which is what I was kind of looking for. I was kind of looking for, it's almost like an OPML file, you know, where, You subscribe to an OPML file, and then, and then you just, you get the new episodes automatically instead of there being a, a, a secondary process."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4348.78,
+      "endSeconds": 4359.01,
+      "text": "Um, well, you're, yes, I think what you're envisioning is a way to make, make it sort of, um, easy to syndicate."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4359.01,
+      "endSeconds": 4363.95,
+      "text": "Yeah, it's totally about syndication. That's complete, that's entirely what it is."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4363.95,
+      "endSeconds": 4372.45,
+      "text": "Because you, you, Like, in your mind, you're saying, okay, well, I just want to put this feed in here, and then, and then that automatically just gets all the content."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4372.45,
+      "endSeconds": 4412.25,
+      "text": "Right, but people subscribe to one feed, the K-God's feed, and then they get all that content when it comes out, and the only, which I know is possible with the publisher feed, even though that's more of an ownership, I get it all, um, but that's what kind of struck me, it's like, wow, this is a cool way to do it, and then we just want the attribution part, which is, the, okay, so, when I'm listening to this new episode, which is a remote item, comes from some other, from the Tony Evans feed, but I'm listening to it in this one feed that I'm subscribed to, then I want the value block stuff to also work as a, as a, as a value time split."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4412.25,
+      "endSeconds": 4439.12,
+      "text": "Yeah, I'm just concerned about the, I'm concerned about the connectivity not going through correctly on the app side, because that, like, You know, you, sort of, like, that concept you have of, is, is intended to be, it does exist on the, on the app, if they support publisher feeds, but it's meant to be loose."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4439.22,
+      "endSeconds": 4462.02,
+      "text": "You know, it's meant to be like a loose connection between feeds and their publisher. And what I mean by loose is I mean, like, they don't, you can just, You can decide at any time, okay, I'm going to go find out who the publisher is, or I'm going to find out which feeds these publisher owns. What you need to do, the thing that you're talking about, is sort of a tight coupling."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4462.02,
+      "endSeconds": 4462.8,
+      "text": "Yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4462.8,
+      "endSeconds": 4467.8,
+      "text": "Because you, you're, you need a tighter coupling that's more akin to value time split."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4467.8,
+      "endSeconds": 4468.42,
+      "text": "Yes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4468.42,
+      "endSeconds": 4478.04,
+      "text": "Where, where the, where the, the content that's being played at any moment really is tied to the publisher."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4478.58,
+      "endSeconds": 4498.8,
+      "text": "Like, it needs to be because money is, is being sent. And so, at any given time, the podcast app needs to know what it's, like, the exact relationship between these two entities. And I don't, and I think that the proper, conceptually, the proper use for that is a playlist."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4499.44,
+      "endSeconds": 4505.05,
+      "text": "And, and if there's something about, like, I don't mind mocking this up. I can, I can do that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4505.05,
+      "endSeconds": 4514.96,
+      "text": "And if there, In the process, if, if we find that there's something that doesn't work, I mean, we can also, we can always, you know, add to this bag to make it work."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4514.96,
+      "endSeconds": 4516.54,
+      "text": "I love it. I love it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4516.54,
+      "endSeconds": 4545.04,
+      "text": "Because, so, I mean, so at least you understand the elements. Um, the idea is radio station has a relationship with publishers, whether that's, however that is. And for that relationship, that means that they can promote one feed. Subscribe to this in your modern podcast app. And I'm, I'm envisioning, you know, radio stations blasting out names of apps. I mean, this is, this is where I'm going. I'm going big."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4546.54,
+      "endSeconds": 4562.68,
+      "text": "And, uh, you know, like the, the full monty, cause it's that, it's that dire, really. I mean, they want stupid Adam Curry to come and talk, you know, it's like, they're like, oh my God, what M&M's does he want? Only red and green? So, you know, they're very desperate. They're very desperate."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4562.68,
+      "endSeconds": 4563.24,
+      "text": "Get the big bowl."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4563.24,
+      "endSeconds": 4598.09,
+      "text": "They're very desperate to understand how they can move into the digital era with this, um, with this content, uh, syndication method so that they provide value, but then they right away get a piece of the value instead of this old fashioned buying, you know, then putting, they actually have a, there's a CMS type system called AMBOS or something, A-M-B-O-S. That does a lot of this distribution stuff automatically. And, and everyone's sick of it. You know, it's like, we need to move to digital and they don't know how to do it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4598.09,
+      "endSeconds": 4624.52,
+      "text": "And, but the value, there's such huge value for the next 10 years in these towers broadcasting, subscribe to K-God on, on your modern podcast app. And then all the other stuff we have to fix for them. That's the podcasting 2.0 part. And so. That's what I'd like to deliver because it is exactly the same thing NPR needs, by the way, whether they're smart enough to realize it or not."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4624.52,
+      "endSeconds": 4625.92,
+      "text": "You're right, yes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4625.92,
+      "endSeconds": 4628.52,
+      "text": "So it's big. It's a really big idea."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4628.52,
+      "endSeconds": 4651,
+      "text": "Well, okay, so if you look at the podcast namespace and look under the medium tag, in the examples, there's an example that is basically this, except it's using, in this scenario, it's using music. As an example, but this is the, but it's essentially the same thing, except this would not be a music example. This would just be a podcast example."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4651.42,
+      "endSeconds": 4664.29,
+      "text": "Um, but it's basically sitting podcast is me, and here is music L. So instead of that, in this scenario, it would be podcast L. And you would just have a list of. Of remote items in a value tag."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4664.29,
+      "endSeconds": 4677.98,
+      "text": "You know, Sam Sethi is, um, in the boardroom and he's saying, hey, you know, this, we do this, we, this works. Uh, Sam, you should be boosting that. What happened? What happened to the income stream, Sam? You used to be boostagramming that. Uh, you know, trigger a sound."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4678.68,
+      "endSeconds": 4683.64,
+      "text": "Let's mock it up, Dave. You and I will work on it. Let's mock it up. Because that, that would be some hot stuff, man."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4683.64,
+      "endSeconds": 4684.38,
+      "text": "Hot as what?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4684.38,
+      "endSeconds": 4691.32,
+      "text": "It'd be super hot. Mock it up. Hey, should we, uh, take a little break and, uh, listen to some music and then we'll come back and, uh, talk some more nerd stuff?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4691.32,
+      "endSeconds": 4694.38,
+      "text": "Before we do this, Eric, are you, are you okay?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4694.38,
+      "endSeconds": 4696.1,
+      "text": "I'm good, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4696.1,
+      "endSeconds": 4697.04,
+      "text": "Alright."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_02",
+      "startSeconds": 4697.04,
+      "endSeconds": 4699.29,
+      "text": "I enjoy this, like everyone else."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4699.29,
+      "endSeconds": 4700.6,
+      "text": "Alright then."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4700.6,
+      "endSeconds": 4702.79,
+      "text": "[Music]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4702.79,
+      "endSeconds": 4721.63,
+      "text": "A track not foreign, the band not foreign to Podcasting 2.0. We've played them before. They are The Trusted. If you intend to boost during this song, please let them know that you heard it on Podcasting 2.0, episode 179. Here's your track for today. The Trusted and Doomsday on Podcasting 2.0."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4721.63,
+      "endSeconds": 4733.19,
+      "text": "[Music]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_03",
+      "startSeconds": 4733.19,
+      "endSeconds": 4740.51,
+      "text": "[Lyric] Without demons and I've got nothing left to steal."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4740.51,
+      "endSeconds": 4766.55,
+      "text": "[Music]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_03",
+      "startSeconds": 4766.55,
+      "endSeconds": 4770.35,
+      "text": "[Lyric] Please keep your hands on the wheel."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4770.35,
+      "endSeconds": 4885.39,
+      "text": "[Music]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4885.39,
+      "endSeconds": 4890.42,
+      "text": "Doomsday, The Trusted. On your podcasting to me. Yeah, I love those guys."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4890.42,
+      "endSeconds": 4901.81,
+      "text": "I think they're great. Um, just one other thing, because there's another outfit I've been talking to, just to get everyone all excited, because I'm bringing the Satoshi's, baby!"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4902.39,
+      "endSeconds": 4941.95,
+      "text": "Um, there is a new media startup, probably the best funded since Axios. I mean, they're like 15 million dollars, I think, they already have, uh, have raised for this. I'm thinking it'd be doing a monthly, like, big, um, with an audience, this, uh, interview type setting with multiple hosts. I mean, think, um, I think a rock and roll version of, uh, of a debate, but not, it's not really a debate. And, uh, they're going real big with this. And I've been asked to be an advisor, uh, which, as you know, I don't do."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4941.95,
+      "endSeconds": 4950.66,
+      "text": "Uh, but I did say, let me stop you before you make some big mistakes, because they already, yeah, we're going to build an app, and everybody will watch it on that app, and say, you're an idiot."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4950.66,
+      "endSeconds": 4952.59,
+      "text": "Stop, stop, stop, stop."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4952.59,
+      "endSeconds": 4977.54,
+      "text": "And then, so I laid it all out for them, I explained, because all these features you have in your app, we already have that, and it's in all these apps. And then, when I showed them the lit stuff, they went nuts. They're like, hold on, and I said, you can do voting, you can have all, and they're like, whoa, this is what we need, this is what we want. So, I just want to say, I'm, I'm working for y'all. I'm working, I'm working, I'm working. I'm working on the railroad all the live long day."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4977.54,
+      "endSeconds": 4979.22,
+      "text": "Choo choo, poo poo."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 4979.22,
+      "endSeconds": 4988.4,
+      "text": "Okay. Is it, this is a, this is a Todd Cochran level secret company that cannot be named?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4988.4,
+      "endSeconds": 4995.64,
+      "text": "Not yet, no, but within, within, no, by July, uh, they'll be able to be, uh, to be named. I mean, it's, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 4995.74,
+      "endSeconds": 5017.72,
+      "text": "I don't want, when they have their sizzle reel, then, uh, we'll all know what it's about. Um, but, you know, and I specifically, actually, I said, hey, you know, look at all these apps, but if you want to see what's possible, look at TrueFans. If you want, I said, if you want to see all the stuff that's out there, if you want to see everything that's possible, it's all these features you've been talking about, here it is."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5017.72,
+      "endSeconds": 5020.61,
+      "text": "If you want to see everything that's possible and some things that are not."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5020.61,
+      "endSeconds": 5043.48,
+      "text": "Yeah, some things are completely impossible, but yet, they're TrueFans.fm. Um, uh, but, you know, they, they just, you know, they, they know about a lot of our apps already. And they're just, so I, I just took them away from, you know, you know what, some, for some reason they had this belief that, and I'm sure some app company told them this, that they could not get high quality video unless it was native in apps."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5045.34,
+      "endSeconds": 5048.25,
+      "text": "I, I don't know what that means."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5048.25,
+      "endSeconds": 5063.19,
+      "text": "Like, yeah, exactly. It's bull, it's bull crap. So they were told, Because it's a video. It's a video thing. They were told that unless they go with a native app, then they'll never get the high quality video they're looking for."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5063.19,
+      "endSeconds": 5066.17,
+      "text": "That's total horseshit. YouTube does that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5066.17,
+      "endSeconds": 5068.22,
+      "text": "It says total horse crap."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5068.22,
+      "endSeconds": 5068.9,
+      "text": "It's a web app."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5068.9,
+      "endSeconds": 5077.17,
+      "text": "This is totally not true. So, that's the level I'm dealing with, but, uh, we're working on it. We're working on it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5077.17,
+      "endSeconds": 5078.66,
+      "text": "So, you're evangelizing."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5078.66,
+      "endSeconds": 5083.46,
+      "text": "Of course I am. In more ways than one, Dave. More ways than one."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5083.46,
+      "endSeconds": 5085.62,
+      "text": "Proselytes, bringing them in."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5085.62,
+      "endSeconds": 5088.08,
+      "text": "That's right. That's right. From all nations."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5088.08,
+      "endSeconds": 5093.62,
+      "text": "All nations. Uh, do you wanna, I've got a couple of things on my."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5093.62,
+      "endSeconds": 5094.89,
+      "text": "Yes, of course."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5094.89,
+      "endSeconds": 5107.72,
+      "text": "Do you have, uh, do you wanna talk about the Open Podcast Sync API? Or do you wanna talk about Jack, Jack Dorsey's interview about, uh, I didn't see Jack Dorsey's interview."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5107.72,
+      "endSeconds": 5110.05,
+      "text": "I have no idea what you're talking about."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5110.05,
+      "endSeconds": 5116.68,
+      "text": "Oh, you did? He did an interview in this, in this thing called Pirate Wires."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5116.68,
+      "endSeconds": 5117.95,
+      "text": "Okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5117.95,
+      "endSeconds": 5131.85,
+      "text": "I wasn't aware of this outfit. Piratewires.com. He just talked a lot about, about social media and, anyway, I don't, I mean, uh, I don't know, take, what do you want to, you want to go, do you want to go techy? You want to go nerdy?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5131.85,
+      "endSeconds": 5143.7,
+      "text": "Well, let me, let me just, let me just say one, let me say one thing. I'll say one thing and then you take it wherever you want to go. I just wanted to discuss the latest Apple ad. That is so controversial."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5143.7,
+      "endSeconds": 5152.34,
+      "text": "I do, I, this, this ad, I, I don't see why this is such a big deal. It's just a bunch of, it's just marketing crap."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5152.34,
+      "endSeconds": 5159.14,
+      "text": "Ah, this is why, this is why I wanted to give you my opinion, which, as you know, is the most important thing to me."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5160.58,
+      "endSeconds": 5170.18,
+      "text": "Apple, because, you know, it's compared to the 1984, the introduction of the Mac, you know, the, the big brother throwing the sledgehammer through the screen."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5170.3,
+      "endSeconds": 5206.68,
+      "text": "Apple is known, and the company, the, the actual DNA of the company, when Steve Jobs was there, and then he went away, and he came back, was, Steve Jobs was a messianic-like figure. Steve Jobs was a creator, and here's where I'm going to use that term. He, he created, he created art, he created beautiful machines, he, Uh, he wanted to create things that people could create things, building up, accretive, creating, making, giving beauty to the world."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5206.68,
+      "endSeconds": 5213.5,
+      "text": "The culture in Apple is now Satan because they went completely destructive."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5213.7,
+      "endSeconds": 5240.58,
+      "text": "It, that shows you that Apple, I'm short Apple because that shows you the culture inside their company has now become destructive. That's where that comes from. They, they showed destruction instead of creation. Very telling for me about the zeitgeist, the vibe, the DNA, and the soul of Apple has flipped. They've gone dark."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5240.68,
+      "endSeconds": 5255.99,
+      "text": "That's an interesting take. Okay, so, like, I, I just saw this as an ad like every other ad. It's just like, whatever. I mean, I have, I have no reaction to things like this because I'm like, it's just, it's just marketing me. Like,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5255.99,
+      "endSeconds": 5265.6,
+      "text": "It's, it's like, uh, scrubbing bubbles in your, for your toilet. Like, who cares? But that's an interesting psychological take on this that I had not considered."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5265.6,
+      "endSeconds": 5301.9,
+      "text": "I've, I've been in, I've, I've had an advertising agency. These things, they, you know, if they didn't come from within the company, they, especially these aspirational type things, they, they come from within the soul of the company. And, and particularly with an Apple. They don't just put these big ads out and put, this is a very expensive ad. They come with a lot of approvals. They go through a lot of processes. A lot of people, you know, steering committees. They all have to think about it. And the soul of Apple is now destructive. I mean, this is something that, I mean, you know, we once did a Super Bowl ad for Oracle."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5301.9,
+      "endSeconds": 5335.52,
+      "text": "Oh, man, it was, it was fields of wheat and it was beautiful and windmills and, you know, it was all fantastic. Um, and I, and I know how these things are made and how it get, you know, Larry Ellison had to be personally involved and, you know, we had the conceit of the entire campaign, you know, all these fancy marketing words. This stuff only gets through when that is the soul of the company. And when I saw it, I don't give a crap. I don't have Mac stuff anymore, but I don't have, and I used to be a big, uh, a big Apple fanboy until they screwed up USB and."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5335.98,
+      "endSeconds": 5374,
+      "text": "But they've always, they've always given the, this is for the crazy ones, you know, this is the uplifting building. And when you show destruction like that, that marketing is important. Marketing determines the, um, determines what you are saying about yourself as a company. Apple, you know, Apple never said, uh, you know, we have the fastest, we have the this, it was like, here's what you can do with it. You know, that was, it's actually one of the, There's a famous video called What Is Your Why? And I forget the guy who, uh, uh, who does that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5374,
+      "endSeconds": 5380.46,
+      "text": "Um, and he uses Apple as, um, as an example."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5380.68,
+      "endSeconds": 5412.58,
+      "text": "And Apple was so different, particularly in the marketing, because let's face it, um, Apple computers pretty much sucked up until OS X. I mean, there was a lot of issues compared to what else was out there. But it had such a, whew, you know, just had such an incredible, uh, inspirational vibe to it. That's why people who create things, create art, have always been drawn to it. But now it's like, no, no, no, no. You're, you're evil now. Anyway, that was just my opinion."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5412.98,
+      "endSeconds": 5416.1,
+      "text": "I had not thought of it in those terms."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5416.1,
+      "endSeconds": 5420.42,
+      "text": "Simon Sinek, I think is the guy's name. Find Your Why, Simon Sinek."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5421.36,
+      "endSeconds": 5446.15,
+      "text": "One thing I've always been interested in is how, This sort of goes back to, um, to your theory about a sort of a dimension A, dimension B type thing where you have, where people read, I mean, we all do this. It's not, it's not any one person. Humanity does this. We all read the actions of others into our, through our own lens."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5446.15,
+      "endSeconds": 5446.65,
+      "text": "Sure."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5446.65,
+      "endSeconds": 5451.4,
+      "text": "We bring a, we bring a worldview or a framework to."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5451.89,
+      "endSeconds": 5465.28,
+      "text": "Other people's words and actions that we then interpret what they have done and said in a way that makes sense to based on our background and our life experiences."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5465.28,
+      "endSeconds": 5465.83,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5465.83,
+      "endSeconds": 5477.65,
+      "text": "So we essentially listen to what people say, watch what they do, and then we tell ourselves a story about what they mean by doing, about what those things mean."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5477.69,
+      "endSeconds": 5516.4,
+      "text": "And I'm always interested in what The story is that we tell ourselves about these things that, that are out there. One thing I used to always enjoy doing, um, is posting a headline. I like these ambiguous, um, I would read an article and, and sometimes the headline is ambiguous. It is a, It's a thing that could go either way, like left or right, um, you know, in sort of like either way."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5516.4,
+      "endSeconds": 5517,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5517,
+      "endSeconds": 5534.75,
+      "text": "And then you just post it and you see how people react to it. They're either like, yeah, or no, or like it's, but, but really it's like if you, the intent of the article is one way, but people would read it both ways."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5534.75,
+      "endSeconds": 5535.32,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5535.32,
+      "endSeconds": 5536.3,
+      "text": "So."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5536.3,
+      "endSeconds": 5557.3,
+      "text": "I guess what I'm saying is one thing that I didn't think about with this ad is since people are reading it as the way you said as destruction and I mean, clearly that's what it is, but what I mean is I ignored the fact that it got so many people so upset."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5557.3,
+      "endSeconds": 5558.4,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5558.4,
+      "endSeconds": 5562.32,
+      "text": "And that's probably a..."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5562.32,
+      "endSeconds": 5564.18,
+      "text": "Noteworthy occurrence?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5564.25,
+      "endSeconds": 5604.72,
+      "text": "Yeah, it probably indicates that there's, it's probably a good barometer for the way people's minds are currently in culture. They're afraid. They're afraid of people. They're afraid of corporations, governments, uh, large institutional players crushing them. People, people feel crushed. People feel like their jobs are going to be taken away by technology. People feel like their dreams are being crushed by the march forward of quote unquote society."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5604.72,
+      "endSeconds": 5607.15,
+      "text": "Yeah, I think you're nailing it here. Totally."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5607.15,
+      "endSeconds": 5644.76,
+      "text": "And because people feel that way, because that's a sort of prevailing zeitgeist of the way of, of in everyone's mind, there's a trip, there's a, uh, um, Since there's a, like a, a permeating trepidation of these sorts of things, you end up with reactions to, they're probably over reactions, but they're reactions that make sense based on what people already have inside of them. You know, there, there's a, there's a sort of, um,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5646.69,
+      "endSeconds": 5658.03,
+      "text": "The story that people tell themselves about what they see now is dark because they, they expect it to be dark."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5659.57,
+      "endSeconds": 5668.63,
+      "text": "That's the way things feel right now. And so that, I think, yeah, that, you, I'm, I accept your reprimand."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5668.63,
+      "endSeconds": 5672.65,
+      "text": "[Human Sounds]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5672.65,
+      "endSeconds": 5674.69,
+      "text": "Reprimand accepted."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5674.69,
+      "endSeconds": 5686.14,
+      "text": "Uh, Yeah, there's, there's a, there's a, do you, do you know the term, um, actinic?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5686.54,
+      "endSeconds": 5687.81,
+      "text": "Actinic?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5687.81,
+      "endSeconds": 5700.44,
+      "text": "Uh-huh. It's like, um, it means like, it's, it's a, it's a sort of chemical damage that happens when, uh, with like high energy light."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5700.44,
+      "endSeconds": 5701.52,
+      "text": "Hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5701.52,
+      "endSeconds": 5711.12,
+      "text": "Um, it's like an ultraviolet damage that happens, um, It damages, damages like tissue chemically based on light energy."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5711.34,
+      "endSeconds": 5733.2,
+      "text": "This feels like that sort of thing. This, this feels like an actinic moment where Apple thought they were doing something very cute and very progressive and very, uh, like, look, look at how amazing this is. And their own amazement at themselves caused damage."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5733.2,
+      "endSeconds": 5735.68,
+      "text": "[Unintelligible Speech]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5735.68,
+      "endSeconds": 5749.5,
+      "text": "Yes, the meaning of actinic, uh, relating to or resulting from exhibiting chemical changes produced by radiant energy, especially invisible and ultraviolet parts of the spectrum."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5749.52,
+      "endSeconds": 5773.34,
+      "text": "Yeah, this is, this is, um, this feels like they feel a certain, they, they, this, this radiance that they want to portray is ending up being harmful. Uh, this, this, this portrayal of themselves and their products as, as amazing and light bringing."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5773.34,
+      "endSeconds": 5776.9,
+      "text": "They're trying to be the light, but they're frying everybody with it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5776.9,
+      "endSeconds": 5784.5,
+      "text": "They're frying everybody's brains. Yeah, yeah, yeah. You know, you know what else puts out a lot of light? Uh, nuclear, nuclear explosions."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5784.5,
+      "endSeconds": 5785.15,
+      "text": "And lasers."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5785.15,
+      "endSeconds": 5798.93,
+      "text": "Those are not, yeah, lasers. Lasers. Um, yeah. I mean, things that, things, There's a point in which light, um, is no longer helpful. It's harmful."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5798.93,
+      "endSeconds": 5799.7,
+      "text": "Yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5799.7,
+      "endSeconds": 5804.02,
+      "text": "Uh, and I think that their own vision of themselves has become a little too pure."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5804.02,
+      "endSeconds": 5838.82,
+      "text": "Also, I feel in general, um, and Eric, feel free to chime in whenever you want since we're doing philosophy corner. Um, I feel in general that, uh, the, the way the people are feeling today is they are gadget tired. They are tired of gadgets and then tchotchkes that long-term under-deliver. Uh, Amazon Alexa is, is, comes to mind right off the bat. How many people I haven't heard say, and I threw that thing out. You know, all I did, only set timers for me and I got some other speaker solution for sound."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5838.82,
+      "endSeconds": 5850.98,
+      "text": "Um, I think that, uh, considering how people are feeling about their pocketbook, you know, the next iPhone, you know, it's like, no. No, it's like, what, what can you really do for me?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5850.98,
+      "endSeconds": 5852.09,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5852.09,
+      "endSeconds": 5865.32,
+      "text": "And, you know, and, and AI is not really it. It's, AI has the same problem Nostr has. You know, Nostr is a, just a social network that doesn't work really well. And AI is just a chat bot that gets it wrong all the time."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 5865.16,
+      "endSeconds": 5871.05,
+      "text": "Right, yeah. Yeah. You know, it's a really fast chat bot for wrong answers."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_00",
+      "startSeconds": 5865.32,
+      "endSeconds": 5871.06,
+      "text": "Right, yeah. Yeah. It's a really fast chat bot for wrong answers."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5871.05,
+      "endSeconds": 5879.14,
+      "text": "My sister is in that, in that, you know, she's a, uh, she has, she got her master's in psychology, but she's an online,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5871.06,
+      "endSeconds": 5892.45,
+      "text": "Yeah, my sister is in that, in that, you know, she's a, uh, She has, she got her master's in psychology, but she's an online psychology, I have to ask her the, the, the title, like an engineer, basically. And she works for tech companies, um, and she uses whatever's available, whatever tools for search for shopping sites."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5879.28,
+      "endSeconds": 5893.08,
+      "text": "psychology, I have to ask her the, the, the title, like an engineer, basically. And she works for tech companies, um, and she uses whatever's available, whatever tools for search for shopping sites. Okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5892.45,
+      "endSeconds": 5893.28,
+      "text": "Okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5893.08,
+      "endSeconds": 5922.32,
+      "text": "And, and so, and like big ones, like really big stuff. And, um, and so she's, they're, they're doing a lot of custom LLMs for, um, for catalog companies. And she says, man, it's so expensive. And it's, but the companies are all so in on it. And, and even, and I said, well, you know, I'm waiting for the pivot to quantum. She says, oh no, we almost missed that. They're already all over it. Companies want quantum computing for their search and recommendation."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5893.28,
+      "endSeconds": 5924.97,
+      "text": "And, and so, and like big ones, like really big stuff. And, um, and so she's, they're, they're doing a lot of custom LLMs for, uh, for catalog companies. And she says, man, it's so expensive. And it's, but the companies are also in on it. And, and even, and I said, well, you know, I'm waiting for the pivot to a quantum. She says, oh no, we almost missed that. They're already all over it. Companies want quantum computing for their search and recommendation. And, and from what she has heard."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5922.32,
+      "endSeconds": 5951.24,
+      "text": "And, and from what she has heard, Google actually has an outrageously good quantum computer that can do exactly that type of search. But by the time you add on all the features, she says it's unaffordable. There's no way in, in hell, she says, anyone's ever going to use this stuff because of the affordability and we're going to run out of computing power and power itself to even see if it works."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5951.24,
+      "endSeconds": 5952.55,
+      "text": "So."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 5952.55,
+      "endSeconds": 5963.4,
+      "text": "Oh, I believe, I can believe that. Yeah, for sure. That, that makes a lot of sense. There's a general fatigue. There is a tech fatigue that is pervasive right now."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5963.4,
+      "endSeconds": 5964.17,
+      "text": "That's right."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 5964.17,
+      "endSeconds": 5985.2,
+      "text": "It is so pervasive. I cannot tell you how many people I talk to that, so, so there's a, a friend of mine that, um, did a, uh, that was involved in a startup that, um, they're, they're struggling right now."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 5985.3,
+      "endSeconds": 5995,
+      "text": "Probably not going to make it. And, um, it was a very forward looking startup. They, they can't sell it. They can't sell this product."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 5995,
+      "endSeconds": 5996.52,
+      "text": "There's no money. It's no money."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 5996.52,
+      "endSeconds": 6019.44,
+      "text": "There's no money. There's no money out there. And, you know, uh, that's the second friend of mine that I've had who's had a startup failure in the last, in the last two years. There's just no appetite for this stuff anymore. You know, we, we, um, so, um, my wife's got a, uh, got a fairly decent new computer."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6019.98,
+      "endSeconds": 6043.72,
+      "text": "And, Somebody sent her, uh, some PDFs the other day, PDF attachments, and just to fill out like a, you know, W9 or whatever to, so they, she could take a 1099 to her for some artwork. And, we could not, look, I've been a sysadmin for 28 years."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6043.84,
+      "endSeconds": 6049.42,
+      "text": "I could not get these attachments to work."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6049.9,
+      "endSeconds": 6051.82,
+      "text": "Does she have an iPad?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6051.82,
+      "endSeconds": 6053.68,
+      "text": "It's, no, it's a Mac."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6053.68,
+      "endSeconds": 6054.86,
+      "text": "Oh, yeah, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6054.86,
+      "endSeconds": 6078.98,
+      "text": "Is it, there is, the, the basics within the technology world do not work reliably. They just don't. We, that, the tech fatigue comes from, like, we used to be able to get away from stuff, so you would come home and you, when you entered your home, you,"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6079.04,
+      "endSeconds": 6093.95,
+      "text": "You were disconnected from the world at large. So, you left the world and you came home and that was a sort of like a, it was a respite."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6093.95,
+      "endSeconds": 6096.42,
+      "text": "Yeah, you beat your kids."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6097.08,
+      "endSeconds": 6100.49,
+      "text": "Yeah, after dinner. After dinner."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6100.49,
+      "endSeconds": 6127.98,
+      "text": "Um, so you, you know, it was a, it was a respite from this constant. Uh, the, the, the world's out here. It's hard to deal with because of course it is because humanity and, and brokenness and sin and all these kinds of things that we all deal with. It's the world we live in and it's, it's there and it's hard. And you come home and there's a, there's a respite that you get to enjoy until the next day where you have to go and you have to, you have to toil again."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6128.32,
+      "endSeconds": 6136.5,
+      "text": "Now the world follows us around constantly into our homes, into our bedrooms, into. There is no relief."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6136.5,
+      "endSeconds": 6140.35,
+      "text": "Yeah. We saw this coming. We saw this coming. We saw it all coming."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6140.35,
+      "endSeconds": 6145.27,
+      "text": "Yeah, technology is, is not, it's not, it has not been the great liberator."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6145.27,
+      "endSeconds": 6145.76,
+      "text": "No."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6145.76,
+      "endSeconds": 6149.34,
+      "text": "In a lot of sense. You know, it has been a set of shackles."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6149.34,
+      "endSeconds": 6153.22,
+      "text": "Yes. I did have a vision, though. I had a vision."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6153.22,
+      "endSeconds": 6154.05,
+      "text": "Alright."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6154.05,
+      "endSeconds": 6161.68,
+      "text": "I had a vision, and here's the words that came out of my mouth. Our podcast apps are about to become Swiss Army apps."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6162.55,
+      "endSeconds": 6190.83,
+      "text": "There's something going on with the media that we're consuming, the media that, when I, I think it happened when I saw that chart going up to 3,000 feeds, medium equals music. I'm like, these apps are going to be the distribution apps in the future because people are tired. They're tired of all these apps for your streaming and for this and for that and all these things. And it'll all just work in your Swiss Army app."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6191.33,
+      "endSeconds": 6195.2,
+      "text": "I want audiobooks in my podcast app."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6195.2,
+      "endSeconds": 6199.13,
+      "text": "Yes, of course. Of course. You're gonna get it. You're going to, I promise you."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6199.35,
+      "endSeconds": 6212.98,
+      "text": "Uh, I, I want, I want that. I've been listening to a lot of audiobooks lately and not as many podcasts. And man, I could, I would tear up some audiobooks and my, and pay for, and, and stream sets all day."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6212.98,
+      "endSeconds": 6222.54,
+      "text": "I'm a big audiobook guy. Big. I mean, I, that's how I read books. You know, I read so much, I'm tired of reading, so I just want to hear it. Just, just read it to me, daddy."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6222.54,
+      "endSeconds": 6228.84,
+      "text": "Me too. Yeah, I mean, I pay, we pay 25 bucks a month for, like, big, the top tier Audible subscription."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6228.84,
+      "endSeconds": 6237.78,
+      "text": "Yeah, and then you get, and you have 8,000 credits. Well, you don't use them, they're going to go away. I mean, let me do value for value, please, please."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6237.78,
+      "endSeconds": 6249.25,
+      "text": "Yeah, let me stream. I mean, there's so many good, uh, narrators out there that with, got great pipes that could read all kinds of books and just make a really good living off that. 12.0."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6249.25,
+      "endSeconds": 6250.6,
+      "text": "What do you say, Eric?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_05",
+      "startSeconds": 6250.6,
+      "endSeconds": 6254.74,
+      "text": "Yeah, I can't wait for that, too. I'm an audiobook junkie as well."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6254.74,
+      "endSeconds": 6256.5,
+      "text": "What do you use?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_05",
+      "startSeconds": 6256.88,
+      "endSeconds": 6264.04,
+      "text": "Um, well, I mean, it's Audible, unfortunately, but I'm waiting for, yeah, modern adoption of these in the, in the apps."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6264.04,
+      "endSeconds": 6284.74,
+      "text": "And the thing is, man, that's so liberating. The money is non-existent for authors and publishers in Audible. It's unbelievable. I toyed with a book for a while. And then they, they showed me the, the mechanics and the numbers. And basically, you will make no money off of that. Amazon takes it all. All of it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6285.18,
+      "endSeconds": 6293.85,
+      "text": "And, uh, Spotify's audiobook thing, that, that's just a, that's just a play to get their bundling deals. You're not going to make anything off that either."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6293.85,
+      "endSeconds": 6306.24,
+      "text": "So, hence, the honesty, the openness, the enthusiasm, the grassroots, the scissoring of Podcasting 2.0 is the future."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6308.14,
+      "endSeconds": 6311.62,
+      "text": "Podcasting 2.0, colon, the scissoring."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6311.62,
+      "endSeconds": 6313.82,
+      "text": "[Human Sounds]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6313.82,
+      "endSeconds": 6315.3,
+      "text": "Alright."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6315.3,
+      "endSeconds": 6324.71,
+      "text": "What else we got? A couple, a couple things, uh, just, things that happened this week. Uh, AP Bridge, fixed a, fixed a bug in that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6324.71,
+      "endSeconds": 6328.34,
+      "text": "Yeah, what was it? What was the bug? What was the bug?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6328.34,
+      "endSeconds": 6335.98,
+      "text": "So, that was, uh, related to Mastodon authorized, with a thing called authorized fetch."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6336.4,
+      "endSeconds": 6368.3,
+      "text": "So, what was happening is people were trying to, uh, people from certain instances like, uh, Mastodon, if you have this mode turned on, um, you can go in there and enable a thing in Mastodon called authorized fetch. And also other, other, um, activity pub platforms have this too, like Misky and Sharky and, and I think there's some others. It basically just, it enforces HTTP request signing on every call, not just posting."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6368.3,
+      "endSeconds": 6392.82,
+      "text": "So, for, uh, ActivityPub, uh, for many ActivityPub platforms, they require HTTP signing, so that means you have to, you have a private key, and you have to send your public key and the hash, the signed hash with, or the signed digest. In the HTTP headers with the request if you're going to post a note."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6393.08,
+      "endSeconds": 6416.72,
+      "text": "But, um, and that's all, it's only, it's only for posting, but then, and things like follows. But authorized fetch, fetch enforces it for every single call, even calls, simple calls like asking for an actor. So that's, that was it. So I just had to start signing every request and now that's fixed. It should be, should be good."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6416.72,
+      "endSeconds": 6448.32,
+      "text": "You know, it was interesting in that, uh, conversation I had about the, the, the, this new media company, uh, I was talking to them about ActivityPub and, and they really, they're like, oh, they had no idea. And I started to explain it to them and you saw their eyes. And I was like, you know, once you can get them past the idea of Mastodon and that this just hooks applications together and you can communicate, I mean, then they're like, wow. And you know, I always use the washing machine. Like, my washing machine can tell me that a load is done, that it can publish it here, and I can get it over here."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6448.32,
+      "endSeconds": 6451.8,
+      "text": "Oh, my goodness. Like, on Mastodon."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6451.8,
+      "endSeconds": 6453.8,
+      "text": "No, but, they like it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6453.8,
+      "endSeconds": 6457.02,
+      "text": "My podcast app can tell me that the laundry's, the dryer's finished."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6457.02,
+      "endSeconds": 6467.04,
+      "text": "But, you know, people who understand media and syndication, they get this really quick when you put it into terms that they understand. Like, oh, okay, okay. Yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6467.04,
+      "endSeconds": 6492.65,
+      "text": "Uh, the API is, uh, now publishing, uh, is now, reporting the publisher medium correctly. It was not doing that before. Got, got a couple more things to do in the API for full publisher medium support. I've got to add support for, uh, like, into the endpoints. I've got to, uh, uh, deliver the remote items correctly."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6492.65,
+      "endSeconds": 6493.33,
+      "text": "Mm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6493.33,
+      "endSeconds": 6498.2,
+      "text": "So that when you have a publisher feed, it'll, it'll give you the remote items. I mean, like it should."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6498.2,
+      "endSeconds": 6501.12,
+      "text": "Right, that was, yeah, they need to fix that. Yes, I remember that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6501.12,
+      "endSeconds": 6510.32,
+      "text": "Yeah, just need, just need full support. I just got to get in there and do it. Um, uh, Dovid, I don't know if you saw this, Dovidoss has a live stream test. 24-7."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6510.32,
+      "endSeconds": 6512.44,
+      "text": "Switching blocks every minute or something?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6512.44,
+      "endSeconds": 6513.35,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6513.35,
+      "endSeconds": 6514.44,
+      "text": "Yeah, that's cool."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6514.44,
+      "endSeconds": 6532.01,
+      "text": "So, if anybody's wanting to support live streams with value blocks, uh, or, I mean, or just live streams in general with your podcast app, go hook into Dovidoss's live stream and that way you can, you know, uh, sandbox your app."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6532.01,
+      "endSeconds": 6546.3,
+      "text": "I love all of our hosting providers, all of them, for so many reasons. Um, and, you know, especially the big ones who support this, but also help, you know, move, you know, when you have a Buzzsprout adding a tag, it really moves stuff."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6546.3,
+      "endSeconds": 6547.38,
+      "text": "Yeah, it does."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6547.38,
+      "endSeconds": 6566.87,
+      "text": "But I'm also so excited by the 2.0 native guys, like Dovidoss and Barry. I mean, I'd like to see more, you know. I understand how the numbers work. You know, if you're, if you're one guy and you can do it all and you can develop and you can make it all work and you get, you know, you get a thousand paying customers, you got a business."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6566.87,
+      "endSeconds": 6567.94,
+      "text": "Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6567.94,
+      "endSeconds": 6568.73,
+      "text": "It's nice."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6568.73,
+      "endSeconds": 6572.01,
+      "text": "Yeah, that's where the scissors are. It's in the small guys."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6572.01,
+      "endSeconds": 6580.5,
+      "text": "Yeah, exactly. And, and there's a lot of scissoring going on with those small guys. I tell you what you're doing. Mm-hmm. Mm-hmm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6580.5,
+      "endSeconds": 6590.79,
+      "text": "Um, yeah, I think, I think, um, Yeah, I think that's about it. We can talk about Open Podcast Sync API next week. Yeah, we got some people to thank, probably."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6590.79,
+      "endSeconds": 6593.94,
+      "text": "Uh, Eric, anything else before we go into our thank-yous?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_05",
+      "startSeconds": 6594.1,
+      "endSeconds": 6607.54,
+      "text": "Oh, it's been lots of fun to join you all. And, um, if you have, of course, any feedback on the famous dashboard, it's just a GitHub issue away or shout me out on Mastodon. Um, that goes to anyone out there. I'm really eager to improve that a lot."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6607.54,
+      "endSeconds": 6615.84,
+      "text": "Well, we love what you're doing, man. We love that you're part of the gang. It's, uh, it's great to have, we have such a, a cool, eclectic, varied bunch."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_05",
+      "startSeconds": 6616.2,
+      "endSeconds": 6633.77,
+      "text": "Oh, it's invigorating. Like, I really, really feel great to be a part of this, and I wish I could bring some of that same energy to the audience that I have for my little podcast called Our Weekly Highlights. They haven't quite caught on the value for value train yet, but, uh, I keep trying to plug it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6633.77,
+      "endSeconds": 6637.89,
+      "text": "What's the, where do we find it? Is it Our Weekly Highlights? Is that what it's called?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_05",
+      "startSeconds": 6637.89,
+      "endSeconds": 6638.67,
+      "text": "Yep."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6638.67,
+      "endSeconds": 6641.8,
+      "text": "In any, in any modern podcast app, I'm presuming."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_05",
+      "startSeconds": 6641.8,
+      "endSeconds": 6646.7,
+      "text": "That's right. It's even got the fancy chapter images and links and all that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6646.7,
+      "endSeconds": 6649.88,
+      "text": "Woo-ha! Nice."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6649.88,
+      "endSeconds": 6653.55,
+      "text": "It's, uh, podcast number 1062040."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6653.55,
+      "endSeconds": 6655.68,
+      "text": "Just in case you're keeping track."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6655.9,
+      "endSeconds": 6670.65,
+      "text": "Alright, let me run down the boosts. We've gotten quite a few boosts live, and then we'll thank people who have come in throughout the week. Cole McCormick, 2222, throwing my name in the ring for V for V narration and voice acting services on anyone's audiobook. Brilliant opportunity."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6670.65,
+      "endSeconds": 6680.43,
+      "text": "I agree. 2222 from Stephen B. He says, we need more philosophical ponderings from Dave. Some of the best, most thoughtful content. Yes, that's what we're all about."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6680.43,
+      "endSeconds": 6691.24,
+      "text": "Eric PP with a 3333. Shredward with a thousand sats. One of the Dorfels. Dave's getting very deep and philosophical. Could use more of this on P2.0 from him. I'm telling you. I'm telling you."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6691.24,
+      "endSeconds": 6705.69,
+      "text": "Shredward again with a thousand sats. Was an Apple fanboy till iPhone 7. Once Steve Jobs passed, the company changed course. Been on Android and open source ever since. Apple is evil! Uh, Dreb Scott. Dreb Scott with the 666 satoshis."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6705.69,
+      "endSeconds": 6708.8,
+      "text": "Apple boost question mark? Yes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6708.8,
+      "endSeconds": 6720.66,
+      "text": "Um, then we go to another Shredward. Oh, he, uh, boosted during the, uh, uh, during the song from, uh, The Trusted. And he said, heard it on P2.0. Thank you."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6720.66,
+      "endSeconds": 6734.58,
+      "text": "3333 from Shredward. There's no better industry to be first in on the cutting edge of V for V than religious broadcasting. That's right. Well, they were the first ones who showed up, uh, um, you know, 20 years ago. The Godcasters were there first."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6734.58,
+      "endSeconds": 6756.1,
+      "text": "Uh, another 1500 from Shredward. Extraordinary talk today. Adam's going big. Uh, there's Sam Sethi with a thousand sats saying, I'm totally lost. I'm not sure what point of the conversation that was, but somewhere we lost Sam. Guy Martin, 9999. I have no idea what you guys are saying, but I love hearing totally competent people talk about their field of expertise."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6756.1,
+      "endSeconds": 6758.32,
+      "text": "There you go."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6758.32,
+      "endSeconds": 6775.86,
+      "text": "Uh, Dreb Scott with a short row, 2222 of the Ducks, boosting the Duck DB, Salty Crayon, 222, did it for the Ducks, he says. 5150 from the Tone Wrecker, Friday, running with scissors boost. I just figured that might be 5150, that's scissor. Yeah, that might be a good one for a sound file."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6775.86,
+      "endSeconds": 6777.04,
+      "text": "Scissor."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6777.04,
+      "endSeconds": 6802.29,
+      "text": "Scissor, 5150. Uh, 2222 from Mike Newman, sending ducks for the testing. By the way, the, uh, uh, the, so. But Chad F got the 777, that's the harp. Uh, 22,222 should have fired off a, uh, uh, a duck boost. And then we had the, oh, striper boost. No one did a striper boost, which is 77,777. No, no, no."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6802.29,
+      "endSeconds": 6803.22,
+      "text": "No, believe me."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6803.22,
+      "endSeconds": 6804.7,
+      "text": "Somebody just got a 777."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6804.7,
+      "endSeconds": 6810.65,
+      "text": "No, the 737s is the harp. Uh, 57s is the, uh, striper boost."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6810.65,
+      "endSeconds": 6813.58,
+      "text": "I haven't heard anything come through the soundboard in."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6813.58,
+      "endSeconds": 6816.34,
+      "text": "No, no, no. People are out of sats."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6816.34,
+      "endSeconds": 6818.75,
+      "text": "They ran, they ran dry."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6818.75,
+      "endSeconds": 6832.35,
+      "text": "We filled in their wallets. Uh, 11,000, 1111 row of sticks from Chimp. How does the splits affect this? If the goal is to hit a certain number, will the trigger see the initial boost number or after the splits are made? Ah, okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6832.35,
+      "endSeconds": 6851.02,
+      "text": "Uh, Chimp. So, um, in helipad, uh, you can choose to see the total number sent. So, or the, just the amount you received. I've chosen the total number and the, uh, uh, the, the boosts actions, the back actions are based on, uh, the, the whole number."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6851.38,
+      "endSeconds": 6888.24,
+      "text": "Then we have, uh, I see Chimp should have gotten it because he sent 22,222 and said that's the proper amount, but I think we had the overlapping sounds there, so I'm sorry it didn't fire off. Pfeiffer, Freedom Boost 1776, that's something I could put a sound in for. Chad F with a whole bunch of triple sevens. Dreb Scott, 3141. 10,000 from Sam, as we already heard. Uh, uh, Eric, our podcast, Eric, 12345. And he says, how about this super secure password boost? Yes, I should automatically send you my private key when, uh, when you boost that. I'll do that in the future."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_05",
+      "startSeconds": 6888.24,
+      "endSeconds": 6891.02,
+      "text": "Just like with the database access, right? I just need it all."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6892.72,
+      "endSeconds": 6907.24,
+      "text": "Um, let me see. Uh, then we had, uh, just a lot of people testing out different boost amounts. Uh, NA Millennial, props to, uh, Eric, massive PP on the helipad update. Already tied it into my setup. Es fuego!"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6907.24,
+      "endSeconds": 6925.86,
+      "text": "With a boo boost. Uh, Harvhat, 3333, boosting it works. Yes, we got the boo boost from Boo Berry. And, oh yes, important to know that they're doing a live Battle of the Bands right after No Agenda on June 30th. We had four artists confirm in just five days. That'll be a live Battle of the Bands."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6925.86,
+      "endSeconds": 6929.74,
+      "text": "Um, there's your triple seven."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6929.74,
+      "endSeconds": 6931.48,
+      "text": "That's an Eric PP."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6931.48,
+      "endSeconds": 6945.62,
+      "text": "That's Eric PP. Exactly. Uh, yes, that's gonna be a cool one. Uh, all right, everybody, calm down. I still got 777 sats. I gotta send you somewhere. I can use that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6945.62,
+      "endSeconds": 6961.35,
+      "text": "Uh, yeah, so that's gonna be, uh, I think a great show. Looking forward to that. Um, give me some details, guys. Give me something to link to, uh, which I actually see here. Um, and we'll promote that, of course. Um, more testing, testing, testing. I hit the delimiter."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6961.35,
+      "endSeconds": 6962.33,
+      "text": "There you go."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6962.33,
+      "endSeconds": 6970.6,
+      "text": "Oh, nice. Uh, we've got some, let's see, we've got some Paypals. Oscar Mary. Send us $200."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6970.6,
+      "endSeconds": 6978.83,
+      "text": "Oh, Oscar, I think that deserves a little baller boost there. Very nice."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6978.83,
+      "endSeconds": 6993.54,
+      "text": "Thank you, Oscar, and, uh, the boys over there at Fountain. We appreciate that, as always. Uh, we've got, uh, oh, Mitch, and Creon, and Kyle, over there at Podverse LLC headquarters. $50."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 6993.54,
+      "endSeconds": 6996.62,
+      "text": "Thank you, guys. Thank you. Appreciate that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 6996.62,
+      "endSeconds": 7002.92,
+      "text": "Appreciate that, and, uh, Mitch is back in the saddle. He's, uh, he's, he's, he's unburned out."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7002.92,
+      "endSeconds": 7003.85,
+      "text": "Unfried."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7003.85,
+      "endSeconds": 7005.94,
+      "text": "He's unfried. Unfried, yes."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7006.72,
+      "endSeconds": 7019.54,
+      "text": "Uh, got some booster grams. Let's see. Uh, let me make sure I'm in the right spot here. Yes, I am. Todd from Northern Virginia, 11111. Big Satchel Richards from Tippett Tub. Do Podverse."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7019.54,
+      "endSeconds": 7024.56,
+      "text": "He says, come for the hot namespace talk. Stay for the sexy sequel. Go podcasting."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7024.56,
+      "endSeconds": 7034.72,
+      "text": "And I did get the, uh, uh, I did get the entire Hot Pursuit movie, uh, in decent quality. So I'm pulling clips, pulling clips. I put it in my archive."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7034.72,
+      "endSeconds": 7037.22,
+      "text": "You got it in better audio than you had last week?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7037.22,
+      "endSeconds": 7046.46,
+      "text": "Yeah, after the show, we're like, hey, I think I found it. We're listening to it. Man, it is bad. It is capital B bad. And I'm not talking Michael Jackson bad. It's bad."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7046.46,
+      "endSeconds": 7048.54,
+      "text": "Please pull clips. I've got to."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7048.54,
+      "endSeconds": 7051.55,
+      "text": "Okay, alright. I'll pull some Hot Pursuit clips."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7051.55,
+      "endSeconds": 7052.38,
+      "text": "Okay."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7052.38,
+      "endSeconds": 7073.62,
+      "text": "Um, Mirror Mortals Podcast, that's our buddy Kyron down there in, uh, in Australia, 1111, through Fountain. He says, I've done some book reviews on my other podcast of amusing ourselves to death and book wars about the supposed death of physical books. If anyone wants a condensed version of these points, technology can be summed up as, just because we can, doesn't mean we will."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7073.62,
+      "endSeconds": 7074.74,
+      "text": "That's right."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7075.54,
+      "endSeconds": 7089.99,
+      "text": "Salty Crayon, 1985, through the Fountain app, he says, was waiting to hear Doc Brown bust in and yell, 1.2 gigawatts! That sucker will have to be nuclear-powered AI."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7089.99,
+      "endSeconds": 7091.08,
+      "text": "That's right."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7091.08,
+      "endSeconds": 7097.74,
+      "text": "That's right. Uh, 1111, a Satchel Richards from Old Norm. Here's Old Norm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7097.74,
+      "endSeconds": 7098.77,
+      "text": "Hey, Old Norm."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7098.77,
+      "endSeconds": 7103.22,
+      "text": "Sick track. Heard it on Podcasting 2.0, episodes 178."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7103.22,
+      "endSeconds": 7104.39,
+      "text": "Oh, nice."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7104.39,
+      "endSeconds": 7109.93,
+      "text": "Uh, thank you, Norm. Appreciate that. Old Norm. Thank you, Old Norm. 5,000 sats from Anonymous."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7109.93,
+      "endSeconds": 7122.14,
+      "text": "Uh, through Podverse. Rumor has it, Larry Blydenor was once hired to direct an adult film. The movie was a flop, but it gave birth to the multiple orgasm genre."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7122.38,
+      "endSeconds": 7125.09,
+      "text": "Well, there's information I didn't need."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7125.09,
+      "endSeconds": 7128.1,
+      "text": "I don't know what he's talking about."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7128.1,
+      "endSeconds": 7131.18,
+      "text": "There's a lot of genres on Pornhub, I guess."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7131.18,
+      "endSeconds": 7138.64,
+      "text": "I guess. Uh, Larry Blydenor, I have no idea who that is. Uh, alright, thanks, Anonymous. Appreciate this."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7138.64,
+      "endSeconds": 7140.5,
+      "text": "Thank you for that info."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7140.5,
+      "endSeconds": 7147.58,
+      "text": "Yes, that's great. Uh, 2420 from Neral. Cheers to the award-winning John Holden."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7148.58,
+      "endSeconds": 7151.66,
+      "text": "That's my, uh, my nom de plume."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7151.94,
+      "endSeconds": 7158.02,
+      "text": "Andrew Grummett. 2222, Road Ducks. Thank you for the API. It's the gift that keeps on giving."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7158.02,
+      "endSeconds": 7164.3,
+      "text": "And thank you for making that web app framework, Andrew Grummett. It's important. It's going to be real important moving forward."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7164.3,
+      "endSeconds": 7170.74,
+      "text": "Andrew is one of those guys that just, he sneaks around and pops up with a feature and just like, just comes out of nowhere, you know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7170.74,
+      "endSeconds": 7182.05,
+      "text": "I also think he probably made a lot of money somewhere. I got a feeling Andrew left my loser company and then went somewhere and had an IPO event or something. I have a feeling Andrew's doing good and I'm happy for him."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7182.05,
+      "endSeconds": 7183.38,
+      "text": "Well, good."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7183.38,
+      "endSeconds": 7209.52,
+      "text": "Lincoln Park rules through Fountain, 10,000 sats. Hey guys, I'm not sure if this is a namespace thing, but I think bookmarks would be a great addition to Podcasting 2.0 apps. I'm on the go when I'm listening to podcasts most of the time, and it would be great to just hit a button on my lock screen to bookmark something I could clip or share in the future. I know Pocket Casts has this as a premium feature, so maybe a collab with them is in order to collab."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7209.6,
+      "endSeconds": 7214.99,
+      "text": "Uh, P.S., Adam, it would be awesome if you could come on Ungovernable Misfits in the future."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7214.99,
+      "endSeconds": 7223.24,
+      "text": "All right, I'm sure we can work that out. Um, bookmarking is a, that's an app feature, right? That's a native to the apps, I guess."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7223.24,
+      "endSeconds": 7227.05,
+      "text": "Yeah, I don't know that that, that doesn't really feel like a namespace thing."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7227.05,
+      "endSeconds": 7228.22,
+      "text": "No."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7229.84,
+      "endSeconds": 7232.61,
+      "text": "I feel like we're going back in time."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7232.61,
+      "endSeconds": 7240.13,
+      "text": "It is my, it is my retro go back in time harp. I'm going to have to remove that one. It's too easy for y'all."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7240.13,
+      "endSeconds": 7246.1,
+      "text": "Okay. Uh, and we got the delimiter. Comstreet blogger, 25,000 sats through Fountain."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7246.2,
+      "endSeconds": 7278.65,
+      "text": "Howdy, fellow, fellow audio files, Adam and Dave. Get ready for the ultimate audio adventure with the Podcastage YouTube channel and audio podcast, hosted by the one and only Bandrew, the extreme audiophile. Are you weary of sifting through endless streams of audio mediocrity? Look no further. The Podcastage podcast is your one-stop shop for all things about microphones. Visit www.podcastage.com or search for Podcastage on YouTube. Yo."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7278.65,
+      "endSeconds": 7279.45,
+      "text": "CSB."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7279.45,
+      "endSeconds": 7286.28,
+      "text": "Thank you, CSB. Yeah, Bandrew's a good guy, man. If you want to know about, about gear, Bandrew's your guy. That's for sure."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7286.56,
+      "endSeconds": 7289.63,
+      "text": "CSB always throwing sats at other people."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7289.63,
+      "endSeconds": 7291.79,
+      "text": "That's right. He's a beautiful man."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7291.79,
+      "endSeconds": 7303.79,
+      "text": "Yep. Uh, and we got some monthlies. We got Basil Phillip, $25. Thank you, Basil. Uh, Lauren Ball, $24.20. Thank you, Lauren."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7303.79,
+      "endSeconds": 7313.38,
+      "text": "We got, uh, Christopher Harbarik. $10. Mitch Downey, $10. Joseph Morocco, $5. And Emilio Cano Molina, $4."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7314.18,
+      "endSeconds": 7316.4,
+      "text": "Nice. Look at that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7316.4,
+      "endSeconds": 7316.94,
+      "text": "That's our group."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7316.94,
+      "endSeconds": 7322.44,
+      "text": "Dreb just, uh, posted a link to a Swiss Army app image."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7322.44,
+      "endSeconds": 7324.14,
+      "text": "True. What is this?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7324.14,
+      "endSeconds": 7331.9,
+      "text": "Dreb, he's the chaptermeister man, the guy. He's out of control. He's out of control. I like it. I'll use it. I'll use it, Dreb. I'll use it for the art. That's great."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7331.9,
+      "endSeconds": 7332.68,
+      "text": "Oh, nice."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7332.68,
+      "endSeconds": 7351.75,
+      "text": "Thank you all very much. Uh, the whole project here is value for value. And what a, what a fantastic amount of value we've received today. I know we're all just playing around, but man, what a great, um, what a great application Helipad is. And, uh, and it worked because it sucked you all in and you sent lots of sats value for value. I love it. I love it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7351.75,
+      "endSeconds": 7359.54,
+      "text": "Eric PP, send me your, um, send me your wallet, man. I want to put you, I want to put you in some splits. You deserve it."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7359.54,
+      "endSeconds": 7378.81,
+      "text": "We gotta, you know. We've, we've got to, we've got to remember our devs, man, who aren't necessarily in the flow. Uh, so, Alex Gates, send me your split, man. Send me your split info. We've got to put some people into these splits. Make sure that people who are doing this work get, uh, get the value out of it as well. Consider doing that on your own podcast, I would say."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7378.81,
+      "endSeconds": 7388.42,
+      "text": "Yeah, Alex is working on a project, uh, right now. Hopefully, I have some, something to, something to report back on that here in the next few weeks. Pod ping, top secret pod ping project."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7388.42,
+      "endSeconds": 7389.42,
+      "text": "Oh."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7389.42,
+      "endSeconds": 7392,
+      "text": "Yeah, don't unblock, don't unblock."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7392,
+      "endSeconds": 7400.46,
+      "text": "Top secret, top secret, oh, okay. Do you have an NDA for me to sign? Did you put him under NDA? Did you put him under non-compete?"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7401.68,
+      "endSeconds": 7404.14,
+      "text": "We're doing it all on Monero."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7404.46,
+      "endSeconds": 7410.71,
+      "text": "Hey, hey, you know, if someone would do it, if someone would do it, it'd be good for me. I'm fine with that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7410.71,
+      "endSeconds": 7414.82,
+      "text": "Man, there's a crackdown on privacy coins. Hard. Like."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7414.82,
+      "endSeconds": 7415.4,
+      "text": "Yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7415.4,
+      "endSeconds": 7419.2,
+      "text": "Like, some of those privacy coins, like Monero, getting, like, delisted off exchanges and stuff."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7419.2,
+      "endSeconds": 7420.5,
+      "text": "Oh, really? I don't know."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7420.5,
+      "endSeconds": 7443.12,
+      "text": "Yeah, I don't know what exactly is going on. I don't really keep track of it, but I have, I subscribe to this newsletter. It's like a, it's like a crypto newsletter that tells us about all kinds of things, and, uh, they've been talking about that lately, about all these, all these privacy coins that have been just like, uh, like, evaporating, they're just getting, they're evaporating off the exchanges."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7443.12,
+      "endSeconds": 7447.58,
+      "text": "Because people are scared. Yeah, of course. People don't want to go to jail."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7447.58,
+      "endSeconds": 7450.98,
+      "text": "When the tornado cash and all that stuff started happening."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7450.98,
+      "endSeconds": 7456.05,
+      "text": "Let's be honest. They were doing, they were advertising, uh, for, you know, criminals."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7456.05,
+      "endSeconds": 7457.92,
+      "text": "Yeah, tornado cash, yeah, yeah."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7457.92,
+      "endSeconds": 7459.99,
+      "text": "Yeah, it's like, ah, okay, whatever."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7459.99,
+      "endSeconds": 7460.86,
+      "text": "Yeah, don't do that."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7460.86,
+      "endSeconds": 7475.38,
+      "text": "No, don't. It's just, no, it's not, it's not a good idea. Yeah, data scientist Eric, man, thank you so much for coming on the show today. Thank you for all that you're doing. We really appreciate it. It's great to have you and, uh, great to have a, a Hoosier. Uh, on the show."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_05",
+      "startSeconds": 7475.38,
+      "endSeconds": 7481.42,
+      "text": "Oh, pleasure to be here, and thanks for cleaning up the boardroom after that chaos last week, I tell you. My goodness."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7482.68,
+      "endSeconds": 7485.94,
+      "text": "Don't, don't turn on the black light. Leave it off."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7486.36,
+      "endSeconds": 7492.48,
+      "text": "Alright, everybody, have yourselves a great weekend. Boardroom, thank you for being with us. Dave, brother, have a good weekend."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7492.48,
+      "endSeconds": 7493.5,
+      "text": "You too, man."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7493.5,
+      "endSeconds": 7503.08,
+      "text": "And, uh, we'll be back. Uh, next week, we'll do it again on Friday. We'll bring you another board meeting of Podcasting 2.0. Till then, take care. Have a great weekend, everybody."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7503.08,
+      "endSeconds": 7516.28,
+      "text": "[Music]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7516.28,
+      "endSeconds": 7526.69,
+      "text": "Podcasting rules. You do you. You have been listening to Podcasting 2.0. Visit podcastindex.org for more information."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7526.69,
+      "endSeconds": 7531.58,
+      "text": "Go podcasting! You doo boo boo."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7531.58,
+      "endSeconds": 7533.89,
+      "text": "[Music]"
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_04",
+      "startSeconds": 7533.89,
+      "endSeconds": 7535.28,
+      "text": "Doop boop boop."
+    },
+    {
+      "sourceSpeakerKey": "SPEAKER_01",
+      "startSeconds": 7535.28,
+      "endSeconds": 7536.85,
+      "text": "Doop boop boop."
+    }
+  ]
+}

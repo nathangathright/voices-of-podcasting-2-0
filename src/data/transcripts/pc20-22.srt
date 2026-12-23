@@ -1,0 +1,3780 @@
+1
+00:00:00,000 --> 00:00:11,600
+Podcasting 2.0 for January 29, 2021, episode 22. This train is rolling. Down some imaginary
+
+2
+00:00:11,600 --> 00:00:21,320
+tracks like Ruby on Rails. It's Friday once again, time for a board meeting of the Podcast
+
+3
+00:00:21,320 --> 00:00:27,200
+Index Podcasting 2.0 project. I'm Adam Curry in Austin, Texas, and now the man who spends
+
+4
+00:00:29,050 --> 00:00:43,000
+64 new languages Dave Jones! I like it when you make developer jokes. That's good. Well, you know, I'm basically a developer hag.
+
+5
+00:00:43,000 --> 00:00:56,490
+Yeah, that's like me making philosophy jokes. Yes. Yeah, I was in in in college my my short time that I spent in college. I was a philosophy major. Oh, really?
+
+6
+00:00:56,490 --> 00:01:03,050
+I was, yes. How long did you last? About two years. Oh man, I did three months. That
+
+7
+00:01:03,050 --> 00:01:08,210
+was it. It was about a year and a half longer than I expected to last, but I gave it a good
+
+8
+00:01:08,210 --> 00:01:13,490
+willpower. I'm like, all right, I think I like the communication classes, like the broadcast
+
+9
+00:01:13,490 --> 00:01:18,570
+classes, but I'm already running the radio station and everyone's running around smoking
+
+10
+00:01:18,570 --> 00:01:24,490
+weed and drinking beer. I come from Amsterdam. I don't need this shit. Back when I was in
+
+11
+00:01:25,600 --> 00:01:40,810
+for and so that was going to be like I was a sys admin already has a day job and I was like I'm not learning anything here that's going to help me put food on my table and I've already got a wife and a kid coming like this now it's not working. Oh man shotgun wedding huh.
+
+12
+00:01:40,810 --> 00:01:53,200
+Yeah. I heard about you, guys, down south. With the angry dad with the gun. Oh yeah. Oh yeah. Well, it's time for our board meeting. How are you, Dave? How was the week?
+
+13
+00:01:53,200 --> 00:02:07,880
+Oh, it's doing pretty good. It's a little busy, but it's doing fine. Has AP written an article yet about how podcasting allowed the GameStop thing to happen?
+
+14
+00:02:07,880 --> 00:02:22,020
+Well, I think the sequence is as follows. First, we have to determine that they were obviously alt-right, white nationalist, Nazi KKK, quadruons, racists, who voted for Donald Trump. Then, then we can say
+
+15
+00:02:22,020 --> 00:02:36,965
+and they have podcasts. Yeah, that's right. And they radicalize, they self radicalize. That's right. That's right. Yeah. And they listened to the Orange Pill podcast with Max Keiser and Ooh, and then I'll do it and they're building they're building secret systems with pop.
+
+16
+00:02:36,965 --> 00:02:49,810
+podcasting 2.0. There's a tag. They got tags. You're gonna short game start with your tags. So I made my developer joke about.
+
+17
+00:02:49,810 --> 00:02:54,850
+Languages, but I think it's kind of a big deal, I think. You did something with language, which
+
+18
+00:02:56,610 --> 00:03:00,930
+I just saw some responses from a couple of the developers. I'm like, okay, whatever you're doing
+
+19
+00:03:00,930 --> 00:03:09,490
+here is good. Oh yeah, thanks. Well, you know, part of the issue that we've seen with the language
+
+20
+00:03:09,490 --> 00:03:16,690
+stuff in the RSS is that not all the, well, a couple of things, not all the podcasts feeds
+
+21
+00:03:17,270 --> 00:03:30,080
+specify the language element and then if they do, they're not always accurate. And so I figured it's best to try to...
+
+22
+00:03:30,080 --> 00:03:45,550
+At the very beginning when I was first designing the database the table schema I said okay, there's gonna be a language and the user's gonna be an issue. There's gonna be a language field and then there's are gonna be a detected language field or a language detected and
+
+23
+00:03:45,550 --> 00:03:59,990
+So that language detected field in the new in the newsfeeds table has been sitting there just unused for months now. And so I finally got around to doing the work to get it up to get that that thing rolling. And so
+
+24
+00:03:59,990 --> 00:04:13,750
+There's going to be what it's doing right now is it's going through and it's just cat it's cattle categorizing each language that it detects in the feed. And so there'll be in the API responses.
+
+25
+00:04:13,750 --> 00:04:19,070
+In the future, once this process finishes, in API responses, they'll be both of those
+
+26
+00:04:19,070 --> 00:04:22,230
+fields, they'll be a language and a detected language.
+
+27
+00:04:22,230 --> 00:04:24,230
+Very nice.
+
+28
+00:04:24,230 --> 00:04:28,590
+Yeah, maybe it was the international devs who were like, oh, this is nice.
+
+29
+00:04:28,590 --> 00:04:29,590
+Finally.
+
+30
+00:04:29,590 --> 00:04:31,830
+Yeah, I think there's a lot.
+
+31
+00:04:31,830 --> 00:04:39,030
+So what prompted me to start to kind of pick this ball up was I've gotten like two or three
+
+32
+00:04:39,030 --> 00:04:41,510
+emails over the last couple of months.
+
+33
+00:04:41,510 --> 00:04:57,235
+from people from other podcast platforms, not hosting platforms, but just like guys that do audio work in the podcast world and they have
+
+34
+00:04:57,235 --> 00:05:10,780
+And all three of them have asked me, has said, somebody told me about y'all's work and I'm wondering how much data you have around language languages and podcasts.
+
+35
+00:05:10,780 --> 00:05:16,540
+And so, and I don't know why this is a thing right now, as somebody can enlighten me maybe, but it,
+
+36
+00:05:17,420 --> 00:05:21,020
+you know, it was enough of, well, everybody's asking about this a lot. I mean, it's not
+
+37
+00:05:21,020 --> 00:05:26,780
+got to be that hard. So I'm just going to do that. And I'm going to dump out the next feed dump.
+
+38
+00:05:26,780 --> 00:05:34,700
+Well, this, let's look at it this way. Apple has different portals per country, obviously.
+
+39
+00:05:35,780 --> 00:05:41,900
+So I can see where someone presenting something in a different country might want to be able
+
+40
+00:05:41,900 --> 00:05:45,860
+to highlight the language of that country no matter what their project is.
+
+41
+00:05:45,860 --> 00:05:55,060
+Do you remember the guy that gave us a list of podcasts from Kazakhstan?
+
+42
+00:05:55,060 --> 00:05:56,060
+Yeah, of course.
+
+43
+00:05:56,060 --> 00:05:58,060
+I listen to all of them.
+
+44
+00:05:58,060 --> 00:05:59,060
+They're great.
+
+45
+00:05:59,060 --> 00:06:00,060
+Look at Rudy.
+
+46
+00:06:00,060 --> 00:06:01,060
+Yeah, he...
+
+47
+00:06:02,200 --> 00:06:15,195
+He was highlighting the issue with having, you know, in Kazakhstan they have... Oh, funky ass characters. Well, no, no, he was saying that they had two language, two primary languages.
+
+48
+00:06:15,195 --> 00:06:27,770
+Kazakh and Russian. And so even though you have the same country, there's like two major languages spoken there. Just so that a podcast is
+
+49
+00:06:27,770 --> 00:06:40,330
+is from Kazakhstan doesn't mean it's going to be a particular language. So the language actually becomes pretty critical. Or, you know, whoever wants to pay us more, Putin.
+
+50
+00:06:40,330 --> 00:06:54,670
+We'll just change the language. You guys can't have Kazakh. Oil money. I'm on oil. He will take some of that. I've got two and this is completely off topic.
+
+51
+00:06:54,670 --> 00:06:58,870
+I just heard this on the way home for lunch.
+
+52
+00:06:58,870 --> 00:07:03,910
+One phrase that irritates the hell out of me is, does that make sense?
+
+53
+00:07:03,910 --> 00:07:04,910
+Huh.
+
+54
+00:07:04,910 --> 00:07:05,910
+I don't know why.
+
+55
+00:07:05,910 --> 00:07:08,310
+I think I sometimes say that to you.
+
+56
+00:07:08,310 --> 00:07:09,310
+I say it too.
+
+57
+00:07:09,310 --> 00:07:10,310
+Oh.
+
+58
+00:07:10,310 --> 00:07:14,910
+I think that's what irritated me is I called, I heard it and I was like, God, it's annoying.
+
+59
+00:07:14,910 --> 00:07:17,390
+And I was like, wait, I did that this morning.
+
+60
+00:07:17,390 --> 00:07:18,550
+I hate that I do that.
+
+61
+00:07:18,550 --> 00:07:19,550
+Why?
+
+62
+00:07:19,550 --> 00:07:20,550
+What's wrong with it?
+
+63
+00:07:20,550 --> 00:07:21,550
+Does that make sense?
+
+64
+00:07:23,730 --> 00:07:36,040
+for their uh... uh... because i think it's it's filler it becomes like uh... and i need to be efficient in my life dammit i listen to podcasts at double speed
+
+65
+00:07:36,040 --> 00:07:48,350
+Get to the point people, tell me what you want. It's as annoying to me as like far left, far right, mid, center, right, center, left. Oh, okay. Yeah. Well, I have lots of things like that that irritate me.
+
+66
+00:07:48,350 --> 00:07:53,230
+Sure. But that's not important right now.
+
+67
+00:07:54,030 --> 00:07:57,390
+No, I'm talking about language that brought that up in my head.
+
+68
+00:07:57,390 --> 00:08:00,830
+Yeah, I know. I'm just doing it important just because I like doing it that way.
+
+69
+00:08:01,870 --> 00:08:07,630
+Now, I think we'll have a pretty good... I'm just watching... I've been going through there
+
+70
+00:08:07,630 --> 00:08:14,590
+and I'm spot checking. So like every... I don't know, I'll just eyeball it once every hour or so
+
+71
+00:08:17,260 --> 00:08:24,620
+That is not detecting some crazy language. That's not true. But it's pretty, it's been dead on
+
+72
+00:08:24,620 --> 00:08:31,580
+accuracy so far. Anyway, it's going. I think we're gonna have something pretty nice when it's finished.
+
+73
+00:08:31,580 --> 00:08:42,300
+I heard on Pod News, Cridland, he says 5% of all the feeds he has in his database are Podcasting 2.0
+
+74
+00:08:44,490 --> 00:08:46,370
+That seems low to me.
+
+75
+00:08:46,370 --> 00:08:47,370
+I don't know.
+
+76
+00:08:47,370 --> 00:08:48,370
+Really?
+
+77
+00:08:48,370 --> 00:08:49,890
+Did it actually have it?
+
+78
+00:08:49,890 --> 00:08:50,890
+No, I don't know.
+
+79
+00:08:50,890 --> 00:08:51,890
+Of all the podcasts?
+
+80
+00:08:51,890 --> 00:08:55,290
+Well, I mean, you've got, let's see.
+
+81
+00:08:55,290 --> 00:08:56,410
+I was happy with 5%.
+
+82
+00:08:56,410 --> 00:08:58,730
+I'm like, okay, that's a real start.
+
+83
+00:08:58,730 --> 00:09:00,970
+Let me see.
+
+84
+00:09:00,970 --> 00:09:07,930
+So I mean, Bussprout themselves have 80 something thousand Podcast 2.0 enabled feeds.
+
+85
+00:09:07,930 --> 00:09:08,930
+Right.
+
+86
+00:09:08,930 --> 00:09:10,570
+So what's 5% of 1.5?
+
+87
+00:09:12,070 --> 00:09:24,310
+Uh, 300,000. No, that's too much. 30,000? No. Uh, no. I'm really bad at this. All right. So,
+
+88
+00:09:24,310 --> 00:09:35,830
+10% would be, uh, 170,000. Right? That would be 10% and 5% would be, uh, 35,000.
+
+89
+00:09:36,700 --> 00:09:52,735
+75,000. 75,000, I'm sorry. Yeah. So it's just buzz. It's just buzz sprout. There you go. We've solved the riddle. See, that's the thing is it's not, it's not just buzz sprout. It's also fireside and it's also, uh, I don't know. Someone's jacking us with their numbers.
+
+90
+00:09:52,735 --> 00:10:05,150
+Yeah, Cridlin. What are you doing? What are you doing, Cridlin? Get us some d- Oh wait, what this always does, you gotta be careful because this will spawn five new threads.
+
+91
+00:10:05,150 --> 00:10:10,750
+Arguments from every hoster about who has more.
+
+92
+00:10:10,750 --> 00:10:11,750
+Arguments.
+
+93
+00:10:11,750 --> 00:10:12,750
+Oh yeah.
+
+94
+00:10:12,750 --> 00:10:13,750
+Hosting arguments.
+
+95
+00:10:13,750 --> 00:10:14,750
+Spats.
+
+96
+00:10:14,750 --> 00:10:15,750
+Spats.
+
+97
+00:10:15,750 --> 00:10:18,750
+Hey, congratulations to PodStation.
+
+98
+00:10:18,750 --> 00:10:20,750
+Yeah, that was cool.
+
+99
+00:10:20,750 --> 00:10:24,990
+Integrating value for value with the keysend with streaming sats.
+
+100
+00:10:24,990 --> 00:10:25,990
+Very cool.
+
+101
+00:10:25,990 --> 00:10:30,870
+I have a lot of UX ideas, of course.
+
+102
+00:10:32,700 --> 00:10:37,820
+I'm not getting the satisfaction. Why am I not getting the satisfaction? It's because I'm not seeing a counter.
+
+103
+00:10:37,820 --> 00:10:43,100
+You know, when you're in Sphinx chat, you see the sats go down every minute.
+
+104
+00:10:43,100 --> 00:10:52,020
+And that's even not the way I want it. It's not as satisfying. But when I popped open the log, and for those who don't know, Podstation is a Chrome plugin.
+
+105
+00:10:52,020 --> 00:11:00,380
+And it's lickety-split, very fast, and it's always there in my browser menu. So whenever I'm doing something in the studio, it's real easy.
+
+106
+00:11:02,120 --> 00:11:05,360
+Um, lickety split, lickety split, sorry.
+
+107
+00:11:05,480 --> 00:11:07,360
+I'm boomer, boomer, boomer language.
+
+108
+00:11:07,960 --> 00:11:11,200
+And my wife makes fun of me for saying Johnny on the spot.
+
+109
+00:11:12,320 --> 00:11:15,880
+So you, uh, so you pop open the log and you see the payments and you see it
+
+110
+00:11:15,880 --> 00:11:20,080
+accruing, uh, the, the number of payments and I had something about it was really
+
+111
+00:11:20,080 --> 00:11:24,480
+exciting. And of course I'm sitting there with the, uh, yeah, with the, with my own
+
+112
+00:11:24,480 --> 00:11:27,080
+podcast, I'm looking for a podcast.
+
+113
+00:11:27,100 --> 00:11:28,100
+I'm paying myself.
+
+114
+00:11:28,100 --> 00:11:29,100
+Oh, that's so cool.
+
+115
+00:11:29,100 --> 00:11:30,100
+Oh, look at it coming.
+
+116
+00:11:30,100 --> 00:11:31,100
+You're going to go blind.
+
+117
+00:11:31,100 --> 00:11:32,100
+That's right.
+
+118
+00:11:32,100 --> 00:11:41,580
+Satoshi Nakamoto comes around and pokes your eyes out.
+
+119
+00:11:41,580 --> 00:11:45,020
+Also congrats to Podverse 3.0 in beta.
+
+120
+00:11:45,020 --> 00:11:46,940
+Tried it out today on GrapheneOS.
+
+121
+00:11:46,940 --> 00:11:49,700
+Yeah, it's because you're on Android.
+
+122
+00:11:49,700 --> 00:11:54,100
+I got screwed because I can't try to install it.
+
+123
+00:11:54,430 --> 00:12:06,700
+gave it to me and then jerked a rug out from under me. What happened? They said they're not ready for iOS yet. They're waiting on the app store approval or something like that. Oh, of course. Yeah, the Indian giver.
+
+124
+00:12:06,700 --> 00:12:21,330
+Wow, racist much. Dave Jones, man. You sure you have young kids? I mean, how come they're not busting your ass on this kind of language? Is Indian giver? Oh my god.
+
+125
+00:12:21,330 --> 00:12:28,050
+No, yeah, I'm sure that's taken away. It implies that American Native Americans are cheats.
+
+126
+00:12:29,170 --> 00:12:33,010
+You're a racist too. It's not Native Americans, it's Indigenous peoples.
+
+127
+00:12:33,010 --> 00:12:37,410
+Actually, American Indians is how they prefer to be called. I have on good authority.
+
+128
+00:12:38,050 --> 00:12:40,130
+Oh, okay. Well, we're all wrong.
+
+129
+00:12:40,130 --> 00:12:43,170
+Yeah, and everything I see is they like Washington Redskins. It's like,
+
+130
+00:12:43,170 --> 00:12:45,410
+hey, we had a team and no more anyway.
+
+131
+00:12:45,410 --> 00:12:48,050
+Oh, yeah, I heard that too. No team for you.
+
+132
+00:12:48,050 --> 00:12:49,010
+Yeah, shut up.
+
+133
+00:12:49,520 --> 00:12:59,520
+But it's great. Real fast, real simple. They have the chapter images integrated, super slick.
+
+134
+00:12:59,520 --> 00:13:04,960
+And that's, it's on default. So when you're playing the episode, it shows you the time
+
+135
+00:13:04,960 --> 00:13:11,640
+code from when to when it'll display and then it pops, it pops the next one. I didn't see
+
+136
+00:13:11,640 --> 00:13:16,660
+any way to jump through this, which tickled my fancy. I didn't see a way to get the full
+
+137
+00:13:18,940 --> 00:13:22,780
+It's not how I want people to use it anyway, but that I couldn't find and they don't have
+
+138
+00:13:22,780 --> 00:13:25,820
+transcript in, they just ran out of screen real estate.
+
+139
+00:13:25,820 --> 00:13:28,540
+So you were happy for lack of a feature.
+
+140
+00:13:28,540 --> 00:13:33,500
+Oh yeah, no, like groovy. If it's in there, keep it hidden. I don't want people jumping around.
+
+141
+00:13:35,020 --> 00:13:40,380
+But I love the transcript and not so much because I need to see what's being said, but for the,
+
+142
+00:13:40,380 --> 00:13:46,220
+like what Podfriend has, you know, you can search the transcript. You have, this is a,
+
+143
+00:13:46,820 --> 00:14:01,685
+a major, major lifesaver. So often someone will say or even I'm thinking, do we talk about that? Or more to the point, my co-host, John C. Dvorak will say, nah, never say that.
+
+144
+00:14:01,685 --> 00:14:14,010
+That's exactly how he sounds. That is a true representation. Yes. And so that I can at least find, if I kind of know the general episode,
+
+145
+00:14:14,010 --> 00:14:19,250
+I can find stuff on bingit.io, which is our search engine that looks through the show notes.
+
+146
+00:14:19,250 --> 00:14:20,490
+Okay, here's the topic.
+
+147
+00:14:20,490 --> 00:14:21,490
+What episode was it?
+
+148
+00:14:21,490 --> 00:14:23,970
+Go to the episode, click on the search, boom.
+
+149
+00:14:23,970 --> 00:14:32,650
+And Tom Schuering, who's in Australia, who I've known for decades, he's my official digital
+
+150
+00:14:32,650 --> 00:14:39,890
+archivist, he has been backdating archives of all the shows.
+
+151
+00:14:42,160 --> 00:14:51,040
+Uploading them to otter.ai and he's building a search engine of the entire transcripts of the show, which is now, you know, 1316 transcripts.
+
+152
+00:14:51,040 --> 00:15:07,120
+So there's a lot of cool shit you can do. And what's cool about it is, you know, we have protocols, you know, we have SRT and so it's easy to shuttle things around and you know, kind of what's expected and more people can contribute to that work.
+
+153
+00:15:07,380 --> 00:15:21,590
+I find that incredibly useful. They say, yeah, it was on that show and it's like two or three hours. You're not going to go skipping around. It's easier to just type in some words and you're there.
+
+154
+00:15:21,590 --> 00:15:31,960
+If he needs my stop word list for the people search I'll be glad to give it to him because that can give you some real juice. Ooh, well I'm sure he listens so I'm sure he'll like it.
+
+155
+00:15:31,960 --> 00:15:44,260
+Because I've been thinking about somebody sent me an email asking about just general episode search So once the person once the person tag baked. Yeah, that's so good We'll be able to
+
+156
+00:15:44,260 --> 00:15:59,340
+flip the person search to use the person tag. But then we still need like a general episode search. And so like I'll just turn the person search into a general episode search because here's like I find myself
+
+157
+00:15:59,340 --> 00:16:06,100
+Searching, using the person's search, but just putting in other stuff that I know are
+
+158
+00:16:06,100 --> 00:16:07,100
+not people's names.
+
+159
+00:16:07,100 --> 00:16:13,240
+And it gives me a bunch of good criteria, a bunch of good results.
+
+160
+00:16:13,240 --> 00:16:22,960
+So the word podcasting is not in the stop word list, so that'll return.
+
+161
+00:16:25,240 --> 00:16:30,720
+Podcasting LND or something like that.
+
+162
+00:16:30,720 --> 00:16:33,680
+You're going to get some hits from other things.
+
+163
+00:16:33,680 --> 00:16:34,680
+Sure.
+
+164
+00:16:34,680 --> 00:16:35,960
+I know it's not sorcery.
+
+165
+00:16:35,960 --> 00:16:36,960
+I understand.
+
+166
+00:16:36,960 --> 00:16:39,600
+You can only do so much.
+
+167
+00:16:39,600 --> 00:16:40,600
+But it's helpful.
+
+168
+00:16:40,600 --> 00:16:49,100
+And so if we had the general...what I'm doing is resisting the urge to go and put all that
+
+169
+00:16:49,100 --> 00:16:51,040
+stuff in the freedom of the floor.
+
+170
+00:16:51,040 --> 00:16:52,040
+Yeah.
+
+171
+00:16:54,520 --> 00:17:05,960
+What seems to me, you know, look, Apple is doing on-the-fly transcription, or at least they say they are, everyone's going to be doing on-the-fly transcription so they can help you find shows.
+
+172
+00:17:05,960 --> 00:17:17,920
+It seems to me that now that we have kind of a standard, and SRT is the one that I've seen applied the most, yeah, Daniel J, I hear you, it should all be JSON, I know.
+
+173
+00:17:17,920 --> 00:17:21,040
+But we just happen to have this.
+
+174
+00:17:21,270 --> 00:17:27,190
+It seems like such an opportunity for someone to create another project that's not you and I, Dave.
+
+175
+00:17:27,190 --> 00:17:33,990
+Another project which is podcast transcripts and you could just upload your transcripts or it'll
+
+176
+00:17:33,990 --> 00:17:37,990
+automatically pull in from your feed if you have them included which is the way to go.
+
+177
+00:17:38,550 --> 00:17:45,190
+And that will be a kick-ass search engine. Some search nuts will have so much fun with that,
+
+178
+00:17:45,190 --> 00:17:47,750
+like you. So that's why I'm really going to try and help you resist.
+
+179
+00:17:48,350 --> 00:17:52,990
+They would have a lot of fun with that because that is where all the juice is, man.
+
+180
+00:17:52,990 --> 00:17:54,790
+Well, like Pod...
+
+181
+00:17:54,790 --> 00:17:56,990
+Okay, so here's an example.
+
+182
+00:17:56,990 --> 00:18:01,990
+Here's something for Podverse, Mitch.
+
+183
+00:18:01,990 --> 00:18:09,830
+Do the value blog, do the lightning stuff because when you have clips, that is a way
+
+184
+00:18:09,830 --> 00:18:12,950
+to not only fund Podverse with...
+
+185
+00:18:13,000 --> 00:18:26,435
+with your 1% off that, but also to, that's a money machine for podcasters. If they have good content, and that content gets clipped a lot, think about, you know, we've talked about before, like the...
+
+186
+00:18:26,435 --> 00:18:41,990
+the clipping and sound bites and those kinds of things are like, they're like, uh, with the hand claps on medium. Yeah, exactly. Like, like hearts, hearts, hand claps. Yep. Yep. Yeah. But you get paid, but in this, but in this scenario, you get paid for it.
+
+187
+00:18:41,990 --> 00:18:47,030
+Yeah, beautiful. Yeah, you're not just clicking a stupid icon on a website. You're actually like,
+
+188
+00:18:47,030 --> 00:18:51,190
+there's real value behind that. Along those lines, just as a side note,
+
+189
+00:18:52,550 --> 00:18:56,790
+you'll be talking this morning, we had a Zoom call with the executive director of Ronald
+
+190
+00:18:56,790 --> 00:19:02,310
+McDonald House Charity Central, Texas, where Tina used to work. She was chief marketing, chief
+
+191
+00:19:02,310 --> 00:19:06,710
+communications officer. And because of all the people that are moving to Austin, you know, we've
+
+192
+00:19:07,330 --> 00:19:26,770
+And the Ronald McDonald House, for those who don't know it, is a very popular place
+
+193
+00:19:26,770 --> 00:19:31,250
+to come to, to Austin Dell Children's, mainly.
+
+194
+00:19:31,250 --> 00:19:33,670
+And the Ronald McDonald House, for those who don't know it, is a very popular place to
+
+195
+00:19:33,670 --> 00:19:46,880
+What they do is they offer rooms and kitchen and food and internet computers, whatever you need and privacy and all kinds of stuff in a sense of community really at the house where you can stay.
+
+196
+00:19:46,880 --> 00:20:03,090
+And there's no charge for anybody, whether you're a billionaire or off the street. And they do suggest, if you can, toss us 40 bucks a day. Anyway, so they need to add, they have 23 rooms now that they're going to add, I think,
+
+197
+00:20:03,090 --> 00:20:15,090
+I'm going to set you up with a wallet and I know everybody there, so I'll set up the CFO.
+
+198
+00:20:15,090 --> 00:20:19,090
+And whenever someone listens to any of my shows,
+
+199
+00:20:19,090 --> 00:20:21,090
+I'll set up the CFO.
+
+200
+00:20:21,090 --> 00:20:23,090
+And whenever someone listens to any of my shows,
+
+201
+00:20:23,090 --> 00:20:25,090
+I'll set up the CFO.
+
+202
+00:20:25,090 --> 00:20:28,870
+And whenever someone listens to any of my shows,
+
+203
+00:20:28,870 --> 00:20:31,910
+The piece of my action is going to go straight to you guys.
+
+204
+00:20:31,910 --> 00:20:32,710
+And they're like, really?
+
+205
+00:20:32,710 --> 00:20:33,270
+You can do that?
+
+206
+00:20:33,270 --> 00:20:33,910
+I said, oh, yeah.
+
+207
+00:20:34,630 --> 00:20:35,430
+That's so cool.
+
+208
+00:20:35,430 --> 00:20:39,750
+And I thought, you know, if you go to podcasterwallet.com in the future, just as an idea,
+
+209
+00:20:39,750 --> 00:20:41,870
+I'm, this is not something we should do.
+
+210
+00:20:42,550 --> 00:20:47,590
+Um, I can easily see where there would be a box that said, Hey, do you want to add
+
+211
+00:20:47,590 --> 00:20:50,630
+a something for a couple of charities or for a charity?
+
+212
+00:20:50,630 --> 00:20:53,430
+You want to add one for your own charity, but we could have pre-populated.
+
+213
+00:20:53,870 --> 00:20:55,730
+Uh, no drop down.
+
+214
+00:20:56,330 --> 00:20:57,350
+That's a great idea.
+
+215
+00:20:57,350 --> 00:20:57,950
+Isn't that cool?
+
+216
+00:20:58,630 --> 00:20:58,930
+Yeah.
+
+217
+00:20:58,930 --> 00:20:59,430
+It does.
+
+218
+00:20:59,430 --> 00:21:02,230
+It's just like the checkout line at the, at the grocery store.
+
+219
+00:21:02,230 --> 00:21:02,830
+Exactly.
+
+220
+00:21:02,830 --> 00:21:04,030
+Exactly.
+
+221
+00:21:04,150 --> 00:21:04,890
+Exactly.
+
+222
+00:21:05,270 --> 00:21:06,190
+That's super cool.
+
+223
+00:21:06,190 --> 00:21:06,710
+Like, okay.
+
+224
+00:21:06,710 --> 00:21:12,150
+For, well, I've got all, uh, I see your Ron and McDonald house and I, and I raise
+
+225
+00:21:12,150 --> 00:21:15,470
+you a, a Birmingham civil rights Institute.
+
+226
+00:21:15,610 --> 00:21:17,630
+I mean, when you start, exactly.
+
+227
+00:21:18,190 --> 00:21:19,890
+We went there on MLK day.
+
+228
+00:21:20,070 --> 00:21:22,350
+Like, uh, I got that day off.
+
+229
+00:21:22,510 --> 00:21:35,205
+uh... this year so uh... marlothy king's uh... this is birthday i guess and marlothy king's birthday we went uh... men and my wife my wife is very she's very involved with uh...
+
+230
+00:21:35,205 --> 00:21:51,060
+Civil rights activism and that kind of thing. So she said, why don't we all go to the Birmingham Civil rights Institute? Because I'd never been. And she's been many times. And so, and this is a treasure that like, no, so few people know about. It's.
+
+231
+00:21:51,060 --> 00:21:55,460
+It's downtown and so it's only just a few blocks away from me.
+
+232
+00:21:55,460 --> 00:22:01,020
+We went and spent half a day there just going through it and it's so good.
+
+233
+00:22:01,020 --> 00:22:09,740
+It just chronicles all of Jim Crow and all the civil rights activism because Birmingham,
+
+234
+00:22:09,740 --> 00:22:10,740
+Alabama was just like that.
+
+235
+00:22:10,740 --> 00:22:11,740
+Oh, it was ground zero.
+
+236
+00:22:11,740 --> 00:22:13,900
+Oh, totally ground zero.
+
+237
+00:22:13,900 --> 00:22:16,060
+And everything was tension.
+
+238
+00:22:16,060 --> 00:22:16,260
+You racist.
+
+239
+00:22:16,660 --> 00:22:22,260
+Yeah, we invented racism. Yeah, you're very good at it. And I love that you're now married
+
+240
+00:22:22,260 --> 00:22:27,540
+to Melissa X. That makes it that much better. Melissa X. I gotta tell her you said that.
+
+241
+00:22:27,540 --> 00:22:34,900
+Please do. I love her. Yeah, but she's like, let's go. And so we went and we spent half the day.
+
+242
+00:22:34,900 --> 00:22:40,020
+And I was thinking there, like they go through all these, you know, it's like room by room,
+
+243
+00:22:40,020 --> 00:22:44,020
+and you have narrators and that kind of thing. I was thinking, man,
+
+244
+00:22:44,430 --> 00:22:47,470
+It would be so good if this place had a podcast.
+
+245
+00:22:47,470 --> 00:22:57,030
+You did a podcast and I'm fired up now after hearing you talking about that to help them
+
+246
+00:22:57,030 --> 00:23:01,550
+start a podcast and put the value block in it.
+
+247
+00:23:01,550 --> 00:23:02,550
+That's the funding.
+
+248
+00:23:02,550 --> 00:23:03,550
+That's awesome.
+
+249
+00:23:03,550 --> 00:23:08,310
+And the more you think about digital money, the more excited you get.
+
+250
+00:23:10,750 --> 00:23:23,605
+process that we've invented and i'll say that we have a new royalties are new with this idea is and and the idea that you can change your royalties easily.
+
+251
+00:23:23,605 --> 00:23:37,720
+your royalty structure. I mean, you could even do this with multi-sig wallets, so it can't change unless you have two or three or five or seven. I mean, there's so many different things you can do. It just is mind-boggling, mind-boggling. And shout out to Ryan Gentry.
+
+252
+00:23:37,720 --> 00:23:41,160
+For mentioning us in the Lightning Labs newsletter. That was very cool.
+
+253
+00:23:41,160 --> 00:23:42,200
+That was a good blog post.
+
+254
+00:23:42,200 --> 00:23:45,240
+Yeah. Our names are Adam Curry and Dave Jones, but otherwise thanks, man.
+
+255
+00:23:48,040 --> 00:23:48,680
+Yeah, douche.
+
+256
+00:23:49,560 --> 00:23:50,200
+Thanks, Ryan.
+
+257
+00:23:52,360 --> 00:23:56,520
+All right. We're going to get to our guests momentarily who have been patiently waiting in
+
+258
+00:23:56,520 --> 00:24:02,280
+the wings. I wonder what that's like. I mean, typically on a show like...
+
+259
+00:24:02,710 --> 00:24:06,630
+I guess they interview right away and they cut it in later and we just force our guests
+
+260
+00:24:06,630 --> 00:24:09,630
+to listen to our crap for 20 minutes.
+
+261
+00:24:09,630 --> 00:24:14,390
+This building pent up demand unleashes creative energy.
+
+262
+00:24:14,390 --> 00:24:16,390
+It really does.
+
+263
+00:24:16,390 --> 00:24:21,430
+And I can't wait to do some hot namespace talk with these two gents.
+
+264
+00:24:21,430 --> 00:24:29,070
+We have the co-founders of RSS.com Podcasting with us here on Podcasting 2.0.
+
+265
+00:24:29,070 --> 00:24:30,430
+We have Alberto Betella.
+
+266
+00:24:30,790 --> 00:24:32,270
+And Ben Richardson, gentlemen.
+
+267
+00:24:32,870 --> 00:24:33,350
+Hey guys.
+
+268
+00:24:33,910 --> 00:24:34,510
+Hello.
+
+269
+00:24:34,750 --> 00:24:35,590
+Did I pronounce that right?
+
+270
+00:24:35,590 --> 00:24:36,070
+Alberto?
+
+271
+00:24:36,070 --> 00:24:36,590
+Betella?
+
+272
+00:24:37,150 --> 00:24:38,150
+That was perfect.
+
+273
+00:24:39,830 --> 00:24:41,830
+Alberto's from Italy originally.
+
+274
+00:24:41,830 --> 00:24:42,310
+Yeah.
+
+275
+00:24:42,430 --> 00:24:48,310
+He's one of those radicals from, uh, from, uh, Barcelona.
+
+276
+00:24:50,550 --> 00:24:52,550
+A mix of Italian and then Spanish.
+
+277
+00:24:52,910 --> 00:24:53,910
+I mean not Barcelona.
+
+278
+00:24:53,910 --> 00:24:57,870
+I'm really confused.
+
+279
+00:24:58,780 --> 00:25:13,775
+You're your sister Liz in Italy. Catalonia. Catalonia. That's what I wanted to say. Catalonia. Yeah. Yeah. Those guys. Where's Willow? She's in Finland. Yeah. My sister is in Ferencia. Oh, thank you for her. All right. Now I have to ask. This will be great.
+
+280
+00:25:13,775 --> 00:25:26,190
+Have you ever heard of Alessandro Pachi? Oof, I don't think so. It seems like a common surname, but I don't. He's a comedian.
+
+281
+00:25:26,190 --> 00:25:32,630
+I guess he did like some famous Italian movie that kids pass around about Pinocchio, only
+
+282
+00:25:32,630 --> 00:25:34,590
+is the X-rated version of Pinocchio.
+
+283
+00:25:34,590 --> 00:25:35,590
+Does this ring a bell?
+
+284
+00:25:35,590 --> 00:25:38,590
+I heard something about that, but I never saw it.
+
+285
+00:25:38,590 --> 00:25:39,590
+See?
+
+286
+00:25:39,590 --> 00:25:42,470
+I'm telling you, my boy is famous.
+
+287
+00:25:42,470 --> 00:25:43,630
+It's the X-rated Pinocchio.
+
+288
+00:25:43,630 --> 00:25:44,630
+Yeah.
+
+289
+00:25:44,630 --> 00:25:53,630
+The only thing you know about a culture that's not American, is their porn.
+
+290
+00:25:53,630 --> 00:25:53,980
+It's not porn.
+
+291
+00:25:53,980 --> 00:25:59,420
+Porn. It's like, it's kind of like, it's like faces, remember faces of death? And these guys are too young, I'm sure.
+
+292
+00:25:59,500 --> 00:26:00,940
+Oh, yeah, I remember that.
+
+293
+00:26:00,940 --> 00:26:06,780
+Face of death. Big regret of my life. Yeah, man. Like we had the VHS and was the 20th copy and
+
+294
+00:26:07,740 --> 00:26:14,300
+some guys had a Betamax, oh, it's better quality. And, or Philips 2000, I had a copy on Philips 2000,
+
+295
+00:26:14,300 --> 00:26:19,260
+that was the great system. And, and it was just all these horrible ways that people die and,
+
+296
+00:26:19,610 --> 00:26:21,890
+And everyone always was like, dude, wait for it.
+
+297
+00:26:21,890 --> 00:26:24,090
+When you wait until they eat the monkey brains at the end.
+
+298
+00:26:24,090 --> 00:26:24,890
+You know, so.
+
+299
+00:26:24,890 --> 00:26:25,810
+Yeah.
+
+300
+00:26:25,810 --> 00:26:26,490
+The guy got pulled.
+
+301
+00:26:26,490 --> 00:26:28,490
+He got his arms and legs drawn and quartered.
+
+302
+00:26:28,490 --> 00:26:30,130
+That's so cool.
+
+303
+00:26:30,130 --> 00:26:33,490
+Man, you just brought up some repressed memories.
+
+304
+00:26:33,490 --> 00:26:35,330
+And now I need to loosen you guys up.
+
+305
+00:26:35,330 --> 00:26:36,170
+Need to get you ready.
+
+306
+00:26:36,170 --> 00:26:37,170
+Oh, man.
+
+307
+00:26:37,170 --> 00:26:38,170
+Yeah.
+
+308
+00:26:38,170 --> 00:26:40,010
+Yeah, if you had a buddy that's like, it's real, man.
+
+309
+00:26:40,010 --> 00:26:40,690
+I swear.
+
+310
+00:26:40,690 --> 00:26:41,970
+I swear it's all real.
+
+311
+00:26:41,970 --> 00:26:42,450
+Yeah.
+
+312
+00:26:42,450 --> 00:26:46,330
+So these guys are OG to the space in the industry.
+
+313
+00:26:48,260 --> 00:26:55,620
+Shit, man, almost the beginning, 2004, 2005. Is that where you guys started out or did you meet later on? What happened?
+
+314
+00:26:55,620 --> 00:27:01,060
+Oh, yeah, so 2005. We met in 2017.
+
+315
+00:27:01,060 --> 00:27:04,020
+Oh, crap. Okay. All right.
+
+316
+00:27:04,020 --> 00:27:07,220
+But we go back a few years.
+
+317
+00:27:07,220 --> 00:27:07,540
+All right.
+
+318
+00:27:07,540 --> 00:27:14,980
+Yeah, Alberto's, he's OG in the sense that when he was doing a, I think his master's thesis, his professor said,
+
+319
+00:27:16,710 --> 00:27:22,150
+My lectures, can you build me a podcast? This is what I've been dreaming of.
+
+320
+00:27:24,950 --> 00:27:31,110
+Yeah, so yeah, 2005, he built that first professor and then turned it into podcast generator
+
+321
+00:27:31,110 --> 00:27:37,510
+and then put it open source because he's a very sharing guy. And so that's when he got started.
+
+322
+00:27:39,350 --> 00:27:43,510
+So the thesis, but Alberta, this thesis, I just got to read this title, okay?
+
+323
+00:27:44,140 --> 00:27:51,700
+From effective computing to empathic adaptive systems, inference and induction of emotion
+
+324
+00:27:51,700 --> 00:27:57,180
+in ecologically valid contexts to foster novel paradigms of human-computer interaction.
+
+325
+00:27:57,180 --> 00:28:01,900
+Now, listen, that is clearly about sex robots.
+
+326
+00:28:01,900 --> 00:28:03,900
+That is so hot.
+
+327
+00:28:03,900 --> 00:28:05,900
+I agree.
+
+328
+00:28:05,900 --> 00:28:08,500
+That's exactly the topic of the thesis.
+
+329
+00:28:08,500 --> 00:28:09,500
+Did you read it?
+
+330
+00:28:10,220 --> 00:28:15,100
+No, I can't read it. I can't find it. It's locked behind a million academic journal paywalls.
+
+331
+00:28:15,100 --> 00:28:22,940
+No, but that thesis comes later. Actually, in 2005, I was still in Italy in the small
+
+332
+00:28:22,940 --> 00:28:26,340
+university of Bergamo in the north close to Milan.
+
+333
+00:28:26,340 --> 00:28:28,340
+Yeah, yeah, yeah.
+
+334
+00:28:28,340 --> 00:28:33,860
+Yeah, and then my supervisor told me, why don't we do university podcasting? And I said,
+
+335
+00:28:33,860 --> 00:28:34,580
+pod what?
+
+336
+00:28:34,890 --> 00:28:37,650
+And then I searched and I found two names.
+
+337
+00:28:37,650 --> 00:28:40,490
+I found Adam Curry and Dave Jones.
+
+338
+00:28:40,490 --> 00:28:43,130
+And I said, OK, OK.
+
+339
+00:28:43,210 --> 00:28:44,610
+That's what podcasting is.
+
+340
+00:28:44,610 --> 00:28:50,050
+And we launched an educational podcasting in the university in 2006.
+
+341
+00:28:50,250 --> 00:28:54,050
+And the engine called Podcast Generator was released open source.
+
+342
+00:28:54,330 --> 00:28:55,770
+And it's still alive today.
+
+343
+00:28:55,770 --> 00:28:58,490
+It's a CMS for podcast publishing.
+
+344
+00:28:58,810 --> 00:28:59,690
+Aguri!
+
+345
+00:29:00,280 --> 00:29:10,120
+Thank you, that's it. Wow. And so is the RSS.com, is it based on that original code or just the
+
+346
+00:29:10,120 --> 00:29:18,920
+whatever concepts or how much of that is floating around legacy in your life? So the first version,
+
+347
+00:29:18,920 --> 00:29:26,040
+the MVP that we launched in early 2018 was based fully on podcast generator. Ben and I met before.
+
+348
+00:29:26,640 --> 00:29:33,040
+And we said, OK, let's try to maybe, Ben, you can introduce how you how did you reach out to me?
+
+349
+00:29:33,600 --> 00:29:41,280
+Yeah, so I was running RSS.com with a feed reader on top based off of Ben Ubo's feed Ben
+
+350
+00:29:42,000 --> 00:29:48,960
+and swimming against the current for RSS readers. But I kept getting customer support requests
+
+351
+00:29:48,960 --> 00:29:53,520
+asking, you know, how do I get my podcast feed? And I was like, what are these people?
+
+352
+00:29:54,160 --> 00:29:57,120
+You know, maybe I need to satisfy some demand here.
+
+353
+00:29:57,120 --> 00:29:58,760
+So this was already a company?
+
+354
+00:29:58,760 --> 00:30:00,400
+You were already providing services?
+
+355
+00:30:00,400 --> 00:30:03,480
+Yeah, I had a feed reader on it.
+
+356
+00:30:03,480 --> 00:30:09,560
+And you know, it was a great product, but just not commercially viable in many respects.
+
+357
+00:30:09,560 --> 00:30:15,040
+And so after a while, I thought I just should find a way to help people podcast.
+
+358
+00:30:15,040 --> 00:30:20,560
+And I looked for something that was open source, immediately honed in on podcast generator.
+
+359
+00:30:21,260 --> 00:30:27,180
+I read up on Alberto a little bit. I saw he spoke English, Italian, and Spanish, and I speak English,
+
+360
+00:30:27,180 --> 00:30:31,980
+Italian, and Spanish. And so I sent him a quick note just hoping somehow he would reach back out
+
+361
+00:30:31,980 --> 00:30:37,740
+to me. And he did. He wrote back and said, let's talk. And he's like a three-letter domain, you
+
+362
+00:30:37,740 --> 00:30:46,300
+know, that's awesome. And so it was enough to pique his interest. And we just started talking about
+
+363
+00:30:48,440 --> 00:30:53,880
+You know, Alberto was the CTO of a successful mobile app at the time.
+
+364
+00:30:53,880 --> 00:30:57,880
+And so, yeah, anyway, we got talking about a side project and he just said,
+
+365
+00:30:57,880 --> 00:31:02,200
+let's put podcast generator out there on the cloud and let's see what happens.
+
+366
+00:31:02,200 --> 00:31:03,480
+And it just kind of took off.
+
+367
+00:31:05,480 --> 00:31:09,240
+Knowing a thing or two about domain names, when did you acquire RSS.com?
+
+368
+00:31:09,240 --> 00:31:10,440
+Were you the first to register?
+
+369
+00:31:11,000 --> 00:31:13,080
+No, I was not the first to register.
+
+370
+00:31:13,080 --> 00:31:17,320
+I got the RSS.com from Ron Sheridan back in 2013.
+
+371
+00:31:17,810 --> 00:31:23,330
+And Ron, I don't know his middle name, maybe he got it originally, I'm not sure.
+
+372
+00:31:23,330 --> 00:31:29,490
+I think it was registered towards the late 90s, but, or maybe it was, yeah, early, I
+
+373
+00:31:29,490 --> 00:31:30,490
+don't remember.
+
+374
+00:31:30,490 --> 00:31:32,850
+So you paid big money for it or was reasonable?
+
+375
+00:31:32,850 --> 00:31:35,250
+It was not the cheapest thing I've ever done in my life.
+
+376
+00:31:35,250 --> 00:31:36,850
+Yeah, I can imagine.
+
+377
+00:31:36,850 --> 00:31:40,770
+I've traded a couple in and had some lawsuits over others.
+
+378
+00:31:40,770 --> 00:31:43,650
+Yeah, well, so you know that, yeah.
+
+379
+00:31:46,410 --> 00:31:51,450
+Pretty heavily before jumping in, but it was, yeah, it was serendipitous.
+
+380
+00:31:51,450 --> 00:31:55,050
+I mean, I knew I wanted to put something on there that was an end use.
+
+381
+00:31:55,050 --> 00:31:59,210
+I think Weiner got a million bucks for weblogs.com.
+
+382
+00:31:59,210 --> 00:32:00,810
+Now his timing was impeccable.
+
+383
+00:32:00,810 --> 00:32:03,370
+Yeah, it's got to be usually.
+
+384
+00:32:03,370 --> 00:32:05,210
+Yeah, that was very good.
+
+385
+00:32:05,210 --> 00:32:10,290
+And I once got bud.com for my client's Budweiser.
+
+386
+00:32:10,290 --> 00:32:12,050
+No, I didn't have it.
+
+387
+00:32:12,050 --> 00:32:13,570
+My client was Budweiser.
+
+388
+00:32:13,810 --> 00:32:18,690
+And we were putting them on the internet. We built all their websites. And this old geezer,
+
+389
+00:32:18,690 --> 00:32:24,850
+who was just a fan of the beer, had Bud.com. And so they called us and, you know,
+
+390
+00:32:24,850 --> 00:32:28,610
+how do we get this from this guy? I said, well, let me talk to him. So we called him up and said,
+
+391
+00:32:28,610 --> 00:32:32,370
+hey, ma'am, you're putting this on the internet. So, oh, that's so cool. So, you know, but, you know,
+
+392
+00:32:32,370 --> 00:32:37,330
+Bud.com, you know, you, of course, have your rights, but, ma'am, they would really,
+
+393
+00:32:37,330 --> 00:32:42,530
+really appreciate if we can come to some kind of understanding. It's like, well, can I get a,
+
+394
+00:32:43,110 --> 00:32:49,750
+A case of long neck signed by August Bush III. I'm like, yeah, I think I can erase that for you.
+
+395
+00:32:50,550 --> 00:32:54,150
+Yeah, you took your marker out right there, went down to the corner store and signed him
+
+396
+00:32:54,150 --> 00:32:59,350
+in my cases, didn't you? We actually had the fourth give him a call too.
+
+397
+00:33:01,510 --> 00:33:05,590
+But the guy really didn't care. He was just like, I love the brand, I love it. And the idea that he
+
+398
+00:33:05,590 --> 00:33:12,150
+got signed and talked to Woody who was August Bush IV was great. Yeah.
+
+399
+00:33:12,470 --> 00:33:16,870
+So yeah, it's fun stuff that domain name is.
+
+400
+00:33:16,870 --> 00:33:21,830
+Yeah, I mean nowadays they'll send you a, I can't remember, it's a U-DURP or USURP or whatever, where
+
+401
+00:33:21,830 --> 00:33:26,070
+if you're not, you know, commercially using it, they'll take you down and take your domain.
+
+402
+00:33:26,070 --> 00:33:27,270
+Oh really? Who does this?
+
+403
+00:33:28,070 --> 00:33:30,310
+I mean, anybody can file with a...
+
+404
+00:33:30,310 --> 00:33:32,230
+If you're not using it? Oh really?
+
+405
+00:33:32,230 --> 00:33:35,830
+Well, no, you can be using it, but then they can say, well, you're using it...
+
+406
+00:33:35,830 --> 00:33:36,710
+Oh, improperly.
+
+407
+00:33:36,710 --> 00:33:38,550
+...where you shouldn't be. Yeah, and it's...
+
+408
+00:33:38,950 --> 00:33:44,070
+My business was, you know, came before yours and you're a squatter. I mean, you've got to be really
+
+409
+00:33:44,070 --> 00:33:50,470
+careful in this sort of thing. I've had curry.com for, shoot man, what, 30 years almost? And I get
+
+410
+00:33:50,470 --> 00:33:54,710
+offers all the time or no, I should say, I get people saying, hey, what do you want for it? Like,
+
+411
+00:33:54,710 --> 00:34:00,070
+okay, delete. And from time to time, someone will say 50 grand. I'm like, no, man.
+
+412
+00:34:00,710 --> 00:34:05,990
+Yeah. That's where I got lucky with Ron Sheridan is I reached out kind of like that.
+
+413
+00:34:07,820 --> 00:34:20,630
+He wrote me back. He's like, typically I wouldn't write anybody back because it's a bunch of idiots, but for some reason I wrote you and I'm like, well, this means something. Let's go run. Let's get this done.
+
+414
+00:34:20,630 --> 00:34:36,720
+I mean just tell me the how went from there i mean between then and now three four years what's the path been for you guys. Yes so when we teamed up we launched our MVP which was podcast generator with a layer of.
+
+415
+00:34:36,720 --> 00:34:40,080
+A payment layer on top, a payment processor, it was Stripe.
+
+416
+00:34:40,080 --> 00:34:44,720
+And for the first year and a half, we started growing.
+
+417
+00:34:44,720 --> 00:34:49,120
+At the beginning, it was just Ben and myself, and it was a side project.
+
+418
+00:34:49,120 --> 00:34:53,280
+But then, so we launched in January 2018.
+
+419
+00:34:53,280 --> 00:34:58,800
+And around summer, we got Brian helping us with marketing, and especially with our blog,
+
+420
+00:34:58,800 --> 00:35:03,840
+to write original content, to attract organically, you know, possible users.
+
+421
+00:35:04,020 --> 00:35:09,820
+And then we got on board the first engineer, David, who started to help with both engineering
+
+422
+00:35:09,820 --> 00:35:10,820
+and customer support.
+
+423
+00:35:10,820 --> 00:35:11,820
+Nice.
+
+424
+00:35:11,820 --> 00:35:12,820
+What do they need an engineer?
+
+425
+00:35:12,820 --> 00:35:13,820
+They got you.
+
+426
+00:35:13,820 --> 00:35:14,820
+Yeah, really?
+
+427
+00:35:14,820 --> 00:35:15,820
+What's wrong with that shit?
+
+428
+00:35:15,820 --> 00:35:17,820
+No, that's great.
+
+429
+00:35:17,820 --> 00:35:24,220
+So, yeah, Alberto's, you know, got a day job and plus.
+
+430
+00:35:24,220 --> 00:35:29,660
+And so this is like kind of been one of those things that we can get done on the weekends.
+
+431
+00:35:29,930 --> 00:35:35,450
+Fortunately, he has so many contacts. Davide was, I think, in either his master's or his PhD program.
+
+432
+00:35:36,490 --> 00:35:39,690
+And, you know, they're good friends. And so they were able to work together.
+
+433
+00:35:40,570 --> 00:35:45,530
+How much of how much of podcast generator code is still running RSS.com?
+
+434
+00:35:46,170 --> 00:35:52,810
+Today, zero. But until January 2020, last year, it was a whole podcast generator.
+
+435
+00:35:52,810 --> 00:35:53,690
+So for two years...
+
+436
+00:35:53,690 --> 00:35:56,410
+Oh, wow. He did a big code revamp.
+
+437
+00:35:56,660 --> 00:36:03,220
+It was a monolith in DigitalOcean and we started to have podcasters, you know, at the beginning
+
+438
+00:36:03,220 --> 00:36:09,780
+that grew. One of them was bought by Fox Sports, right? So when they would tweet, everything would
+
+439
+00:36:09,780 --> 00:36:15,460
+go down or systems down. So we got on the lookout. Right, right, right, right. Like the old days, man.
+
+440
+00:36:15,460 --> 00:36:23,140
+Perfect. Yeah. Good times. But then we launched a great platform, AWS, you know, we really worked
+
+441
+00:36:25,040 --> 00:36:26,040
+Hey, Adam.
+
+442
+00:36:26,040 --> 00:36:27,040
+I'm very proud of the tech we have.
+
+443
+00:36:27,040 --> 00:36:29,200
+So now we are very happy with what you're doing.
+
+444
+00:36:29,200 --> 00:36:30,880
+Are you concerned at all?
+
+445
+00:36:30,880 --> 00:36:35,520
+Just hearing that you rely at least partially on AWS, that if there's someone who has some
+
+446
+00:36:35,520 --> 00:36:40,640
+content that's flowing through your pipes that they don't like and someone gets all
+
+447
+00:36:40,640 --> 00:36:44,320
+huffy, dealing with that, have you seen any cancel culture?
+
+448
+00:36:44,320 --> 00:36:46,560
+Anyone coming to you and saying you got to do something?
+
+449
+00:36:46,560 --> 00:36:47,560
+No.
+
+450
+00:36:47,560 --> 00:36:50,200
+I mean, not on the US side anyway.
+
+451
+00:36:50,200 --> 00:36:50,520
+We freak...
+
+452
+00:36:50,570 --> 00:36:56,170
+Not frequently, but occasionally we'll handle the customer support request, come in and take down somebody.
+
+453
+00:36:56,170 --> 00:37:01,930
+And, you know, I think I side with most podcast hosting companies.
+
+454
+00:37:01,930 --> 00:37:05,170
+It's just not a place we want to wade into.
+
+455
+00:37:05,170 --> 00:37:10,170
+So, AWS, you know, we think they've got a great product and that's what it is.
+
+456
+00:37:10,170 --> 00:37:16,570
+It's a product and we want to, you know, offer our customers the greatest, you know, content distribution.
+
+457
+00:37:16,650 --> 00:37:28,785
+that we can and so yeah AWS is going to be who we're with but I don't think they want to you know well into the weeds on this sort of stuff. Well I can only say from experience they do have a system.
+
+458
+00:37:28,785 --> 00:37:43,360
+because I got a notification once because of just index page for no agendas archive and someone issued a, you know, that sent whatever process there is at Amazon somehow.
+
+459
+00:37:43,360 --> 00:37:57,330
+I got an automatic email that said, okay, this is hosting racist content. And what do you say? No, no, no, it was COVID health misinformation. Oh, no, COVID health misinformation. Thank you for correcting me. Which is also racist, believe me.
+
+460
+00:37:57,330 --> 00:38:12,060
+Yeah and i just replied saying all this just a list of links to individual shows so i don't know what you're talking about and then was like thank you for satisfying our request. Usually it's just people trying to check the boxes.
+
+461
+00:38:12,060 --> 00:38:15,260
+You know, because of whatever sort of protocols that they've put in place.
+
+462
+00:38:15,260 --> 00:38:24,380
+I love reporting. I'm the admin for noagendosocial.com. And here's what people will report, because I
+
+463
+00:38:24,380 --> 00:38:30,140
+look at the reports. So they'll see something on the public federated timeline, which is like
+
+464
+00:38:30,140 --> 00:38:35,340
+sticking your head in a sewer, you know, in a sewage river that is just scrolling by. So,
+
+465
+00:38:35,340 --> 00:38:37,820
+okay, you're there, right? I know you're there.
+
+466
+00:38:38,040 --> 00:38:45,720
+And then they'll see something which is, I mean, really rank, you know, some whatever porn picture it is, but it's always obfuscated.
+
+467
+00:38:45,720 --> 00:38:52,240
+This is, this is what I like about Mastodon is by default, you can just have all of your porn pictures fuzzed out.
+
+468
+00:38:52,240 --> 00:38:56,040
+So in order to see what's in the picture, you have to actively click on it.
+
+469
+00:38:56,520 --> 00:39:00,600
+So, you know, people who actively click on it and then go, oh no, and report it.
+
+470
+00:39:00,600 --> 00:39:01,880
+I'm like, what is wrong with you?
+
+471
+00:39:02,240 --> 00:39:03,840
+Don't click on it.
+
+472
+00:39:04,250 --> 00:39:15,850
+So weird. Was it the wrong porn? Maybe that's why they're reporting it. I'm disgusted. I expected something else. That's misinformation. Anyway.
+
+473
+00:39:15,850 --> 00:39:24,250
+The expected Pinocchio. Yeah. We want that Pinocchio movie. Dave Richard, they're looking for your dissertation.
+
+474
+00:39:24,250 --> 00:39:32,650
+So you guys now are, we were talking before the show and you mentioned that you're up to like 12 employees. And I said, oh, well, that's a magic number.
+
+475
+00:39:32,750 --> 00:39:34,990
+Cause when you have 12, you might as well have 20.
+
+476
+00:39:34,990 --> 00:39:37,750
+And so, you know, what are your plans?
+
+477
+00:39:37,750 --> 00:39:40,350
+I mean, do you, are you just going to keep growing organically?
+
+478
+00:39:40,630 --> 00:39:44,190
+Are you thinking of, I don't know, what do you, where are you at?
+
+479
+00:39:44,230 --> 00:39:48,190
+Cause the space is not big, but you know, there's definitely competitors
+
+480
+00:39:48,190 --> 00:39:49,750
+and maybe people on the prowl.
+
+481
+00:39:50,190 --> 00:39:52,390
+Yeah, we are definitely growing.
+
+482
+00:39:52,390 --> 00:39:57,990
+We're growing a lot, but at the same time, we live in a great time in human history
+
+483
+00:40:00,760 --> 00:40:14,150
+Head countdown should you say so yeah? I mean the the scale is very manageable we we Alberto and I both have experience in managing large teams and this is not
+
+484
+00:40:14,150 --> 00:40:26,400
+Something that we want to I mean we I wouldn't wish that on my worst enemy. So there there has to be super compelling reason to increase the size of the team and so.
+
+485
+00:40:26,400 --> 00:40:34,120
+We're extremely selective and thankfully we can be because we can project our growth and
+
+486
+00:40:34,120 --> 00:40:39,360
+we know exactly what we need based on our product roadmap and so far so good.
+
+487
+00:40:39,360 --> 00:40:44,280
+So yeah, hopefully we don't grow headcount, but we're definitely growing in all the other
+
+488
+00:40:44,280 --> 00:40:45,280
+respects.
+
+489
+00:40:45,280 --> 00:40:46,280
+Cool.
+
+490
+00:40:46,280 --> 00:40:51,640
+Well, with product roadmap, does the product roadmap include, tell me it includes the podcast
+
+491
+00:40:51,640 --> 00:40:52,640
+namespace?
+
+492
+00:40:52,640 --> 00:40:53,640
+Hold on a second.
+
+493
+00:40:53,640 --> 00:40:54,640
+Hold on a second.
+
+494
+00:40:54,640 --> 00:40:55,060
+There we go.
+
+495
+00:40:55,200 --> 00:40:58,160
+Time for some hot namespace talk.
+
+496
+00:40:58,160 --> 00:41:01,360
+Oh, I was waiting for you to rip the clothes off of our day.
+
+497
+00:41:01,360 --> 00:41:03,040
+Dave, thank you so much.
+
+498
+00:41:03,040 --> 00:41:07,200
+It's exactly what we need is some hot namespace talk because these guys,
+
+499
+00:41:07,200 --> 00:41:11,520
+I don't think they're in our cubby hole, so to speak, just yet.
+
+500
+00:41:12,080 --> 00:41:12,320
+No.
+
+501
+00:41:12,960 --> 00:41:19,280
+So we do include the namespace and we already have implemented and rolled out the locked tag.
+
+502
+00:41:21,120 --> 00:41:22,000
+There it is.
+
+503
+00:41:22,000 --> 00:41:23,280
+I was waiting for the plan.
+
+504
+00:41:23,280 --> 00:41:24,000
+Hold on, hold on.
+
+505
+00:41:24,480 --> 00:41:29,480
+Just do it one more time and just make sure we feel hot.
+
+506
+00:41:29,480 --> 00:41:31,600
+Yeah, he's a dominatrix.
+
+507
+00:41:31,600 --> 00:41:36,760
+He's got us locked up with his lock tag.
+
+508
+00:41:36,760 --> 00:41:41,680
+We're also sending all our shows to Podcast Index, I think from the week after.
+
+509
+00:41:41,680 --> 00:41:42,680
+Oh yes, that's right.
+
+510
+00:41:42,680 --> 00:41:43,680
+You're updating.
+
+511
+00:41:43,680 --> 00:41:44,680
+Yep, absolutely.
+
+512
+00:41:44,680 --> 00:41:47,240
+Yeah, and we're going to roll out.
+
+513
+00:41:47,240 --> 00:41:49,560
+Thank you for creating Podcast Index, of course.
+
+514
+00:41:52,350 --> 00:42:08,400
+Let's say in the next tax in the ones that were approved in phase one in the next couple of weeks in our staging environment we are running QA cycles. Oh no no hey if anyone appreciates that this is not a small undertaking.
+
+515
+00:42:08,400 --> 00:42:21,290
+It's Dave Jones. And I've been around enough to know. So that's really cool. I'm very happy to hear that. That's very nice. And I'm so happy that you're doing the implementation.
+
+516
+00:42:21,290 --> 00:42:27,450
+As pleased as I am that Libsyn has opened something up to allow people to do stuff,
+
+517
+00:42:28,810 --> 00:42:35,130
+and I'm not quite sure, I haven't investigated myself yet, you know, the actual implementation
+
+518
+00:42:35,130 --> 00:42:41,050
+of the tags into the UI for your customers is really appreciated.
+
+519
+00:42:41,850 --> 00:42:46,170
+Exactly, you know what the challenge is there, was as you say, UI and UX.
+
+520
+00:42:46,380 --> 00:42:52,700
+Now, because we attract most of our users organically, we don't spend much in marketing.
+
+521
+00:42:52,700 --> 00:42:56,100
+We attract people who are starting podcasting.
+
+522
+00:42:56,100 --> 00:42:59,660
+And we run a lot of surveys with our users.
+
+523
+00:42:59,660 --> 00:43:04,860
+For example, the last one was a, let's say, Net Promoter Score survey.
+
+524
+00:43:04,860 --> 00:43:12,300
+And we got 1,200 replies, we got a great NPS, and also we got a word cloud.
+
+525
+00:43:12,490 --> 00:43:25,655
+through Hotchart about what they said, right? Yeah. And everyone is saying we, you know, easy, simple. So that's our our our trademark, if you want. So our problem with all the stacks was how can we keep it easy and simple?
+
+526
+00:43:25,655 --> 00:43:40,780
+Yes, so we will show it very soon, but we have a way to fade in and find out tags and create an advanced mode and a simple mode. Oh, the old advanced mode. All right. Turn the remote.
+
+527
+00:43:40,780 --> 00:43:54,025
+turn the remote control over, Granny. Although we probably won't name it Advanced because it's probably scare people. Advanced mode is also known as normal mode. Advanced is a new normal.
+
+528
+00:43:54,025 --> 00:44:05,970
+but we are going to change the name, but we are going to find a way so that we introduce slowly to new broadcasters all these options otherwise they get to overwhelm. So that's the result of our US research.
+
+529
+00:44:05,970 --> 00:44:18,560
+Yeah, Tom Rossi at Buzzsprout told me he said if you put a box on your UI, somebody's gonna stick to something in it. So you gotta be really careful. Hey, if I can paste something.
+
+530
+00:44:18,560 --> 00:44:33,950
+thing in here. Yeah, yeah. He's like, you gotta be real careful when you put a box up there. Yeah, yeah. I always paste a Jason, just throw it in there everywhere I can. My Jason aggregator on the face to on the face to stuff this with podcasts.
+
+531
+00:44:33,950 --> 00:44:48,525
+Uh, see person and location, I mean, that'll be final. That'll be sort of finalized and closed, uh, on the 31st, so a couple of days from now, like what the old, uh, I'm guessing y'all are going to look at.
+
+532
+00:44:48,525 --> 00:45:01,180
+Those tags. Phase one first. Yeah, and the person or location, what do you all think about those? Yeah, I mean, those are the ones that get me super excited, the phase two stuff. We talk about that.
+
+533
+00:45:01,180 --> 00:45:08,620
+All the time. You know, we even at one point had an intern that was a tour guide in Madrid,
+
+534
+00:45:08,620 --> 00:45:15,020
+Spain. And I just keep, you know, telling Alberto, like, we need to build what Dave and Adam are
+
+535
+00:45:15,020 --> 00:45:19,580
+building and the other guys so that she can like podcast her. She doesn't have to tour guide anymore.
+
+536
+00:45:19,580 --> 00:45:27,580
+She just builds a tour guide podcast. So these things are cool. Yeah. But even I'm, I see it so
+
+537
+00:45:28,890 --> 00:45:36,090
+And it goes back to what, you know, to your history, Alberto, is I've always wanted a lecturer,
+
+538
+00:45:36,090 --> 00:45:42,170
+a professor to say, shit, I've got a great course here. I want to put it up and then be able to
+
+539
+00:45:42,730 --> 00:45:47,690
+clickety-clickety-clack, upload, done, and immediately turn around and it's available
+
+540
+00:45:47,690 --> 00:45:53,290
+on a whole plethora of apps with all kinds of options. And at the same time, I think...
+
+541
+00:45:53,480 --> 00:45:59,400
+You know, a different UX, if you will, needs to be created for people who have different needs.
+
+542
+00:45:59,400 --> 00:46:05,000
+Like, like, you know, when I hear a location podcast, man, I can envision a completely different
+
+543
+00:46:05,000 --> 00:46:09,880
+type of app that handles that in a certain way. I mean, you know, why wouldn't a map be
+
+544
+00:46:10,440 --> 00:46:16,360
+the main feature of the main page, you know, as you hear the audio, the map moves. I mean,
+
+545
+00:46:16,360 --> 00:46:17,960
+there's a million things I can come up with.
+
+546
+00:46:19,560 --> 00:46:28,440
+I fully agree. And actually the main challenge in implementing Podcast Index namespace is just the UX in our opinion.
+
+547
+00:46:28,440 --> 00:46:30,440
+Yeah, of course.
+
+548
+00:46:30,440 --> 00:46:40,280
+So yeah, and so also, for example, other features like imaging donation through Lightning Network, right? Great idea.
+
+549
+00:46:40,280 --> 00:46:44,760
+But it's not as simple as having, for example, Stripe. So...
+
+550
+00:46:44,840 --> 00:46:48,040
+Ideally, the user doesn't want any friction.
+
+551
+00:46:48,040 --> 00:46:53,080
+They would like to just add their credit card ones and just click and then donations are
+
+552
+00:46:53,080 --> 00:46:56,240
+sent automatically every X minutes.
+
+553
+00:46:56,240 --> 00:47:01,320
+That's the UX layer that we have to fine tune in the field.
+
+554
+00:47:01,320 --> 00:47:03,160
+No, I understand.
+
+555
+00:47:03,160 --> 00:47:06,280
+And I think that is what...
+
+556
+00:47:06,280 --> 00:47:11,360
+And I love the way you're talking about it because the approach is correct, in my opinion.
+
+557
+00:47:12,660 --> 00:47:20,060
+Hosting companies have been the tool and we've had a tool and the tool worked pretty much the same way for years.
+
+558
+00:47:20,060 --> 00:47:30,780
+The only additional tool we had was some authoring tools for chapters in the file and that's about it.
+
+559
+00:47:30,780 --> 00:47:38,210
+So now everyone is, and I understand, it's like, oh, now you're tasked with, it's not a matter of adding.
+
+560
+00:47:38,210 --> 00:47:44,210
+Some tags. You have to actually invent a tool because yes, it is UX and it's not just a tag.
+
+561
+00:47:44,210 --> 00:47:49,330
+It's like, okay, how do I get someone if they want to make chapters? What is that experience like?
+
+562
+00:47:49,330 --> 00:47:55,090
+And shit, yeah, that's hard. That's really hard. No one's done it. No one has thought about it.
+
+563
+00:47:55,090 --> 00:48:00,290
+And I love that you guys are going through that process in a structured way. It sounds right.
+
+564
+00:48:02,130 --> 00:48:05,330
+Yeah. And there is a topic here, for example, the hosting itself.
+
+565
+00:48:05,890 --> 00:48:12,450
+So we don't like to be labeled necessarily as a hosting company because we actually offer a tool.
+
+566
+00:48:12,450 --> 00:48:18,930
+I think you spoke perhaps the last episode about the EPFS, right? What happens if we start to host there?
+
+567
+00:48:18,930 --> 00:48:20,610
+Yeah, I was going to bring that to you next.
+
+568
+00:48:21,570 --> 00:48:26,850
+Okay, so that's the point, right? So I thought about that when I was listening to the episode.
+
+569
+00:48:26,850 --> 00:48:31,570
+I was speaking with Ben and we said, if this happened, we would leverage IPFS,
+
+570
+00:48:31,730 --> 00:48:34,490
+We would save a lot of money in bandwidth for AWS.
+
+571
+00:48:34,490 --> 00:48:35,490
+That's right.
+
+572
+00:48:35,490 --> 00:48:36,490
+Yeah.
+
+573
+00:48:36,490 --> 00:48:38,890
+Because what we, our value is in the tool.
+
+574
+00:48:38,890 --> 00:48:39,890
+Thank you.
+
+575
+00:48:39,890 --> 00:48:40,890
+And that's why we want to keep it simple.
+
+576
+00:48:40,890 --> 00:48:46,730
+And so, hosting, podcast hosting, it's not necessarily the best description of what we
+
+577
+00:48:46,730 --> 00:48:48,090
+feel we are offering to our users.
+
+578
+00:48:48,090 --> 00:48:49,090
+Give me a description.
+
+579
+00:48:49,090 --> 00:48:51,250
+I'd love to use a different word.
+
+580
+00:48:51,250 --> 00:48:53,090
+Oh man.
+
+581
+00:48:53,090 --> 00:48:54,290
+We'll pay you for that word.
+
+582
+00:48:54,290 --> 00:48:55,290
+Okay.
+
+583
+00:48:55,290 --> 00:48:56,290
+I mean, I don't know.
+
+584
+00:48:56,450 --> 00:49:11,305
+I prefer content platform, you know, it's content distribution, it's it's and that content. So you want to cover the entire supply user chain. Hosting is just a small part of that. But then you have to applaud, you have to distribute. And that's the whole point. That's what we think.
+
+585
+00:49:11,305 --> 00:49:23,000
+Yeah, it's really a podcast design tool or designer suite creation. Oh, I hate the word creation. Okay. You know what? I will work on that.
+
+586
+00:49:23,000 --> 00:49:27,640
+And if I come up with something, I will of course pass it on to you and sometimes come up with stuff.
+
+587
+00:49:27,640 --> 00:49:29,320
+I mean, we got marketers in this house.
+
+588
+00:49:29,320 --> 00:49:30,680
+No, I think that's a good question.
+
+589
+00:49:30,680 --> 00:49:36,600
+At the same time, how can we work together to make your bandwidth go away?
+
+590
+00:49:36,600 --> 00:49:43,320
+And how can we push IPFS? What pieces do we need to put in place to make this work?
+
+591
+00:49:43,320 --> 00:49:48,680
+And I'm really stepping out because this is where the namespace gets sizzling hot,
+
+592
+00:49:48,680 --> 00:49:51,000
+because we have disagreements over how to do this.
+
+593
+00:49:51,770 --> 00:49:55,050
+Yeah, it's a complex question.
+
+594
+00:49:55,050 --> 00:49:58,250
+All right, so what we're talking about is an alternative enclosure in essence.
+
+595
+00:49:58,810 --> 00:50:06,090
+Exactly, exactly. So that's the point, like, perhaps a gradual shift would be the best
+
+596
+00:50:06,090 --> 00:50:11,050
+option. So you have an alternate enclosure, so people wanted to use or leveraging IPFS,
+
+597
+00:50:11,050 --> 00:50:16,650
+even clients, right, that use that would go through that, you know, the file system.
+
+598
+00:50:16,930 --> 00:50:19,650
+And the others would just go through a normal CDN.
+
+599
+00:50:19,650 --> 00:50:21,890
+That would be my guess.
+
+600
+00:50:21,890 --> 00:50:25,090
+And that's the way I keep suggesting it, but no one loves me.
+
+601
+00:50:25,090 --> 00:50:26,130
+No one picks up on it.
+
+602
+00:50:26,130 --> 00:50:28,130
+They're like, man, I got to shut up non-developer.
+
+603
+00:50:28,130 --> 00:50:29,410
+I don't know what you're talking about.
+
+604
+00:50:29,410 --> 00:50:33,330
+No, I mean, it's not so easy to plug into IPFS,
+
+605
+00:50:33,330 --> 00:50:36,610
+meaning there are a lot of pieces that have to fall into place.
+
+606
+00:50:37,410 --> 00:50:39,970
+I'm just talking about purely about where do you put this?
+
+607
+00:50:40,930 --> 00:50:42,930
+How do you alert the aggregator?
+
+608
+00:50:43,720 --> 00:50:51,160
+That there's an option. And I think what you said is make it initially a separate tag in the namespace.
+
+609
+00:50:52,360 --> 00:50:55,640
+But I can't get anyone to agree with me on that except you.
+
+610
+00:50:56,200 --> 00:51:01,120
+Or what not, or one tag, the enclosure tag with another attribute, which is IPFS.
+
+611
+00:51:01,920 --> 00:51:02,400
+Also that.
+
+612
+00:51:02,920 --> 00:51:07,760
+Yeah, I think that's the argument. And I don't know what it is. I think people are worried that X amount of.
+
+613
+00:51:08,370 --> 00:51:22,145
+apps will not be able to understand it or aggregators will puke over it. I'm not sure. Dave, way in here. I'm swimming. I'm drowning. Yeah. I think what happens when you with this kind of stuff is
+
+614
+00:51:22,145 --> 00:51:35,920
+There's always a couple of things that you don't want to be tied to one specific protocol. And so everybody immediately when you bring up, OK, let's do IPFS. It's like, yeah, but we need to generalize this this tag.
+
+615
+00:51:35,920 --> 00:51:48,705
+to where it's not just IPFS specific because what if we want to distribute it over some other DHT. And so, like, then you get into this flame this this sort of back and forth debate about how much to generalize it because
+
+616
+00:51:48,705 --> 00:52:02,110
+20 years from now, if IPFS was superseded by some other thing, you don't want some legacy thing just hanging around that was too specific. That seems like the argument that you always get into. But then you got to...
+
+617
+00:52:02,110 --> 00:52:05,630
+But I'm not so sympathetic to that because you've got to plant your flag somewhere.
+
+618
+00:52:05,630 --> 00:52:14,470
+RSS Podcasting wouldn't exist without Weiner planting the flag and saying, okay, and your
+
+619
+00:52:14,470 --> 00:52:16,110
+closure has to be HTTP.
+
+620
+00:52:16,110 --> 00:52:17,110
+Yeah.
+
+621
+00:52:17,110 --> 00:52:20,190
+Someone to go Leroy Jenkins on it.
+
+622
+00:52:20,190 --> 00:52:21,190
+Yeah, exactly.
+
+623
+00:52:21,190 --> 00:52:22,190
+Let's just do it.
+
+624
+00:52:22,190 --> 00:52:23,190
+You know what I mean?
+
+625
+00:52:23,190 --> 00:52:27,310
+Because we can say, we can spend a lot of time saying, well, we need to make the value
+
+626
+00:52:27,310 --> 00:52:28,110
+tag support.
+
+627
+00:52:28,520 --> 00:52:32,760
+Lightning, Hive, web monetization, blah, blah, blah, blah.
+
+628
+00:52:32,760 --> 00:52:37,000
+And I'm sympathetic to some of that, and I want those things to happen,
+
+629
+00:52:37,000 --> 00:52:42,120
+but I don't want it to hold back things to hold back the progress forward.
+
+630
+00:52:42,120 --> 00:52:47,160
+Well, you're the man with the keys in my mind. It's my mission to convince you,
+
+631
+00:52:47,160 --> 00:52:51,240
+and I have not done that yet. So I don't know if you're just waiting.
+
+632
+00:52:52,200 --> 00:52:53,400
+For the IPFS stuff?
+
+633
+00:52:53,400 --> 00:52:57,160
+No, just for the alternative. Because another part of that conversation is,
+
+634
+00:52:57,750 --> 00:53:03,390
+Well, we want to be able to do lower resolution for people who live in Zimbabwe, which is
+
+635
+00:53:03,390 --> 00:53:04,390
+completely true.
+
+636
+00:53:04,390 --> 00:53:05,390
+I've done that.
+
+637
+00:53:05,390 --> 00:53:07,470
+You know, we want torrents.
+
+638
+00:53:07,470 --> 00:53:08,470
+I get it all.
+
+639
+00:53:08,470 --> 00:53:11,030
+So we just have to figure out what will work.
+
+640
+00:53:11,030 --> 00:53:16,750
+And of course, I agree that in 20 years, if it's Hive, then it should be working with
+
+641
+00:53:16,750 --> 00:53:17,750
+Hive.
+
+642
+00:53:17,750 --> 00:53:20,590
+You know, that's an obvious one.
+
+643
+00:53:23,070 --> 00:53:49,710
+So, throw it in a namespace and you know, if you've got an alternative to me, it's an alternative right now and IPFS, here's how you address that and it's torrent, here's how you address that. I mean, well, I don't think we need to be afraid to I think the sort of the baseline on that is we don't need to be afraid to put things in there that may ultimately fail because I mean, there's things in the original RSS that are used in your work. Of course, stuff that is misnomers. Absolutely. So can we can we create?
+
+644
+00:53:50,060 --> 00:53:58,260
+With a number of the RSS platform tool creation hosting companies, can we create a consortium
+
+645
+00:53:58,260 --> 00:54:03,580
+of such, of sorts, where we're all hosting gateways and maybe pinning stuff?
+
+646
+00:54:03,580 --> 00:54:14,420
+I mean, Ben, is there any crossover talk or any real communication with your frenemies?
+
+647
+00:54:14,800 --> 00:54:23,840
+Yeah, well, so I would call him friends, possibly. So yeah, I mean, so there was the first ever
+
+648
+00:54:24,560 --> 00:54:32,240
+podcast convention I went to was right before COVID hit. And I met Todd from Blueberry there.
+
+649
+00:54:33,280 --> 00:54:39,360
+And I got talking with him and was super, like, I'm almost relieved that, I mean,
+
+650
+00:54:40,070 --> 00:54:54,230
+He's an open guy. I listen to his podcast now. I love kind of learning from him who's been in the space for so long and the others. I try to listen to as much as I can. That said, you know, as I introduce myself and talk to him, he said, Oh, man, you should have been at the RSS.
+
+651
+00:54:54,230 --> 00:55:05,730
+coalition meeting we had before kickoff this morning. They had great food. Yeah, the shrimp was delicious.
+
+652
+00:55:05,730 --> 00:55:14,290
+That said, there's constantly a demand or desire to get everybody involved, but it's extremely
+
+653
+00:55:14,290 --> 00:55:21,890
+difficult because we're fragmented through so many ways. Location, nobody's in Silicon Valley that
+
+654
+00:55:21,890 --> 00:55:27,730
+I'm aware of. Creating a network, the network effect is basically going to revolve around
+
+655
+00:55:29,090 --> 00:55:31,730
+a Slack channel like it was for RSS Coalition.
+
+656
+00:55:32,000 --> 00:55:47,430
+But then there's no real drivers. There's no... No. So how about this? Because it seems to me, and I'm glad you said friends, it seems to me that, and maybe we kick this off, I don't know, and we can probably, we can certainly help.
+
+657
+00:55:47,430 --> 00:56:01,420
+If all of the similar companies or at least enough of them all collaborate on an IPFS gateway, so you're also painting and hosting for your colleagues,
+
+658
+00:56:01,420 --> 00:56:10,140
+I think you could all raise your bottom line by maybe 20%, maybe more.
+
+659
+00:56:10,140 --> 00:56:12,660
+Yeah, we could host it, right?
+
+660
+00:56:12,660 --> 00:56:13,660
+We can host some of it.
+
+661
+00:56:13,660 --> 00:56:14,660
+We can have a node.
+
+662
+00:56:14,660 --> 00:56:15,660
+We'll do a...
+
+663
+00:56:15,660 --> 00:56:20,340
+I mean, Dave seems to be able to run like fucking Google on $300 a month.
+
+664
+00:56:20,340 --> 00:56:24,500
+I don't know how he does it, but Dave's got all this wacky shit and it's like, oh, look,
+
+665
+00:56:24,500 --> 00:56:26,060
+it costs six bucks.
+
+666
+00:56:26,240 --> 00:56:32,240
+For what? For everything! So there's definitely, and you guys are in the band with the game,
+
+667
+00:56:32,240 --> 00:56:36,400
+so you understand it, but if we kick that off, I mean, would you be interested in trying to figure
+
+668
+00:56:36,400 --> 00:56:43,360
+this out? Because it's the, and I understand name spaces, all this stuff is slow, all of it's slow,
+
+669
+00:56:43,360 --> 00:56:49,680
+but even just getting it started takes, you know, a couple of people, you know, and I think we,
+
+670
+00:56:49,680 --> 00:56:54,160
+we can help, you know, the first person to jump in, we'll pin everything, we'll do whatever we can.
+
+671
+00:56:54,800 --> 00:57:00,240
+Yeah, I mean, before we get into specifics there, let me just take the moment to just say thanks
+
+672
+00:57:00,240 --> 00:57:06,080
+for jumping in. Like you guys, you know, I was getting a little frustrated with what I was reading
+
+673
+00:57:06,080 --> 00:57:11,520
+on the RSS coalition about, you know, how we could improve the namespace, but there was just never
+
+674
+00:57:11,520 --> 00:57:16,560
+really any movement. And I just watched it start to die before me. And I had so much hope. And I'm
+
+675
+00:57:16,560 --> 00:57:21,680
+sure everybody in there too felt like, you know, oh, no, this is happening again. We're not getting
+
+676
+00:57:22,820 --> 00:57:27,020
+I talked with James Cridlin the first time I ever talked to him. I'm like, James, this
+
+677
+00:57:27,020 --> 00:57:32,620
+is not going to work out. Like, what can we do? And he said, oh, just wait till I do this
+
+678
+00:57:32,620 --> 00:57:37,580
+release on Monday or Tuesday, whatever it was. And you're going to see that there's
+
+679
+00:57:37,580 --> 00:57:41,540
+this podcast index. He didn't even name it. He didn't name it. He was under embargo, but
+
+680
+00:57:41,540 --> 00:57:46,140
+he's like, you'll be surprised. Did we ever embargo anyone?
+
+681
+00:57:46,140 --> 00:57:50,180
+Well, yeah, I told him to shut the hell up. That was last week.
+
+682
+00:57:51,890 --> 00:57:55,730
+He was definitely not wanting to trump the news basically.
+
+683
+00:57:55,730 --> 00:58:02,610
+So, and so we waited and I mean, that's, we, listen, we were like your first fans just
+
+684
+00:58:02,610 --> 00:58:09,650
+because we knew what we were looking at, you know, I mean, you guys have supported us in
+
+685
+00:58:09,650 --> 00:58:11,010
+ungodly ways.
+
+686
+00:58:13,010 --> 00:58:15,410
+Whatever value you got, you have returned.
+
+687
+00:58:15,410 --> 00:58:16,610
+So we appreciated him.
+
+688
+00:58:18,410 --> 00:58:24,250
+We're happy to do it because Alberto and I sat around talking for at least two weeks. Like, how can we improve?
+
+689
+00:58:24,250 --> 00:58:29,930
+I mean, and I know Todd had that same conversation eight years before us. I mean, it was just a
+
+690
+00:58:29,930 --> 00:58:35,370
+continual problem. And so we're happy to support financially just because we know the amount of
+
+691
+00:58:35,370 --> 00:58:39,690
+work that you saved us. Like, literally, we were just staring down the barrel of a just current cat.
+
+692
+00:58:39,690 --> 00:58:44,730
+Now, was that for the search and the index part? That's really where, were we able to help you guys?
+
+693
+00:58:46,730 --> 00:58:58,515
+just in the name space, like how it's like got new life in it. I mean, it's been resurrected almost. We were looking at, you know, what was, you know, RSS feeds used to be in Facebook, for instance.
+
+694
+00:58:58,515 --> 00:59:11,620
+They're no longer there. And as I was looking at the silos that were happening with Spotify kind of gobbling things up and then killing off an RSS feed, like I could just see the writing on the wall, like this is going to happen the same way it's happened to all these other things you
+
+695
+00:59:11,620 --> 00:59:16,100
+You no longer have RSS access, you have to go get API keys and then that's the keys to the kingdom.
+
+696
+00:59:16,100 --> 00:59:19,060
+They can kick anybody out. Like it was just going to be a restriction.
+
+697
+00:59:19,060 --> 00:59:20,500
+On that note, Dave.
+
+698
+00:59:21,780 --> 00:59:22,260
+Yes.
+
+699
+00:59:22,260 --> 00:59:23,940
+API keys, quick mention.
+
+700
+00:59:24,580 --> 00:59:25,140
+Okay.
+
+701
+00:59:25,140 --> 00:59:25,620
+Go ahead.
+
+702
+00:59:27,060 --> 00:59:27,860
+It's your idea.
+
+703
+00:59:27,860 --> 00:59:29,860
+It's your idea. You're going to open it up.
+
+704
+00:59:30,820 --> 00:59:36,500
+Oh, yeah. Yeah. We're, we're, I've got some more thinking to get to do on this, but we're,
+
+705
+00:59:37,080 --> 00:59:51,655
+Yeah, I think we have talked before. I lower it when I hijack your brain. Yeah, you've been. I'm sitting here staring at my dog trying to do something horrible. Remember, he's only doing it because he can, Dave.
+
+706
+00:59:51,655 --> 01:00:05,730
+He tries to screw me at every time. So the original idea was to take, was to go in the other direction. So if we were to say put the value stuff.
+
+707
+01:00:05,730 --> 01:00:09,730
+And to a higher key permission level.
+
+708
+01:00:09,730 --> 01:00:12,570
+But then we started thinking, you know, this would suit,
+
+709
+01:00:12,570 --> 01:00:14,770
+it makes more sense going the other direction.
+
+710
+01:00:14,770 --> 01:00:19,890
+So then we put the value responses, value tag responses,
+
+711
+01:00:19,890 --> 01:00:22,050
+keep those in the API, just like everything,
+
+712
+01:00:22,050 --> 01:00:23,570
+just like it is right now.
+
+713
+01:00:23,570 --> 01:00:27,690
+But then open the API to where anybody can query it
+
+714
+01:00:27,690 --> 01:00:29,410
+with without API keys.
+
+715
+01:00:30,330 --> 01:00:39,890
+And if we do it that way, then we're a direct, um, what would you call it?
+
+716
+01:00:40,170 --> 01:00:44,770
+We're a direct alternative to an iTunes lookup because they don't require API
+
+717
+01:00:44,770 --> 01:00:48,610
+keys and we get the benefit of being able to cash the heck out of everything
+
+718
+01:00:48,850 --> 01:00:49,690
+with cloud flare.
+
+719
+01:00:50,090 --> 01:00:56,090
+So then we can, because what pro what the problem is now with, with caching is that.
+
+720
+01:00:57,040 --> 01:01:05,240
+If you have a rotating API access hash in your header, everything has to come through and hit the hardware.
+
+721
+01:01:05,240 --> 01:01:25,720
+So if we can, if we open everything up and just remove the API requirement altogether for certain, you know, limited things like just being able to find your like, that's if we just open up everything where you can anybody can get what is also in in the feed.
+
+722
+01:01:25,790 --> 01:01:32,510
+Then that sort of solves a lot of problems, makes it more widely available.
+
+723
+01:01:32,510 --> 01:01:37,790
+And yeah, I think that's definitely what we're going to do here in the next few weeks.
+
+724
+01:01:37,790 --> 01:01:39,790
+Open is always better.
+
+725
+01:01:39,790 --> 01:01:46,510
+Perhaps the challenge there is that if you have a public endpoint, you need to implement some logic.
+
+726
+01:01:46,510 --> 01:01:49,790
+If you have an API key, you can just block it easily.
+
+727
+01:01:49,790 --> 01:01:52,150
+And you have access control.
+
+728
+01:01:52,150 --> 01:01:54,630
+But imagine you have a peak of users.
+
+729
+01:01:54,630 --> 01:01:58,030
+It can be also some scraping engine.
+
+730
+01:01:58,030 --> 01:01:59,230
+It's harder.
+
+731
+01:01:59,230 --> 01:02:00,070
+You need to add IP.
+
+732
+01:02:00,070 --> 01:02:05,430
+If someone is scraping, then could you please just go download it from us?
+
+733
+01:02:05,430 --> 01:02:06,990
+We make it available.
+
+734
+01:02:06,990 --> 01:02:09,190
+The whole thing, no need to scrape.
+
+735
+01:02:09,190 --> 01:02:12,870
+Yeah, see, that's what we've tried to avoid by doing a public feed dump
+
+736
+01:02:12,870 --> 01:02:16,990
+onto archive.org is dumping our whole DB, or not the whole one,
+
+737
+01:02:16,990 --> 01:02:21,270
+but the feeds table, because most people scrape in order to get the feed URLs.
+
+738
+01:02:21,450 --> 01:02:27,650
+And so we've dumped everything publicly, all the feed URLs, so that we can, so that
+
+739
+01:02:27,650 --> 01:02:31,410
+if somebody starts scraping, we just say, stop, stop doing that.
+
+740
+01:02:31,410 --> 01:02:33,530
+Just go download the CSV file.
+
+741
+01:02:33,530 --> 01:02:34,530
+It's all there.
+
+742
+01:02:34,530 --> 01:02:36,130
+It works amazingly well.
+
+743
+01:02:36,130 --> 01:02:42,570
+I'm so surprised and delighted by how courteous everyone is, how, you know, people ask before
+
+744
+01:02:42,570 --> 01:02:46,930
+they start hitting our, you know, before they start hitting the endpoint at all, you know,
+
+745
+01:02:46,930 --> 01:02:47,930
+hey, I'm doing this.
+
+746
+01:02:47,930 --> 01:02:48,930
+This is okay.
+
+747
+01:02:50,830 --> 01:02:55,270
+Yeah, well, you're right, though, Alberto. We are going to need some logic there, and
+
+748
+01:02:55,270 --> 01:02:59,610
+that's what I'm thinking through before we pull the trigger, is trying to make sure that
+
+749
+01:02:59,610 --> 01:03:06,310
+we can defend ourselves properly if somebody starts getting some shenanigans.
+
+750
+01:03:06,310 --> 01:03:13,790
+It could be great if you could send a 501 or 500 response saying, go download the whole
+
+751
+01:03:13,790 --> 01:03:14,790
+dump on Facebook.
+
+752
+01:03:14,790 --> 01:03:16,490
+Yeah, give them a link.
+
+753
+01:03:16,490 --> 01:03:28,080
+Yeah, in the 500. Yes, yes, in the 500, right? Why not? Yeah, that's a great idea. And so it's a little bit more complicated.
+
+754
+01:03:28,080 --> 01:03:43,490
+rate limiting behind Cloudflare. So Cloudflare allows you to rate limit in their system, but it costs you money. And it's one of those AWS type money costs where you don't know in advance what it's gonna cost you because it's like, okay,
+
+755
+01:03:43,490 --> 01:03:48,450
+You can rate limit, but every time the rate limit kicks in, it's going to cost you this many
+
+756
+01:03:48,450 --> 01:03:52,930
+cents, fractions of a cent per request. And it's like, I don't want to...
+
+757
+01:03:52,930 --> 01:03:56,450
+You're going to need a debit card there. A debit card with a thousand dollars limit.
+
+758
+01:03:56,450 --> 01:03:59,410
+Right. Yeah. That's the only way to go. Yeah.
+
+759
+01:03:59,410 --> 01:04:04,450
+And so we're... But then if you're trying to rate limit on that backside of Cloudflare,
+
+760
+01:04:05,410 --> 01:04:09,170
+you only get the source IP, the true source IP address in a header.
+
+761
+01:04:09,540 --> 01:04:16,260
+And so I've got to put that into some Nginx voodoo so that we can actually like have some
+
+762
+01:04:16,260 --> 01:04:19,700
+sort of defense there for exactly the reason you mentioned.
+
+763
+01:04:19,700 --> 01:04:20,700
+Yeah.
+
+764
+01:04:20,700 --> 01:04:22,900
+Well, that was hot.
+
+765
+01:04:22,900 --> 01:04:24,900
+No, no, probably.
+
+766
+01:04:24,900 --> 01:04:26,900
+Now that everybody's gone.
+
+767
+01:04:26,900 --> 01:04:29,780
+Now that we're all alone, just the four of us.
+
+768
+01:04:29,780 --> 01:04:30,780
+Let's start crumpling paper.
+
+769
+01:04:30,780 --> 01:04:31,780
+Yes, that's right.
+
+770
+01:04:31,780 --> 01:04:36,540
+Dave, and I'll start it off by saying this is a value for value project.
+
+771
+01:04:36,550 --> 01:04:45,710
+Check the entire podcastindex.org, which includes your developer site and we also have podcastindex.social.
+
+772
+01:04:45,710 --> 01:04:52,110
+And we gladly highlight all of the people who are working with us at our new podcastapps.com
+
+773
+01:04:52,110 --> 01:04:54,470
+or podcastindex.org slash apps.
+
+774
+01:04:54,470 --> 01:04:58,110
+And if you go to podcastindex.org, down at the bottom, if you scroll down, you'll see
+
+775
+01:04:58,110 --> 01:05:03,430
+a big red donate button, also a QR code to send us some Bitcoin through Lightning or
+
+776
+01:05:03,430 --> 01:05:04,590
+set up a little subscription.
+
+777
+01:05:04,870 --> 01:05:08,750
+That's all we ask for is if you're getting value out of it, then just return it one way
+
+778
+01:05:08,750 --> 01:05:11,150
+the other with your time, your talent or your treasure.
+
+779
+01:05:11,150 --> 01:05:17,350
+And again, big thanks to Alberto and Ben who have supported the project financially more
+
+780
+01:05:17,350 --> 01:05:18,350
+than anybody.
+
+781
+01:05:18,350 --> 01:05:20,790
+It's really, really appreciated.
+
+782
+01:05:20,790 --> 01:05:24,650
+But it's all every number, whatever the value is, it's your number, it's your value.
+
+783
+01:05:24,650 --> 01:05:28,390
+So who do we thank today, Dave?
+
+784
+01:05:28,390 --> 01:05:29,550
+The number for Thomas.
+
+785
+01:05:29,750 --> 01:05:37,190
+Carson was $10 a month subscription. Thank you, Thomas. There's no note.
+
+786
+01:05:37,190 --> 01:05:40,550
+Yeah, right. And you can write notes. We love reading the notes. Just put that in your
+
+787
+01:05:41,510 --> 01:05:48,470
+transaction there. Yeah. And that, let's see, I still don't have, I'm going to do the repo and
+
+788
+01:05:48,470 --> 01:05:55,350
+we're going to put monthly supporters in the GitHub repo. Yeah, yeah, yeah, yeah. So we can do poll
+
+789
+01:05:57,640 --> 01:06:10,620
+Donate through a poll request, please. Yes. See, we got 1111. It says, hey guys, keep this anonymous, a small contribution.
+
+790
+01:06:10,620 --> 01:06:26,220
+And for those doing the work as podcasting builds back better. Can I get some R2-D2 Karma, please? Oh crap, I wasn't expecting that. Yeah, hold on a second. Do you search? Yeah, I got R2-D2 Karma. Of course I do.
+
+791
+01:06:26,220 --> 01:06:41,310
+You've got... Karma.
+
+792
+01:06:41,310 --> 01:06:53,080
+Yeah, yeah. Let's see. From John Lips, preserving podcasting. Oh, here we go. Preserving podcasting.com is forwarding to show my support.
+
+793
+01:06:53,080 --> 01:07:19,700
+Oh, that's cool. Hold on, I'm going to put that in. What's it forward to? Is it just forward to the podcast? To us, probably. Let me see. Preserving Podcasting.com. Let me just check. Hold on a second. I love domain names. Oh, I'd perverting podcasting. Hold on a second. Perverting podcasting. Yeah, that goes somewhere else. And doesn't seem to be a... That goes to anchor.
+
+794
+01:07:19,700 --> 01:07:24,660
+Preserving Podcasting, no, it doesn't go anywhere yet. Maybe he hasn't worked it out yet. Okay.
+
+795
+01:07:25,540 --> 01:07:32,500
+Okay. Let's see. The Preserving Podcasting, Preserve Podcasting.com.
+
+796
+01:07:32,500 --> 01:07:35,860
+Oh, you sent me down the wrong hole here, man. Hold on a second.
+
+797
+01:07:35,860 --> 01:07:42,020
+I was thinking pervertingpodcasting.com. Yeah, it's better. We should probably get that.
+
+798
+01:07:42,020 --> 01:07:43,060
+Preserve Podcasting.
+
+799
+01:07:43,060 --> 01:07:44,020
+We'll have to ask Patipa for it.
+
+800
+01:07:44,020 --> 01:07:47,300
+Yes, reservepodcasting.com goes straight to Podcast Index.
+
+801
+01:07:47,830 --> 01:07:59,725
+Beautiful the waves in the proverbial internet pond have people sitting up and paying attention Podcasting 2.0 is a beacon of hope that is sorely needed for these dark days of winter. Oh
+
+802
+01:07:59,725 --> 01:08:15,360
+You made fun of the way I read things earlier about me self-conscious. Oh, I did not. I'm so self-conscious I can't. You're a pro. You're inhibiting me. Yes, that's right. That's it. That's our group, man. Sad puppy.
+
+803
+01:08:15,360 --> 01:08:23,120
+And thank you, DREBS Scott, for popping that up just in time as I view it here on my Podverse 3.0 beta.
+
+804
+01:08:23,120 --> 01:08:24,960
+I saw it. I saw it.
+
+805
+01:08:24,960 --> 01:08:32,640
+The podcast, the, I fully expect sex robots at some point in the image chapter.
+
+806
+01:08:32,640 --> 01:08:40,000
+Oh, hell yeah. And know that just by participating in our Grand Value for Value scheme with Podcasting,
+
+807
+01:08:40,000 --> 01:08:43,440
+you are actually also supporting DREBS Scott. What did you put him in for?
+
+808
+01:08:43,820 --> 01:08:49,500
+5% on the cut? Yeah, 5%. Beautiful. He's a man who's getting paid. That's right.
+
+809
+01:08:50,460 --> 01:08:56,860
+I mean, don't spend it all in one place, Dreb. Don't spend all 75 cents of that at once.
+
+810
+01:08:56,860 --> 01:09:01,500
+What, you're doing it on an annual basis? Oh, okay. An annual basis.
+
+811
+01:09:03,500 --> 01:09:09,660
+Somehow, it is so exciting. You see the Satoshi's coming in or even going out,
+
+812
+01:09:09,660 --> 01:09:11,100
+and it's an exciting feeling.
+
+813
+01:09:11,730 --> 01:09:16,530
+Uh, and I know you guys are talking about it, Ben and Alberto, and, uh, I know that, you know,
+
+814
+01:09:16,530 --> 01:09:21,410
+we have a long way to go before we're ready for you most likely. Uh, but it seems, it seems like,
+
+815
+01:09:21,410 --> 01:09:26,770
+go ahead. Yeah, I was just gonna say, Adam, uh, you know, with RSS in particular kind of as a,
+
+816
+01:09:26,770 --> 01:09:32,290
+as the big thing, but even on the little stuff, like you're, you're connecting the virtue cycle,
+
+817
+01:09:32,290 --> 01:09:38,770
+the, the cycle of, you know, value for value. Um, and it's something that RSS needs like in the,
+
+818
+01:09:40,710 --> 01:09:47,350
+Protocol, that's where it was lacking. It's just the steward to kind of take it to the next level.
+
+819
+01:09:47,350 --> 01:09:53,030
+And I just want to say thanks for that. But even on the small macro or micro scale with each podcast,
+
+820
+01:09:54,630 --> 01:09:59,670
+connecting all the players, kicking out the ones that don't need to be there that are just kind of
+
+821
+01:09:59,670 --> 01:10:06,150
+leeching on the transaction, so to speak, that's super valuable. And I think it's going to help
+
+822
+01:10:07,810 --> 01:10:13,570
+Uh, you know, as, as new people get in and they're not going to get, you know, advertising sponsors probably.
+
+823
+01:10:13,570 --> 01:10:18,130
+And especially if they have, they have content that advertisers don't want to put anything with, but
+
+824
+01:10:18,130 --> 01:10:24,050
+if there's a message that resonates with anybody, they, they can see the value returned. And so I think it's just,
+
+825
+01:10:24,050 --> 01:10:28,770
+I just want to say thanks for what you're doing because it's, it's sorely, sorely needed.
+
+826
+01:10:28,770 --> 01:10:34,530
+And this isn't the only industry where it's needed, but it's, it's, uh, and it's you and it's everybody on the Macedon.
+
+827
+01:10:34,530 --> 01:10:36,690
+I mean, it's, there's so many people involved, but...
+
+828
+01:10:36,870 --> 01:10:51,470
+You're help leading the charge and we're grateful. Well, thank you and back at you. And our mission is really to make it as easy as possible for you to integrate. I envision you've got your
+
+829
+01:10:51,470 --> 01:11:05,730
+Your customer who like simple and easy and all they have is they just have their wallet baked right into your system in their control panel they see that they can send it to their Venmo or put it into
+
+830
+01:11:05,730 --> 01:11:17,150
+Dollars any way they want and she just have a ticker and then of course you could do all you can add all kinds of stuff to your statistics But that seems like such a logical fit And you know, we have go ahead Dave
+
+831
+01:11:17,150 --> 01:11:30,970
+Yeah, we're going to have a discussion about yes promote this on Tuesday. Yeah on Tuesday of next week. So this is all central time my time Tuesday of next week at noon. Yeah. Yeah, we're going to have a just a
+
+832
+01:11:30,970 --> 01:11:36,810
+Just a Q&A type thing. And it's all it's just about LNPay because LNPay is probably
+
+833
+01:11:36,810 --> 01:11:42,250
+the way that most people at this moment will need to integrate lightning into their apps.
+
+834
+01:11:43,210 --> 01:11:46,170
+And so we're gonna have to just- It's honestly, it's on my calendar, believe it or not. I won't
+
+835
+01:11:46,170 --> 01:11:51,930
+add anything valuable to the discussion, but- No, but I think it will be valuable to see because,
+
+836
+01:11:53,210 --> 01:11:55,370
+you know, like for you guys,
+
+837
+01:11:56,470 --> 01:12:02,310
+It's, you know, lightning is a difficult thing and it's difficult by necessity because it's,
+
+838
+01:12:03,670 --> 01:12:10,310
+you know, it involves multi-layered money handling. And so if you, what the difficulty
+
+839
+01:12:10,310 --> 01:12:16,150
+of lightning comes in is having to open channels, keep them funded, you know, spin up a node.
+
+840
+01:12:16,150 --> 01:12:21,350
+It's a, it's, there's a lot of complexity. Peering, routing, fees. Yes, all that. And so,
+
+841
+01:12:21,350 --> 01:12:22,870
+and all that stuff can bite you in the butt.
+
+842
+01:12:23,200 --> 01:12:30,640
+And so what Guillermo said on the Masterline is he communicated with Tim.
+
+843
+01:12:30,640 --> 01:12:32,360
+And I didn't know this.
+
+844
+01:12:32,360 --> 01:12:34,560
+I thought Tim was still working on inbound keysend.
+
+845
+01:12:34,560 --> 01:12:36,760
+No, I guess he's already got it working.
+
+846
+01:12:36,760 --> 01:12:37,760
+Evidently.
+
+847
+01:12:37,760 --> 01:12:43,960
+And so like the way that it looks to me is that a host like RSS.com.
+
+848
+01:12:43,960 --> 01:12:45,880
+Could replicate an LNP system.
+
+849
+01:12:45,880 --> 01:12:48,760
+Yeah, basically call the LNP API.
+
+850
+01:12:48,760 --> 01:12:49,560
+Spin up a wallet.
+
+851
+01:12:49,650 --> 01:12:53,210
+And it has inbound key send and you don't have to worry about the liquidity and all
+
+852
+01:12:53,210 --> 01:12:54,210
+that kind of stuff.
+
+853
+01:12:54,210 --> 01:12:57,170
+Your reporting is almost built in all web API.
+
+854
+01:12:57,170 --> 01:12:58,170
+It's all there.
+
+855
+01:12:58,170 --> 01:13:03,370
+Yeah, I think that is a pretty, that could be really strong because that means you could
+
+856
+01:13:03,370 --> 01:13:08,850
+put in, you could spin up a wallet and put that information directly in the feed and
+
+857
+01:13:08,850 --> 01:13:12,570
+then not have to host any of that jazz yourself.
+
+858
+01:13:12,570 --> 01:13:14,970
+But the cool thing though is I think once we.
+
+859
+01:13:15,250 --> 01:13:22,770
+This is going to be like a Vulcan mind meld on Tuesday to where anybody has questions
+
+860
+01:13:22,770 --> 01:13:26,450
+and information and all that kind of stuff. We can just brain share this stuff. But then
+
+861
+01:13:27,410 --> 01:13:32,610
+over the next time period, whatever time period this is, if we can figure out how all this stuff
+
+862
+01:13:32,610 --> 01:13:38,370
+works and figure out that it's solid and prove it out, then that could be a real option for
+
+863
+01:13:39,250 --> 01:13:44,130
+hosting companies to be able to integrate Lightning without having all the complexity
+
+864
+01:13:44,490 --> 01:13:45,890
+I'm going to go learn Lightning.
+
+865
+01:13:47,370 --> 01:13:47,730
+It's possible.
+
+866
+01:13:47,730 --> 01:13:47,850
+Yeah.
+
+867
+01:13:47,850 --> 01:13:48,570
+It'd be great.
+
+868
+01:13:48,730 --> 01:13:49,090
+Yeah.
+
+869
+01:13:50,450 --> 01:13:50,770
+Yes.
+
+870
+01:13:50,770 --> 01:13:51,530
+And I don't know.
+
+871
+01:13:52,130 --> 01:13:59,770
+Yeah, it would be great if you guys could make it or all of the RSS tool and
+
+872
+01:13:59,770 --> 01:14:06,330
+dye companies can, if all, you know, if everyone can join in because, oh yeah,
+
+873
+01:14:06,330 --> 01:14:09,730
+and you should probably make it say upfront Dave, now I'm thinking about it.
+
+874
+01:14:10,010 --> 01:14:11,930
+Say this will be recorded.
+
+875
+01:14:13,280 --> 01:14:19,040
+Oh, okay. And record it so that comic strip blogger knows it's being recorded and if he doesn't want to be on it.
+
+876
+01:14:19,040 --> 01:14:27,280
+No, I'm sensitive to people's privacy. So it's never a problem. You just got to say it and so it doesn't want, you know, then they can take their own action.
+
+877
+01:14:28,480 --> 01:14:37,520
+But yeah, I'd like to see more of that because and there will be other players. I hope Graham's going to join from voltage.
+
+878
+01:14:38,120 --> 01:14:45,720
+You know, because what we're kind of starting to get good at is, uh, is kind of orchestrating a little bit.
+
+879
+01:14:45,720 --> 01:14:49,080
+You know, it's like, okay, we've got him over here and can you talk to him?
+
+880
+01:14:49,080 --> 01:14:58,060
+And you know, it's like, and then we have some API stuff and some glue and, and the collaboration is really beautiful to watch.
+
+881
+01:14:58,060 --> 01:15:01,200
+So we just, uh, we'd love as much as we can get.
+
+882
+01:15:01,560 --> 01:15:04,440
+It's much, much collaboration one way or the other.
+
+883
+01:15:04,850 --> 01:15:18,450
+Yeah, we love watching it too. Yep. I got high hopes for it. I think the LNP model is the way forward.
+
+884
+01:15:19,010 --> 01:15:25,010
+I really do because there's just otherwise the complexity is just a little too much to overcome.
+
+885
+01:15:27,170 --> 01:15:32,610
+Yeah, I think, yeah, I agree with you. Dan, it was another one of those fortuitous things
+
+886
+01:15:34,240 --> 01:15:39,520
+It's just like, oh, okay, this is, and it wasn't his first words like, I've been waiting
+
+887
+01:15:39,520 --> 01:15:41,280
+for business people to show up.
+
+888
+01:15:41,280 --> 01:15:45,440
+He's like, I've been sitting around with this thing for a year, like no one's doing anything
+
+889
+01:15:45,440 --> 01:15:46,440
+with it.
+
+890
+01:15:46,440 --> 01:15:47,440
+Yeah.
+
+891
+01:15:47,440 --> 01:15:48,440
+We were like, how do you monetize?
+
+892
+01:15:48,440 --> 01:15:51,720
+And he's like, I don't, I don't know how.
+
+893
+01:15:51,720 --> 01:15:52,720
+I don't know what to do.
+
+894
+01:15:52,720 --> 01:15:53,720
+You know?
+
+895
+01:15:53,720 --> 01:15:57,200
+And well, we basically, if, you know, if it all works out, we've given him a way to monetize,
+
+896
+01:15:57,200 --> 01:15:59,440
+which is the same we're doing for the app developers.
+
+897
+01:16:00,160 --> 01:16:27,320
+Let me ask you this, Ben, what do y'all like, this has been in the back of my mind too, at least in the industry that I'm in for my day job, the software vendors that we have almost to almost all of them have sort of an early adopter beta type, you know, program that you can get in where you say, you know, our company is a sort of a bleeding edge company and we want to
+
+898
+01:16:27,320 --> 01:16:36,320
+Test all the new software. We know there's going to be bugs. We know it's going to screw things up, but we want to have the newest and we want to test the new stuff before it's ready.
+
+899
+01:16:36,320 --> 01:16:45,320
+But I don't see any podcast hosting companies that offer that type of thing where it's like, okay, you have a beta group who are the bleeding edge guys.
+
+900
+01:16:45,320 --> 01:16:53,320
+We want the new stuff. We want the new features before anybody else gets it and we're willing for our stuff to break.
+
+901
+01:16:55,810 --> 01:17:10,625
+Is that a possibility to have something like that where you could test this stuff? Yeah, we could sandbox maybe a little bit. What we've done in practice in the past is just rolled something out and called it a beta and let it get beat up by our users.
+
+902
+01:17:10,625 --> 01:17:24,040
+And that's how we have really kind of optimized the easy and simple aspects of things. But for the more sophisticated things, Alberto, let me have you answer on that regard.
+
+903
+01:17:24,040 --> 01:17:30,280
+Yeah, I mean, I think the only issue, at least for us, is human bandwidth, right?
+
+904
+01:17:30,280 --> 01:17:33,880
+It's just we have 12 people in the team, three engineers.
+
+905
+01:17:33,880 --> 01:17:50,460
+I don't know, just in 2020, we had over 1,200 improvements, back-t
+
+906
+01:17:50,460 --> 01:18:03,735
+getting new processes, right? We were talking about that at the beginning. So 12 people is a good number. But if we double the team, then we are going to go slow for a while. So it's just a matter of human resources at the moment for us.
+
+907
+01:18:03,735 --> 01:18:16,930
+We would love to start to have a beta program with new features just for a few selected. I really like how you approach that. That's the best approach I've heard. I'm sure other people do this, but just your.
+
+908
+01:18:16,930 --> 01:18:24,210
+Verbalizing it beautifully and totally on board. Understand it, get it. And I know you're going to get there in your own time and it'll be right.
+
+909
+01:18:25,330 --> 01:18:29,010
+Yeah, he's got a lot of practice on me. I sit there and say, let's do this.
+
+910
+01:18:29,010 --> 01:18:33,250
+Right. It's like Adam and Dave. I know. I can tell the dynamics. I know exactly.
+
+911
+01:18:33,250 --> 01:18:34,130
+Yeah.
+
+912
+01:18:34,130 --> 01:18:45,010
+Today, we had a call before our conversation and Ben told me, oh, I love the new player of the new podcast.
+
+913
+01:18:45,070 --> 01:18:48,990
+User's page, I love it. It's new. We have to roll it out in the next couple of weeks. He told me,
+
+914
+01:18:48,990 --> 01:18:52,510
+can we show chapter from Podcast Index? I said, we don't have them yet.
+
+915
+01:18:55,230 --> 01:18:57,870
+Yeah. Go faster. Go faster.
+
+916
+01:18:58,590 --> 01:18:59,150
+That's right.
+
+917
+01:19:00,510 --> 01:19:05,390
+He really is. He's world class in so many things. And one of them is just managing
+
+918
+01:19:05,390 --> 01:19:09,230
+expectations and setting up proper speed.
+
+919
+01:19:10,140 --> 01:19:14,700
+Max speed is what it is. It's not fantasy speed.
+
+920
+01:19:15,340 --> 01:19:28,540
+Yeah, I think that in the IT world, programming ops, all of the IT in general, there is a severe lack of soft skills.
+
+921
+01:19:28,860 --> 01:19:36,620
+There always has been. And if you want to be successful in IT, it is not enough to just have a bunch of tech chops.
+
+922
+01:19:36,840 --> 01:19:41,520
+You have to have some chops, but the soft skills are way more important.
+
+923
+01:19:41,520 --> 01:19:45,680
+That's where that's where you can actually make something technological
+
+924
+01:19:46,240 --> 01:19:49,120
+make sense and work for people in the real world.
+
+925
+01:19:49,640 --> 01:19:52,480
+It's it's always been a problem.
+
+926
+01:19:52,480 --> 01:19:54,360
+Wouldn't agree more.
+
+927
+01:19:55,200 --> 01:19:57,600
+Well, gentlemen, you should go ahead.
+
+928
+01:19:59,000 --> 01:20:02,320
+Oh, I said they should have said, does that make sense?
+
+929
+01:20:02,320 --> 01:20:03,560
+I was.
+
+930
+01:20:06,260 --> 01:20:12,260
+All right. It takes a foreigner to put you in your place. Now I know how it works.
+
+931
+01:20:12,260 --> 01:20:17,260
+Yeah. Yeah. You just, you got to start speaking Dutch to me. Now shut up.
+
+932
+01:20:17,260 --> 01:20:22,260
+Alberto and Ben, thank you both so much for joining us today. And I wish you a lot of success.
+
+933
+01:20:22,260 --> 01:20:32,260
+You're at a magical moment, not only in podcasting, I think, but certainly in your own company's growth and involvement development.
+
+934
+01:20:33,080 --> 01:20:37,560
+And congratulations, whenever I see any kind of entrepreneur succeeding, it's beautiful.
+
+935
+01:20:37,560 --> 01:20:39,720
+Really, really, really love seeing that.
+
+936
+01:20:39,720 --> 01:20:45,080
+And whatever you guys need, we're just a hop away.
+
+937
+01:20:45,080 --> 01:20:46,520
+Well, likewise.
+
+938
+01:20:46,520 --> 01:20:51,680
+I mean, we feel a kinship to a lot of the things that you guys are pushing forward.
+
+939
+01:20:51,680 --> 01:20:57,800
+So we definitely feel like we need to amplify all those things.
+
+940
+01:20:57,800 --> 01:20:58,800
+Very cool.
+
+941
+01:20:58,800 --> 01:20:59,800
+Thank you so much.
+
+942
+01:20:59,800 --> 01:21:00,800
+Oh, no, you're more than welcome.
+
+943
+01:21:02,300 --> 01:21:17,190
+the roundtable?
+
+944
+01:21:17,190 --> 01:21:30,320
+Alright everybody, we will be back next week with another meeting of the board of directors and we'll do it right here on Podcasting 2.0. See you then!
+
+945
+01:21:40,673 --> 01:21:51,386
+You have been listening to Podcasting 2.0 Visit podcastindex.org for more information Podcast are cool
+

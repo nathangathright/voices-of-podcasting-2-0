@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+DIARIZATION_CACHE = ROOT / ".cache" / "podcasting20" / "diarization"
+SUGGESTIONS_PATH = ROOT / "podcasting20_diarization_suggestions.json"
+LABELS_PATH = ROOT / "podcasting20_diarization_labels.json"
+GENERATED_OVERRIDES_PATH = ROOT / "podcasting20_review_overrides.generated.json"
+PYANNOTE_MODEL = "pyannote/speaker-diarization-community-1"
+HOST_FRAGMENT_WINDOW_SECONDS = 300
+INTRO_MIN_SECONDS = 5.0
+
+
+def load_json(path: Path, default: Any) -> Any:
+    if not path.exists():
+        return default
+    return json.loads(path.read_text())
+
+
+def unique_participants(artifact: dict[str, Any]) -> list[dict[str, Any]]:
+    participants: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for participant in artifact.get("participants", []):
+        speaker_id = participant.get("speakerId")
+        if not speaker_id or speaker_id in seen:
+            continue
+        seen.add(speaker_id)
+        participants.append(participant)
+    return participants
+
+
+def intro_speaker_order(
+    artifact: dict[str, Any],
+    max_seconds: int = HOST_FRAGMENT_WINDOW_SECONDS,
+    min_seconds: float = INTRO_MIN_SECONDS,
+) -> list[str]:
+    totals: dict[str, float] = defaultdict(float)
+    ordered: list[str] = []
+    for segment in artifact.get("segments", []):
+        if float(segment["startSeconds"]) > max_seconds:
+            break
+        speaker = segment["speaker"]
+        totals[speaker] += float(segment["durationSeconds"])
+        if totals[speaker] >= min_seconds and speaker not in ordered:
+            ordered.append(speaker)
+    return ordered
+
+
+def speaker_first_starts(artifact: dict[str, Any]) -> dict[str, float]:
+    starts: dict[str, float] = {}
+    for segment in artifact.get("segments", []):
+        speaker = segment["speaker"]
+        starts.setdefault(speaker, float(segment["startSeconds"]))
+    return starts
+
+
+def infer_host_fragment_mapping(
+    artifact: dict[str, Any],
+    anchor_mapping: dict[str, str],
+    max_seconds: int = HOST_FRAGMENT_WINDOW_SECONDS,
+) -> dict[str, str]:
+    if len(anchor_mapping) < 2:
+        return {}
+
+    first_starts = speaker_first_starts(artifact)
+    early_fragments = [
+        speaker
+        for speaker, start_seconds in first_starts.items()
+        if start_seconds <= max_seconds and speaker not in anchor_mapping
+    ]
+    if not early_fragments:
+        return {}
+
+    early_segments = [
+        segment
+        for segment in artifact.get("segments", [])
+        if float(segment["startSeconds"]) <= max_seconds
+    ]
+    anchor_speakers = list(anchor_mapping)
+    fragment_mapping: dict[str, str] = {}
+
+    for fragment in early_fragments:
+        neighbor_counts: dict[str, int] = defaultdict(int)
+        for index, segment in enumerate(early_segments):
+            if segment["speaker"] != fragment:
+                continue
+            for neighbor_index in (index - 1, index + 1):
+                if 0 <= neighbor_index < len(early_segments):
+                    neighbor_speaker = early_segments[neighbor_index]["speaker"]
+                    if neighbor_speaker in anchor_mapping:
+                        neighbor_counts[neighbor_speaker] += 1
+
+        if neighbor_counts:
+            target_anchor = max(
+                anchor_speakers,
+                key=lambda speaker: (neighbor_counts.get(speaker, 0), -anchor_speakers.index(speaker)),
+            )
+        else:
+            prior_anchors = [
+                speaker
+                for speaker in anchor_speakers
+                if first_starts.get(speaker, float("inf")) <= first_starts.get(fragment, float("inf"))
+            ]
+            target_anchor = prior_anchors[-1] if prior_anchors else anchor_speakers[0]
+
+        fragment_mapping[fragment] = anchor_mapping[target_anchor]
+
+    return fragment_mapping
+
+
+def build_generated_override(artifact: dict[str, Any], label_mapping: dict[str, str]) -> dict[str, Any] | None:
+    totals: dict[str, float] = defaultdict(float)
+    unmapped: list[str] = []
+    for speaker in artifact.get("speakers", []):
+        diarized_speaker = speaker["speaker"]
+        mapped_speaker = label_mapping.get(diarized_speaker)
+        if not mapped_speaker:
+            unmapped.append(diarized_speaker)
+            continue
+        totals[mapped_speaker] += float(speaker["durationSeconds"])
+
+    if unmapped or not totals:
+        return None
+
+    total_duration = sum(totals.values())
+    if total_duration <= 0:
+        return None
+
+    shares = {
+        speaker_id: round(duration / total_duration, 6)
+        for speaker_id, duration in sorted(totals.items())
+    }
+    return {
+        "confidenceBand": "medium",
+        "notes": "Generated by local pyannote diarization. Review before merging into podcasting20_review_overrides.json.",
+        "speakerShares": shares,
+    }
+
+
+def infer_host_mapping(artifact: dict[str, Any], participants: list[dict[str, Any]]) -> dict[str, str]:
+    host_ids = {participant["speakerId"] for participant in participants if participant.get("roleBucket") == "host"}
+    if host_ids != {"adam-curry", "dave-jones"}:
+        return {}
+
+    intro_order = intro_speaker_order(artifact)
+    if len(intro_order) < 2:
+        return {}
+
+    anchor_mapping = {
+        intro_order[0]: "adam-curry",
+        intro_order[1]: "dave-jones",
+    }
+    return {
+        **anchor_mapping,
+        **infer_host_fragment_mapping(artifact, anchor_mapping),
+    }
+
+
+def build_suggestion(artifact: dict[str, Any]) -> tuple[dict[str, Any], dict[str, str] | None]:
+    participants = unique_participants(artifact)
+    speakers = [speaker["speaker"] for speaker in artifact.get("speakers", [])]
+    host_mapping = infer_host_mapping(artifact, participants)
+
+    if not host_mapping:
+        return (
+            {
+                "status": "partial",
+                "hostConfidence": "low",
+                "guestConfidence": "low",
+                "suggestedMappings": {},
+                "note": "Could not infer the opening host exchange confidently from the diarization segments.",
+            },
+            None,
+        )
+
+    remaining_speakers = [speaker for speaker in speakers if speaker not in host_mapping]
+    remaining_participants = [
+        participant["speakerId"]
+        for participant in participants
+        if participant["speakerId"] not in {"adam-curry", "dave-jones"}
+    ]
+    collapsed_host_count = max(len(host_mapping) - 2, 0)
+
+    if not remaining_participants and not remaining_speakers:
+        mapping = dict(sorted(host_mapping.items()))
+        note = "Both host speakers are inferred from the opening exchange."
+        if collapsed_host_count:
+            note += f" {collapsed_host_count} additional early diarization cluster"
+            note += "s are collapsed into the hosts." if collapsed_host_count != 1 else " is collapsed into the hosts."
+        return (
+            {
+                "status": "full",
+                "hostConfidence": "high",
+                "guestConfidence": "n/a",
+                "suggestedMappings": mapping,
+                "note": note,
+            },
+            mapping,
+        )
+
+    if len(remaining_speakers) == 1 and len(remaining_participants) == 1:
+        mapping = dict(sorted({**host_mapping, remaining_speakers[0]: remaining_participants[0]}.items()))
+        note = "Hosts are inferred from the opening exchange, and the only remaining diarized speaker maps cleanly to the lone guest."
+        if collapsed_host_count:
+            note += f" {collapsed_host_count} additional early host fragment"
+            note += "s are folded into the hosts." if collapsed_host_count != 1 else " is folded into the hosts."
+        return (
+            {
+                "status": "full",
+                "hostConfidence": "high",
+                "guestConfidence": "high",
+                "suggestedMappings": mapping,
+                "note": note,
+            },
+            mapping,
+        )
+
+    note = "Host speakers are inferred from the opening exchange. Early diarization clusters within the first five minutes are treated as host fragments."
+    if collapsed_host_count:
+        note += f" {collapsed_host_count} extra early cluster"
+        note += "s were folded into the hosts." if collapsed_host_count != 1 else " was folded into the hosts."
+    if len(remaining_participants) > len(remaining_speakers):
+        note += " After that collapse, the guest side appears under-clustered, so multiple guests may share one diarized speaker."
+    elif len(remaining_participants) < len(remaining_speakers):
+        note += " Even after collapsing early host fragments, guest-side fragmentation remains."
+    if len(participants) > 4:
+        note += " Participant metadata also appears to contain duplicate or near-duplicate guest identities."
+    return (
+        {
+            "status": "partial",
+            "hostConfidence": "high",
+            "guestConfidence": "low",
+            "suggestedMappings": dict(sorted(host_mapping.items())),
+            "note": note,
+        },
+        None,
+    )
+
+
+def artifact_sort_key(path: Path) -> tuple[int, str]:
+    artifact = json.loads(path.read_text())
+    return (-int(artifact["episodeNumber"]), artifact["episodeId"])
+
+
+def main() -> int:
+    existing_labels = load_json(LABELS_PATH, {"episodes": {}}).get("episodes", {})
+    artifact_paths = sorted(DIARIZATION_CACHE.glob("pc20-*.json"), key=artifact_sort_key)
+
+    suggestions = {"episodes": {}}
+    labels = {"episodes": dict(existing_labels)}
+    generated_overrides = {
+        "generatedAt": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+        "model": PYANNOTE_MODEL,
+        "episodes": {},
+    }
+
+    promoted_count = 0
+    partial_count = 0
+    preserved_count = 0
+
+    for artifact_path in artifact_paths:
+        artifact = json.loads(artifact_path.read_text())
+        episode_id = artifact["episodeId"]
+
+        suggestion, auto_mapping = build_suggestion(artifact)
+        suggestions["episodes"][episode_id] = suggestion
+
+        if episode_id in existing_labels:
+            labels["episodes"][episode_id] = existing_labels[episode_id]
+            preserved_count += 1
+        elif auto_mapping:
+            labels["episodes"][episode_id] = auto_mapping
+            promoted_count += 1
+        else:
+            partial_count += 1
+
+        label_mapping = labels["episodes"].get(episode_id, {})
+        override = build_generated_override(artifact, label_mapping)
+        if override:
+            generated_overrides["episodes"][episode_id] = override
+
+    SUGGESTIONS_PATH.write_text(json.dumps(suggestions, indent=2) + "\n")
+    LABELS_PATH.write_text(json.dumps(labels, indent=2) + "\n")
+    GENERATED_OVERRIDES_PATH.write_text(json.dumps(generated_overrides, indent=2) + "\n")
+
+    print(f"Wrote {SUGGESTIONS_PATH.relative_to(ROOT)}")
+    print(f"Wrote {LABELS_PATH.relative_to(ROOT)}")
+    print(f"Wrote {GENERATED_OVERRIDES_PATH.relative_to(ROOT)}")
+    print(
+        "Promoted full mappings:",
+        promoted_count,
+        "| Preserved existing mappings:",
+        preserved_count,
+        "| Remaining partial suggestions:",
+        partial_count,
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
