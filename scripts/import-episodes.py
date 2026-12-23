@@ -2,23 +2,21 @@
 import argparse
 import json
 import subprocess
-import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
+from analysis import generate as analysis
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src/data/source"
-BOARD = ROOT / "tools/boardroom"
-CACHE = BOARD / ".cache/podcasting20"
-sys.path.insert(0, str(BOARD / "tools/podcasting20_leaderboard"))
-import generate as board
+CACHE = analysis.CACHE_ROOT
 
 
 def api_candidates(response):
     episodes = {}
     for item in response.get("items", []):
         title = (item.get("title") or "").strip()
-        number = board.extract_episode_number(title)
+        number = analysis.extract_episode_number(title)
         link = (item.get("link") or "").strip()
         audio = (item.get("enclosureUrl") or "").strip()
         if number is None or not link or not audio:
@@ -29,7 +27,7 @@ def api_candidates(response):
             name = (person.get("name") or "").strip()
             if not name or (person.get("role") or "").strip().lower() != "guest":
                 continue
-            speaker = board.canonical_speaker(name, None)
+            speaker = analysis.canonical_speaker(name, None)
             if speaker["roleBucket"] == "guest":
                 guests[speaker["speakerId"]] = speaker
 
@@ -50,9 +48,9 @@ def candidates(args):
             item["episodeNumber"] = int(path.stem.split("-")[1])
             yield item
     elif args.archive:
-        yield from board.load_merged_episodes()
+        yield from analysis.load_merged_episodes()
     else:
-        yield from board.merge_manifest(board.parse_rss(), {}, {}, {}, board.load_speaker_metadata())
+        yield from analysis.merge_manifest(analysis.parse_rss(), {}, {}, {}, analysis.load_speaker_metadata())
 
 
 def url(value):
@@ -64,7 +62,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--api", type=Path, help="Podcast Index response JSON")
-    mode.add_argument("--cache", action="store_true", help="offline Boardroom artifacts")
+    mode.add_argument("--cache", action="store_true", help="offline analysis artifacts")
     mode.add_argument("--archive", action="store_true", help="RSS plus historical sources")
     parser.add_argument("--write", action="store_true", help="create missing files")
     args = parser.parse_args()

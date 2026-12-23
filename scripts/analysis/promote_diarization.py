@@ -8,11 +8,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[2]
-DIARIZATION_CACHE = ROOT / ".cache" / "podcasting20" / "diarization"
-SUGGESTIONS_PATH = ROOT / "podcasting20_diarization_suggestions.json"
-LABELS_PATH = ROOT / "podcasting20_diarization_labels.json"
-GENERATED_OVERRIDES_PATH = ROOT / "podcasting20_review_overrides.generated.json"
+from generate import ANALYSIS, DIARIZATION_CACHE, ROOT
+
+SUGGESTIONS_PATH = ANALYSIS / "podcasting20_diarization_suggestions.json"
+LABELS_PATH = ANALYSIS / "podcasting20_diarization_labels.json"
+GENERATED_OVERRIDES_PATH = ANALYSIS / "podcasting20_review_overrides.generated.json"
 PYANNOTE_MODEL = "pyannote/speaker-diarization-community-1"
 HOST_FRAGMENT_WINDOW_SECONDS = 300
 INTRO_MIN_SECONDS = 5.0

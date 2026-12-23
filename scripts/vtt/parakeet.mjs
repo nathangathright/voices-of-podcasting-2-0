@@ -19,7 +19,7 @@ const vocabulary = episode.guestAppearances.map(({ speakerId }) =>
 const model = await TranscribeModel.load(process.env.PARAKEET_MODEL ??
   process.env.HOME + '/.t3/userdata/speech/models/parakeet-unified-en-0.6b-Q8_0.gguf')
 if (!model.supports('vocabulary')) throw Error('Custom vocabulary unsupported')
-const file = 'tools/boardroom/.cache/podcasting20/audio_wav/' + key + '.wav'
+const file = '.cache/podcasting20/audio_wav/' + key + '.wav'
 const buf = execFileSync('ffmpeg', ['-v','error','-i',file,'-f','f32le','-'], {maxBuffer: 1_500_000_000})
 const pcm = new Float32Array(buf.buffer, buf.byteOffset, buf.length / 4)
 fs.mkdirSync(dir, { recursive: true })

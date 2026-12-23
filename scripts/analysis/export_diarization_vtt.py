@@ -7,12 +7,11 @@ import json
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[2]
-CACHE_ROOT = ROOT / ".cache" / "podcasting20"
-DIARIZATION_CACHE = CACHE_ROOT / "diarization"
-DIARIZATION_VARIANT_CACHE = CACHE_ROOT / "diarization_variants"
-LABELS_PATH = ROOT / "podcasting20_diarization_labels.json"
-GUEST_FOCUS_GUESSES_PATH = ROOT / "podcasting20_guest_focus_label_guesses.json"
+from generate import ANALYSIS, DIARIZATION_CACHE, ROOT
+
+DIARIZATION_VARIANT_CACHE = DIARIZATION_CACHE.with_name("diarization_variants")
+LABELS_PATH = ANALYSIS / "podcasting20_diarization_labels.json"
+GUEST_FOCUS_GUESSES_PATH = ANALYSIS / "podcasting20_guest_focus_label_guesses.json"
 
 
 def load_labels(path: Path) -> dict[str, dict[str, str]]:

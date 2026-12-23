@@ -7,7 +7,7 @@ VENV_PYTHON="$ROOT_DIR/.venv-diarization/bin/python"
 SYSTEM_PYTHON=${PYTHON:-python3}
 
 if [ -x "$VENV_PYTHON" ]; then
-  exec "$VENV_PYTHON" "$ROOT_DIR/tools/podcasting20_leaderboard/diarize.py" "$@"
+  exec "$VENV_PYTHON" "$ROOT_DIR/scripts/analysis/diarize.py" "$@"
 fi
 
-exec "$SYSTEM_PYTHON" "$ROOT_DIR/tools/podcasting20_leaderboard/diarize.py" "$@"
+exec "$SYSTEM_PYTHON" "$ROOT_DIR/scripts/analysis/diarize.py" "$@"

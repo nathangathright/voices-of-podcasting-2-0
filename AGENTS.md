@@ -13,6 +13,9 @@ This repo builds Voices of Podcasting 2.0, a static React app for browsing speak
 
 ## Important Paths
 
+- `scripts/analysis/`: Python utilities for speaker analysis and episode imports
+- `src/data/analysis/`: review datasets, labels, and overrides
+- `.cache/podcasting20/`: local recordings and speaker timelines, excluded from Git
 - `src/data/source/speakers/`: canonical speaker records
 - `src/data/source/episodes/`: canonical episode records
 - `src/data/source/episode-labels/`: optional reviewed transcript speaker labels

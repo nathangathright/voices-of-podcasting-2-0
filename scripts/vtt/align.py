@@ -11,8 +11,8 @@ import wave
 import re
 from pathlib import Path
 
-sys.path.insert(0, "tools/boardroom/tools/podcasting20_leaderboard")
-import generate as g
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from analysis import generate as g
 
 D = Path(".cache/vtt")
 (D / "words").mkdir(exist_ok=True, parents=True)

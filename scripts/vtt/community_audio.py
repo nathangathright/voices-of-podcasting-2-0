@@ -29,7 +29,7 @@ FEATURES = ROOT / "features"
 
 
 def audio(n):
-    with wave.open(f"tools/boardroom/.cache/podcasting20/audio_wav/pc20-{n}.wav") as f:
+    with wave.open(f".cache/podcasting20/audio_wav/pc20-{n}.wav") as f:
         if (f.getframerate(), f.getnchannels(), f.getsampwidth()) != (16000, 1, 2):
             raise ValueError(f"Unexpected audio format for {n}")
         samples = np.frombuffer(f.readframes(f.getnframes()), "<i2")

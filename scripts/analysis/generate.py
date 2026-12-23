@@ -17,19 +17,20 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parents[2]
-EPISODE_MANIFEST_PATH = ROOT / "podcasting20_episodes.json"
-SPEAKER_METADATA_PATH = ROOT / "podcasting20_speaker_metadata.json"
-SPEAKER_METADATA_OVERRIDES_PATH = ROOT / "podcasting20_speaker_metadata_overrides.json"
-OVERRIDES_PATH = ROOT / "podcasting20_review_overrides.json"
-GENERATED_OVERRIDES_PATH = ROOT / "podcasting20_review_overrides.generated.json"
-DIARIZATION_LABELS_PATH = ROOT / "podcasting20_diarization_labels.json"
-DIARIZATION_SUGGESTIONS_PATH = ROOT / "podcasting20_diarization_suggestions.json"
+ANALYSIS = ROOT / "src/data/analysis"
+EPISODE_MANIFEST_PATH = ANALYSIS / "podcasting20_episodes.json"
+SPEAKER_METADATA_PATH = ANALYSIS / "podcasting20_speaker_metadata.json"
+SPEAKER_METADATA_OVERRIDES_PATH = ANALYSIS / "podcasting20_speaker_metadata_overrides.json"
+OVERRIDES_PATH = ANALYSIS / "podcasting20_review_overrides.json"
+GENERATED_OVERRIDES_PATH = ANALYSIS / "podcasting20_review_overrides.generated.json"
+DIARIZATION_LABELS_PATH = ANALYSIS / "podcasting20_diarization_labels.json"
+DIARIZATION_SUGGESTIONS_PATH = ANALYSIS / "podcasting20_diarization_suggestions.json"
 CACHE_ROOT = ROOT / ".cache" / "podcasting20"
 TRANSCRIPT_CACHE = CACHE_ROOT / "transcripts"
 AUDIO_CACHE = CACHE_ROOT / "audio"
 DIARIZATION_CACHE = CACHE_ROOT / "diarization"
-OUTPUT_PATH = ROOT / "apps" / "website" / "public" / "data" / "podcasting20-leaderboard.json"
-RESOLVER_OUTPUT_PATH = ROOT / "apps" / "website" / "public" / "data" / "podcasting20-label-resolver.json"
+OUTPUT_PATH = ANALYSIS / "podcasting20-leaderboard.json"
+RESOLVER_OUTPUT_PATH = ANALYSIS / "podcasting20-label-resolver.json"
 
 RSS_URL = "https://mp3s.nashownotes.com/pc20rss.xml"
 MEDIA_ARCHIVE_URL = "https://mp3s.nashownotes.com/"
@@ -108,7 +109,7 @@ def fetch_text(url: str) -> str:
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "boardroom-podcasting20/1.0",
+            "User-Agent": "voices-of-podcasting-2-0/1.0",
             "Accept": "*/*",
         },
     )
@@ -121,7 +122,7 @@ def fetch_json_rpc(url: str, method: str, params: list | dict) -> dict | list:
         url,
         data=json.dumps({"jsonrpc": "2.0", "method": method, "params": params, "id": 1}).encode(),
         headers={
-            "User-Agent": "boardroom-podcasting20/1.0",
+            "User-Agent": "voices-of-podcasting-2-0/1.0",
             "Accept": "application/json",
             "Content-Type": "application/json",
         },
@@ -139,7 +140,7 @@ def download_file(url: str, destination: Path) -> bool:
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "boardroom-podcasting20/1.0",
+            "User-Agent": "voices-of-podcasting-2-0/1.0",
             "Accept": "*/*",
         },
     )
@@ -651,7 +652,7 @@ def cached_audio_path(episode_id: str, audio_url: str | None) -> Path:
 
 def get_transcript_text(episode: dict) -> str | None:
     # Local captions include recordings whose publisher URL serves a placeholder.
-    local = ROOT.parents[1] / "src" / "data" / "transcripts" / f"{episode['episodeId']}.srt"
+    local = ROOT / "src" / "data" / "transcripts" / f"{episode['episodeId']}.srt"
     if local.is_file():
         return local.read_text(encoding="utf-8-sig")
     transcript_url = episode.get("transcriptUrl")

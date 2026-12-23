@@ -11,17 +11,16 @@ from scipy.optimize import isotonic_regression
 from scipy.ndimage import distance_transform_edt
 
 D = Path(".cache/vtt")
-ROOT = Path("tools/boardroom")
-CACHE = ROOT / ".cache/podcasting20"
+CACHE = Path(".cache/podcasting20")
 NAMES = {
     x["speakerId"]: x["displayName"]
     for x in json.loads(Path("src/data/guests.generated.json").read_text())["speakers"]
 }
-LABELS = json.loads((ROOT / "podcasting20_diarization_labels.json").read_text())[
+LABELS = json.loads(Path("src/data/analysis/podcasting20_diarization_labels.json").read_text())[
     "episodes"
 ]
 # Cluster order in the saved timelines. Guest matches inferred from introductions
-# and overlap with Boardroom's guest-only speaker tracks.
+# and overlap with the guest-only speaker tracks.
 A, DAVE = "adam-curry", "dave-jones"
 OVERRIDES = {
     28: ["paul-itoi", A, "evan-feenstra", DAVE],

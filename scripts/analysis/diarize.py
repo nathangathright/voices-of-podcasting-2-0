@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from generate import (
+    ANALYSIS,
     CACHE_ROOT,
     OUTPUT_PATH,
     ROOT,
@@ -26,10 +27,10 @@ DIARIZATION_CACHE = CACHE_ROOT / "diarization"
 DIARIZATION_VARIANT_CACHE = CACHE_ROOT / "diarization_variants"
 DIARIZATION_AUDIO_WAV_CACHE = CACHE_ROOT / "audio_wav"
 DIARIZATION_AUDIO_CLIP_CACHE = CACHE_ROOT / "audio_clips"
-LABELS_PATH = ROOT / "podcasting20_diarization_labels.json"
-CANDIDATES_PATH = ROOT / "podcasting20_diarization_candidates.json"
-GENERATED_OVERRIDES_PATH = ROOT / "podcasting20_review_overrides.generated.json"
-GUEST_FOCUS_TIMESTAMPS_PATH = ROOT / "podcasting20_guest_focus_timestamps.json"
+LABELS_PATH = ANALYSIS / "podcasting20_diarization_labels.json"
+CANDIDATES_PATH = ANALYSIS / "podcasting20_diarization_candidates.json"
+GENERATED_OVERRIDES_PATH = ANALYSIS / "podcasting20_review_overrides.generated.json"
+GUEST_FOCUS_TIMESTAMPS_PATH = ANALYSIS / "podcasting20_guest_focus_timestamps.json"
 PYANNOTE_MODEL = "pyannote/speaker-diarization-community-1"
 
 
@@ -85,7 +86,7 @@ def import_pyannote() -> tuple[Any, Any]:
         raise SystemExit(
             "pyannote.audio is not installed.\n"
             "Install the optional diarization dependencies first:\n"
-            "  python3 -m pip install -r tools/podcasting20_leaderboard/requirements-diarization.txt"
+            "  python3 -m pip install -r scripts/analysis/requirements-diarization.txt"
         ) from error
     return torch, Pipeline
 

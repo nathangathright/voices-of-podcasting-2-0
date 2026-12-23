@@ -12,6 +12,21 @@ spec.loader.exec_module(importer)
 
 
 class Consolidation(unittest.TestCase):
+    def test_analysis_inputs(self):
+        analysis = importer.analysis
+        self.assertEqual(analysis.CACHE_ROOT, importer.ROOT / ".cache/podcasting20")
+        for path in (
+            analysis.EPISODE_MANIFEST_PATH, analysis.SPEAKER_METADATA_PATH,
+            analysis.DIARIZATION_LABELS_PATH, analysis.OVERRIDES_PATH,
+            analysis.OUTPUT_PATH, analysis.RESOLVER_OUTPUT_PATH,
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(path.parent, importer.SOURCE.parent / "analysis")
+                self.assertTrue(json.loads(path.read_text()))
+        caption = importer.SOURCE.parent / "transcripts/pc20-10.srt"
+        self.assertEqual(analysis.get_transcript_text({"episodeId": "pc20-10"}),
+                         caption.read_text(encoding="utf-8-sig"))
+
     def test_coverage(self):
         data = json.loads((importer.ROOT / "src/data/guests.generated.json").read_text())
         episodes = {e["episodeNumber"]: e for e in data["episodes"]}
@@ -55,13 +70,13 @@ class Consolidation(unittest.TestCase):
                 self.assertEqual(item["transcriptOrigin"], "whisper-small.en" if n in generated else "publisher")
                 self.assertIn(item["transcriptStatus"], ("local", "mirrored"))
                 text = (importer.ROOT / "src/data/transcripts" / f"{key}.srt").read_text()
-                cues = importer.board.parse_srt(text)
+                cues = importer.analysis.parse_srt(text)
                 self.assertEqual(len(cues), text.count("-->"))
                 self.assertGreater(len(cues), 250)
                 self.assertLess(cues[0].start, 30)
                 self.assertLess(abs(cues[-1].end - item["durationSeconds"]), 150)
                 self.assertTrue(all(a.start <= b.start for a, b in zip(cues, cues[1:])))
-                seconds, words = importer.board.transcript_metrics(cues)
+                seconds, words = importer.analysis.transcript_metrics(cues)
                 self.assertEqual(item["transcriptWords"], words)
                 self.assertEqual(item["transcriptMinutes"], round(seconds / 60, 2))
 

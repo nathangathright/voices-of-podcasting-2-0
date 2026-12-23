@@ -342,7 +342,7 @@ async function buildEpisodeReview({
     await fs.mkdir(transcriptDir, { recursive: true });
   }
 
-  const archivedAudio = path.join(PROJECT_ROOT, "tools/boardroom/.cache/podcasting20/audio", `${episode.episodeId}.mp3`);
+  const archivedAudio = path.join(PROJECT_ROOT, ".cache/podcasting20/audio", `${episode.episodeId}.mp3`);
   const audioPath = !force && await fileExists(archivedAudio)
     ? archivedAudio
     : path.join(audioCacheDir, `${episode.episodeId}.mp3`);

@@ -26,7 +26,7 @@ EXTRA = {
 INTRO = {
     int(key.split("-")[1]): info["startSeconds"]
     for key, info in json.loads(
-        Path("tools/boardroom/podcasting20_guest_focus_timestamps.json").read_text()
+        Path("src/data/analysis/podcasting20_guest_focus_timestamps.json").read_text()
     )["episodes"].items()
 }
 INTRO.update(

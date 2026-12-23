@@ -45,4 +45,4 @@ For corrections and playback tests, run `node --experimental-strip-types --test 
 
 - [Source records](src/data/source/README.md) define speakers, episodes, and guest appearances. Run `npm run generate-data` after editing them.
 - [Maintenance guide](docs/maintenance.md) covers episode imports, speaker analysis, transcript releases, and R2 mirroring.
-- [Boardroom](tools/boardroom/) contains the analysis tools. The React site builds independently of Boardroom.
+- [Python tools](scripts/analysis/) use the [analysis data](src/data/analysis/) for imports and speaker review. Running the site only requires Node.js, npm, and `tar`.

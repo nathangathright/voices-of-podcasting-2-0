@@ -15,7 +15,7 @@ from community_turns import ROOT, norm, render
 from turns import parse_turns
 
 LOCAL = Path(".cache/vtt/output")
-PYTHON = "tools/boardroom/.venv-diarization/bin/python"
+PYTHON = ".venv-diarization/bin/python"
 EPISODES = range(1, 281)
 
 
