@@ -28,8 +28,7 @@ npm run build
 
 The [analysis tools](../scripts/analysis/) read and write [review datasets](../src/data/analysis/) separately from the public site. The public leaderboard uses transcript totals for hosts and appearance records for guests. The analysis data retains the original role classifications and confidence estimates.
 
-- `npm run review:sync` updates the resolver from the generated speaker directory and cached speaker analysis. It does not update public credits.
-- `npm run review:generate` refreshes the historical estimates from external sources and overrides. Run `npm run review:sync` afterwards to restore the canonical participant lists in the resolver.
+- `npm run review:generate` refreshes the historical estimates from external sources and overrides.
 - `npm run review:diarize -- --episode-number 226` runs pyannote. See [analysis setup](../scripts/analysis/README.md) for dependencies.
 - `npm run review:export` writes VTT timelines. `npm run review:promote` regenerates the analysis labels and overrides, so preserve manual work first.
 - `npm run test:consolidation` checks historical coverage, credits and importer safety.

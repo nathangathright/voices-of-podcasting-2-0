@@ -24,13 +24,11 @@ SPEAKER_METADATA_OVERRIDES_PATH = ANALYSIS / "podcasting20_speaker_metadata_over
 OVERRIDES_PATH = ANALYSIS / "podcasting20_review_overrides.json"
 GENERATED_OVERRIDES_PATH = ANALYSIS / "podcasting20_review_overrides.generated.json"
 DIARIZATION_LABELS_PATH = ANALYSIS / "podcasting20_diarization_labels.json"
-DIARIZATION_SUGGESTIONS_PATH = ANALYSIS / "podcasting20_diarization_suggestions.json"
 CACHE_ROOT = ROOT / ".cache" / "podcasting20"
 TRANSCRIPT_CACHE = CACHE_ROOT / "transcripts"
 AUDIO_CACHE = CACHE_ROOT / "audio"
 DIARIZATION_CACHE = CACHE_ROOT / "diarization"
 OUTPUT_PATH = ANALYSIS / "podcasting20-leaderboard.json"
-RESOLVER_OUTPUT_PATH = ANALYSIS / "podcasting20-label-resolver.json"
 
 RSS_URL = "https://mp3s.nashownotes.com/pc20rss.xml"
 MEDIA_ARCHIVE_URL = "https://mp3s.nashownotes.com/"
@@ -230,92 +228,6 @@ def transcript_metrics(cues: list[Cue]) -> tuple[float, int]:
     total_duration = sum(cue.duration for cue in cues)
     total_words = sum(len(WORD_RE.findall(cue.text)) for cue in cues)
     return total_duration, total_words
-
-
-def cue_overlap_seconds(
-    cue_start: float,
-    cue_end: float,
-    segment_start: float,
-    segment_end: float,
-) -> float:
-    return max(0.0, min(cue_end, segment_end) - max(cue_start, segment_start))
-
-
-def dominant_speaker_for_cue(cue: Cue, segments: list[dict[str, float | str]]) -> str | None:
-    best_speaker: str | None = None
-    best_overlap = 0.0
-
-    for segment in segments:
-        overlap = cue_overlap_seconds(
-            cue.start,
-            cue.end,
-            float(segment["startSeconds"]),
-            float(segment["endSeconds"]),
-        )
-        if overlap > best_overlap:
-            best_overlap = overlap
-            best_speaker = str(segment["speaker"])
-
-    if best_speaker:
-        return best_speaker
-
-    cue_midpoint = cue.start + cue.duration / 2
-    nearest_segment: dict[str, float | str] | None = None
-    nearest_distance = float("inf")
-    for segment in segments:
-        segment_start = float(segment["startSeconds"])
-        segment_end = float(segment["endSeconds"])
-        if segment_start <= cue_midpoint <= segment_end:
-            return str(segment["speaker"])
-        distance = min(abs(cue_midpoint - segment_start), abs(cue_midpoint - segment_end))
-        if distance < nearest_distance:
-            nearest_distance = distance
-            nearest_segment = segment
-
-    return str(nearest_segment["speaker"]) if nearest_segment else None
-
-
-def build_transcript_blocks(artifact: dict, cues: list[Cue]) -> list[dict]:
-    raw_segments = artifact.get("segments", [])
-    if not raw_segments or not cues:
-        return []
-
-    segments = [
-        {
-            "speaker": str(segment["speaker"]),
-            "startSeconds": float(segment["startSeconds"]),
-            "endSeconds": float(segment["endSeconds"]),
-        }
-        for segment in raw_segments
-    ]
-
-    blocks: list[dict] = []
-    for cue in cues:
-        anonymous_speaker = dominant_speaker_for_cue(cue, segments)
-        if not anonymous_speaker:
-            continue
-
-        if (
-            blocks
-            and blocks[-1]["anonymousSpeaker"] == anonymous_speaker
-            and cue.start - float(blocks[-1]["endSeconds"]) <= 1.25
-        ):
-            blocks[-1]["endSeconds"] = cue.end
-            blocks[-1]["text"] = f"{blocks[-1]['text']} {cue.text}".strip()
-            blocks[-1]["cueCount"] = int(blocks[-1]["cueCount"]) + 1
-            continue
-
-        blocks.append(
-            {
-                "anonymousSpeaker": anonymous_speaker,
-                "startSeconds": cue.start,
-                "endSeconds": cue.end,
-                "text": cue.text,
-                "cueCount": 1,
-            }
-        )
-
-    return blocks
 
 
 def normalize_speaker_name(name: str) -> str:
@@ -1018,87 +930,9 @@ def build_dataset(episodes: list[dict], overrides: dict, download_audio: bool) -
     }
 
 
-def build_label_resolver_dataset(dataset: dict) -> dict:
-    labels_payload = load_json_file(DIARIZATION_LABELS_PATH)
-    suggestions_payload = load_json_file(DIARIZATION_SUGGESTIONS_PATH)
-    label_episodes = labels_payload.get("episodes", {})
-    suggestion_episodes = suggestions_payload.get("episodes", {})
-    episode_lookup = {episode["episodeId"]: episode for episode in dataset.get("episodes", [])}
-
-    resolver_episodes: list[dict] = []
-    for artifact_path in sorted(DIARIZATION_CACHE.glob("pc20-*.json"), reverse=True):
-        artifact = load_json_file(artifact_path)
-        episode_id = artifact.get("episodeId")
-        if not episode_id or episode_id not in episode_lookup:
-            continue
-
-        anonymous_speakers = artifact.get("speakers", [])
-        if not anonymous_speakers:
-            continue
-
-        existing_labels = label_episodes.get(episode_id, {})
-        if (not episode_lookup[episode_id].get("needsReview") and isinstance(existing_labels, dict)
-                and len(existing_labels) >= len(anonymous_speakers)):
-            continue
-
-        suggestion = suggestion_episodes.get(episode_id, {})
-        transcript_text = get_transcript_text(episode_lookup[episode_id])
-        transcript_blocks: list[dict] = []
-        if transcript_text:
-            transcript_blocks = build_transcript_blocks(artifact, parse_srt(transcript_text))
-        first_starts: dict[str, float] = {}
-        for segment in artifact.get("segments", []):
-            speaker = segment.get("speaker")
-            if speaker and speaker not in first_starts:
-                first_starts[speaker] = float(segment.get("startSeconds", 0.0))
-
-        episode = episode_lookup[episode_id]
-        resolver_episodes.append(
-            {
-                "episodeId": episode["episodeId"],
-                "episodeNumber": episode["episodeNumber"],
-                "title": episode["title"],
-                "publishedAt": episode.get("publishedAt"),
-                "link": episode.get("link"),
-                "audioUrl": episode.get("audioUrl"),
-                "transcriptUrl": episode.get("transcriptUrl"),
-                "participants": episode.get("participants", []),
-                "status": suggestion.get("status"),
-                "hostConfidence": suggestion.get("hostConfidence"),
-                "guestConfidence": suggestion.get("guestConfidence"),
-                "note": suggestion.get("note"),
-                "transcriptBlocks": transcript_blocks,
-                "anonymousSpeakers": [
-                    {
-                        "speaker": speaker["speaker"],
-                        "durationSeconds": speaker.get("durationSeconds"),
-                        "share": speaker.get("share"),
-                        "segmentCount": speaker.get("segmentCount"),
-                        "firstStartSeconds": first_starts.get(speaker["speaker"]),
-                        "suggestedSpeakerId": (suggestion.get("suggestedMappings") or {}).get(speaker["speaker"]),
-                        "existingSpeakerId": (existing_labels or {}).get(speaker["speaker"]),
-                    }
-                    for speaker in anonymous_speakers
-                ],
-            }
-        )
-
-    resolver_episodes.sort(key=lambda item: item["episodeNumber"], reverse=True)
-
-    return {
-        "generatedAt": dataset["generatedAt"],
-        "episodes": resolver_episodes,
-    }
-
-
 def write_output(dataset: dict) -> None:
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(dataset, indent=2) + "\n")
-
-
-def write_resolver_output(dataset: dict) -> None:
-    RESOLVER_OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    RESOLVER_OUTPUT_PATH.write_text(json.dumps(dataset, indent=2) + "\n")
 
 
 def main() -> int:
@@ -1114,12 +948,9 @@ def main() -> int:
     episodes = load_merged_episodes()
     overrides = load_overrides()
     dataset = build_dataset(episodes, overrides, download_audio=args.download_audio)
-    resolver_dataset = build_label_resolver_dataset(dataset)
     write_output(dataset)
-    write_resolver_output(resolver_dataset)
 
     print(f"Wrote {OUTPUT_PATH.relative_to(ROOT)}")
-    print(f"Wrote {RESOLVER_OUTPUT_PATH.relative_to(ROOT)}")
     print(
         json.dumps(
             {

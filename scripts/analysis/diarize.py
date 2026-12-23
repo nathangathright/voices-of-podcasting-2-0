@@ -28,7 +28,6 @@ DIARIZATION_VARIANT_CACHE = CACHE_ROOT / "diarization_variants"
 DIARIZATION_AUDIO_WAV_CACHE = CACHE_ROOT / "audio_wav"
 DIARIZATION_AUDIO_CLIP_CACHE = CACHE_ROOT / "audio_clips"
 LABELS_PATH = ANALYSIS / "podcasting20_diarization_labels.json"
-CANDIDATES_PATH = ANALYSIS / "podcasting20_diarization_candidates.json"
 GENERATED_OVERRIDES_PATH = ANALYSIS / "podcasting20_review_overrides.generated.json"
 GUEST_FOCUS_TIMESTAMPS_PATH = ANALYSIS / "podcasting20_guest_focus_timestamps.json"
 PYANNOTE_MODEL = "pyannote/speaker-diarization-community-1"
@@ -106,7 +105,7 @@ def resolve_device(torch: Any, requested: str) -> Any:
     return torch.device("cpu")
 
 
-def load_pipeline(torch: Any, Pipeline: Any, hf_token: str | None, device_name: str) -> tuple[Any, str]:
+def load_pipeline(torch: Any, Pipeline: Any, hf_token: str | None, device_name: str) -> Any:
     if not hf_token:
         raise SystemExit(
             "Missing Hugging Face token.\n"
@@ -117,7 +116,7 @@ def load_pipeline(torch: Any, Pipeline: Any, hf_token: str | None, device_name: 
     device = resolve_device(torch, device_name)
     if hasattr(pipeline, "to"):
         pipeline.to(device)
-    return pipeline, str(device)
+    return pipeline
 
 
 def resolve_hf_token(explicit_token: str | None) -> tuple[str | None, str]:
@@ -388,8 +387,7 @@ def write_artifact(artifact: dict) -> Path:
     return path
 
 
-def write_outputs(candidate_output: dict, generated_overrides: dict, output_path: Path, overrides_path: Path) -> None:
-    output_path.write_text(json.dumps(candidate_output, indent=2) + "\n")
+def write_overrides(generated_overrides: dict, overrides_path: Path) -> None:
     overrides_path.write_text(json.dumps(generated_overrides, indent=2) + "\n")
 
 
@@ -487,12 +485,6 @@ def main() -> int:
         help="Optional per-episode anonymous-speaker mapping file.",
     )
     parser.add_argument(
-        "--output-path",
-        type=Path,
-        default=CANDIDATES_PATH,
-        help="Where to write diarization candidate summary JSON.",
-    )
-    parser.add_argument(
         "--generated-overrides-path",
         type=Path,
         default=GENERATED_OVERRIDES_PATH,
@@ -523,22 +515,16 @@ def main() -> int:
     torch, Pipeline = import_pyannote()
     hf_token, token_source = resolve_hf_token(args.hf_token)
     warn_if_hf_token_invalid(hf_token, token_source)
-    pipeline, resolved_device = load_pipeline(torch, Pipeline, hf_token, args.device)
+    pipeline = load_pipeline(torch, Pipeline, hf_token, args.device)
     labels_by_episode = load_labels(args.labels_path)
     guest_focus_timestamps = load_guest_focus_timestamps(args.guest_focus_path) if args.guest_focus else {}
 
-    candidate_output = {
-        "generatedAt": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
-        "model": PYANNOTE_MODEL,
-        "device": resolved_device,
-        "episodes": {},
-    }
     generated_overrides = {
         "generatedAt": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
         "model": PYANNOTE_MODEL,
         "episodes": {},
     }
-    write_outputs(candidate_output, generated_overrides, args.output_path, args.generated_overrides_path)
+    write_overrides(generated_overrides, args.generated_overrides_path)
 
     for index, episode in enumerate(selected, start=1):
         log_prefix = f"[{index}/{len(selected)}] episode {episode['episodeNumber']}:"
@@ -567,7 +553,7 @@ def main() -> int:
                 num_speakers_mode=args.num_speakers_mode,
                 start_seconds=start_seconds,
             )
-            artifact_path = write_artifact(artifact)
+            write_artifact(artifact)
 
             label_mapping = labels_by_episode.get(episode["episodeId"], {})
             override = build_generated_override(artifact, label_mapping)
@@ -575,38 +561,17 @@ def main() -> int:
                 generated_overrides["episodes"][episode["episodeId"]] = override
 
             elapsed_seconds = time.perf_counter() - started_at
-            candidate_output["episodes"][episode["episodeId"]] = {
-                "status": "completed",
-                "episodeNumber": episode["episodeNumber"],
-                "title": episode["title"],
-                "artifactPath": str(artifact_path.relative_to(ROOT)),
-                "participants": episode.get("participants", []),
-                "speakerSummaries": artifact["speakers"],
-                "labelMapping": label_mapping,
-                "generatedOverrideReady": bool(override),
-                "audioStartSeconds": start_seconds,
-                "elapsedSeconds": round(elapsed_seconds, 3),
-            }
             log(
                 f"{log_prefix} completed in {format_seconds(elapsed_seconds)}"
                 f" with {len(artifact['speakers'])} speakers and {len(artifact['segments'])} segments"
             )
         except Exception as error:
             elapsed_seconds = time.perf_counter() - started_at
-            candidate_output["episodes"][episode["episodeId"]] = {
-                "status": "failed",
-                "episodeNumber": episode["episodeNumber"],
-                "title": episode["title"],
-                "participants": episode.get("participants", []),
-                "error": str(error),
-                "elapsedSeconds": round(elapsed_seconds, 3),
-            }
             log(f"{log_prefix} failed after {format_seconds(elapsed_seconds)}: {error}")
         finally:
-            write_outputs(candidate_output, generated_overrides, args.output_path, args.generated_overrides_path)
-            log(f"{log_prefix} checkpointed outputs")
+            write_overrides(generated_overrides, args.generated_overrides_path)
+            log(f"{log_prefix} checkpointed overrides")
 
-    log(f"Wrote {format_path_for_log(args.output_path)}")
     log(f"Wrote {format_path_for_log(args.generated_overrides_path)}")
     return 0
 

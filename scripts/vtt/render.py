@@ -99,15 +99,11 @@ def timeline(data, duration, allowed=None):
     ]
 
 
-def render(n, *, trial_words=None):
+def render(n):
     key = f"pc20-{n}"
     with wave.open(str(CACHE / "audio_wav" / f"{key}.wav")) as f:
         duration = int(f.getnframes() * 1000 / f.getframerate())
-    rows = (
-        trial_words
-        if trial_words is not None
-        else clean(json.loads((D / "words" / f"{key}.json").read_text()))
-    )
+    rows = clean(json.loads((D / "words" / f"{key}.json").read_text()))
     assert abs(duration - rows[-1][1]) < 100000, (key, duration, rows[-1])
     # Fit minimum word durations while keeping boundaries close to the acoustic alignment.
     minimum = np.array([min(150, 42 + 12 * len(w)) for _, _, w in rows])
@@ -140,38 +136,6 @@ def render(n, *, trial_words=None):
         labels = {first: A, 1 - first: DAVE}
     points = (starts + ends) // 20
     speakers = track[points]
-    if n == 96 and trial_words is not None:
-        # A separate two-host diarization through the introduction. Match
-        # clusters by the opening monologue rather than assuming their order.
-        intro = json.loads(Path(".cache/parakeet/pc20-96/intro.json").read_text())
-        hosts = timeline(intro, 1473000)
-        adam = int(np.bincount(hosts[:2500]).argmax())
-        early = starts < 1473000
-        misassigned = early & (speakers < 2)
-        speakers[misassigned] = np.where(
-            hosts[points[misassigned].clip(max=len(hosts) - 1)] == adam, 2, 3
-        )
-        # The original four-way clustering confuses the host asking about
-        # nicknames with the respondent. Boundaries follow the recorded exchange.
-        for start, end, voice in [
-            (1434000, 1473000, 2),
-            (1473000, 1475500, 0),
-            (1475500, 1483500, 2),
-            (1483500, 1486500, 0),
-            (1486500, 1490300, 2),
-            (1490300, 1493500, 1),
-            (1493500, 1494700, 2),
-            (1494700, 1496300, 1),
-            (1496300, 1498500, 2),
-            (1498500, 1505000, 3),
-            (1506700, 1513500, 1),
-            (1513500, 1519100, 3),
-            (1519100, 1521500, 0),
-        ]:
-            speakers[(starts >= start) & (starts < end)] = voice
-        speakers[starts >= 5738000] = 4
-        labels[4] = None  # Recorded outro, not an interview guest.
-        assert set(speakers[early]) <= {2, 3}
     if n == 183:
         variant = json.loads(
             (CACHE / "diarization_variants/pc20-183-start-2204s.json").read_text()
@@ -185,8 +149,6 @@ def render(n, *, trial_words=None):
         else f"Speaker {i + 1}"
         for i in np.unique(speakers)
     }
-    if n == 96 and trial_words is not None:
-        names[4] = "Outro"
     text = format_turns(
         (stamp(start), stamp(end), names[voice], html.escape(word, quote=False))
         for (_, _, word), start, end, voice in zip(rows, starts, ends, speakers)

@@ -22,7 +22,6 @@
     "review:diarize": "sh scripts/analysis/run_diarize.sh",
     "review:export": "python3 scripts/analysis/export_diarization_vtt.py",
     "review:promote": "python3 scripts/analysis/promote_diarization.py",
-    "review:sync": "python3 scripts/sync-review.py",
     "test:consolidation": "python3 scripts/test-consolidation.py",
     "preview:pages": "wrangler pages dev ./dist"
   },

@@ -89,9 +89,8 @@ The diarization tool:
 - can start from transcript-reviewed guest handoff timestamps in `podcasting20_guest_focus_timestamps.json` for multi-guest follow-up passes
 - runs local speaker diarization with `pyannote/speaker-diarization-community-1`
 - writes per-episode anonymous speaker segments under `.cache/podcasting20/diarization`
-- writes a summary file to `podcasting20_diarization_candidates.json`
 - writes named share proposals to `podcasting20_review_overrides.generated.json` when anonymous speakers have been mapped in `podcasting20_diarization_labels.json`
-- checkpoints the summary files after every episode and continues past per-episode failures instead of aborting the full batch
+- checkpoints the share proposals after every episode and continues past per-episode failures instead of aborting the full batch
 
 Once diarization artifacts exist, promote the clean cases into reusable label mappings with:
 

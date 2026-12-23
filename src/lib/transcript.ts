@@ -1,10 +1,3 @@
-export type TranscriptCue = {
-  startSeconds: number;
-  endSeconds: number;
-  text: string;
-  sourceSpeakerKey?: string | null;
-};
-
 export type TranscriptBlock = {
   wordStartsMs?: number[];
   startSeconds: number;
@@ -40,90 +33,6 @@ function normalizeCueText(text: string) {
     .join(" ")
     .replace(/\s+/g, " ")
     .trim();
-}
-
-export function parseSrt(srtText: string) {
-  const normalized = srtText.replace(/\r\n/g, "\n").trim();
-  if (!normalized) {
-    return [];
-  }
-
-  return normalized
-    .split(/\n{2,}/)
-    .map((block) => {
-      const lines = block.split("\n").map((line) => line.trimEnd());
-      const timingLine = lines.find((line) => line.includes("-->"));
-      if (!timingLine) {
-        return null;
-      }
-
-      const [rawStart, rawEnd] = timingLine.split("-->").map((line) => line.trim());
-      const startSeconds = parseTimestamp(rawStart);
-      const endSeconds = parseTimestamp(rawEnd);
-      if (startSeconds == null || endSeconds == null) {
-        return null;
-      }
-
-      const timingIndex = lines.indexOf(timingLine);
-      const payload = lines.slice(timingIndex + 1).join("\n");
-      const voice = payload.match(/^<v ([^>]+)>/);
-      const text = normalizeCueText(payload)
-        .replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
-      if (!text) {
-        return null;
-      }
-
-      return {
-        startSeconds,
-        endSeconds,
-        text,
-        ...(voice ? { sourceSpeakerKey: voice[1] } : {}),
-      };
-    })
-    .filter((cue) => cue !== null);
-}
-
-export function cuesToBlocks(
-  cues: TranscriptCue[],
-  {
-    maxGapSeconds = 2.5,
-    maxCharacters = 360,
-  }: {
-    maxGapSeconds?: number;
-    maxCharacters?: number;
-  } = {},
-) {
-  const blocks: TranscriptBlock[] = [];
-
-  for (const cue of cues) {
-    const previous = blocks.at(-1);
-    if (!previous) {
-      blocks.push({
-        startSeconds: cue.startSeconds,
-        endSeconds: cue.endSeconds,
-        text: cue.text,
-        sourceSpeakerKey: cue.sourceSpeakerKey,
-      });
-      continue;
-    }
-
-    const gap = cue.startSeconds - previous.endSeconds;
-    const projectedLength = previous.text.length + cue.text.length + 1;
-    if (cue.sourceSpeakerKey === previous.sourceSpeakerKey && gap <= maxGapSeconds && projectedLength <= maxCharacters) {
-      previous.endSeconds = cue.endSeconds;
-      previous.text = `${previous.text} ${cue.text}`.trim();
-      continue;
-    }
-
-    blocks.push({
-      startSeconds: cue.startSeconds,
-      endSeconds: cue.endSeconds,
-      text: cue.text,
-      sourceSpeakerKey: cue.sourceSpeakerKey,
-    });
-  }
-
-  return blocks;
 }
 
 export function formatTimestamp(seconds: number) {
@@ -190,22 +99,6 @@ export function currentPassage(blocks: TranscriptBlock[], seconds: number) {
 export function currentWord(block: TranscriptBlock, seconds: number) {
   if (seconds < block.startSeconds || seconds >= block.endSeconds) return -1;
   return block.wordStartsMs?.findLastIndex((start) => start / 1000 <= seconds) ?? -1;
-}
-
-export async function loadTranscriptBlocks(url?: string | null) {
-  if (!url) {
-    return [];
-  }
-
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Transcript fetch failed: ${response.status} ${response.statusText}`);
-  }
-
-  const srtText = await response.text();
-  if (srtText.startsWith("WEBVTT")) return parseEnrichedVtt(srtText);
-  const cues = parseSrt(srtText);
-  return cuesToBlocks(cues);
 }
 
 // Preserve individual cues for playback, selection and speaker corrections.

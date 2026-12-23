@@ -42,13 +42,6 @@ export function formatSpeakingTime(minutes: number) {
     .join(" ") || "0m";
 }
 
-export function formatMinutes(value: number) {
-  if (value >= 100) {
-    return `${value.toFixed(1)} min`;
-  }
-  return `${value.toFixed(2)} min`;
-}
-
 const compactWords = new Intl.NumberFormat('en-US', {
   notation: 'compact',
   maximumFractionDigits: 1,

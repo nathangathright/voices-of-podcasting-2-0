@@ -18,7 +18,7 @@ class Consolidation(unittest.TestCase):
         for path in (
             analysis.EPISODE_MANIFEST_PATH, analysis.SPEAKER_METADATA_PATH,
             analysis.DIARIZATION_LABELS_PATH, analysis.OVERRIDES_PATH,
-            analysis.OUTPUT_PATH, analysis.RESOLVER_OUTPUT_PATH,
+            analysis.OUTPUT_PATH,
         ):
             with self.subTest(path=path):
                 self.assertEqual(path.parent, importer.SOURCE.parent / "analysis")
