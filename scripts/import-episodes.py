@@ -11,18 +11,39 @@ SOURCE = ROOT / "src/data/source"
 BOARD = ROOT / "tools/boardroom"
 CACHE = BOARD / ".cache/podcasting20"
 sys.path.insert(0, str(BOARD / "tools/podcasting20_leaderboard"))
-sys.path.insert(0, str(ROOT / "tools/community"))
 import generate as board
-import update_from_api_response as community
+
+
+def api_candidates(response):
+    episodes = {}
+    for item in response.get("items", []):
+        title = (item.get("title") or "").strip()
+        number = board.extract_episode_number(title)
+        link = (item.get("link") or "").strip()
+        audio = (item.get("enclosureUrl") or "").strip()
+        if number is None or not link or not audio:
+            continue
+
+        guests = {}
+        for person in item.get("persons") or []:
+            name = (person.get("name") or "").strip()
+            if not name or (person.get("role") or "").strip().lower() != "guest":
+                continue
+            speaker = board.canonical_speaker(name, None)
+            if speaker["roleBucket"] == "guest":
+                guests[speaker["speakerId"]] = speaker
+
+        episodes[number] = dict(
+            episodeNumber=number, title=title, link=link, audioUrl=audio,
+            transcriptUrl=(item.get("transcriptUrl") or "").strip() or None,
+            participants=list(guests.values()),
+        )
+    return episodes.values()
 
 
 def candidates(args):
     if args.api:
-        items = community.build_api_episode_candidates(json.loads(args.api.read_text()))
-        for number, item in items.items():
-            yield dict(episodeNumber=number, title=item["title"], link=item["link"],
-                       audioUrl=item["enclosure_url"], transcriptUrl=item["transcript_url"],
-                       participants=[board.canonical_speaker(name, "guest") for name in item["guests"]])
+        yield from api_candidates(json.loads(args.api.read_text()))
     elif args.cache:
         for path in sorted((CACHE / "diarization").glob("pc20-*.json")):
             item = json.loads(path.read_text())

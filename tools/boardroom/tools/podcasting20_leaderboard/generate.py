@@ -42,6 +42,10 @@ RSS_NAMESPACES = {
 }
 HOST_NAMES = {"Adam Curry", "Dave Jones"}
 SPEAKER_ALIASES = {
+    "alecks gates": "Alecks Gates",
+    "daniel j lewis": "Daniel J. Lewis",
+    "mike van heyde": "Mike Van Heyde",
+    'roy "i never call breeze a wallet" sheinfeld': "Roy Sheinfeld",
     "dame jennifer of the pimp database": "Jennifer Isaac Buchanan",
     "dame jennifer of the pimp db": "Jennifer Isaac Buchanan",
     "don kimberlin - aka errhead": "Don Kimberlin - aka errhead",

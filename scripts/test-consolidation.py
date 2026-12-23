@@ -65,6 +65,26 @@ class Consolidation(unittest.TestCase):
                 self.assertEqual(item["transcriptWords"], words)
                 self.assertEqual(item["transcriptMinutes"], round(seconds / 60, 2))
 
+    def test_api_guest_credits(self):
+        item = {
+            "title": "Episode 501: Test", "link": "https://example.org/show",
+            "enclosureUrl": "https://example.org/audio.mp3",
+            "transcriptUrl": "https://example.org/captions.vtt",
+            "persons": [
+                {"role": "guest", "name": "Adam Curry"},
+                {"role": "guest", "name": "Dave Jones"},
+                {"role": "producer", "name": "Producer"},
+                {"role": "Guest ", "name": "Daniel J Lewis"},
+                {"role": "guest", "name": "Daniel J. Lewis"},
+                {"role": "guest", "name": "Roy Scheinfeld"},
+            ],
+        }
+        episode, = importer.api_candidates({"items": [item, {}, item]})
+        self.assertEqual(episode["episodeNumber"], 501)
+        self.assertEqual(episode["transcriptUrl"], item["transcriptUrl"])
+        self.assertEqual([p["displayName"] for p in episode["participants"]],
+                         ["Daniel J. Lewis", "Roy Sheinfeld"])
+
     def test_api_import_is_additive(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

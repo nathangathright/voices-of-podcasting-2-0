@@ -1,0 +1,19 @@
+# Archive sources and speaker estimates
+
+## Migration notes
+
+The three local projects covered episodes 1–256. Episodes 10, 22, 46, 86, 204, 222, 226, 228, 244 and 256 had recordings but no usable captions. Their SRT files were generated locally with Whisper small.en from the archived recordings. These are machine transcripts and may contain recognition or timing errors. The original show notes confirm Kevin Finn and Tom Rossi on 10, Ben Richardson and Alberto Betella on 22 and Rockie Thomas on 226.
+
+The introductions on 70, 74, 78, 129 and 253 confirm guest appearances despite the feed’s host roles. Their measurements are Boardroom estimates. Brian of London uses one speaker ID. Episode 96 retains individual credits for the Alby team, 98 uses Jennifer Isaac Buchanan, and 183 separates Moritz Kaminski and Roland Bewick. The links for 58 and 164 repeated the previous episodes’ show notes and were cleared. Credits were matched by episode number.
+
+## Guest speaking estimates
+
+For episodes 10, 22, 226, 261, 262 and 272, pyannote separated speakers in the recordings. Introductions and direct exchanges identified the guests. Each episode’s label file records those cues and the time range used to exclude false guest detections before the introduction or after the farewell.
+
+For these episodes, the scoring process multiplied each guest’s share of detected speech by the episode’s caption duration and word count. These estimates assume a similar speaking rate across participants. They carry `reviewStatus: "auto"` until a full review.
+
+## Bundled transcripts
+
+Episodes 257–280 use the publisher’s captions, with invalid cue times corrected in 265, 266, 267, 271 and 275. The recordings confirm Mike Dell on 261, John Spurlock on 262 and Sam Sethi on 272.
+
+The local SRT inputs in `src/data/transcripts/` stay outside the public site. Episodes 8, 34, 50, 159 and 249 have new Whisper small.en inputs because the publisher captions were incomplete, mistimed or duplicated. The original cache and historical review data remain intact.
