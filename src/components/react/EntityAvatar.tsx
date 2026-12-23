@@ -4,7 +4,7 @@ import { SpeakerAvatar } from './SpeakerAvatar'
 import directory from '../../data/guests.generated.json'
 
 const knownSpeakers = new Map(directory.speakers.map(s => [s.displayName, s]))
-const entityImages = new Map<string, { src: string; contain: boolean; outline?: boolean }>(Object.entries(images))
+const entityImages = new Map<string, { src: string; outline?: boolean }>(Object.entries(images))
 
 export function EntityAvatar({ name, kind, size = "entity" }: { name: string; kind: string; size?: "entity" | "card" }) {
   const Icon = kind === 'Theme' ? themeIcons.get(name) : undefined
@@ -15,7 +15,7 @@ export function EntityAvatar({ name, kind, size = "entity" }: { name: string; ki
   const mark = outline && (
     <span aria-hidden="true" className={`${iconSize} bg-current`} style={{ mask: `url("${outline}") center / contain no-repeat` }} />
   )
-  return <SpeakerAvatar size={size} contain={!portrait && image?.contain}
+  return <SpeakerAvatar size={size}
     fallback={mark || (Icon && <Icon aria-hidden="true" className={size === 'card' ? 'size-8' : 'size-4 sm:size-5'} />)}
     speaker={{ displayName: name, avatarUrl: portrait || (outline ? undefined : image?.src) }} />
 }

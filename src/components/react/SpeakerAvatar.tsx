@@ -5,7 +5,6 @@ type Props = {
   speaker: { displayName: string; avatarUrl?: string | null }
   fallback?: ReactNode
   stacked?: boolean
-  contain?: boolean
   size?: keyof typeof sizes
 }
 
@@ -17,7 +16,7 @@ const sizes = {
   episode: 'size-18 text-2xl sm:size-20',
 }
 
-export function SpeakerAvatar({ speaker, fallback, contain = false, stacked = false, size = 'default' }: Props) {
+export function SpeakerAvatar({ speaker, fallback, stacked = false, size = 'default' }: Props) {
   const [failedUrl, setFailedUrl] = useState<string>()
   const src = speaker.avatarUrl
   const avatarStyle = stacked
@@ -32,7 +31,7 @@ export function SpeakerAvatar({ speaker, fallback, contain = false, stacked = fa
           alt={stacked ? speaker.displayName : ''}
           loading="lazy"
           referrerPolicy="no-referrer"
-          className={`aspect-square size-full ${contain ? 'bg-white object-contain p-1.5' : 'object-cover'}`}
+          className="aspect-square size-full object-cover"
           onError={() => setFailedUrl(src)}
         />
       ) : fallback ?? getInitials(speaker.displayName)}
