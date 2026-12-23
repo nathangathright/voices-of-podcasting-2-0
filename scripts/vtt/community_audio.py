@@ -10,8 +10,10 @@ os.environ.update(
 )
 import json
 import time
-import wave
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from analysis.episode_audio import AUDIO, open_wav
 
 if __name__ == "__main__" and sys.argv[1:2] != ["--worker"]:
     from community_guard import prepare
@@ -29,7 +31,7 @@ FEATURES = ROOT / "features"
 
 
 def audio(n):
-    with wave.open(f".cache/podcasting20/audio_wav/pc20-{n}.wav") as f:
+    with open_wav(AUDIO / f"pc20-{n}.mp3") as f:
         if (f.getframerate(), f.getnchannels(), f.getsampwidth()) != (16000, 1, 2):
             raise ValueError(f"Unexpected audio format for {n}")
         samples = np.frombuffer(f.readframes(f.getnframes()), "<i2")

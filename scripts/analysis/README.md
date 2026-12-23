@@ -85,7 +85,7 @@ npm run review:diarize -- --all
 The diarization tool:
 
 - caches and reuses episode audio from `.cache/podcasting20/audio`
-- normalizes full episodes to deterministic 16 kHz mono WAV files under `.cache/podcasting20/audio_wav`
+- uses FFmpeg to decode episodes or clips to temporary 16 kHz mono WAVs and removes them after reading
 - can start from transcript-reviewed guest handoff timestamps in `podcasting20_guest_focus_timestamps.json` for multi-guest follow-up passes
 - runs local speaker diarization with `pyannote/speaker-diarization-community-1`
 - writes per-episode anonymous speaker segments under `.cache/podcasting20/diarization`

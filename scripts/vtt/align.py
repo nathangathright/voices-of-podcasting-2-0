@@ -7,12 +7,12 @@ import mlx.core as mx
 import mlx_whisper as w
 import json
 import time
-import wave
 import re
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from analysis import generate as g
+from analysis.episode_audio import AUDIO, open_wav
 
 D = Path(".cache/vtt")
 (D / "words").mkdir(exist_ok=True, parents=True)
@@ -73,7 +73,7 @@ def transcribe(n):
     if not src.exists():
         src = g.TRANSCRIPT_CACHE / src.name
     c = g.parse_srt(src.read_text(encoding="utf-8-sig"))
-    with wave.open(str(g.CACHE_ROOT / "audio_wav" / f"{key}.wav")) as f:
+    with open_wav(AUDIO / f"{key}.mp3") as f:
         a = np.frombuffer(f.readframes(f.getnframes()), dtype="<i2")
     groups = []
     group = []

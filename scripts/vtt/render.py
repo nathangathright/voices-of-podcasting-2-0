@@ -4,8 +4,10 @@ from turns import format_turns
 import html
 import json
 import sys
-import wave
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from analysis.episode_audio import AUDIO, open_wav
 import numpy as np
 from scipy.optimize import isotonic_regression
 from scipy.ndimage import distance_transform_edt
@@ -101,7 +103,7 @@ def timeline(data, duration, allowed=None):
 
 def render(n):
     key = f"pc20-{n}"
-    with wave.open(str(CACHE / "audio_wav" / f"{key}.wav")) as f:
+    with open_wav(AUDIO / f"{key}.mp3") as f:
         duration = int(f.getnframes() * 1000 / f.getframerate())
     rows = clean(json.loads((D / "words" / f"{key}.json").read_text()))
     assert abs(duration - rows[-1][1]) < 100000, (key, duration, rows[-1])

@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import subprocess
 import sys
 import time
 from collections import defaultdict
@@ -13,6 +12,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from episode_audio import open_wav
 from generate import (
     ANALYSIS,
     CACHE_ROOT,
@@ -25,8 +25,6 @@ from generate import (
 
 DIARIZATION_CACHE = CACHE_ROOT / "diarization"
 DIARIZATION_VARIANT_CACHE = CACHE_ROOT / "diarization_variants"
-DIARIZATION_AUDIO_WAV_CACHE = CACHE_ROOT / "audio_wav"
-DIARIZATION_AUDIO_CLIP_CACHE = CACHE_ROOT / "audio_clips"
 LABELS_PATH = ANALYSIS / "podcasting20_diarization_labels.json"
 GENERATED_OVERRIDES_PATH = ANALYSIS / "podcasting20_review_overrides.generated.json"
 GUEST_FOCUS_TIMESTAMPS_PATH = ANALYSIS / "podcasting20_guest_focus_timestamps.json"
@@ -177,81 +175,6 @@ def format_seconds(duration_seconds: float) -> str:
     return f"{duration_seconds:.1f}s"
 
 
-def normalized_audio_path(episode_id: str) -> Path:
-    return DIARIZATION_AUDIO_WAV_CACHE / f"{episode_id}.wav"
-
-
-def clip_audio_path(episode_id: str, start_seconds: float | None, max_seconds: int | None) -> Path:
-    parts = [episode_id]
-    if start_seconds:
-        parts.append(f"start-{int(round(start_seconds))}s")
-    if max_seconds is not None:
-        parts.append(f"len-{max_seconds}s")
-    return DIARIZATION_AUDIO_CLIP_CACHE / ("-".join(parts) + ".wav")
-
-
-def transcode_to_wav(
-    input_path: Path,
-    output_path: Path,
-    *,
-    start_seconds: float | None = None,
-    max_seconds: int | None = None,
-) -> Path:
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    command = [
-        "ffmpeg",
-        "-y",
-        "-hide_banner",
-        "-loglevel",
-        "error",
-    ]
-    if start_seconds:
-        command.extend(["-ss", str(start_seconds)])
-    if max_seconds is not None:
-        command.extend(["-t", str(max_seconds)])
-    command.extend(
-        [
-            "-i",
-            str(input_path),
-            "-ac",
-            "1",
-            "-ar",
-            "16000",
-            "-c:a",
-            "pcm_s16le",
-            str(output_path),
-        ]
-    )
-    subprocess.run(command, check=True)
-    return output_path
-
-
-def maybe_prepare_diarization_audio(
-    audio_path: Path,
-    episode_id: str,
-    max_seconds: int | None,
-    *,
-    start_seconds: float | None = None,
-) -> Path:
-    wav_path = normalized_audio_path(episode_id)
-    if not wav_path.exists():
-        transcode_to_wav(audio_path, wav_path)
-
-    if (start_seconds is None or start_seconds <= 0) and max_seconds is None:
-        return wav_path
-
-    output_path = clip_audio_path(episode_id, start_seconds, max_seconds)
-    if output_path.exists():
-        return output_path
-
-    return transcode_to_wav(
-        wav_path,
-        output_path,
-        start_seconds=start_seconds,
-        max_seconds=max_seconds,
-    )
-
-
 def unique_participant_speaker_ids(episode: dict) -> list[str]:
     speaker_ids: list[str] = []
     seen: set[str] = set()
@@ -279,20 +202,13 @@ def diarize_episode(
 
     audio_path = cached_audio_path(episode["episodeId"], episode.get("audioUrl"))
     log(f"{log_prefix} normalizing audio to WAV")
-    diarization_audio_path = maybe_prepare_diarization_audio(
-        audio_path,
-        episode["episodeId"],
-        max_seconds,
-        start_seconds=start_seconds,
-    )
-
     diarize_kwargs: dict[str, int] = {}
     participant_speaker_ids = unique_participant_speaker_ids(episode)
     if num_speakers_mode == "participants" and participant_speaker_ids:
         diarize_kwargs["num_speakers"] = len(participant_speaker_ids)
 
     log(
-        f"{log_prefix} running diarization on {diarization_audio_path.relative_to(ROOT)}"
+        f"{log_prefix} running diarization on {audio_path.relative_to(ROOT)}"
         + (f" from {start_seconds:.2f}s" if start_seconds else "")
         + (
             f" with num_speakers={diarize_kwargs['num_speakers']}"
@@ -302,9 +218,8 @@ def diarize_episode(
     )
     # ffmpeg has already normalized the input to mono PCM16. Pass samples
     # directly so the decoder does not depend on a particular TorchCodec ABI.
-    import wave
     import torch
-    with wave.open(str(diarization_audio_path), "rb") as wav:
+    with open_wav(audio_path, start_seconds=start_seconds, max_seconds=max_seconds) as wav:
         if wav.getsampwidth() != 2 or wav.getnchannels() != 1:
             raise ValueError("Expected mono PCM16 audio")
         frames = bytearray(wav.readframes(wav.getnframes()))
@@ -350,7 +265,7 @@ def diarize_episode(
         "episodeId": episode["episodeId"],
         "episodeNumber": episode["episodeNumber"],
         "title": episode["title"],
-        "audioPath": str(diarization_audio_path.relative_to(ROOT)),
+        "audioPath": str(audio_path.relative_to(ROOT)),
         "audioUrl": episode.get("audioUrl"),
         "transcriptUrl": episode.get("transcriptUrl"),
         "link": episode.get("link"),

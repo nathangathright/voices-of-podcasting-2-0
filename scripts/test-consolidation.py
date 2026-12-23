@@ -1,6 +1,8 @@
 import importlib.util
 import json
 import sys
+import shutil
+import wave
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +14,23 @@ spec.loader.exec_module(importer)
 
 
 class Consolidation(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("ffmpeg"), "requires FFmpeg")
+    def test_temporary_audio(self):
+        from analysis.episode_audio import open_wav
+
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "source.wav"
+            with wave.open(str(source), "wb") as out:
+                out.setparams((2, 2, 8000, 0, "NONE", ""))
+                out.writeframes(bytes(32000) + b"\x00\x10" * 16000)
+            with patch("tempfile.tempdir", directory):
+                with open_wav(source) as audio:
+                    self.assertEqual(audio.getparams()[:4], (1, 2, 16000, 32000))
+                with open_wav(source, start_seconds=1, max_seconds=0.5) as clip:
+                    self.assertEqual(clip.getnframes(), 8000)
+                    self.assertTrue(any(clip.readframes(8000)))
+                self.assertEqual(list(Path(directory).iterdir()), [source])
+
     def test_analysis_inputs(self):
         analysis = importer.analysis
         self.assertEqual(analysis.CACHE_ROOT, importer.ROOT / ".cache/podcasting20")

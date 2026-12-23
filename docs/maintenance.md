@@ -33,11 +33,13 @@ The [analysis tools](../scripts/analysis/) read and write [review datasets](../s
 - `npm run review:export` writes VTT timelines. `npm run review:promote` regenerates the analysis labels and overrides, so preserve manual work first.
 - `npm run test:consolidation` checks historical coverage, credits and importer safety.
 
-The local audio, WAVs, transcripts and speaker timelines live in `.cache/podcasting20/`. Back up the cache separately because version control excludes it.
+Keep the original MP3s in `.cache/podcasting20/audio/`. Install FFmpeg for alignment, rendering and speaker analysis. Each script decodes the recording or requested clip to a temporary 16 kHz mono WAV and removes it after reading. Allow space for one decoded episode per worker.
+
+Back up the recordings, captions and speaker timelines in `.cache/podcasting20/`, the voice features and input snapshot in `.cache/community/`, and the alignments in `.cache/vtt/words/`. Git excludes these files.
 
 ## Regenerating speaker turns
 
-Run `caffeinate -i python3 scripts/vtt/community_batch.py` from the project root on the configured Mac. This needs cached 16 kHz mono recordings, the Python environment at `.venv-diarization/`, Community-1 weights and the existing enriched VTTs. It resumes from `.cache/community/` and retains the original VTT snapshot in `input/`. Use a fresh cache directory if audio or input transcripts change. The job validates words, times and speaker rosters before replacing local VTTs and rebuilding. Check the flags in `.cache/community/summary.json` before publishing. R2 and canonical guest records are managed separately.
+Run `caffeinate -i python3 scripts/vtt/community_batch.py` from the project root on the configured Mac. This needs cached MP3s, the Python environment at `.venv-diarization/`, Community-1 weights and the existing enriched VTTs. It resumes from `.cache/community/` and retains the original VTT snapshot in `input/`. Use a fresh cache directory if audio or input transcripts change. The job validates words, times and speaker rosters before replacing local VTTs and rebuilding. Check the flags in `.cache/community/summary.json` before publishing. R2 and canonical guest records are managed separately.
 
 ## Releasing transcripts
 
