@@ -1,4 +1,4 @@
-import { PlatformIcon } from './PlatformIcon'
+import { GitHubIcon } from './GitHubIcon'
 import { Save, Undo2 } from 'lucide-react'
 import { SpeakerAvatar } from './SpeakerAvatar'
 import { Fragment, memo, useEffect, useMemo, useRef, useState } from 'react'
@@ -310,7 +310,7 @@ export default function EpisodeTranscriptEditor({
                   <Undo2 size={18} aria-hidden="true" />
                 </button>
                 <button type="button" onClick={handleOpenIssue} aria-label="Propose changes on GitHub" className={`${toolbarButton} px-3`}>
-                  <PlatformIcon platform="GitHub" className="size-5" />
+                  <GitHubIcon className="size-5" />
                   Propose changes
                 </button>
               </div>

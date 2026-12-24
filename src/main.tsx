@@ -3,9 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { SkulletProvider } from 'skullet/react'
 import { DirectoryLoading, TranscriptLoading } from './components/react/Loading'
 import { useSiteSearch, type SiteSearch } from './components/react/useSiteSearch'
-import { Segments } from './components/react/Segments'
 import { Header } from './components/react/Header'
-import TopicsTable from './components/react/TopicsTable'
 import LeaderboardTable from './components/react/LeaderboardTable'
 import EpisodesTable from './components/react/EpisodesTable'
 import type { LeaderboardRow } from './components/react/types'
@@ -17,16 +15,10 @@ import { parseEnrichedVtt } from './lib/transcript'
 import './styles/global.css'
 
 const Editor = lazy(() => import('./components/react/EpisodeTranscriptEditor'))
-const pathname = location.pathname.replace(/\/+$/, '') + '/'
-const path = pathname === '/entities/' ? '/topics/' : pathname
-const rankings = [
-  { href: '/', label: 'Speakers' },
-  { href: '/topics/', label: 'Topics' },
-]
-const ranking = rankings.find(item => item.href === path)
+const path = location.pathname.replace(/\/+$/, '') + '/'
 const episode = directory.episodes.find(item => item.pagePath === path)
 const title = episode ? getEpisodeFullTitle(episode.episodeNumber, episode.title)
-  : ranking?.label ?? 'Page not found'
+  : path === '/' ? 'Speakers' : 'Page not found'
 
 async function load(url: string) {
   const response = await fetch(url)
@@ -86,12 +78,8 @@ function App() {
     <>
       <Header search={episode ? undefined : search} />
       <main className="mx-auto max-w-6xl lg:px-6 lg:py-8">
-        {ranking && !search.active && (
-          <Segments label="Leaderboard" items={rankings} current={ranking.href} />
-        )}
         {episode ? <Transcript item={episode} /> :
           search.active || path === '/' ? <Directory search={search} /> :
-          path === '/topics/' ? <TopicsTable /> :
           <h1 className="p-4">Page not found</h1>}
       </main>
     </>

@@ -21,7 +21,7 @@ On macOS, if a system installation of libvips causes sharp to compile from sourc
 
 Development and production builds update a local SQLite FTS5 index in `.cache/search.sqlite`. Run `npm run index-search` to refresh it after saving local corrections. Browser drafts stay private. See [publishing search updates](docs/maintenance.md#publish-search-updates) for Cloudflare D1.
 
-Speaker cards link to mentions in other episodes. Each turn containing the full display name counts once. The count excludes credited appearances and the speaker’s own voice, including recordings. Oscar Merry also matches Oscar and Oskar, with exclusions for unrelated uses. Shared names can match other people.
+Guest cards link to mentions in other episodes. Hosts are in every episode, so they have no mention count. Each turn containing the full display name counts once. The count excludes credited appearances and the speaker’s own voice, including recordings. Oscar Merry also matches Oscar and Oskar, with exclusions for unrelated uses. Shared names can match other people.
 
 ## Correct a transcript
 
@@ -29,12 +29,6 @@ Select text, then choose the pen to edit the words or the speech icon to change 
 
 - **On the live site**, edits stay in your browser. **Propose changes** opens a GitHub issue draft for you to review and submit.
 - **Locally**, saving writes a JSON change log and a corrected WebVTT file to [src/data/corrections](src/data/corrections/). Commit the JSON log. The app regenerates the VTT from the R2 baseline and the log.
-
-## Topics and entities
-
-**Topics** ranks themes, people, organizations, products and places by episode count. People listed in Speakers are excluded. Themes group related discussions, including passages that use different words. Expand a theme for three timestamped examples. Each passage spans about 220 words and can include several speakers. The model assigns at most one theme per passage and skips weak matches.
-
-For people, organizations, products and places, the mention count includes speaker turns containing a [reviewed name](src/data/entities.json). Repeating a name in one turn counts once. Select a row to see matches. Names can have several meanings, and spelling variations can split the counts. Person rankings exclude self-mentions, including a speaker’s own recordings. Introduction cues such as “please welcome” are checked for hosts and guests credited in that episode. These rules can miss unusual introductions or mistake a greeting for one.
 
 ## How speaker rankings work
 

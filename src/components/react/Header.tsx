@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import type { SiteSearch } from './useSiteSearch'
 import { githubRepositoryUrl, siteTitle } from '../../lib/site'
-import { PlatformIcon } from './PlatformIcon'
+import { GitHubIcon } from './GitHubIcon'
 
 export function Header({ search }: { search?: SiteSearch }) {
   const input = useRef<HTMLInputElement>(null)
@@ -42,10 +42,9 @@ export function Header({ search }: { search?: SiteSearch }) {
             </button>
           )}
         </form>
-        <a href={githubRepositoryUrl} target="_blank" rel="noreferrer"
-          className="inline-flex items-center justify-self-end gap-2 rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 lg:px-3 dark:text-zinc-300 dark:hover:bg-white/5">
-          <PlatformIcon platform="GitHub" className="size-4 shrink-0" />
-          <span className="max-lg:sr-only">GitHub</span>
+        <a href={githubRepositoryUrl} target="_blank" rel="noreferrer" aria-label="GitHub"
+          className="inline-flex justify-self-end rounded-lg p-2 text-zinc-950 hover:bg-zinc-100 sm:p-1.5 lg:-mr-1.5 dark:text-white dark:hover:bg-white/5">
+          <GitHubIcon className="size-6 shrink-0 sm:size-7" />
         </a>
       </div>
     </header>

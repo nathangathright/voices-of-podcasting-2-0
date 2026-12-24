@@ -14,8 +14,8 @@ export function getInitials(name: string) {
     .join("");
 }
 
-export function formatAppearances(count: number) {
-  return `${count} ${count === 1 ? "appearance" : "appearances"}`;
+export function formatEpisodes(count: number) {
+  return `${count} ${count === 1 ? "episode" : "episodes"}`;
 }
 
 export function formatSpeakingTime(minutes: number) {

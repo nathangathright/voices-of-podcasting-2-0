@@ -4,10 +4,9 @@ import { search } from './src/lib/search'
 import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
 import { localCorrections } from './scripts/local-corrections.mjs'
-import { buildPeople, buildTopics } from './src/lib/topics'
+import { countMentions } from './src/lib/mentions'
 import { buildLeaderboard } from './src/lib/leaderboard'
 import { readEpisodeVtt } from './src/lib/episodeVtt'
-import entities from './src/data/entities.json'
 import directory from './src/data/guests.generated.json'
 
 const transcripts = new Map(directory.episodes.map(e => [`/transcripts/${e.episodeId}.vtt`, e]))
@@ -30,10 +29,7 @@ function searchData() {
   const db = new DatabaseSync('.cache/search.sqlite', { readOnly: true })
   try {
     return {
-      'import.meta.env.ENTITIES': JSON.stringify(Object.entries(entities).flatMap(([kind, names]) =>
-        (kind === 'Person' ? buildPeople : buildTopics)(db, names).map(row => ({ ...row, kind })))),
-      'import.meta.env.SPEAKER_MENTIONS': JSON.stringify(buildPeople(db, directory.guests.map(g => g.displayName), true)),
-      'import.meta.env.TOPICS': JSON.stringify(buildTopics(db)),
+      'import.meta.env.SPEAKER_MENTIONS': JSON.stringify(countMentions(db, directory.guests.map(g => g.displayName))),
     }
   } finally { db.close() }
 }

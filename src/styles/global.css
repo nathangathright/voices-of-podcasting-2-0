@@ -88,44 +88,6 @@ button {
   }
 }
 
-@media (width < 40rem) {
-  .leaderboard-table tbody tr:has(td:not([colspan])) {
-    position: relative;
-    padding-block: 1rem;
-    min-height: 5.5rem;
-    padding-left: 6rem;
-    align-content: center;
-    gap: 0 0.75rem;
-  }
-
-  .leaderboard-table td:first-child:not([colspan]) {
-    display: contents;
-  }
-
-  .leaderboard-table td:first-child > div > span {
-    position: absolute;
-    left: 1.5rem;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  .leaderboard-table td:first-child a {
-    font-size: 0.875rem;
-    line-height: 1rem;
-  }
-
-  .leaderboard-table td:not(:first-child) {
-    font-weight: 400;
-    color: var(--color-zinc-500);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .leaderboard-table td:not(:first-child) {
-      color: var(--color-zinc-400);
-    }
-  }
-}
-
 /* Stretch the primary link to the row. Tooltip links stay above it. */
 .linked-row {
   position: relative;
@@ -162,14 +124,4 @@ button {
 
 [data-cue] [aria-current="time"] {
   @apply bg-amber-200 text-zinc-950;
-}
-
-/* The archived Anchor glyph is monochrome. */
-span:has(> img[src="/entities/anchor.svg"]) {
-  background-color: #5000b9;
-}
-
-img[src="/entities/anchor.svg"] {
-  background-color: transparent;
-  filter: invert(1);
 }

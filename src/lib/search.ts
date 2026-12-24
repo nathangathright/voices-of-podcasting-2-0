@@ -1,6 +1,4 @@
-import { groupedTopicMatch } from './topicMatch.ts'
 import directory from '../data/guests.generated.json' with { type: 'json' }
-import entities from '../data/entities.json' with { type: 'json' }
 
 export type SearchRow = { rowid: number; episode: string; speaker: string; marked: string; times: string }
 export type SearchQuery = <T>(sql: string, values: (string | number)[]) => Promise<T[]>
@@ -22,30 +20,14 @@ function oscarMention(row: SearchRow) {
   return marked.includes('\x01') ? { ...row, marked } : null
 }
 
-const hosts = new Set(directory.speakers.filter(s => s.roleBucket === 'host').map(s => s.displayName))
 const guestNames = new Set(directory.guests.map(g => g.displayName))
 const guests = new Map(directory.episodes.map(e => [e.episodeId, new Set(e.guests.map(g => g.displayName))]))
 
-// Examine each highlighted occurrence so a later, substantive mention in
-// the same turn can still be counted and linked at the right word.
-export function personMention(row: SearchRow, name: string, outside = false): SearchRow | null {
+// Skip a guest's own turns and the episodes where they are credited.
+export function personMention(row: SearchRow, name: string): SearchRow | null {
   if (row.speaker.replace(/ \(recording\)$/, '') === name) return null
-  if (!hosts.has(name) && !guests.get(row.episode)?.has(name)) {
-    return outside && name === 'Oscar Merry' ? oscarMention(row) : row
-  }
-  if (outside) return null
-  const marked = row.marked.replace(/\x01([^\x02]+)\x02/g, (match, text, offset) => {
-    const before = row.marked.slice(Math.max(0, offset - 150), offset).split('\x02').at(-1)!
-    const after = row.marked.slice(offset + match.length, offset + match.length + 65)
-    const introduction = /\b(?:say hello to|please welcome|joining us|our guest|ladies and gentlemen|friend on the other end|welcome (?:back|to the board(?:room)?|in)|happy to have|i give you|with me today|let me introduce|allow me to introduce|the one and only)\b/i.test(before)
-      || /\b(?:welcome|hello|hey|the honorable|young master|my friend and partner)[, ]+(?:mr\.? )?$/i.test(before)
-      || /^[,!. ]+(?:everybody\b|welcome (?:to|back)\b|on the microphone\b|is here\b)/i.test(after)
-    const opening = name === 'Dave Jones' && row.speaker === 'Adam Curry' &&
-      Number.parseInt(row.times, 10) < 90000 &&
-      /\b(?:mr\.?|pods? ?sage|the man who|in austin|dev from|you.re hearing|heavyweight champion|board meeting|episode \d+)\b/i.test(before)
-    return introduction || opening ? text : match
-  })
-  return marked.includes('\x01') ? { ...row, marked } : null
+  if (guests.get(row.episode)?.has(name)) return null
+  return name === 'Oscar Merry' ? oscarMention(row) : row
 }
 
 function excerpt({ rowid, episode, speaker, marked, times }: SearchRow) {
@@ -75,15 +57,14 @@ export async function search(params: URLSearchParams, query: SearchQuery): Promi
     .filter(term => /[\p{L}\p{N}]/u.test(term))
   if (!terms.length) return invalid('Enter a word or phrase.')
   if (terms.length > 12) return invalid('Use up to 12 search terms.')
-  const mode = params.get('mentions')
-  const outside = mode === 'outside'
-  const person = outside || mode === '1' ? terms[0] : undefined
-  if (person && (q !== '"' + person + '"' || !(outside ? guestNames.has(person) : entities.Person.includes(person)))) {
+  const outside = params.get('mentions') === 'outside'
+  const person = outside ? terms[0] : undefined
+  if (person && (q !== '"' + person + '"' || !guestNames.has(person))) {
     return invalid('Choose a recognized name.')
   }
   const pageSize = params.get('batch') === 'all' ? 200 : 20
   const match = person ? mentionMatch(person)
-    : groupedTopicMatch(terms.length === 1 ? terms[0] : q) ?? terms.map(term => '"' + term + '"').join(' AND ')
+    : terms.map(term => '"' + term + '"').join(' AND ')
   const countOnly = params.get('count') === '1'
   const where = `FROM passages WHERE passages MATCH ? AND rowid < ?
     ${speaker ? 'AND speaker IN (?, ?)' : ''}
@@ -103,7 +84,7 @@ export async function search(params: URLSearchParams, query: SearchQuery): Promi
     const batch = await query<SearchRow>(`SELECT rowid, episode, speaker, highlight(passages, 2, char(1), char(2)) AS marked, times
       ${where} ORDER BY rowid DESC LIMIT ${limit}`, [match, cursor, ...filters])
     for (const row of batch) {
-      const hit = person ? personMention(row, person, outside) : row
+      const hit = person ? personMention(row, person) : row
       if (!hit) continue
       if (countOnly) count++
       else rows.push(hit)

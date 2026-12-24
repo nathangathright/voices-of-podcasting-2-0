@@ -58,6 +58,13 @@ test('invalid requests are bounded and FTS operators are literal', async () => {
   assert.deepEqual((await results({q:'lightning', speaker:"' OR 1=1 --"})).hits, [])
 })
 
+test('ordinary searches match only the words entered', async () => {
+  const matches = db.prepare('SELECT count(*) AS n FROM passages WHERE passages MATCH ?')
+  for (const q of ['Google', 'Apple', 'Linux']) {
+    assert.equal((await results({q, count: '1'})).count, matches.get(q).n, q)
+  }
+})
+
 test('automatic batches return all matching turns once, newest first', async () => {
   const params = {q: 'Spotify', batch: 'all'}
   const ids = []

@@ -41,6 +41,10 @@ function useMentionCount(q: string, speaker = '', mentions = '') {
   return !q ? 0 : result?.key === key ? result.count : undefined
 }
 
+function episodeDuration({ durationSeconds, transcriptMinutes }: EpisodeIndexRow) {
+  return formatDuration(durationSeconds ?? (transcriptMinutes ? transcriptMinutes * 60 : null))
+}
+
 export default function EpisodesTable({ episodes, speakers, search }: {
   episodes: EpisodeIndexRow[]
   speakers: LeaderboardRow[]
@@ -53,11 +57,13 @@ export default function EpisodesTable({ episodes, speakers, search }: {
 
   const selectedSpeaker = speakers.find(speaker => speaker.displayName.toLowerCase() === normalizedQuery)
   const { query, mentions } = mentionQuery(q, search?.mentions, selectedSpeaker)
-  const mentionCount = useMentionCount(query, search?.speaker, mentions)
+  // Hosts are in every episode, so their results are only episodes.
+  const isHost = selectedSpeaker?.roleBucket === 'host'
+  const mentionCount = useMentionCount(isHost ? '' : query, search?.speaker, mentions)
   const hosts = speakers.filter(speaker => speaker.roleBucket === 'host').map(speaker => speaker.displayName)
   const filteredEpisodes = episodes.filter((episode) => {
     if (selectedSpeaker) {
-      return selectedSpeaker.roleBucket === 'host' ||
+      return isHost ||
         episode.guests.some(guest => guest.speakerId === selectedSpeaker.speakerId)
     }
     const haystack = [
@@ -74,7 +80,6 @@ export default function EpisodesTable({ episodes, speakers, search }: {
   })
 
   const hasAppearances = filteredEpisodes.length > 0
-  const showSegments = hasAppearances && mentionCount !== undefined && mentionCount !== 0
   const preferredScope = search?.scope || (search?.mentions || search?.speaker ? 'transcripts' : 'episodes')
   const scope = !hasAppearances ? 'transcripts' : mentionCount === 0 ? 'episodes' : preferredScope
   const sortedEpisodes = filteredEpisodes.sort((left, right) => {
@@ -117,25 +122,48 @@ export default function EpisodesTable({ episodes, speakers, search }: {
     setSortDirection('desc')
   }
 
+  const segments = (className?: string) => search && hasAppearances && mentionCount !== 0 && (
+    <Segments label="Search results" current={search.href(scope)} onSelect={search.select} className={className}
+      items={[
+        { label: 'Appearances', count: filteredEpisodes.length, href: search.href('episodes') },
+        { label: 'Mentions', count: mentionCount ?? undefined, href: search.href('transcripts') },
+      ]} />
+  )
+
   return (
     <>
-      {search && showSegments && (
-        <Segments label="Search results" current={search.href(scope)} onSelect={search.select}
-          items={[
-            { label: 'Appearances', count: filteredEpisodes.length, href: search.href('episodes') },
-            { label: 'Mentions', count: mentionCount ?? undefined, href: search.href('transcripts') },
-          ]} />
-      )}
+      {!selectedSpeaker && mentionCount !== undefined && segments()}
       <section className="overflow-hidden lg:rounded-xl lg:ring-1 lg:ring-zinc-950/10 lg:dark:ring-white/10">
-        {normalizedQuery && <SearchCard speaker={selectedSpeaker} name={normalizedQuery} />}
-        {search?.speaker && (scope === 'transcripts' || preferredScope === 'transcripts') && (
+        {search && selectedSpeaker && (
+          <SearchCard speaker={selectedSpeaker}>
+            {segments('mt-4 bg-zinc-950/5 sm:mt-6 dark:bg-white/5')}
+          </SearchCard>
+        )}
+        {search?.speaker && !isHost && (scope === 'transcripts' || preferredScope === 'transcripts') && (
           <div className="flex flex-wrap items-center gap-2 border-b border-zinc-950/10 px-6 py-3 text-sm font-medium dark:border-white/10">
             <button className="tap-tint rounded-lg px-2 py-1"
               onClick={search.clearSpeaker}>{search.speaker} ×</button>
           </div>
         )}
+        {scope === 'episodes' && selectedSpeaker && (
+          <ul className="divide-y divide-zinc-950/10 sm:hidden dark:divide-white/10">
+            {sortedEpisodes.map(episode => (
+              <li key={episode.episodeId} className="[content-visibility:auto] [contain-intrinsic-size:auto_4rem]">
+                <a href={episode.pagePath} className="tap-tint block px-4 py-3">
+                  <span className="block truncate text-[0.9375rem]/5 font-semibold text-zinc-950 dark:text-white">
+                    {getEpisodeDisplayTitle(episode.episodeNumber, episode.title)}
+                  </span>
+                  <span className="flex justify-between gap-3 text-[0.8125rem]/5 tabular-nums text-zinc-500 dark:text-zinc-400">
+                    <span>#{episode.episodeNumber} · {formatDate(episode.publishedAt)}</span>
+                    <span>{episodeDuration(episode)}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         {scope === 'episodes' && (
-          <Table bleed className="episodes-table">
+          <Table bleed className={selectedSpeaker ? 'episodes-table max-sm:hidden' : 'episodes-table'}>
             <TableHead>
               <tr>
                 <TableHeader aria-sort={sortKey === 'title' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}>
@@ -221,7 +249,7 @@ export default function EpisodesTable({ episodes, speakers, search }: {
                     </TableCell>
                     <TableCell className="text-right font-medium text-zinc-950 dark:text-white">{formatDate(episode.publishedAt)}</TableCell>
                     <TableCell className="text-right font-medium text-zinc-950 dark:text-white">
-                      {formatDuration(episode.durationSeconds ?? (episode.transcriptMinutes ? episode.transcriptMinutes * 60 : null))}
+                      {episodeDuration(episode)}
                     </TableCell>
                     <TableCell className="text-right font-medium text-zinc-950 dark:text-white">
                       {episode.transcriptWords ? (

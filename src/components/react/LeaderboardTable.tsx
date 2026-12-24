@@ -1,9 +1,10 @@
 import { SpeakerAvatar } from './SpeakerAvatar'
 import { useState } from 'react'
 import { SortButton } from './SortButton'
-import { formatAppearances, formatCompactWords, formatSpeakingTime, formatWords } from '../../lib/social'
+import { formatCompactWords, formatSpeakingTime, formatWords } from '../../lib/social'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../catalyst/table'
-import { speakerMentions } from '../../lib/rankings'
+import { mentionCount, speakerPath, type LeaderboardSortKey } from '../../lib/leaderboardRow'
+import { SpeakerList } from './SpeakerList'
 import type { LeaderboardRow } from './types'
 
 const columns = [
@@ -15,19 +16,10 @@ const columns = [
   { key: 'mentions', label: 'Mentions' },
 ] as const
 
-type LeaderboardSortKey = typeof columns[number]['key']
 type SortDirection = 'asc' | 'desc'
 
 function StatLabel({ children }: { children: string }) {
   return <span aria-hidden className="hidden text-xs font-normal text-zinc-500 sm:max-lg:block dark:text-zinc-400">{children}</span>
-}
-
-function speakerPath(speaker: LeaderboardRow) {
-  return `/search/?q=${encodeURIComponent(speaker.displayName)}`
-}
-
-function mentionCount(speaker: LeaderboardRow) {
-  return speakerMentions.get(speaker.displayName)?.passages ?? 0
 }
 
 export default function LeaderboardTable({ leaderboard }: { leaderboard: LeaderboardRow[] }) {
@@ -40,9 +32,12 @@ export default function LeaderboardTable({ leaderboard }: { leaderboard: Leaderb
       case 'displayName':
         comparison = left.displayName.localeCompare(right.displayName)
         break
-      case 'mentions':
-        comparison = mentionCount(left) - mentionCount(right)
+      case 'mentions': {
+        const [a, b] = [mentionCount(left), mentionCount(right)]
+        if (a === null || b === null) return Number(a === null) - Number(b === null)
+        comparison = a - b
         break
+      }
       case 'episodesAppeared':
         comparison = left.episodesAppeared - right.episodesAppeared
         break
@@ -73,13 +68,18 @@ export default function LeaderboardTable({ leaderboard }: { leaderboard: Leaderb
       return
     }
 
-    setSortKey(nextKey)
-    setSortDirection(nextKey === 'displayName' ? 'asc' : 'desc')
+    startSort(nextKey)
+  }
+
+  function startSort(key: LeaderboardSortKey) {
+    setSortKey(key)
+    setSortDirection(key === 'displayName' ? 'asc' : 'desc')
   }
 
   return (
     <section className="overflow-hidden lg:rounded-xl lg:ring-1 lg:ring-zinc-950/10 lg:dark:ring-white/10">
-      <Table bleed className="leaderboard-table">
+      <SpeakerList speakers={sortedSpeakers} sortKey={sortKey} onSort={startSort} />
+      <Table bleed className="leaderboard-table max-sm:hidden">
         <colgroup>
           <col />
           <col className="w-40" />
@@ -112,17 +112,17 @@ export default function LeaderboardTable({ leaderboard }: { leaderboard: Leaderb
             sortedSpeakers.map((speaker) => (
               <TableRow key={speaker.speakerId} className="linked-row tap-tint">
                 <TableCell>
-                  <div className="flex w-fit items-center gap-4 max-sm:contents sm:max-lg:gap-3">
+                  <div className="flex w-fit items-center gap-4 sm:max-lg:gap-3">
                     <SpeakerAvatar speaker={speaker} size="leaderboard" />
-                    <div className="max-sm:contents">
+                    <div>
                       <a
                         href={speakerPath(speaker)}
-                        className="block max-sm:basis-full sm:max-lg:text-base sm:max-lg:font-semibold whitespace-normal font-medium text-zinc-950 row-target dark:text-white"
+                        className="block sm:max-lg:text-base sm:max-lg:font-semibold whitespace-normal font-medium text-zinc-950 row-target dark:text-white"
                       >
                         {speaker.displayName}
                       </a>
                       {speaker.title && (
-                        <div className="whitespace-normal text-xs text-zinc-500 max-sm:mb-1 max-sm:basis-full dark:text-zinc-400">
+                        <div className="whitespace-normal text-xs text-zinc-500 dark:text-zinc-400">
                           {speaker.title}
                         </div>
                       )}
@@ -131,8 +131,7 @@ export default function LeaderboardTable({ leaderboard }: { leaderboard: Leaderb
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums text-zinc-950 dark:text-white">
                   <StatLabel>Appearances</StatLabel>
-                  <span className="sm:hidden">{formatAppearances(speaker.episodesAppeared)}</span>
-                  <span className="max-sm:hidden">{speaker.episodesAppeared}</span>
+                  {speaker.episodesAppeared}
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums text-zinc-950 dark:text-white">
                   <StatLabel>Time</StatLabel>
@@ -142,17 +141,17 @@ export default function LeaderboardTable({ leaderboard }: { leaderboard: Leaderb
                   <StatLabel>Words</StatLabel>
                   {speaker.unscored && speaker.unscored === speaker.episodesAppeared ? '—' : (
                     <a href={speakerPath(speaker)} tabIndex={-1} className="relative z-10" title={formatWords(speaker.wordsSpoken)}>
-                      {formatCompactWords(speaker.wordsSpoken)}<span className="sm:hidden"> words</span>
+                      {formatCompactWords(speaker.wordsSpoken)}
                     </a>
                   )}
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums text-zinc-950 dark:text-white">
                   <StatLabel>WPM</StatLabel>
-                  {speaker.wpm ?? '—'}<span className="sm:hidden"> WPM</span>
+                  {speaker.wpm ?? '—'}
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums text-zinc-950 dark:text-white">
                   <StatLabel>Mentions</StatLabel>
-                  {mentionCount(speaker)}<span className="sm:hidden"> {mentionCount(speaker) === 1 ? 'mention' : 'mentions'}</span>
+                  {mentionCount(speaker) ?? '—'}
                 </TableCell>
               </TableRow>
             ))
