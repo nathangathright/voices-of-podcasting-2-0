@@ -1,6 +1,7 @@
 {
   "speakerId": "john-spurlock",
   "displayName": "John Spurlock",
+  "title": "Creator of OP3",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/002/616/original/291302db1e78b81e.jpeg",
   "primaryProfileUrl": "https://podcastindex.social/@js",
   "socialLinks": [
@@ -9,6 +10,24 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/johnspurlock",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/johnspurlock",
+      "platform": "X",
+      "label": "X",
+      "primary": false
+    },
+    {
+      "url": "https://bsky.app/profile/johnspurlock.com",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
     }
   ]
 }

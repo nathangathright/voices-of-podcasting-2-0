@@ -1,6 +1,7 @@
 {
   "speakerId": "boobury",
   "displayName": "Boobury",
+  "title": "Co-host of Behind the Sch3m3s",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/109/594/699/138/414/225/original/92b6eeb19b016c6d.jpeg",
   "primaryProfileUrl": "https://podcastindex.social/@boobury",
   "socialLinks": [
@@ -9,6 +10,12 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://njump.me/npub18gp8p84hjmjh9zejdlyqqcg22sj6x3qra0q2ng4v6cxxg95sav8q0mcg5e",
+      "platform": "Nostr",
+      "label": "Nostr",
+      "primary": false
     }
   ]
 }

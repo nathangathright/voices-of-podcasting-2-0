@@ -1,6 +1,7 @@
 {
   "speakerId": "josh-chen",
   "displayName": "Josh Chen",
+  "title": "Creator of JustCast",
   "avatarUrl": "https://cdn.dribbble.com/users/460962/avatars/normal/22282e0ad37f4640bd64419513ed5465.jpg?1410237815",
   "primaryProfileUrl": "https://podcastindex.social/@montekaka",
   "socialLinks": [
@@ -9,6 +10,12 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/montekaka",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
     }
   ]
 }

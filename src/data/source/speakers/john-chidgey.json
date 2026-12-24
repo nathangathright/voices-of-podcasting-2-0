@@ -1,6 +1,7 @@
 {
   "speakerId": "john-chidgey",
   "displayName": "John Chidgey",
+  "title": "Creator of Soundbiter",
   "avatarUrl": "https://engineered.space/media/f94378b7-406c-462e-babb-af670e5ab094/Avatar%202024%20LoRes.jpg",
   "primaryProfileUrl": "https://engineered.space/users/chidgey",
   "socialLinks": [
@@ -9,6 +10,24 @@
       "platform": "Mastodon",
       "label": "engineered.space",
       "primary": true
+    },
+    {
+      "url": "https://github.com/JohnChidgey",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/johnchidgey",
+      "platform": "X",
+      "label": "X",
+      "primary": false
+    },
+    {
+      "url": "https://www.patreon.com/johnchidgey",
+      "platform": "Patreon",
+      "label": "Patreon",
+      "primary": false
     }
   ]
 }

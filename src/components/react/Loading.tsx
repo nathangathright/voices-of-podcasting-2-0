@@ -5,16 +5,16 @@ import LeaderboardTable from './LeaderboardTable'
 
 // Only measure a screenful. Sample values never enter the live tables.
 const sample = directory.speakers.slice(0, 12).map((speaker, i) => ({
-  ...speaker, avatarUrl: '/pc20.svg', lastHeard: Date.now(), unscored: 0,
+  ...speaker, avatarUrl: '/pc20.svg', unscored: 0,
   minutesSpoken: 75 + i, wordsSpoken: 12000 + i, wpm: 160, episodesAppeared: 2,
 }))
 
 export function DirectoryLoading({ episodes }: { episodes: boolean }) {
   return (
-    <Skeleton loading label={episodes ? 'Loading episodes' : 'Loading leaderboard'}>
+    <Skeleton loading label={episodes ? 'Loading episodes' : 'Loading speakers'}>
       {episodes
         ? <EpisodesTable speakers={sample} episodes={directory.episodes.slice(0, 16)} />
-        : <LeaderboardTable leaderboard={sample} builtAt={Date.now()} />}
+        : <LeaderboardTable leaderboard={sample} />}
     </Skeleton>
   )
 }

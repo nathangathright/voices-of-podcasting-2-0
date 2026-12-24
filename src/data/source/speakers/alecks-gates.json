@@ -1,6 +1,7 @@
 {
   "speakerId": "alecks-gates",
   "displayName": "Alecks Gates",
+  "title": "Podcasting 2.0 consultant",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/cache/accounts/avatars/109/329/182/110/942/742/original/d28dee6ed9e0111c.png",
   "primaryProfileUrl": "https://activitypub.agates.io/users/agates",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "activitypub.agates.io",
       "primary": true
+    },
+    {
+      "url": "https://github.com/agates",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/AlecksGates",
+      "platform": "X",
+      "label": "X",
+      "primary": false
     }
   ]
 }

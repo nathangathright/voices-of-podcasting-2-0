@@ -66,7 +66,7 @@ button {
 
   .leaderboard-table tbody tr {
     flex-wrap: nowrap;
-    gap: 2rem;
+    column-gap: clamp(0.75rem, 7vw - 2rem, 2rem);
     padding-block: 1.25rem;
   }
 
@@ -85,43 +85,6 @@ button {
 
   .leaderboard-table td:first-child > div {
     max-width: 100%;
-  }
-}
-
-@media (width < 40rem) {
-  .leaderboard-table tbody tr:has(td:not([colspan])) {
-    position: relative;
-    padding-block: 1rem;
-    min-height: 5.5rem;
-    padding-left: 6rem;
-    column-gap: 0.75rem;
-  }
-
-  .leaderboard-table td:first-child:not([colspan]) {
-    display: contents;
-  }
-
-  .leaderboard-table td:first-child > div > span {
-    position: absolute;
-    left: 1.5rem;
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
-  .leaderboard-table td:first-child a {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-  }
-
-  .leaderboard-table td:not(:first-child) {
-    font-weight: 400;
-    color: var(--color-zinc-500);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .leaderboard-table td:not(:first-child) {
-      color: var(--color-zinc-400);
-    }
   }
 }
 

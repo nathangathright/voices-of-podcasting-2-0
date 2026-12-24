@@ -1,6 +1,7 @@
 {
   "speakerId": "mike-kadin",
   "displayName": "Mike Kadin",
+  "title": "Co-founder of RedCircle",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/106/919/788/052/775/501/original/6752156bd0169a5e.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@mkadin",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/mike-kadin-a341571b",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
+    },
+    {
+      "url": "https://github.com/mkadin",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
     }
   ]
 }

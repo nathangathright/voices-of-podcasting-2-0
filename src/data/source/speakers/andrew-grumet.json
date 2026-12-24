@@ -1,6 +1,7 @@
 {
   "speakerId": "andrew-grumet",
   "displayName": "Andrew Grumet",
+  "title": "iPodder developer",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/111/246/817/414/812/915/original/e5fc0410483838fb.webp",
   "primaryProfileUrl": "https://podcastindex.social/@aegrumet",
   "socialLinks": [
@@ -9,6 +10,12 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/aegrumet",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
     }
   ]
 }

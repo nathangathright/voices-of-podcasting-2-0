@@ -1,6 +1,7 @@
 {
   "speakerId": "tom-rossi",
   "displayName": "Tom Rossi",
+  "title": "Co-founder of Buzzsprout",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/000/985/original/ba38275446d26698.jpeg",
   "primaryProfileUrl": "https://podcastindex.social/@tomrossi7",
   "socialLinks": [
@@ -9,6 +10,12 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/tomrossi7",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
     }
   ]
 }

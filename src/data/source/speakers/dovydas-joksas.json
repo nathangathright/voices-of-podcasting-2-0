@@ -1,6 +1,7 @@
 {
   "speakerId": "dovydas-joksas",
   "displayName": "Dovydas Joksas",
+  "title": "Founder of RSS Blue",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/108/470/238/400/132/629/original/fad960edaafae7f0.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@dovydas",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/joksas",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://www.linkedin.com/in/joksas",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
     }
   ]
 }

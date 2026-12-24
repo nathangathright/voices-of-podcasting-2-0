@@ -1,6 +1,7 @@
 {
   "speakerId": "michael-rhee",
   "displayName": "Michael Rhee",
+  "title": "Co-founder of Wavlake",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/108/439/341/362/984/372/original/ceeb7f1ca83f19e3.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@rheedio",
   "socialLinks": [
@@ -9,6 +10,12 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://x.com/rheedio",
+      "platform": "X",
+      "label": "X",
+      "primary": false
     }
   ]
 }

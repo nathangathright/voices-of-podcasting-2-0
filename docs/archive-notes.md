@@ -6,6 +6,12 @@ The three local projects covered episodes 1–256. Episodes 10, 22, 46, 86, 204,
 
 The introductions on 70, 74, 78, 129 and 253 confirm guest appearances despite the feed’s host roles. Their measurements are Boardroom estimates. Brian of London uses one speaker ID. Episode 96 retains individual credits for the Alby team, 98 uses Jennifer Isaac Buchanan, and 183 separates Moritz Kaminski and Roland Bewick. The links for 58 and 164 repeated the previous episodes’ show notes and were cleared. Credits were matched by episode number.
 
+## Guest credit review
+
+The introductions and live turns on episodes 13, 15, 17, 19, 21, 24, 31, 37, 52, 56, 59, 186, 207 and 221 support 21 additional guest credits. Episode 52 credits [Nikolai Tjongarero](https://www.namibian.com.na/okin-hosts-creatives-in-fromthejump/). The [publisher’s description](https://mp3s.nashownotes.com/pc20rss.xml) for 186 names Kyrin, Oscar, Nick and Dovydas. The hotel recording has a weak voice match for [Nick Malster](https://podcasts.apple.com/us/podcast/nick-malster/id1473313040?i=1000622156495), so his totals are estimates. The correction logs preserve the baseline words and timings.
+
+Josh Chen’s credit on 89 carried over to 90 and 91, and Kyrin Down’s credit on 160 carried over to 161. Those three later episodes had no matching live turns, so the repeated credits were removed.
+
 ## Historical guest speaking estimates
 
 The current leaderboard measures corrected WebVTT cues. The following notes explain the estimates retained in the original episode records.

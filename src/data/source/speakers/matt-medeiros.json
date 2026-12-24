@@ -1,6 +1,7 @@
 {
   "speakerId": "matt-medeiros",
   "displayName": "Matt Medeiros",
+  "title": "Founder of The WP Minute",
   "avatarUrl": "https://noagendaassets.com/enc/1743793941.485_mattmhead.png",
   "primaryProfileUrl": "https://podcastindex.social/@mattmedeiros",
   "socialLinks": [
@@ -9,6 +10,12 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://bsky.app/profile/matthewmedeiros.bsky.social",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
     }
   ]
 }

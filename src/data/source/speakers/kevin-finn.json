@@ -1,6 +1,7 @@
 {
   "speakerId": "kevin-finn",
   "displayName": "Kevin Finn",
+  "title": "Co-founder of Buzzsprout",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/003/666/original/b82276d6d73c03e2.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@kfinn",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/kfinn77",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
+    },
+    {
+      "url": "https://bsky.app/profile/kmfinn.bsky.social",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
     }
   ]
 }

@@ -32,14 +32,13 @@ function countSpeakers(vtt: string) {
 export async function buildLeaderboard(emit?: (path: string, text: string) => void) {
   const hosts = directory.speakers.filter(speaker => speaker.roleBucket === "host");
   const rows = [...directory.guests, ...hosts].map(speaker => ({
-    ...speaker, lastHeard: 0, minutesSpoken: 0, wordsSpoken: 0, episodesAppeared: 0, unscored: 0,
+    ...speaker, minutesSpoken: 0, wordsSpoken: 0, episodesAppeared: 0, unscored: 0,
   }));
   const byId = new Map(rows.map(row => [row.speakerId, row]));
   // Builds always refresh the cache. Dev can skip reading unchanged transcripts.
   const cache: Cache = emit ? {} : await readCache();
   let changed = false;
   for (const episode of directory.episodes) {
-    const published = Date.parse(episode.publishedAt) || 0;
     const { episodeId } = episode;
     const path = episodeVttPath(episodeId);
     const file = statSync(path);
@@ -57,7 +56,6 @@ export async function buildLeaderboard(emit?: (path: string, text: string) => vo
       const total = cache[episodeId].totals[speaker.displayName];
       if (!total && row.roleBucket === "host") continue;
       row.episodesAppeared++;
-      row.lastHeard = Math.max(row.lastHeard, published);
       if (!total) row.unscored++;
       else {
         row.minutesSpoken += total.minutes;

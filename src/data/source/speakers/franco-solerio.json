@@ -1,6 +1,7 @@
 {
   "speakerId": "franco-solerio",
   "displayName": "Franco Solerio",
+  "title": "Creator of Castamatic",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/025/144/original/d6ac7b26403473dd.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@francosolerio",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/francosolerio",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://bsky.app/profile/francosolerio.com",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
     }
   ]
 }

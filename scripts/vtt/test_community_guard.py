@@ -25,9 +25,12 @@ class TestGuard(unittest.TestCase):
             launch.assert_called_once_with(
                 ["python", "-u", "scripts/vtt/community_audio.py", "--worker", "249"]
             )
-            (features / "249.json").touch()
+            (features / "249.json").write_text('{"emb":[[], [], []]}')
             guard.prepare("python", 249)
-            self.assertEqual(launch.call_count, 1)
+            self.assertEqual(launch.call_count, 2)
+            (features / "249-2speakers.json").touch()
+            guard.prepare("python", 249)
+            self.assertEqual(launch.call_count, 2)
 
     def test_concurrent_run_refused(self):
         with (guard.ROOT / "inference.lock").open("a") as lock:

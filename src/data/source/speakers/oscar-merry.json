@@ -1,6 +1,7 @@
 {
   "speakerId": "oscar-merry",
   "displayName": "Oscar Merry",
+  "title": "Co-founder of Fountain",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/106/308/425/108/516/919/original/94816333ea4c146a.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@merryoscar",
   "socialLinks": [
@@ -9,6 +10,12 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/oscarmerry",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
     }
   ]
 }

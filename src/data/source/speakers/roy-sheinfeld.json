@@ -1,6 +1,7 @@
 {
   "speakerId": "roy-sheinfeld",
   "displayName": "Roy Sheinfeld",
+  "title": "Co-founder of Breez",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/007/515/original/98c675186b5aa540.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@kingonly",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/kingonly",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/roy_breez",
+      "platform": "X",
+      "label": "X",
+      "primary": false
     }
   ]
 }

@@ -1,6 +1,28 @@
 {
   "speakerId": "michael-bumann",
   "displayName": "Michael Bumann",
+  "title": "Developer at Alby",
   "roleBucket": "guest",
-  "avatarUrl": "https://github.com/bumi.png?size=160"
+  "avatarUrl": "https://github.com/bumi.png?size=160",
+  "primaryProfileUrl": "https://github.com/bumi",
+  "socialLinks": [
+    {
+      "url": "https://github.com/bumi",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": true
+    },
+    {
+      "url": "https://x.com/bumi",
+      "platform": "X",
+      "label": "X",
+      "primary": false
+    },
+    {
+      "url": "https://www.linkedin.com/in/michaelbumann",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
+    }
+  ]
 }

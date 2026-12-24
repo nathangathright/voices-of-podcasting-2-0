@@ -1,6 +1,7 @@
 {
   "speakerId": "guilherme-dellagustin",
   "displayName": "Guilherme Dellagustin",
+  "title": "Creator of podStation",
   "avatarUrl": "https://cdn.fosstodon.org/accounts/avatars/000/269/567/original/3450d49abf3ff00f.jpg",
   "primaryProfileUrl": "https://fosstodon.org/@dellagustin",
   "socialLinks": [
@@ -9,6 +10,24 @@
       "platform": "Mastodon",
       "label": "fosstodon.org",
       "primary": true
+    },
+    {
+      "url": "https://github.com/dellagustin",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://www.linkedin.com/in/dellagustin",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/dellagustin",
+      "platform": "X",
+      "label": "X",
+      "primary": false
     }
   ]
 }

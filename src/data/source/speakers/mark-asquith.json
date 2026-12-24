@@ -1,6 +1,7 @@
 {
   "speakerId": "mark-asquith",
   "displayName": "Mark Asquith",
+  "title": "Co-founder of Captivate",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/007/906/original/7ee2bf760597e3fa.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@MrAsquith",
   "socialLinks": [
@@ -9,6 +10,12 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/markasquith",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
     }
   ]
 }

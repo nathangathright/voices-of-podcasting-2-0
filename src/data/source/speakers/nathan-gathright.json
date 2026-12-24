@@ -1,6 +1,7 @@
 {
   "speakerId": "nathan-gathright",
   "displayName": "Nathan Gathright",
+  "title": "Creator of Podlink",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/cache/accounts/avatars/000/010/188/original/cab93f435d3d77e2.png",
   "primaryProfileUrl": "https://xoxo.zone/@nathan",
   "socialLinks": [
@@ -9,6 +10,48 @@
       "platform": "Mastodon",
       "label": "xoxo.zone",
       "primary": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/nathangathright",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
+    },
+    {
+      "url": "https://bsky.app/profile/nathang.co",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
+    },
+    {
+      "url": "https://www.threads.com/@nathangathright",
+      "platform": "Threads",
+      "label": "Threads",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/NathanG",
+      "platform": "X",
+      "label": "X",
+      "primary": false
+    },
+    {
+      "url": "https://www.instagram.com/NathanGathright",
+      "platform": "Instagram",
+      "label": "Instagram",
+      "primary": false
+    },
+    {
+      "url": "https://www.youtube.com/@NathanGathright",
+      "platform": "YouTube",
+      "label": "YouTube",
+      "primary": false
+    },
+    {
+      "url": "https://github.com/NathanGathright",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
     }
   ]
 }

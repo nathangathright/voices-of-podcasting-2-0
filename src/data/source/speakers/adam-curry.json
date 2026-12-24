@@ -1,6 +1,7 @@
 {
   "speakerId": "adam-curry",
   "displayName": "Adam Curry",
+  "title": "The Podfather™",
   "roleBucket": "host",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/000/001/original/432eaf9ef000c39a.jpeg",
   "primaryProfileUrl": "https://podcastindex.social/@adam",
@@ -10,6 +11,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://bsky.app/profile/curry.com",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/adamcurry",
+      "platform": "X",
+      "label": "X",
+      "primary": false
     }
   ]
 }

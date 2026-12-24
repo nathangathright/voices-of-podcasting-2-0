@@ -1,6 +1,7 @@
 {
   "speakerId": "kyle-hebert",
   "displayName": "Kyle Hebert",
+  "title": "Host of The Intergalactic Boom Box",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/009/676/original/4dcebd451bbfe766.jpeg",
   "primaryProfileUrl": "https://podcastindex.social/@kyle",
   "socialLinks": [
@@ -9,6 +10,36 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://www.instagram.com/kylehebert",
+      "platform": "Instagram",
+      "label": "Instagram",
+      "primary": false
+    },
+    {
+      "url": "https://www.youtube.com/channel/UCuNj_9NgHIaRNCGYg85pkGw",
+      "platform": "YouTube",
+      "label": "YouTube",
+      "primary": false
+    },
+    {
+      "url": "https://www.facebook.com/kylehebertvo",
+      "platform": "Facebook",
+      "label": "Facebook",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/kylehebert",
+      "platform": "X",
+      "label": "X",
+      "primary": false
+    },
+    {
+      "url": "https://bsky.app/profile/kylehebert.com",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
     }
   ]
 }

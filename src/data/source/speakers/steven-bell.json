@@ -1,6 +1,7 @@
 {
   "speakerId": "steven-bell",
   "displayName": "Steven Bell",
+  "title": "Creator of CurioCaster",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/015/466/original/a4bea95e95a93359.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@StevenB",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/thebells1111",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://njump.me/npub1yvgrrzf4dnmu30qfhw95x87ruu0g2kpv3a64h8hpvqsre8qeuspsgd6pv9",
+      "platform": "Nostr",
+      "label": "Nostr",
+      "primary": false
     }
   ]
 }

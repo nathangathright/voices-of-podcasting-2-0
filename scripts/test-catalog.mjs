@@ -15,6 +15,16 @@ test('built catalog uses the corrected words and counts live speakers only', () 
     const guests = new Set(source.guestAppearances.map(g => g.speakerId))
     const vtt = readFileSync(`dist/transcripts/${id}.vtt`, 'utf8')
     const blocks = parseEnrichedVtt(vtt)
+    const names = new Set(blocks.map(b => b.sourceSpeakerKey))
+    const expected = rows.filter(row => row.roleBucket === 'host' || guests.has(row.speakerId))
+    for (const name of names) {
+      if (name === 'Recorded audio' || name.endsWith(' (recording)')) continue
+      if (id === 'pc20-96' && name === 'Outro') continue
+      if (id === 'pc20-153' && name === 'Speaker 3') continue
+      assert.ok(expected.some(row => row.displayName === name), `${id}: uncredited voice ${name}`)
+    }
+    const liveGuests = expected.filter(row => row.roleBucket === 'guest' && names.has(row.displayName))
+    assert.deepEqual(new Set(liveGuests.map(row => row.speakerId)), guests, id)
     assert.equal(episode.transcriptWords, blocks.reduce((sum, b) => sum + b.text.split(' ').length, 0), id)
     for (const row of rows) {
       if (row.roleBucket !== 'host' && !guests.has(row.speakerId)) continue
@@ -32,5 +42,15 @@ test('built catalog uses the corrected words and counts live speakers only', () 
     assert.equal(row.wordsSpoken, total.words, row.displayName)
     assert.equal(row.episodesAppeared, total.appearances, row.displayName)
     assert.ok(Math.abs(row.minutesSpoken - total.seconds / 60) <= 0.005001, row.displayName)
+  }
+})
+
+test('speaker titles reach the public leaderboard', () => {
+  const rows = json('dist/leaderboard.json')
+  for (const row of rows) {
+    const source = json(`src/data/source/speakers/${row.speakerId}.json`)
+    assert.ok(row.title?.trim(), row.displayName)
+    assert.equal(row.title, source.title, row.displayName)
+    assert.ok(!('lastHeard' in row))
   }
 })

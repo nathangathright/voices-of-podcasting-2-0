@@ -39,6 +39,11 @@ class Consolidation(unittest.TestCase):
             item = importer.analysis.parse_rss()[501]
         self.assertEqual(item["participants"][0]["displayName"], "Roy Sheinfeld")
 
+    def test_untagged_guest_summary(self):
+        text = "<p>Adam &amp; Dave welcome Oscar and Dovydas from Fountain!</p><p>ShowNotes</p>"
+        self.assertIn("Oscar and Dovydas", importer.credit_hint({"description": text}))
+        self.assertIsNone(importer.credit_hint({"description": "News. Show Notes: guest archive"}))
+
     def test_coverage(self):
         data = json.loads((importer.ROOT / "src/data/guests.generated.json").read_text())
         episodes = {e["episodeNumber"]: e for e in data["episodes"]}

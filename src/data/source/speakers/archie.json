@@ -1,6 +1,7 @@
 {
   "speakerId": "archie",
   "displayName": "Archie",
+  "title": "DevOps at Podverse",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/108/295/023/797/464/304/original/5e7c043dda45d6d3.jpg",
   "primaryProfileUrl": "https://podcastindex.social/@suorcd",
   "socialLinks": [
@@ -9,6 +10,12 @@
       "platform": "Mastodon",
       "label": "podcastindex.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/suorcd",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
     }
   ]
 }

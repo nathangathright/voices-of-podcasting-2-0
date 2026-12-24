@@ -1,6 +1,7 @@
 {
   "speakerId": "brendan-mulligan",
   "displayName": "Brendan Mulligan",
+  "title": "Founder of Podpage",
   "avatarUrl": "https://pbs.twimg.com/profile_images/1691914939601190912/r3f6NvMW_200x200.jpg",
   "primaryProfileUrl": "https://x.com/mulligan",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "X",
       "label": "x.com",
       "primary": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/mulligan",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
+    },
+    {
+      "url": "https://www.instagram.com/mulligan",
+      "platform": "Instagram",
+      "label": "Instagram",
+      "primary": false
     }
   ]
 }

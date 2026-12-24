@@ -1,6 +1,7 @@
 {
   "speakerId": "james-cridland",
   "displayName": "James Cridland",
+  "title": "Editor of Podnews",
   "avatarUrl": "https://assets.bne.social/accounts/avatars/109/827/956/828/242/435/original/616419e82d26b3bb.jpeg",
   "primaryProfileUrl": "https://bne.social/@james",
   "socialLinks": [
@@ -9,6 +10,18 @@
       "platform": "Mastodon",
       "label": "bne.social",
       "primary": true
+    },
+    {
+      "url": "https://github.com/jamescridland",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://bsky.app/profile/james.crid.land",
+      "platform": "Bluesky",
+      "label": "Bluesky",
+      "primary": false
     }
   ]
 }

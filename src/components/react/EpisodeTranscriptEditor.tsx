@@ -1,4 +1,4 @@
-import { PlatformIcon } from './PlatformIcon'
+import { GitHubIcon } from './GitHubIcon'
 import { Save, Undo2 } from 'lucide-react'
 import { SpeakerAvatar } from './SpeakerAvatar'
 import { Fragment, memo, useEffect, useMemo, useRef, useState } from 'react'
@@ -158,6 +158,26 @@ export default function EpisodeTranscriptEditor({
     setSelectedBlockId(blocks[0].blockId)
   }, [blocks, selectedBlockId])
 
+  const jumped = useRef(false)
+  useEffect(() => {
+    if (busy || jumped.current) return
+    const raw = new URLSearchParams(location.search).get('t')
+    if (!raw || !/^\d+(?:\.\d{1,3})?$/.test(raw)) return
+    const ms = Math.round(Number(raw) * 1000)
+    const word = root.current?.querySelector(`[data-start-ms="${ms}"]`)
+    word?.scrollIntoView({ block: 'center', behavior: 'instant' })
+    const audio = audioRef.current
+    if (!audio) return
+    function seek() {
+      if (!audio || ms / 1000 > audio.duration) return
+      audio.currentTime = ms / 1000
+      jumped.current = true
+    }
+    if (audio.readyState) seek()
+    else audio.addEventListener('loadedmetadata', seek, { once: true })
+    return () => audio.removeEventListener('loadedmetadata', seek)
+  }, [busy])
+
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) {
@@ -290,7 +310,7 @@ export default function EpisodeTranscriptEditor({
                   <Undo2 size={18} aria-hidden="true" />
                 </button>
                 <button type="button" onClick={handleOpenIssue} aria-label="Propose changes on GitHub" className={`${toolbarButton} px-3`}>
-                  <PlatformIcon platform="github" className="size-5" />
+                  <GitHubIcon className="size-5" />
                   Propose changes
                 </button>
               </div>
@@ -306,7 +326,7 @@ export default function EpisodeTranscriptEditor({
             className="-mx-2 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain">
             {participants.map(speaker => (
               <li key={speaker.speakerId} className="w-28 shrink-0 snap-start sm:w-36">
-                <a href={`/episodes/?q=${encodeURIComponent(speaker.displayName)}`}
+                <a href={`/search/?q=${encodeURIComponent(speaker.displayName)}`}
                   className="tap-tint flex h-full flex-col items-center rounded-xl px-1 py-2 text-center focus-visible:-outline-offset-2">
                   <SpeakerAvatar speaker={speaker} size="episode" />
                   <span className="mt-2 text-sm font-semibold text-balance wrap-anywhere">{speaker.displayName}</span>

@@ -1,6 +1,7 @@
 {
   "speakerId": "dan-benjamin",
   "displayName": "Dan Benjamin",
+  "title": "Founder of Fireside",
   "avatarUrl": "https://cdn.masto.host/podcastindexsocial/accounts/avatars/000/007/481/original/ba00b782fde3b123.jpg",
   "primaryProfileUrl": "https://mastodon.social/@danbenjamin",
   "socialLinks": [
@@ -9,6 +10,36 @@
       "platform": "Mastodon",
       "label": "mastodon.social",
       "primary": true
+    },
+    {
+      "url": "https://www.linkedin.com/in/dan-benjamin",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "primary": false
+    },
+    {
+      "url": "https://www.threads.com/@danbenjamin",
+      "platform": "Threads",
+      "label": "Threads",
+      "primary": false
+    },
+    {
+      "url": "https://www.instagram.com/danbenjamin",
+      "platform": "Instagram",
+      "label": "Instagram",
+      "primary": false
+    },
+    {
+      "url": "https://github.com/dan",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "primary": false
+    },
+    {
+      "url": "https://x.com/danbenjamin",
+      "platform": "X",
+      "label": "X",
+      "primary": false
     }
   ]
 }

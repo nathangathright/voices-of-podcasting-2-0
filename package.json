@@ -8,8 +8,9 @@
   },
   "scripts": {
     "transcripts": "npm run generate-data",
-    "predev": "npm run transcripts",
-    "prebuild": "npm run transcripts",
+    "index-search": "node --experimental-strip-types scripts/index-search.mjs",
+    "predev": "npm run transcripts && npm run index-search",
+    "prebuild": "npm run transcripts && npm run index-search",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

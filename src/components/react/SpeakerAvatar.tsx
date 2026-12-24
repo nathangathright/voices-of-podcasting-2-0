@@ -9,8 +9,9 @@ type Props = {
 
 const sizes = {
   default: 'size-10 text-sm',
+  list: 'size-11 text-sm',
   leaderboard: 'size-14 text-lg sm:max-lg:size-16 sm:max-lg:text-xl',
-  card: 'size-16 text-xl',
+  card: 'size-20 text-2xl sm:size-32 sm:text-4xl',
   episode: 'size-18 text-2xl sm:size-20',
 }
 

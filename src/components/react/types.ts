@@ -31,10 +31,8 @@ export interface EpisodeIndexRow {
   guests: EpisodeGuest[]
 }
 
-export type SearchSpeaker = Pick<SpeakerDirectoryEntry, 'speakerId' | 'displayName' | 'avatarUrl' | 'roleBucket'>
-
 export type LeaderboardRow = SpeakerDirectoryEntry & {
-  lastHeard: number
+  title: string | null
   minutesSpoken: number
   wordsSpoken: number
   wpm: number | null

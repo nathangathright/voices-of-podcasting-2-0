@@ -1,66 +1,75 @@
-import { useState } from 'react'
-import { Icon } from '@iconify/react'
+import { mentionQuery } from '../../lib/mentionQuery'
+import { TranscriptSearch } from './TranscriptSearch'
+import { useEffect, useState } from 'react'
+import { Segments } from './Segments'
+import { SortButton } from './SortButton'
 import { getEpisodeDisplayTitle, getEpisodeFullTitle } from '../../lib/episode'
 import { formatCompactWords, formatDate, formatDuration, formatWords } from '../../lib/social'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../catalyst/table'
 import { AvatarStack } from './AvatarStack'
-import { SpeakerCard } from './SpeakerCard'
-import { TableSearch } from './TableSearch'
+import { SearchCard } from './SearchCard'
 import type { EpisodeIndexRow, LeaderboardRow } from './types'
-import { useQueryFilter } from './useQueryFilter'
+import type { SiteSearch } from './useSiteSearch'
 
 type EpisodeSortKey = 'title' | 'guests' | 'publishedAt' | 'duration' | 'transcriptWords'
 type SortDirection = 'asc' | 'desc'
 
-function SortButton({
-  label,
-  isActive,
-  direction,
-  onClick,
-  align = 'left',
-}: {
-  label: string
-  isActive: boolean
-  direction: SortDirection
-  onClick: () => void
-  align?: 'left' | 'right'
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`inline-flex w-full items-center gap-1.5 font-medium transition hover:text-zinc-950 dark:hover:text-white ${
-        align === 'right' ? 'justify-end text-right' : 'justify-start text-left'
-      }`}
-    >
-      <span>{label}</span>
-      {isActive ? (
-        <Icon
-          icon={direction === 'desc' ? 'hugeicons:arrow-down-02' : 'hugeicons:arrow-up-02'}
-          className="size-4"
-        />
-      ) : null}
-    </button>
-  )
+function useMentionCount(q: string, speaker = '', mentions = '') {
+  const params = new URLSearchParams({ q, count: '1', batch: 'all' })
+  if (speaker) params.set('speaker', speaker)
+  if (mentions) params.set('mentions', mentions)
+  const key = params.toString()
+  const [result, setResult] = useState<{ key: string; count: number | null }>()
+
+  useEffect(() => {
+    if (!q) return
+    const controller = new AbortController()
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch('/api/search?' + key, { signal: controller.signal })
+        if (!response.ok) throw Error()
+        const { count } = await response.json()
+        if (!controller.signal.aborted) setResult({ key, count })
+      } catch {
+        // Keep transcript search accessible if the count request fails.
+        if (!controller.signal.aborted) setResult({ key, count: null })
+      }
+    }, 250)
+    return () => { clearTimeout(timer); controller.abort() }
+  }, [key, q])
+
+  return !q ? 0 : result?.key === key ? result.count : undefined
 }
 
-export default function EpisodesTable({ episodes, speakers }: { episodes: EpisodeIndexRow[]; speakers: LeaderboardRow[] }) {
-  const { query, deferredQuery, setQuery } = useQueryFilter('q')
+function episodeDuration({ durationSeconds, transcriptMinutes }: EpisodeIndexRow) {
+  return formatDuration(durationSeconds ?? (transcriptMinutes ? transcriptMinutes * 60 : null))
+}
+
+export default function EpisodesTable({ episodes, speakers, search }: {
+  episodes: EpisodeIndexRow[]
+  speakers: LeaderboardRow[]
+  search?: SiteSearch
+}) {
+  const q = search?.query.trim() ?? ''
   const [sortKey, setSortKey] = useState<EpisodeSortKey>('title')
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
-  const normalizedQuery = deferredQuery.toLowerCase().trim()
+  const normalizedQuery = q.toLowerCase().replace(/[“”]/g, '"').replace(/^"([^"]*)"$/, '$1').trim()
 
   const selectedSpeaker = speakers.find(speaker => speaker.displayName.toLowerCase() === normalizedQuery)
+  const { query, mentions } = mentionQuery(q, search?.mentions, selectedSpeaker)
+  // Hosts are in every episode, so their results are only episodes.
+  const isHost = selectedSpeaker?.roleBucket === 'host'
+  const mentionCount = useMentionCount(isHost ? '' : query, search?.speaker, mentions)
   const hosts = speakers.filter(speaker => speaker.roleBucket === 'host').map(speaker => speaker.displayName)
   const filteredEpisodes = episodes.filter((episode) => {
     if (selectedSpeaker) {
-      return selectedSpeaker.roleBucket === 'host' ||
+      return isHost ||
         episode.guests.some(guest => guest.speakerId === selectedSpeaker.speakerId)
     }
     const haystack = [
       episode.title,
       getEpisodeFullTitle(episode.episodeNumber, episode.title),
-      String(episode.episodeNumber),
+      '#' + episode.episodeNumber + ' ' + getEpisodeDisplayTitle(episode.episodeNumber, episode.title),
       ...hosts,
       ...episode.guests.flatMap((guest) => [guest.displayName, guest.speakerId]),
     ]
@@ -70,7 +79,10 @@ export default function EpisodesTable({ episodes, speakers }: { episodes: Episod
     return normalizedQuery.length === 0 || haystack.includes(normalizedQuery)
   })
 
-  const sortedEpisodes = [...filteredEpisodes].sort((left, right) => {
+  const hasAppearances = filteredEpisodes.length > 0
+  const preferredScope = search?.scope || (search?.mentions || search?.speaker ? 'transcripts' : 'episodes')
+  const scope = !hasAppearances ? 'transcripts' : mentionCount === 0 ? 'episodes' : preferredScope
+  const sortedEpisodes = filteredEpisodes.sort((left, right) => {
     let comparison = 0
 
     switch (sortKey) {
@@ -107,127 +119,160 @@ export default function EpisodesTable({ episodes, speakers }: { episodes: Episod
     }
 
     setSortKey(nextKey)
-    setSortDirection(nextKey === 'title' ? 'desc' : 'desc')
+    setSortDirection('desc')
   }
 
+  const segments = (className?: string) => search && hasAppearances && mentionCount !== 0 && (
+    <Segments label="Search results" current={search.href(scope)} onSelect={search.select} className={className}
+      items={[
+        { label: 'Appearances', count: filteredEpisodes.length, href: search.href('episodes') },
+        { label: 'Mentions', count: mentionCount ?? undefined, href: search.href('transcripts') },
+      ]} />
+  )
+
   return (
-    <section className="overflow-hidden lg:rounded-xl lg:ring-1 lg:ring-zinc-950/10 lg:dark:ring-white/10">
-      <TableSearch
-        speakers={speakers}
-        label="Search episodes"
-        placeholder="Search episodes or speakers"
-        value={query}
-        onChange={setQuery}
-      />
-      {selectedSpeaker && <SpeakerCard speaker={selectedSpeaker} />}
-      <Table bleed className="episodes-table">
-        <TableHead>
-          <tr>
-            <TableHeader aria-sort={sortKey === 'title' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}>
-              <SortButton
-                label="Episode"
-                isActive={sortKey === 'title'}
-                direction={sortDirection}
-                onClick={() => toggleSort('title')}
-              />
-            </TableHeader>
-            <TableHeader
-              aria-sort={sortKey === 'guests' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
-              className="text-right text-zinc-700 dark:text-zinc-200"
-            >
-              <SortButton
-                label="Guests"
-                isActive={sortKey === 'guests'}
-                direction={sortDirection}
-                onClick={() => toggleSort('guests')}
-                align="right"
-              />
-            </TableHeader>
-            <TableHeader
-              aria-sort={sortKey === 'publishedAt' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
-              className="text-right text-zinc-700 dark:text-zinc-200"
-            >
-              <SortButton
-                label="Published"
-                isActive={sortKey === 'publishedAt'}
-                direction={sortDirection}
-                onClick={() => toggleSort('publishedAt')}
-                align="right"
-              />
-            </TableHeader>
-            <TableHeader
-              aria-sort={sortKey === 'duration' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
-              className="text-right text-zinc-700 dark:text-zinc-200"
-            >
-              <SortButton
-                label="Duration"
-                isActive={sortKey === 'duration'}
-                direction={sortDirection}
-                onClick={() => toggleSort('duration')}
-                align="right"
-              />
-            </TableHeader>
-            <TableHeader
-              aria-sort={sortKey === 'transcriptWords' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
-              className="text-right text-zinc-700 dark:text-zinc-200"
-            >
-              <SortButton
-                label="Words"
-                isActive={sortKey === 'transcriptWords'}
-                direction={sortDirection}
-                onClick={() => toggleSort('transcriptWords')}
-                align="right"
-              />
-            </TableHeader>
-          </tr>
-        </TableHead>
-        <TableBody>
-          {sortedEpisodes.length > 0 ? (
-            sortedEpisodes.map((episode) => {
-              const label = `#${episode.episodeNumber} ${getEpisodeDisplayTitle(episode.episodeNumber, episode.title)}`
-              return (
-                <TableRow key={episode.episodeId} className="linked-row tap-tint">
-                  <TableCell className="w-full max-w-0">
-                    <a
-                      href={episode.pagePath}
-                      title={label}
-                      className="row-target block font-medium text-zinc-950 dark:text-white"
-                    >
-                      <span className="block truncate">{label}</span>
-                    </a>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex h-8 items-center justify-end">
-                      {episode.guests.length > 0 && (
-                        <a href={episode.pagePath} tabIndex={-1} className="relative z-10">
-                          <AvatarStack guests={episode.guests} />
-                        </a>
-                      )}
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-right font-medium text-zinc-950 dark:text-white">{formatDate(episode.publishedAt)}</TableCell>
-                  <TableCell className="text-right font-medium text-zinc-950 dark:text-white">
-                    {formatDuration(episode.durationSeconds ?? (episode.transcriptMinutes ? episode.transcriptMinutes * 60 : null))}
-                  </TableCell>
-                  <TableCell className="text-right font-medium text-zinc-950 dark:text-white">
-                    {episode.transcriptWords ? (
-                      <a href={episode.pagePath} tabIndex={-1} className="relative z-10" title={formatWords(episode.transcriptWords)}>
-                        {formatCompactWords(episode.transcriptWords)}
+    <>
+      {!selectedSpeaker && mentionCount !== undefined && segments()}
+      <section className="overflow-hidden lg:rounded-xl lg:ring-1 lg:ring-zinc-950/10 lg:dark:ring-white/10">
+        {search && selectedSpeaker && (
+          <SearchCard speaker={selectedSpeaker}>
+            {segments('mt-4 bg-zinc-950/5 sm:mt-6 dark:bg-white/5')}
+          </SearchCard>
+        )}
+        {search?.speaker && !isHost && (scope === 'transcripts' || preferredScope === 'transcripts') && (
+          <div className="flex flex-wrap items-center gap-2 border-b border-zinc-950/10 px-6 py-3 text-sm font-medium dark:border-white/10">
+            <button className="tap-tint rounded-lg px-2 py-1"
+              onClick={search.clearSpeaker}>{search.speaker} ×</button>
+          </div>
+        )}
+        {scope === 'episodes' && selectedSpeaker && (
+          <ul className="divide-y divide-zinc-950/10 sm:hidden dark:divide-white/10">
+            {sortedEpisodes.map(episode => (
+              <li key={episode.episodeId} className="[content-visibility:auto] [contain-intrinsic-size:auto_4rem]">
+                <a href={episode.pagePath} className="tap-tint block px-4 py-3">
+                  <span className="block truncate text-[0.9375rem]/5 font-semibold text-zinc-950 dark:text-white">
+                    {getEpisodeDisplayTitle(episode.episodeNumber, episode.title)}
+                  </span>
+                  <span className="flex justify-between gap-3 text-[0.8125rem]/5 tabular-nums text-zinc-500 dark:text-zinc-400">
+                    <span>#{episode.episodeNumber} · {formatDate(episode.publishedAt)}</span>
+                    <span>{episodeDuration(episode)}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        {scope === 'episodes' && (
+          <Table bleed className={selectedSpeaker ? 'episodes-table max-sm:hidden' : 'episodes-table'}>
+            <TableHead>
+              <tr>
+                <TableHeader aria-sort={sortKey === 'title' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}>
+                  <SortButton
+                    label="Episode"
+                    isActive={sortKey === 'title'}
+                    direction={sortDirection}
+                    onClick={() => toggleSort('title')}
+                  />
+                </TableHeader>
+                <TableHeader
+                  aria-sort={sortKey === 'guests' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                  className="text-right text-zinc-700 dark:text-zinc-200"
+                >
+                  <SortButton
+                    label="Guests"
+                    isActive={sortKey === 'guests'}
+                    direction={sortDirection}
+                    onClick={() => toggleSort('guests')}
+                    align="right"
+                  />
+                </TableHeader>
+                <TableHeader
+                  aria-sort={sortKey === 'publishedAt' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                  className="text-right text-zinc-700 dark:text-zinc-200"
+                >
+                  <SortButton
+                    label="Published"
+                    isActive={sortKey === 'publishedAt'}
+                    direction={sortDirection}
+                    onClick={() => toggleSort('publishedAt')}
+                    align="right"
+                  />
+                </TableHeader>
+                <TableHeader
+                  aria-sort={sortKey === 'duration' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                  className="text-right text-zinc-700 dark:text-zinc-200"
+                >
+                  <SortButton
+                    label="Duration"
+                    isActive={sortKey === 'duration'}
+                    direction={sortDirection}
+                    onClick={() => toggleSort('duration')}
+                    align="right"
+                  />
+                </TableHeader>
+                <TableHeader
+                  aria-sort={sortKey === 'transcriptWords' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
+                  className="text-right text-zinc-700 dark:text-zinc-200"
+                >
+                  <SortButton
+                    label="Words"
+                    isActive={sortKey === 'transcriptWords'}
+                    direction={sortDirection}
+                    onClick={() => toggleSort('transcriptWords')}
+                    align="right"
+                  />
+                </TableHeader>
+              </tr>
+            </TableHead>
+            <TableBody>
+              {sortedEpisodes.map((episode) => {
+                const label = `#${episode.episodeNumber} ${getEpisodeDisplayTitle(episode.episodeNumber, episode.title)}`
+                return (
+                  <TableRow key={episode.episodeId} className="linked-row tap-tint">
+                    <TableCell className="w-full max-w-0">
+                      <a
+                        href={episode.pagePath}
+                        title={label}
+                        className="row-target block font-medium text-zinc-950 dark:text-white"
+                      >
+                        <span className="block truncate">{label}</span>
                       </a>
-                    ) : '—'}
-                  </TableCell>
-                </TableRow>
-              )
-            })
-          ) : (
-            <TableRow>
-              <TableCell colSpan={5} className="px-6 py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
-                No episodes match this search.
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
-    </section>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex h-8 items-center justify-end">
+                        {episode.guests.length > 0 && (
+                          <a href={episode.pagePath} tabIndex={-1} className="relative z-10">
+                            <AvatarStack guests={episode.guests} />
+                          </a>
+                        )}
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-right font-medium text-zinc-950 dark:text-white">{formatDate(episode.publishedAt)}</TableCell>
+                    <TableCell className="text-right font-medium text-zinc-950 dark:text-white">
+                      {episodeDuration(episode)}
+                    </TableCell>
+                    <TableCell className="text-right font-medium text-zinc-950 dark:text-white">
+                      {episode.transcriptWords ? (
+                        <a href={episode.pagePath} tabIndex={-1} className="relative z-10" title={formatWords(episode.transcriptWords)}>
+                          {formatCompactWords(episode.transcriptWords)}
+                        </a>
+                      ) : '—'}
+                    </TableCell>
+                  </TableRow>
+                )
+              })}
+            </TableBody>
+          </Table>
+        )}
+        {search && scope === 'transcripts' && (q ? (
+          <section aria-label="Mentions">
+            <TranscriptSearch key={JSON.stringify([query, search.speaker, mentions])}
+              q={query} speaker={search.speaker} mentions={mentions} episodes={episodes} speakers={speakers} />
+          </section>
+        ) : (
+          <p className="p-5 text-center text-sm">Enter a word or phrase to search transcripts.</p>
+        ))}
+      </section>
+    </>
   )
 }
