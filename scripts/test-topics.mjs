@@ -97,11 +97,14 @@ test('Oscar aliases match in outside mentions and skip unrelated uses and appear
 })
 
 for (const [name, aliases, extra] of [
-  ['Google', ['Chrome', 'Gmail', 'Google Reader'], []],
-  ['Apple', ['Mac', 'Macintosh', 'Apple Pay'], []],
-  ['Microsoft', ['Windows'], []],
+  ['Google', ['Chrome', 'Gmail', 'Google Reader', 'Android', 'Gemini'], []],
+  ['Apple', ['Mac', 'Macintosh', 'Apple Pay', 'App Store', 'Safari'], []],
+  ['Amazon', ['AWS'], []],
+  ['PayPal', ['Venmo'], []],
+  ['Podverse', ['Pod Verse'], []],
+  ['Pocket Casts', ['Pocket Cast', 'PocketCasts'], []],
+  ['TikTok', ['Tik Tok', 'Tick Tock'], []],
   ['United States', ['America'], []],
-  ['New York', ['Brooklyn'], []],
   ['Alabama', ['Birmingham'], []],
   ['Florida', ['Miami'], []],
   ['Netherlands', ['Holland', 'Amsterdam'], ['the Netherlands', '"The Netherlands"']],
@@ -129,6 +132,7 @@ test('merged search terms share the same counts as their canonical query', async
   try {
     for (const [name, aliases, terms] of [
       ['Wallets and the Lightning Network', ['Lightning Network'], ['Lightning Network']],
+      ['Bitcoin and digital currencies', ['Bitcoin'], ['Bitcoin']],
       ['Podping', ['Podping and feed updates', 'Pod Ping', 'Feed updates'],
         ['Podping', 'Podpings', 'Pod ping', 'Pod pings', 'Feed update', 'Feed updates']],
       ['Fediverse', ['Mastodon', 'Podcast Index social network', 'podcastindex.social'],
@@ -143,6 +147,32 @@ test('merged search terms share the same counts as their canonical query', async
       for (const q of [name, ...aliases.flatMap(alias => [alias.toLowerCase(), `"${alias}"`])]) {
         const response = await search(new URLSearchParams({ q, count: '1' }), async (sql, args) => db.prepare(sql).all(...args))
         assert.equal((await response.json()).count, expected, q)
+      }
+    }
+  } finally {
+    db.close()
+  }
+})
+
+test('grouped topics skip lookalike phrases', async () => {
+  const db = new DatabaseSync(':memory:')
+  try {
+    db.exec('CREATE VIRTUAL TABLE passages USING fts5(episode, speaker, body, times)')
+    const insert = db.prepare("INSERT INTO passages VALUES (?, 'Dave', ?, '')")
+    for (const [name, queries, matches, skipped] of [
+      ['New York', ['Brooklyn'], ['a New York banker', 'back in Brooklyn'], ['the New York Times', 'the New York time when they left']],
+      ['Microsoft', ['Windows', 'Excel'], ['Microsoft', 'Windows', 'an Excel spreadsheet'], ['we can really excel at this']],
+      ['TrueFans', ['True Fans'], ['TrueFans', 'coming in from true fans'], ['the book 1000 true fans']],
+      ['Meta', ['Facebook', 'Instagram', 'WhatsApp'], ['Facebook', 'Instagram', 'WhatsApp', 'Google and Meta'],
+        ['that is so meta', 'the meta boost', 'a meta tag']],
+    ]) {
+      db.exec('DELETE FROM passages')
+      for (const text of [...matches, ...skipped]) insert.run('a', text)
+      for (const query of queries) assert.ok(!Object.values(entities).flat().includes(query))
+      for (const q of [name, ...queries]) {
+        const response = await search(new URLSearchParams({ q: `"${q}"` }), async (sql, args) => db.prepare(sql).all(...args))
+        const { hits } = await response.json()
+        assert.deepEqual(hits.map(hit => hit.parts.join('')).sort(), [...matches].sort(), q)
       }
     }
   } finally {

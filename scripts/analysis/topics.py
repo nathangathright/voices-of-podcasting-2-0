@@ -62,6 +62,7 @@ LABELS = {
 # Include explicit mentions even when the surrounding discussion falls in another cluster.
 THEME_TERMS = {
     'Podping': re.compile(r'\b(?:pod\s*pings?|feed\s+updates?)\b', re.I),
+    'Bitcoin and digital currencies': re.compile(r'\bbitcoin\b', re.I),
     'Boostagrams': re.compile(r'\bsuper\s*chats?\b', re.I),
     'Wallets and the Lightning Network': re.compile(r'\blightning\s+network\b', re.I),
     'Fediverse': re.compile(
