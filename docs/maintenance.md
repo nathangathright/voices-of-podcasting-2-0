@@ -26,9 +26,19 @@ npm run preview -- --port 4323
 
 Existing episodes can be staged for comparison. Approval refuses to replace their published transcripts or correction logs. For edits to published episodes, use the [correction workflow](../README.md#correct-a-transcript).
 
+## Accept a proposed correction
+
+**Propose changes** opens a GitHub issue listing the time, speaker, original words and correction for each edit. Nothing imports these issues, so re-enter accepted edits locally.
+
+1. Run `npm run dev` and open the episode from the issue.
+2. Find each passage by its time, listen to it, then make and save the edit.
+3. Run `npm run build` and the Node tests.
+4. Commit the JSON log in `src/data/corrections/`, and `src/data/guests.generated.json` if it changed. If the edit adds or removes a guest, update the episode record too.
+5. [Open a pull request](#deploy) that closes the issue.
+
 ## Publish one transcript
 
-Use an authenticated Wrangler session with write access to the existing bucket. The first command previews the destination. The second uploads only the approved baseline and verifies its public download before updating the episode record.
+Publish a new episode’s baseline before pushing its record. The deployment checks reject episodes that are not in R2. Use an authenticated Wrangler session with write access to the existing bucket. The first command previews the destination. The second uploads only the approved baseline and verifies its public download before updating the episode record.
 
 ```sh
 npm run mirror-transcripts -- 281
@@ -41,11 +51,14 @@ npm run test:consolidation
 python3 -m unittest discover -s scripts/vtt
 ```
 
-Commit the source records, generated directory and any JSON correction logs. Keep generated VTTs out of Git. The object key includes the baseline SHA-256 so earlier commits can still retrieve their exact input. Corrections ship in Git and do not require re-uploading a VTT.
+On a branch, commit the source records, `src/data/guests.generated.json` and any JSON correction logs, then [open a pull request](#deploy). Keep generated VTTs out of Git. The object key includes the baseline SHA-256 so earlier commits can still retrieve their exact input. Corrections ship in Git and do not require re-uploading a VTT.
 
 ## Deploy
 
-Pushing to `main` runs [deploy.yml](../.github/workflows/deploy.yml). It type-checks, builds and tests the site, deploys it to Cloudflare Pages, then updates production search. Pull requests run the same checks without deploying. To redeploy `main`, run `gh workflow run deploy.yml --ref main`.
+1. Push a branch and open a pull request. [deploy.yml](../.github/workflows/deploy.yml) type-checks and builds the site, checks launch readiness and runs the Node tests.
+2. Merge once the checks pass. The workflow repeats them on `main`, deploys to Cloudflare Pages, then updates production search. If a check fails, nothing is deployed.
+
+A direct push to `main` also deploys. The workflow does not run the Python tests, so run them locally after changing the transcription tools. To redeploy `main`, run `gh workflow run deploy.yml --ref main`.
 
 The workflow uses the repository secret `CLOUDFLARE_API_TOKEN`, a Cloudflare user token limited to Pages Write and D1 Write, and the repository variable `CLOUDFLARE_ACCOUNT_ID`. If a deploy fails with an authentication error, create a token with those permissions and run `gh secret set CLOUDFLARE_API_TOKEN`.
 

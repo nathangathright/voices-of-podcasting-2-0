@@ -28,7 +28,9 @@ Guest cards link to mentions in other episodes. Hosts are in every episode, so t
 Select text, then choose the pen to edit the words or the speech icon to change the attribution. You can identify a host or guest, credit a known speaker in a recording, or mark an unidentified soundbite.
 
 - **On the live site**, edits stay in your browser. **Propose changes** opens a GitHub issue draft for you to review and submit.
-- **Locally**, saving writes a JSON change log and a corrected WebVTT file to [src/data/corrections](src/data/corrections/). Commit the JSON log. The app regenerates the VTT from the R2 baseline and the log.
+- **Locally**, saving writes a JSON change log and a corrected WebVTT file to [src/data/corrections](src/data/corrections/). Run `npm run build`, then commit the JSON log and `src/data/guests.generated.json` if its word counts changed. The app regenerates the VTT from the R2 baseline and the log.
+
+Maintainers apply proposed changes by hand. See [accepting a proposed correction](docs/maintenance.md#accept-a-proposed-correction).
 
 ## How speaker rankings work
 

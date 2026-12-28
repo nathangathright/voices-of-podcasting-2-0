@@ -9,28 +9,36 @@ This repo builds Voices of Podcasting 2.0, a static React app for browsing speak
 - Vite 6
 - React 19
 - Tailwind CSS 4
-- Cloudflare Wrangler for local preview and R2 transcript mirroring
+- Cloudflare Pages for hosting, D1 for production search and R2 for transcript baselines, managed with Wrangler
 
 ## Important Paths
 
-- `scripts/analysis/`: Python utilities for speaker analysis and episode imports
-- `src/data/analysis/`: review datasets, labels, and overrides
+- `docs/maintenance.md`: episode processing, corrections, publishing and deployment
+- `.github/workflows/deploy.yml`: checks pull requests and deploys `main` to production
+- `functions/api/search.ts`: production search endpoint
+- `scripts/process-episode.py`: stages and approves one episode
+- `scripts/import-episodes.py`: imports episode metadata from the feed
+- `scripts/vtt/`: transcription, word alignment and speaker assignment
+- `scripts/analysis/`: Python helpers for feed, caption and audio inputs
+- `src/data/analysis/`: guest timestamps used for voice references, plus unused historical review data
+- `src/data/corrections/`: JSON correction logs. The VTT files beside them are generated and ignored by Git
 - `.cache/podcasting20/`: local recordings and speaker timelines, excluded from Git
 - `src/data/source/speakers/`: canonical speaker records
 - `src/data/source/episodes/`: canonical episode records
-- `src/data/source/episode-labels/`: optional reviewed transcript speaker labels
+- `src/data/source/episode-labels/`: historical evidence for the original guest estimates
 - `src/data/guests.generated.json`: generated site dataset
 - `scripts/generate-site-data.mjs`: rebuilds generated dataset
-- `scripts/mirror-transcripts-to-r2.mjs`: mirrors transcripts and updates episode metadata
+- `scripts/mirror-transcripts-to-r2.mjs`: uploads one approved baseline to R2 and updates its episode record
 - `scripts/check-launch-readiness.mjs`: validates launch-critical transcript fields
 
 ## Working Rules
 
+- Pushing or merging to `main` deploys to production. Work on a branch and open a pull request.
 - Treat `src/data/source/**` as the source of truth.
 - Add new records by creating or editing the specific JSON file you need; avoid unrelated rewrites.
 - Keep `guestAppearances[].speakerId` aligned with a real speaker file.
-- Preserve mirrored transcript fields on launch-ready episodes: `audioUrl`, `transcriptMirrorKey`, `transcriptMirrorUrl`, `transcriptStatus`.
-- If you change source data, regenerate derived data before finishing.
+- Preserve mirrored transcript fields on launch-ready episodes: `audioUrl`, `transcriptMirrorKey`, `transcriptMirrorUrl`, `transcriptMirrorBucket`, `transcriptSha256`, `transcriptStatus`.
+- If you change source data, or corrections, regenerate derived data and commit `src/data/guests.generated.json` if it changed.
 
 ## Commands
 
@@ -40,11 +48,14 @@ npm run generate-data
 npm run check
 npm run build
 npm run check-launch-readiness
+node --experimental-strip-types --test scripts/test-*.mjs
 ```
 
 ## Typical Flow
 
-1. Edit speaker, episode, or episode-label JSON in `src/data/source/`.
+1. Edit speaker or episode JSON in `src/data/source/`.
 2. Run `npm run generate-data`.
-3. Run `npm run check` and `npm run build`.
+3. Run `npm run check` and `npm run build`, then the Node tests, which read the built files.
 4. If transcript delivery changed, run `npm run check-launch-readiness`.
+5. If Python tools changed, run the [Python tests](docs/maintenance.md#publish-one-transcript). The workflow does not run them.
+6. Open a pull request. Merging it deploys the site.
