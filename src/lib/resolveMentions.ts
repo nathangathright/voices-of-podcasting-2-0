@@ -26,7 +26,7 @@ const notSurname = new Set(phrase(
   'YouTube Spotify Apple Version Podping Mitch Oscar James Roy Todd Nathan Franco January February March April May June July August ' +
   'September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday'))
 
-const guests = (Object.entries(rules.guests) as [string, Rule][]).map(([name, rule]) => ({
+const people = (Object.entries({ ...rules.hosts, ...rules.guests }) as [string, Rule][]).map(([name, rule]) => ({
   name,
   first: new Set(rule.first.map(clean)),
   surnames: (rule.surnames ?? []).map(surname),
@@ -34,10 +34,10 @@ const guests = (Object.entries(rules.guests) as [string, Rule][]).map(([name, ru
   assumed: (episode: number) => !!rule.default && episode >= (rule.from ?? 0) && episode <= (rule.until ?? Infinity),
   unique: rule.unique ?? false,
 }))
-const byFirst = new Map<string, typeof guests>()
+const byFirst = new Map<string, typeof people>()
 const byHandle = new Map((Object.entries(rules.guests) as [string, Rule][])
   .flatMap(([name, rule]) => (rule.handles ?? []).map(handle => [clean(handle), name] as const)))
-for (const guest of guests) for (const first of guest.first) byFirst.set(first, [...byFirst.get(first) ?? [], guest])
+for (const person of people) for (const first of person.first) byFirst.set(first, [...byFirst.get(first) ?? [], person])
 const table = <T>(source: Record<string, string[]>, parse: (text: string) => T) =>
   new Map(Object.entries(source).map(([key, values]) => [key, values.map(parse)]))
 const otherSurnames = table(rules.otherSurnames, surname)
@@ -45,9 +45,9 @@ const notAfter = table(rules.notAfter, phrase)
 const credits = new Map(directory.episodes.map(e => [e.episodeId, new Set(e.guests.map(g => g.displayName))]))
 
 /**
- * Decide which guest, if any, each first name in an episode refers to.
+ * Decide which speaker, if any, each first name in an episode refers to.
  *
- * mention-rules.json holds what the transcripts can't tell us. For each guest:
+ * mention-rules.json holds what the transcripts can't tell us. For each host and guest:
  *   handles   nicknames that always mean this guest
  *   surnames  the real surname and how the transcripts mishear it
  *   cues      projects and people that identify the guest when named nearby
@@ -56,7 +56,7 @@ const credits = new Map(directory.episodes.map(e => [e.episodeId, new Set(e.gues
  * `otherSurnames` lists other people with the same first name. `notAfter` lists words that make the name
  * part of something else, such as "booster Graham".
  */
-export function resolveMentions(episodeId: string, turns: Turn[]): Mention[] {
+export function resolveNames(episodeId: string, turns: Turn[]): Mention[] {
   const episodeNumber = Number(episodeId.replace('pc20-', ''))
   const credited = credits.get(episodeId) ?? new Set<string>()
   const tokens: Token[] = turns.flatMap(turn => turn.body.split(' ').map((text, index) =>
@@ -91,9 +91,8 @@ export function resolveMentions(episodeId: string, turns: Turn[]): Mention[] {
   const found = new Map<string, Mention>()
   for (const [n, use] of uses.entries()) {
     const who = use.who === undefined ? infer(n) : use.who
-    if (!who || credited.has(who)) continue
+    if (!who) continue
     const { turn, index } = tokens[use.at]
-    if (turn.speaker.replace(/ \(recording\)$/, '') === who) continue
     const key = who + turn.rowid
     if (!found.has(key)) found.set(key, { name: who, passage: turn.rowid, spans: [] })
     found.get(key)!.spans.push([index, index + use.end - use.at])
@@ -108,7 +107,8 @@ export function resolveMentions(episodeId: string, turns: Turn[]): Mention[] {
     const before = uses.slice(0, n).findLast(u => u.first === first && u.who !== undefined && i - u.at <= memory)
     const after = uses.slice(n + 1).find(u => u.first === first && u.who !== undefined && u.at - i <= ahead)
     if (before && i - before.at <= near) return before.who!
-    if (after) return after.who!
+    // Hosts are always present, so naming another Dave later doesn't change who "Dave" was.
+    if (after && (after.who || !candidates.some(g => g.name in rules.hosts))) return after.who!
     if (present.length) return present[0].name
     let best: { name: string; distance: number } | undefined
     for (const g of candidates) for (const cue of g.cues) {
@@ -121,4 +121,11 @@ export function resolveMentions(episodeId: string, turns: Turn[]): Mention[] {
     if (before?.who) return before.who
     return candidates.find(g => g.assumed(episodeNumber))?.name ?? null
   }
+}
+
+/** Mentions that count towards a guest: outside their credited episodes and not in their own voice. */
+export function resolveMentions(episodeId: string, turns: Turn[]): Mention[] {
+  const speakers = new Map(turns.map(turn => [turn.rowid, turn.speaker.replace(/ \(recording\)$/, '')]))
+  return resolveNames(episodeId, turns).filter(({ name, passage }) =>
+    !(name in rules.hosts) && !credits.get(episodeId)?.has(name) && speakers.get(passage) !== name)
 }

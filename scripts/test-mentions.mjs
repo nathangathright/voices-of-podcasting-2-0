@@ -3,6 +3,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { test } from 'node:test'
 import { countMentions } from '../src/lib/mentions.ts'
 import { resolveMentions } from '../src/lib/resolveMentions.ts'
+import { blockMentions } from '../src/lib/blockMentions.ts'
 import { search } from '../src/lib/search.ts'
 import directory from '../src/data/guests.generated.json' with { type: 'json' }
 import rules from '../src/data/mention-rules.json' with { type: 'json' }
@@ -41,7 +42,18 @@ function found(turns, episode = 'pc20-150') {
     name + ': ' + turns[passage].split(' ').slice(first, last + 1).join(' ')))
 }
 
-test('every guest has a mention rule', () => {
+test('transcripts mark every speaker named, including hosts and credited guests', () => {
+  const block = (blockId, text) => ({blockId, text})
+  const found = blockMentions('pc20-59', [
+    {key: 'adam-curry', paragraphs: [[block('a', 'Hey Dave, welcome'), block('b', 'Oscar')], [block('c', 'Merry from Fountain.')]]},
+    {key: 'dave-jones', paragraphs: [[block('d', 'Dave Winer called, Adam.')]]},
+  ])
+  assert.deepEqual([...found].map(([id, words]) => [id, ...words]),
+    [['a', [1, 'Dave Jones']], ['b', [0, 'Oscar Merry']], ['d', [3, 'Adam Curry']]])
+})
+
+test('every speaker has a mention rule', () => {
+  assert.deepEqual(Object.keys(rules.hosts).sort(), directory.speakers.filter(s => s.roleBucket === 'host').map(s => s.displayName).sort())
   assert.deepEqual(Object.keys(rules.guests).sort(), directory.guests.map(g => g.displayName).sort())
 })
 
