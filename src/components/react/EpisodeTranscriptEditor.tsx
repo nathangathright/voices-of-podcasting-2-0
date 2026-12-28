@@ -1,6 +1,8 @@
 import { GitHubIcon } from './GitHubIcon'
 import { Save, Undo2 } from 'lucide-react'
 import { SpeakerAvatar } from './SpeakerAvatar'
+import { MentionAvatar } from './MentionAvatar'
+import { blockMentions } from '../../lib/blockMentions'
 import { Fragment, memo, useEffect, useMemo, useRef, useState } from 'react'
 import { SyncToAudio } from './SyncToAudio'
 import { formatCompactWords, formatWords } from '../../lib/social'
@@ -46,15 +48,24 @@ function getAssignableSpeakers(speakers: SpeakerOption[], episodeGuestSpeakerIds
 }
 
 // Keep text nodes stable while the playback highlight moves through a selection.
-const TimedWords = memo(function TimedWords({ block }: { block: EditorBlock }) {
+const TimedWords = memo(function TimedWords({ block, mentions, speakers }: {
+  block: EditorBlock
+  mentions?: Map<number, string>
+  speakers: Map<string, SpeakerOption>
+}) {
   const starts = block.wordStartsMs
   if (!starts) return block.text
-  return block.text.split(' ').map((word, index) => (
-    <Fragment key={index}>
-      {index > 0 && ' '}
-      <span data-start-ms={starts[index]}>{word}</span>
-    </Fragment>
-  ))
+  return block.text.split(' ').map((word, index) => {
+    const mentioned = speakers.get(mentions?.get(index) ?? '')
+    return (
+      <Fragment key={index}>
+        {index > 0 && ' '}
+        <span data-start-ms={starts[index]} className={mentioned && 'whitespace-nowrap'}>
+          {mentioned && <MentionAvatar speaker={mentioned} />}{word}
+        </span>
+      </Fragment>
+    )
+  })
 })
 
 export default function EpisodeTranscriptEditor({
@@ -135,6 +146,8 @@ export default function EpisodeTranscriptEditor({
   }, [blocks, assignableSpeakers])
 
   const turns = useMemo(() => groupSpeakerTurns(blocks), [blocks])
+  const mentions = useMemo(() => blockMentions(episodeId, turns), [episodeId, turns])
+  const speakersByName = useMemo(() => new Map(speakers.map(speaker => [speaker.displayName, speaker])), [speakers])
   const selectedBlockIndex = useMemo(
     () => blocks.findIndex((block) => block.blockId === selectedBlockId),
     [blocks, selectedBlockId],
@@ -386,7 +399,7 @@ export default function EpisodeTranscriptEditor({
                                 handleSeek(Math.max(0, Number(target.dataset.startMs) - wordLeadInMs) / 1000)
                               }}
                               className="inline cursor-text scroll-mt-16 scroll-mb-40 select-text rounded focus-visible:outline-blue-500 md:scroll-mb-28">
-                              {audioUrl ? <TimedWords block={block} /> : block.text}
+                              {audioUrl ? <TimedWords block={block} mentions={mentions.get(block.blockId)} speakers={speakersByName} /> : block.text}
                             </span>
                           </span>
                         )
