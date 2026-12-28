@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { readFileSync, mkdirSync, renameSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseEnrichedVtt } from '../src/lib/transcript.ts'
-import { applyCorrection, voiceLabels } from '../src/lib/transcriptSelection.ts'
+import { applyCorrection, isMention, mentionTag, voiceLabels } from '../src/lib/transcriptSelection.ts'
 
 const hash = value => createHash('sha256').update(value).digest('hex')
 const timestamp = ms => new Date(ms).toISOString().slice(11, 23)
@@ -10,14 +10,18 @@ const escapeText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 
 export function correctedVtt(base, changes, names) {
   let blocks = parseEnrichedVtt(base).map((b, index) => ({...b, blockId: String(index), assignedSpeakerId: ''}))
+  const tags = []
   for (const change of changes) {
-    if (!names.has(change.speakerId) || !Number.isFinite(change.start) || !Number.isFinite(change.end) ||
-        change.end <= change.start || typeof change.text !== 'string' || !/^\S+( \S+)*$/u.test(change.text)) {
+    const valid = isMention(change)
+      ? change.mention === null || names.has(change.mention) && !/^(recording:|soundbite$)/.test(change.mention)
+      : names.has(change.speakerId) && typeof change.text === 'string' && /^\S+( \S+)*$/u.test(change.text)
+    if (!valid || !Number.isFinite(change.start) || !Number.isFinite(change.end) || change.end <= change.start) {
       throw Error('Invalid correction')
     }
     const next = applyCorrection(blocks, change)
     if (next === blocks) throw Error('Passage no longer matches')
     blocks = next
+    if (isMention(change)) tags.push(mentionTag(change))
   }
   const cues = blocks.map(block => {
     const name = names.get(block.assignedSpeakerId) ?? block.sourceSpeakerKey
@@ -26,7 +30,9 @@ export function correctedVtt(base, changes, names) {
     return timestamp(block.wordStartsMs[0]) + ' --> ' + timestamp(Math.round(block.endSeconds * 1000)) +
       '\n<v ' + escapeText(name) + '>' + words.join(' ') + '</v>\n\n'
   })
-  const vtt = 'WEBVTT\n\n' + cues.join('')
+  const notes = tags.map(({startMs, endMs, speakerId}) =>
+    `NOTE Mention ${timestamp(startMs)} ${timestamp(endMs)} ${speakerId ?? 'none'}\n\n`)
+  const vtt = 'WEBVTT\n\n' + notes.join('') + cues.join('')
   parseEnrichedVtt(vtt)
   return vtt
 }
@@ -81,7 +87,8 @@ export function localCorrections(root = process.cwd()) {
       if (!Array.isArray(data.changes) || data.changes.length > 500) return reply(400, {})
       const speakers = JSON.parse(readFileSync(join(root,'src/data/guests.generated.json'),'utf8')).speakers
       const names = voiceLabels(speakers)
-      const changes = data.changes.map(({start,end,text,original,speakerId}) => ({start,end,text,original,speakerId}))
+      const changes = data.changes.map(({start,end,text,original,speakerId,mention}) =>
+        mention === undefined ? {start,end,text,original,speakerId} : {start,end,original,mention})
       const vtt = correctedVtt(base, changes, names)
       mkdirSync(dir, {recursive:true})
       if (changes.length) {

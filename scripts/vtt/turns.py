@@ -30,6 +30,8 @@ def format_turns(words):
 def parse_turns(text):
     """Expand the project's inline WebVTT format for lossless checks."""
     header, *cues = text.rstrip().split("\n\n")
+    # Corrected transcripts list mention tags as comments.
+    cues = [cue for cue in cues if not cue.startswith("NOTE ")]
     if header != "WEBVTT" or not cues:
         raise ValueError("Missing WebVTT header or cues")
     time = r"\d{2}:[0-5]\d:[0-5]\d\.\d{3}"
