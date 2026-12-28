@@ -4,8 +4,12 @@ export type SearchRow = { rowid: number; episode: string; speaker: string; marke
 export type SearchQuery = <T>(sql: string, values: (string | number)[]) => Promise<T[]>
 
 // Only expand names for curated mention links. Ordinary searches stay literal.
+const aliases = new Map([
+  ['Oscar Merry', '"Oscar" OR "Oskar"'],
+  ['Dovydas Joksas', '"Dovydas"'],
+])
 export function mentionMatch(name: string) {
-  return name === 'Oscar Merry' ? '"Oscar" OR "Oskar"' : '"' + name.replaceAll('"', '""') + '"'
+  return aliases.get(name) ?? '"' + name.replaceAll('"', '""') + '"'
 }
 
 function oscarMention(row: SearchRow) {
