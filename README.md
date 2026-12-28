@@ -25,6 +25,8 @@ Guest cards link to mentions in other episodes. Hosts are in every episode, so t
 
 First names and known handles, such as Errhead, count too. The index build decides who each one refers to from the words around it: a surname, a full name nearby, a project such as Buzzsprout, or who usually goes by that name on the show. A name that stays ambiguous isn’t counted. These are estimates. Rules and known mishearings live in [mention-rules.json](src/data/mention-rules.json), and [resolveMentions.ts](src/lib/resolveMentions.ts) explains the format.
 
+Episode transcripts show a small avatar before each name matched this way, including hosts and the episode’s own guests. It links to that speaker’s page.
+
 ## Correct a transcript
 
 Select text, then choose the pen to edit the words or the speech icon to change the attribution. You can identify a host or guest, credit a known speaker in a recording, or mark an unidentified soundbite.
