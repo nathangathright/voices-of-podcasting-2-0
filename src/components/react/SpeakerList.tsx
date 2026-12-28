@@ -7,7 +7,7 @@ import type { LeaderboardRow } from './types'
 
 const sortLabels: Record<LeaderboardSortKey, string> = {
   minutesSpoken: 'Time',
-  episodesAppeared: 'Episodes',
+  episodesAppeared: 'Appearances',
   wordsSpoken: 'Words',
   wpm: 'Words per minute',
   mentions: 'Mentions',
