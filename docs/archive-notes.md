@@ -20,6 +20,8 @@ For episodes 10, 22, 226, 261, 262 and 272, pyannote separated speakers in the r
 
 For these episodes, the scoring process multiplied each guest’s share of detected speech by the episode’s caption duration and word count. These estimates assume a similar speaking rate across participants. They carry `reviewStatus: "auto"` until a full review.
 
+In `src/data/analysis/`, `podcasting20_diarization_labels.json` and `podcasting20_review_overrides.json` are kept as a record of earlier reviews. No code reads them.
+
 ## Bundled transcripts
 
 Episodes 257–280 use the publisher’s captions, with invalid cue times corrected in 265, 266, 267, 271 and 275. The recordings confirm Mike Dell on 261, John Spurlock on 262 and Sam Sethi on 272.
