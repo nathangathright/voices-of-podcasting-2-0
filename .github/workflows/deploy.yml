@@ -36,15 +36,16 @@ jobs:
       - run: node scripts/check-launch-readiness.mjs
       - run: npm run build
       - run: node --experimental-strip-types --test scripts/test-*.mjs
-      - name: Deploy to Cloudflare Pages
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        run: npx wrangler pages deploy dist --project-name voices-of-podcasting-2-0 --branch main --commit-hash "$GITHUB_SHA"
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      # Update search first so the new site never queries tables or columns that don't exist yet.
       - name: Update production search
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: npm run index-search -- --sync
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: npx wrangler pages deploy dist --project-name voices-of-podcasting-2-0 --branch main --commit-hash "$GITHUB_SHA"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

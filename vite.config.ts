@@ -29,7 +29,7 @@ function searchData() {
   const db = new DatabaseSync('.cache/search.sqlite', { readOnly: true })
   try {
     return {
-      'import.meta.env.SPEAKER_MENTIONS': JSON.stringify(countMentions(db, directory.guests.map(g => g.displayName))),
+      'import.meta.env.SPEAKER_MENTIONS': JSON.stringify(countMentions(db)),
     }
   } finally { db.close() }
 }

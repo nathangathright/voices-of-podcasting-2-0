@@ -3,35 +3,19 @@ import directory from '../data/guests.generated.json' with { type: 'json' }
 export type SearchRow = { rowid: number; episode: string; speaker: string; marked: string; times: string }
 export type SearchQuery = <T>(sql: string, values: (string | number)[]) => Promise<T[]>
 
-// Only expand names for curated mention links. Ordinary searches stay literal.
-const aliases = new Map([
-  ['Oscar Merry', '"Oscar" OR "Oskar"'],
-  ['Dovydas Joksas', '"Dovydas"'],
-])
-export function mentionMatch(name: string) {
-  return aliases.get(name) ?? '"' + name.replaceAll('"', '""') + '"'
-}
-
-function oscarMention(row: SearchRow) {
-  const marked = row.marked.replace(/\x01([^\x02]+)\x02/g, (match, text, offset) => {
-    const before = row.marked.slice(0, offset)
-    const after = row.marked.slice(offset + match.length)
-    // Film awards, phonetic spelling of OWN, and apparent Nostr transcription errors.
-    if (/\b(?:won the|per|bitcoin and)\s+$/i.test(before) ||
-        /^\s+(?:2025 award|win\b|whiskey november|spec\b)/i.test(after)) return text
-    return match
-  })
-  return marked.includes('\x01') ? { ...row, marked } : null
-}
-
 const guestNames = new Set(directory.guests.map(g => g.displayName))
-const guests = new Map(directory.episodes.map(e => [e.episodeId, new Set(e.guests.map(g => g.displayName))]))
 
-// Skip a guest's own turns and the episodes where they are credited.
-export function personMention(row: SearchRow, name: string): SearchRow | null {
-  if (row.speaker.replace(/ \(recording\)$/, '') === name) return null
-  if (guests.get(row.episode)?.has(name)) return null
-  return name === 'Oscar Merry' ? oscarMention(row) : row
+type MentionRow = Omit<SearchRow, 'marked'> & { body: string; words: string }
+
+// Mark resolved words the way FTS highlight() does, leaving surrounding punctuation out.
+function markMentions({ body, words, ...row }: MentionRow): SearchRow {
+  const marked = body.split(' ')
+  for (const span of words.split(',')) {
+    const [first, last] = span.split('-').map(Number)
+    marked[first] = marked[first].replace(/^([^\p{L}\p{N}]*)/u, '$1\x01')
+    marked[last] = marked[last].replace(/([^\p{L}\p{N}]*)$/u, '\x02$1')
+  }
+  return { ...row, marked: marked.join(' ') }
 }
 
 function excerpt({ rowid, episode, speaker, marked, times }: SearchRow) {
@@ -67,36 +51,24 @@ export async function search(params: URLSearchParams, query: SearchQuery): Promi
     return invalid('Choose a recognized name.')
   }
   const pageSize = params.get('batch') === 'all' ? 200 : 20
-  const match = person ? mentionMatch(person)
-    : terms.map(term => '"' + term + '"').join(' AND ')
-  const countOnly = params.get('count') === '1'
-  const where = `FROM passages WHERE passages MATCH ? AND rowid < ?
-    ${speaker ? 'AND speaker IN (?, ?)' : ''}
-    ${person ? 'AND speaker NOT IN (?, ?)' : ''}`
-  const filters = [speaker, person].flatMap(name => name ? [name, name + ' (recording)'] : [])
+  // Mentions are resolved from context when the index is built. CROSS JOIN reads that table first.
+  const where = person
+    ? 'FROM mentions CROSS JOIN passages ON passages.rowid = passage WHERE name = ? AND passage < ?'
+    : 'FROM passages WHERE passages MATCH ? AND rowid < ?'
+  const filter = speaker ? ' AND speaker IN (?, ?)' : ''
+  const values = [person ?? terms.map(term => '"' + term + '"').join(' AND '), before,
+    ...speaker ? [speaker, speaker + ' (recording)'] : []]
   const headers = { 'Cache-Control': 'public, max-age=60' }
-  if (countOnly && !person) {
-    const [row] = await query<{ count: number }>(`SELECT count(*) AS count ${where}`, [match, before, ...filters])
+  if (params.get('count') === '1') {
+    const [row] = await query<{ count: number }>(`SELECT count(*) AS count ${where}${filter}`, values)
     return Response.json(row, { headers })
   }
-  const rows: SearchRow[] = []
-  let count = 0
-  let cursor = before
-  // Apply exclusions before pagination, including when a whole batch is introductions.
-  const limit = person ? Math.max(60, pageSize + 1) : pageSize + 1
-  do {
-    const batch = await query<SearchRow>(`SELECT rowid, episode, speaker, highlight(passages, 2, char(1), char(2)) AS marked, times
-      ${where} ORDER BY rowid DESC LIMIT ${limit}`, [match, cursor, ...filters])
-    for (const row of batch) {
-      const hit = person ? personMention(row, person) : row
-      if (!hit) continue
-      if (countOnly) count++
-      else rows.push(hit)
-    }
-    if (batch.length < limit) break
-    cursor = batch.at(-1)!.rowid
-  } while (countOnly || rows.length <= pageSize)
-  if (countOnly) return Response.json({ count }, { headers })
+  const limit = pageSize + 1
+  const rows = person
+    ? (await query<MentionRow>(`SELECT passage AS rowid, episode, speaker, body, times, words
+        ${where}${filter} ORDER BY passage DESC LIMIT ${limit}`, values)).map(markMentions)
+    : await query<SearchRow>(`SELECT rowid, episode, speaker, highlight(passages, 2, char(1), char(2)) AS marked, times
+        ${where}${filter} ORDER BY rowid DESC LIMIT ${limit}`, values)
   const hits = rows.slice(0, pageSize).map(excerpt)
   return Response.json({ hits, next: rows.length > pageSize ? hits.at(-1)!.rowid : null },
     { headers })
