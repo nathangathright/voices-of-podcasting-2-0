@@ -2,12 +2,14 @@ import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
 import { test } from 'node:test'
 import { countMentions } from '../src/lib/mentions.ts'
-import { personMention, search } from '../src/lib/search.ts'
+import { resolveMentions } from '../src/lib/resolveMentions.ts'
+import { search } from '../src/lib/search.ts'
 import directory from '../src/data/guests.generated.json' with { type: 'json' }
+import rules from '../src/data/mention-rules.json' with { type: 'json' }
 
 test('guest mention links and leaderboard counts agree across every page', async () => {
   const db = new DatabaseSync('.cache/search.sqlite', {readOnly: true})
-  const guests = countMentions(db, directory.guests.map(g => g.displayName))
+  const guests = countMentions(db)
   assert.ok(guests.length > 0)
   for (const {name, passages} of guests) {
     const credited = new Set(directory.episodes.filter(e => e.guests.some(g => g.displayName === name)).map(e => e.episodeId))
@@ -20,6 +22,8 @@ test('guest mention links and leaderboard counts agree across every page', async
         assert.notEqual(hit.speaker.replace(/ \(recording\)$/, ''), name)
         assert.ok(!credited.has(hit.episode), name + ' appeared in ' + hit.episode)
         assert.ok(!ids.has(hit.rowid))
+        assert.ok(hit.parts.length > 1 && hit.parts[1].trim(), name + ' is highlighted')
+        assert.ok(Number.isFinite(hit.ms))
         ids.add(hit.rowid)
       }
       if (!next) break
@@ -30,25 +34,39 @@ test('guest mention links and leaderboard counts agree across every page', async
   db.close()
 })
 
-test('Dovydas is counted by first name outside his own episodes', () => {
-  const db = new DatabaseSync('.cache/search.sqlite', {readOnly: true})
-  const [{passages}] = countMentions(db, ['Dovydas Joksas'])
-  const credited = directory.episodes.filter(e => e.guests.some(g => g.displayName === 'Dovydas Joksas')).map(e => e.episodeId)
-  const rows = db.prepare(`SELECT episode, speaker FROM passages WHERE passages MATCH '"Dovydas"'`).all()
-  assert.ok(passages > 0)
-  assert.equal(passages, rows.filter(r => !credited.includes(r.episode) && !r.speaker.startsWith('Dovydas Joksas')).length)
-  db.close()
+// Names found in a series of turns, as "name: matched words".
+function found(turns, episode = 'pc20-150') {
+  const rows = turns.map((body, rowid) => ({rowid, speaker: 'Adam Curry', body}))
+  return resolveMentions(episode, rows).flatMap(({name, passage, spans}) => spans.map(([first, last]) =>
+    name + ': ' + turns[passage].split(' ').slice(first, last + 1).join(' ')))
+}
+
+test('every guest has a mention rule', () => {
+  assert.deepEqual(Object.keys(rules.guests).sort(), directory.guests.map(g => g.displayName).sort())
 })
 
-test('Oscar aliases match in outside mentions and skip unrelated uses and appearances', () => {
-  const mention = (marked, episode = 'pc20-50') => personMention(
-    {speaker: 'Adam Curry', episode, marked, times: '0'}, 'Oscar Merry')
-  const oscar = '\x01Oscar\x02'
-  for (const text of [oscar, oscar + ' Mary', oscar + ' Marry', '\x01Oskar\x02 from Fountain']) {
-    assert.ok(mention(text))
-  }
-  for (const episode of ['pc20-59', 'pc20-84', 'pc20-186', 'pc20-221']) assert.equal(mention(oscar, episode), null)
-  assert.equal(mention('Which one won the ' + oscar + '?'), null)
-  assert.equal(mention(oscar + ' whiskey November'), null)
-  assert.equal(mention('per ' + oscar + '. Then ' + oscar + ' from Fountain').marked, 'per Oscar. Then ' + oscar + ' from Fountain')
+test('surnames and mishearings identify the person', () => {
+  assert.deepEqual(found(['I spoke to James Cridland and Todd Cochran.']), ['James Cridland: James Cridland', 'Todd Cochrane: Todd Cochran.'])
+  assert.deepEqual(found(['James Sullivan $10. Thank you, James.']), [])
+  assert.deepEqual(found(['Kevin Bay, $5. Thank you, Kevin.']), [])
+  assert.deepEqual(found(['Cameron Rose $25', 'and Cameron, Rose $25']), [])
+  assert.deepEqual(found(['It works for Brian of', 'London calling']), ['Brian of London: Brian'])
+  assert.deepEqual(found(['Steven B. and Stephen crater']), ['Steven Bell: Steven B.', 'Steven Crader: Stephen crater'])
+})
+
+test('nearby projects separate guests who share a first name', () => {
+  assert.deepEqual(found(['Michael and Sam from Wavlake']), ['Michael Rhee: Michael', 'Sam Means: Sam'])
+  assert.deepEqual(found(['James and Sam on the Weekly Review']), ['James Cridland: James', 'Sam Sethi: Sam'])
+  assert.deepEqual(found(['Thanks to Tom and Kevin at Buzzsprout']), ['Tom Rossi: Tom', 'Kevin Finn: Kevin'])
+})
+
+test('ambiguous names and other uses are not counted', () => {
+  assert.deepEqual(found(['I saw Michael and Mike yesterday.']), [])
+  assert.deepEqual(found(['Send us a booster Graham. Which one won the Oscar?', 'Dan Benjamin called.']), ['Dan Benjamin: Dan Benjamin'])
+  assert.deepEqual(found(['Bad career advice, Chad sent a boost']), [])
+})
+
+test('credited guests and their own voice are not outside mentions', () => {
+  assert.deepEqual(found(['Welcome, Oscar.'], 'pc20-59'), [])
+  assert.deepEqual(resolveMentions('pc20-150', [{rowid: 1, speaker: 'James Cridland (recording)', body: 'I am James Cridland'}]), [])
 })

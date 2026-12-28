@@ -26,6 +26,7 @@ This repo builds Voices of Podcasting 2.0, a static React app for browsing speak
 - `src/data/source/speakers/`: canonical speaker records
 - `src/data/source/episodes/`: canonical episode records
 - `src/data/source/episode-labels/`: historical evidence for the original guest estimates
+- `src/data/mention-rules.json`: how guests’ first names are recognized in transcripts. Add an entry for each new guest
 - `src/data/guests.generated.json`: generated site dataset
 - `scripts/generate-site-data.mjs`: rebuilds generated dataset
 - `scripts/mirror-transcripts-to-r2.mjs`: uploads one approved baseline to R2 and updates its episode record

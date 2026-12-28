@@ -62,14 +62,14 @@ A direct push to `main` also deploys. The workflow does not run the Python tests
 
 The workflow uses the repository secret `CLOUDFLARE_API_TOKEN`, a Cloudflare user token limited to Pages Write and D1 Write, and the repository variable `CLOUDFLARE_ACCOUNT_ID`. If a deploy fails with an authentication error, create a token with those permissions and run `gh secret set CLOUDFLARE_API_TOKEN`.
 
-The Pages Function in `functions/api/search.ts` reads the production D1 binding `SEARCH` for `voices-of-podcasting-search`. The search update compares transcript hashes in the D1 `revisions` table and replaces only episodes that changed. If you change how `scripts/index-search.mjs` builds rows, bump `version` there to reindex everything.
+The Pages Function in `functions/api/search.ts` reads the production D1 binding `SEARCH` for `voices-of-podcasting-search`. The search update compares transcript hashes in the D1 `revisions` table and replaces only episodes that changed. If you change how `scripts/index-search.mjs` builds rows, bump `version` there to reindex everything. The `mentions` table is rebuilt from `src/data/mention-rules.json` on every run and uploaded whole when it changes. After adding a guest, add their entry to that file.
 
 To deploy by hand from an up-to-date `main`, authenticate Wrangler and run
 
 ```sh
 npm run build
-npx wrangler pages deploy dist --project-name voices-of-podcasting-2-0 --branch main
 npm run index-search -- --sync
+npx wrangler pages deploy dist --project-name voices-of-podcasting-2-0 --branch main
 ```
 
 Run these from the repository root so Wrangler includes the function. Local builds and draft corrections never write to D1. Use `npm run preview` for a local preview with SQLite. The Pages emulator needs a separate local D1 binding and import.
