@@ -54,6 +54,10 @@ test('surnames and mishearings identify the person', () => {
   assert.deepEqual(found(['Steven B. and Stephen crater']), ['Steven Bell: Steven B.', 'Steven Crader: Stephen crater'])
 })
 
+test('a handle always means its owner', () => {
+  assert.deepEqual(found(["That is Errhead's, says Errhead."]), ["Don Kimberlin - aka errhead: Errhead's,", 'Don Kimberlin - aka errhead: Errhead.'])
+})
+
 test('nearby projects separate guests who share a first name', () => {
   assert.deepEqual(found(['Michael and Sam from Wavlake']), ['Michael Rhee: Michael', 'Sam Means: Sam'])
   assert.deepEqual(found(['James and Sam on the Weekly Review']), ['James Cridland: James', 'Sam Sethi: Sam'])
