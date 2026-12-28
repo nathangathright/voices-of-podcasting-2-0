@@ -28,10 +28,10 @@ Existing episodes can be staged for comparison. Approval refuses to replace thei
 
 ## Accept a proposed correction
 
-**Propose changes** opens a GitHub issue listing the time, speaker, original words and correction for each edit. Nothing imports these issues, so re-enter accepted edits locally.
+**Propose changes** opens a GitHub issue listing the time, speaker, original words and correction for each edit, and the speaker named by each mention tag. Nothing imports these issues, so re-enter accepted edits locally.
 
 1. Run `npm run dev` and open the episode from the issue.
-2. Find each passage by its time, listen to it, then make and save the edit.
+2. Find each passage by its time, listen to it, then make and save the edit or tag.
 3. Run `npm run build` and the Node tests.
 4. Commit the JSON log in `src/data/corrections/`, and `src/data/guests.generated.json` if it changed. If the edit adds or removes a guest, update the episode record too.
 5. [Open a pull request](#deploy) that closes the issue.

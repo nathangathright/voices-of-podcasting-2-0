@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { localCorrections } from './local-corrections.mjs'
-import { parseEnrichedVtt } from '../src/lib/transcript.ts'
+import { parseEnrichedVtt, parseMentionTags } from '../src/lib/transcript.ts'
 
 test('local correction round trip, conflict protection and undo', async t => {
   const root = mkdtempSync(join(tmpdir(), 'pc20-'))
@@ -51,6 +51,18 @@ test('local correction round trip, conflict protection and undo', async t => {
     current = reloaded.revision
   }
   assert.equal((await post(current,[{...change, speakerId:'recording:missing'}])).status,422)
+  const mention = {start:2,end:3,original:'world',mention:'dave'}
+  for (const invalid of [{...mention, mention:'missing'}, {...mention, mention:'recording:dave'}, {...mention, mention:'soundbite'}, {...mention, original:'wrong'}, {...mention, end:2}]) {
+    assert.equal((await post(current,[invalid])).status,422)
+  }
+  const tags = [mention, {start:1,end:2,original:'Hello',mention:null}]
+  assert.equal((await post(current,[...tags, {...change, text:'word', speakerId:'dave'}])).status,200)
+  const tagged = await get()
+  assert.deepEqual(tagged.changes.slice(0,2),tags)
+  const vtt = readFileSync(output,'utf8')
+  assert.deepEqual(parseMentionTags(vtt),[{startMs:2000,endMs:3000,speakerId:'dave'},{startMs:1000,endMs:2000,speakerId:null}])
+  assert.deepEqual(parseEnrichedVtt(vtt).map(b=>b.text),['Hello','word','again'])
+  current = tagged.revision
   assert.equal((await post(current,[])).status,200)
   assert.equal(existsSync(output),false)
   assert.equal(readFileSync(base,'utf8'),original)

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { closeSync, mkdirSync, openSync, writeSync } from 'node:fs'
 import { readEpisodeVtt } from '../src/lib/episodeVtt.ts'
-import { parseEnrichedVtt } from '../src/lib/transcript.ts'
+import { parseEnrichedVtt, parseMentionTags } from '../src/lib/transcript.ts'
 import { resolveMentions } from '../src/lib/resolveMentions.ts'
 import directory from '../src/data/guests.generated.json' with { type: 'json' }
 
@@ -25,10 +25,12 @@ const save = db.prepare('INSERT OR REPLACE INTO revisions VALUES (?,?)')
 const insert = db.prepare('INSERT INTO passages(rowid,episode,speaker,body,times) VALUES (?,?,?,?,?)')
 const remove = db.prepare('DELETE FROM passages WHERE rowid BETWEEN ? AND ?')
 const { episodes } = directory
+const tags = new Map()
 let updated = 0
 db.exec('BEGIN')
 for (const {episodeId, episodeNumber} of episodes) {
   const text = await readEpisodeVtt(episodeId)
+  tags.set(episodeId, parseMentionTags(text))
   const hash = createHash('sha256').update(version + '\n' + text).digest('hex')
   if (revision.get(episodeId)?.hash === hash) continue
   const first = episodeNumber * range
@@ -60,12 +62,13 @@ for (const {episode} of db.prepare('SELECT episode FROM revisions').all()) {
 }
 // Resolve every episode each time: it takes about a second, and the rules can change without the transcripts.
 db.exec('DELETE FROM mentions')
-const turns = db.prepare('SELECT rowid, speaker, body FROM passages WHERE rowid BETWEEN ? AND ? ORDER BY rowid')
+const turns = db.prepare('SELECT rowid, speaker, body, times FROM passages WHERE rowid BETWEEN ? AND ? ORDER BY rowid')
 const mention = db.prepare('INSERT INTO mentions VALUES (?,?,?)')
 const mentionsHash = createHash('sha256')
 for (const {episodeId, episodeNumber} of episodes) {
   const first = episodeNumber * range
-  for (const {name, passage, spans} of resolveMentions(episodeId, turns.all(first, first + range - 1))) {
+  const rows = turns.all(first, first + range - 1).map(row => ({...row, times: row.times.split(',').map(Number)}))
+  for (const {name, passage, spans} of resolveMentions(episodeId, rows, tags.get(episodeId))) {
     const row = [name, passage, spans.map(span => span.join('-')).join(',')]
     mention.run(...row)
     mentionsHash.update(row.join('\t') + '\n')

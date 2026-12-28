@@ -25,14 +25,14 @@ Guest cards link to mentions in other episodes. Hosts are in every episode, so t
 
 First names and known handles, such as Errhead, count too. The index build decides who each one refers to from the words around it: a surname, a full name nearby, a project such as Buzzsprout, or who usually goes by that name on the show. A name that stays ambiguous isn’t counted. These are estimates. Rules and known mishearings live in [mention-rules.json](src/data/mention-rules.json), and [resolveMentions.ts](src/lib/resolveMentions.ts) explains the format.
 
-Episode transcripts show a small avatar before each name matched this way, including hosts and the episode’s own guests. It links to that speaker’s page.
+Episode transcripts show a small avatar before each name matched this way, including hosts and the episode’s own guests. It links to that speaker’s page. A [mention tag](#correct-a-transcript) overrides the automatic match in both places.
 
 ## Correct a transcript
 
-Select text, then choose the pen to edit the words or the speech icon to change the attribution. You can identify a host or guest, credit a known speaker in a recording, or mark an unidentified soundbite.
+Select text, then choose the pen to edit the words, the speech icon to change the attribution or the at sign to tag a mention. With the speech icon, you can identify a host or guest, credit a known speaker in a recording, or mark an unidentified soundbite. With the at sign, you can say which speaker the words refer to, or choose **Not a speaker** to remove a wrong avatar.
 
 - **On the live site**, edits stay in your browser. **Propose changes** opens a GitHub issue draft for you to review and submit.
-- **Locally**, saving writes a JSON change log and a corrected WebVTT file to [src/data/corrections](src/data/corrections/). Run `npm run build`, then commit the JSON log and `src/data/guests.generated.json` if its word counts changed. The app regenerates the VTT from the R2 baseline and the log.
+- **Locally**, saving writes a JSON change log and a corrected WebVTT file to [src/data/corrections](src/data/corrections/). Run `npm run build`, then commit the JSON log and `src/data/guests.generated.json` if its word counts changed. The app regenerates the VTT from the R2 baseline and the log. Mention tags appear in the VTT as `NOTE Mention` comments.
 
 Maintainers apply proposed changes by hand. See [accepting a proposed correction](docs/maintenance.md#accept-a-proposed-correction).
 

@@ -9,8 +9,8 @@ import { formatCompactWords, formatWords } from '../../lib/social'
 import { TranscriptPlayer } from './TranscriptPlayer'
 import { PassageToolbar } from './PassageToolbar'
 import { useCorrections } from './useCorrections'
-import { applyCorrection, voiceLabels, type Passage } from '../../lib/transcriptSelection'
-import { groupSpeakerTurns, currentPassage, currentWord, formatTimestamp, type TranscriptBlock } from '../../lib/transcript'
+import { applyCorrections, isMention, voiceLabels, type Passage } from '../../lib/transcriptSelection'
+import { groupSpeakerTurns, currentPassage, currentWord, formatTimestamp, type MentionTag, type TranscriptBlock } from '../../lib/transcript'
 import { getGithubIssueUrl } from '../../lib/site'
 
 const wordLeadInMs = 250
@@ -75,6 +75,7 @@ export default function EpisodeTranscriptEditor({
   episodeUrl,
   transcriptUrl,
   transcriptBlocks,
+  mentionTags,
   speakers,
   episodeGuestSpeakerIds,
   sourceSpeakerHints = {},
@@ -85,6 +86,7 @@ export default function EpisodeTranscriptEditor({
   episodeUrl?: string | null
   transcriptUrl?: string | null
   transcriptBlocks: TranscriptBlock[]
+  mentionTags: MentionTag[]
   speakers: SpeakerOption[]
   episodeGuestSpeakerIds: string[]
   sourceSpeakerHints?: Record<
@@ -131,7 +133,11 @@ export default function EpisodeTranscriptEditor({
     [assignments, base, voiceIds],
   )
 
-  const blocks = useMemo(() => changes.reduce(applyCorrection, original), [changes, original])
+  const { blocks, tags } = useMemo(() => {
+    const corrected = applyCorrections(original, changes)
+    // Local saves replay every change over the baseline, so they already include the published tags.
+    return base === transcriptBlocks ? { ...corrected, tags: [...mentionTags, ...corrected.tags] } : corrected
+  }, [changes, original, base, transcriptBlocks, mentionTags])
   const participants = useMemo(() => {
     const totals = new Map<string, number>()
     for (const block of blocks) {
@@ -146,7 +152,7 @@ export default function EpisodeTranscriptEditor({
   }, [blocks, assignableSpeakers])
 
   const turns = useMemo(() => groupSpeakerTurns(blocks), [blocks])
-  const mentions = useMemo(() => blockMentions(episodeId, turns), [episodeId, turns])
+  const mentions = useMemo(() => blockMentions(episodeId, turns, tags), [episodeId, turns, tags])
   const speakersByName = useMemo(() => new Map(speakers.map(speaker => [speaker.displayName, speaker])), [speakers])
   const selectedBlockIndex = useMemo(
     () => blocks.findIndex((block) => block.blockId === selectedBlockId),
@@ -278,10 +284,26 @@ export default function EpisodeTranscriptEditor({
     rowRefs.current[id]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }
 
+  function mentionedIn(start: number, end: number) {
+    for (const block of blocks) {
+      for (const [index, name] of mentions.get(block.blockId) ?? []) {
+        const ms = block.wordStartsMs?.[index]
+        if (ms !== undefined && ms >= Math.round(start * 1000) && ms < Math.round(end * 1000)) {
+          return speakersByName.get(name)?.speakerId
+        }
+      }
+    }
+  }
+
   function handleOpenIssue() {
     const lines = changes.map(change => {
+      const time = `- ${formatTimestamp(change.start)}–${formatTimestamp(change.end)}`
+      if (isMention(change)) {
+        const mentioned = change.mention ? labels.get(change.mention) ?? change.mention : 'Not a speaker'
+        return `${time} · Mention\n  Text: ${change.original}\n  Speaker: ${mentioned}`
+      }
       const name = labels.get(change.speakerId) ?? change.speakerId
-      return `- ${formatTimestamp(change.start)}–${formatTimestamp(change.end)} · ${name}\n  Original: ${change.original}\n  Correction: ${change.text}`
+      return `${time} · ${name}\n  Original: ${change.original}\n  Correction: ${change.text}`
     })
     const url = new URL(getGithubIssueUrl())
     url.searchParams.set('title', `[Transcript correction] ${episodeId} · ${episodeTitle}`)
@@ -352,7 +374,7 @@ export default function EpisodeTranscriptEditor({
           </ul>
         </div>
       )}
-      <PassageToolbar root={root} blocks={blocks} speakers={speakers} busy={busy}
+      <PassageToolbar root={root} blocks={blocks} speakers={speakers} mentionedIn={mentionedIn} busy={busy}
         save={change => store([...changes, change])} />
       <div ref={root} className="space-y-8 py-6">
         {turns.map(({ key, paragraphs }) => {
