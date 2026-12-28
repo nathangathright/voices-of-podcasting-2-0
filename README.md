@@ -19,7 +19,7 @@ On macOS, if a system installation of libvips causes sharp to compile from sourc
 
 **Search** lets you switch between **Episodes** for titles, numbers and speaker names and **Transcripts** for spoken words. Put a phrase in quotes for consecutive words. Transcript results show the first match in each turn, newest episodes first. Open a result to cue the player at that word.
 
-Development and production builds update a local SQLite FTS5 index in `.cache/search.sqlite`. Run `npm run index-search` to refresh it after saving local corrections. Browser drafts stay private. See [publishing search updates](docs/maintenance.md#publish-search-updates) for Cloudflare D1.
+Development and production builds update a local SQLite FTS5 index in `.cache/search.sqlite`. Run `npm run index-search` to refresh it after saving local corrections. Browser drafts stay private. [Deploying](docs/maintenance.md#deploy) updates the production index in Cloudflare D1.
 
 Guest cards link to mentions in other episodes. Hosts are in every episode, so they have no mention count. Each turn containing the full display name counts once. The count excludes credited appearances and the speaker’s own voice, including recordings. Oscar Merry also matches Oscar and Oskar, with exclusions for unrelated uses. Shared names can match other people.
 
