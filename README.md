@@ -23,7 +23,7 @@ Development and production builds update a local SQLite FTS5 index in `.cache/se
 
 Guest cards link to mentions in other episodes. Hosts are in every episode, so they have no mention count. Each turn that mentions the guest counts once. The count excludes credited appearances and the speaker’s own voice, including recordings.
 
-First names count too. The index build decides who each one refers to from the words around it: a surname, a full name nearby, a project such as Buzzsprout, or who usually goes by that name on the show. A name that stays ambiguous isn’t counted. These are estimates. Rules and known mishearings live in [mention-rules.json](src/data/mention-rules.json), and [resolveMentions.ts](src/lib/resolveMentions.ts) explains the format.
+First names and known handles, such as Errhead, count too. The index build decides who each one refers to from the words around it: a surname, a full name nearby, a project such as Buzzsprout, or who usually goes by that name on the show. A name that stays ambiguous isn’t counted. These are estimates. Rules and known mishearings live in [mention-rules.json](src/data/mention-rules.json), and [resolveMentions.ts](src/lib/resolveMentions.ts) explains the format.
 
 ## Correct a transcript
 

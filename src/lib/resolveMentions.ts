@@ -5,7 +5,7 @@ export type Turn = { rowid: number; speaker: string; body: string }
 /** Word positions are inclusive indexes into the turn's space-delimited words. */
 export type Mention = { name: string; passage: number; spans: [number, number][] }
 
-type Rule = { first: string[]; surnames?: string[]; cues?: string[]; default?: boolean; from?: number; until?: number; unique?: boolean }
+type Rule = { first: string[]; handles?: string[]; surnames?: string[]; cues?: string[]; default?: boolean; from?: number; until?: number; unique?: boolean }
 type Token = { text: string; key: string; stop: boolean; turn: Turn; index: number }
 
 const near = 30 // Words either side in which a project name identifies someone.
@@ -35,6 +35,8 @@ const guests = (Object.entries(rules.guests) as [string, Rule][]).map(([name, ru
   unique: rule.unique ?? false,
 }))
 const byFirst = new Map<string, typeof guests>()
+const byHandle = new Map((Object.entries(rules.guests) as [string, Rule][])
+  .flatMap(([name, rule]) => (rule.handles ?? []).map(handle => [clean(handle), name] as const)))
 for (const guest of guests) for (const first of guest.first) byFirst.set(first, [...byFirst.get(first) ?? [], guest])
 const table = <T>(source: Record<string, string[]>, parse: (text: string) => T) =>
   new Map(Object.entries(source).map(([key, values]) => [key, values.map(parse)]))
@@ -46,6 +48,7 @@ const credits = new Map(directory.episodes.map(e => [e.episodeId, new Set(e.gues
  * Decide which guest, if any, each first name in an episode refers to.
  *
  * mention-rules.json holds what the transcripts can't tell us. For each guest:
+ *   handles   nicknames that always mean this guest
  *   surnames  the real surname and how the transcripts mishear it
  *   cues      projects and people that identify the guest when named nearby
  *   default   whether a bare first name means this guest, optionally only `from` or `until` an episode
@@ -64,6 +67,8 @@ export function resolveMentions(episodeId: string, turns: Turn[]): Mention[] {
   const uses: Use[] = []
   for (let i = 0; i < tokens.length; i++) {
     const { key: first, text, stop } = tokens[i]
+    const handle = byHandle.get(first)
+    if (handle) uses.push({ at: i, end: i, first, who: handle })
     const candidates = byFirst.get(first)
     if (!candidates) continue
     const use: Use = { at: i, end: i, first }
