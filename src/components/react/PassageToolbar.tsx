@@ -2,29 +2,33 @@ import { useEffect, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { autoUpdate, computePosition, flip, inline, offset, shift } from '@floating-ui/dom'
 import { Combobox, ComboboxInput, ComboboxOptions, ComboboxOption, Listbox, ListboxButton, ListboxOptions, ListboxOption } from '@headlessui/react'
-import { Check, FilePlay, MessageCircleText, Speech, SquarePen, UserCheck, X } from 'lucide-react'
-import { readPassage, type Correction, type Passage } from '../../lib/transcriptSelection'
+import { AtSign, Check, FilePlay, MessageCircleText, Speech, SquarePen, UserCheck, X } from 'lucide-react'
+import { readPassage, type Correction, type Passage, type SpeechCorrection } from '../../lib/transcriptSelection'
 
 const types = {
   live: { label: 'Host or guest', icon: UserCheck },
   recording: { label: 'Known speaker clip', icon: MessageCircleText },
   soundbite: { label: 'Unknown soundbite', icon: FilePlay },
 }
+const nobody = { speakerId: 'none', displayName: 'Not a speaker' }
+// Stays in view when the list opens at the current speaker.
+const pinned = 'sticky top-0 bg-white dark:bg-zinc-800 dark:data-focus:bg-zinc-700'
 type SpeechType = keyof typeof types
 const button = 'grid size-9 shrink-0 place-items-center rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-700 disabled:opacity-40'
 const menu = 'absolute inset-x-0 top-full mt-1 max-h-44 overflow-y-auto rounded-lg bg-white p-1 shadow-lg ring-1 ring-black/10 dark:bg-zinc-800 dark:ring-white/10 group-data-above:top-auto group-data-above:bottom-full group-data-above:mb-1'
 const option = 'flex cursor-pointer items-center gap-2 rounded-md px-2 py-2 data-focus:bg-zinc-100 dark:data-focus:bg-white/10'
 
-export function PassageToolbar({ root, blocks, speakers, save, busy }: {
+export function PassageToolbar({ root, blocks, speakers, mentionedIn, save, busy }: {
   root: RefObject<HTMLDivElement | null>
   blocks: Passage[]
   speakers: { speakerId: string; displayName: string }[]
+  mentionedIn: (start: number, end: number) => string | undefined
   save: (change: Correction) => void
   busy: boolean
 }) {
   const panel = useRef<HTMLDivElement>(null)
-  const [selection, setSelection] = useState<{range: Range; value: Correction} | null>(null)
-  const [mode, setMode] = useState<'actions' | 'speech' | 'text'>('actions')
+  const [selection, setSelection] = useState<{range: Range; value: SpeechCorrection} | null>(null)
+  const [mode, setMode] = useState<'actions' | 'speech' | 'text' | 'mention'>('actions')
   const [kind, setKind] = useState<SpeechType>('live')
   const [query, setQuery] = useState('')
   const [speaker, setSpeaker] = useState('')
@@ -108,29 +112,52 @@ export function PassageToolbar({ root, blocks, speakers, save, busy }: {
   const { value } = selection
   const cleaned = text.trim().replace(/\s+/g,' ')
   const KindIcon = types[kind].icon
-  const matches = speakers.filter(s => s.displayName.toLowerCase().includes(query.trim().toLowerCase()))
-  const selected = query ? speakers.find(s => s.displayName.toLowerCase() === query.trim().toLowerCase())?.speakerId : speaker
+  const people = mode === 'mention' ? [nobody, ...speakers] : speakers
+  const matches = people.filter(s => s.displayName.toLowerCase().includes(query.trim().toLowerCase()))
+  const selected = query ? people.find(s => s.displayName.toLowerCase() === query.trim().toLowerCase())?.speakerId : speaker
   const id = kind === 'soundbite' ? 'soundbite' : selected && (kind === 'recording' ? 'recording:' + selected : selected)
-  const canSave = !busy && cleaned && id && (id !== value.speakerId || cleaned !== value.original)
+  const canSave = !busy && (mode === 'mention'
+    ? selected && selected !== mentionedIn(value.start, value.end)
+    : cleaned && id && (id !== value.speakerId || cleaned !== value.original))
+
+  const picker = (label: string) => (
+    <Combobox immediate value={speaker} onChange={id => { setSpeaker(id ?? ''); setQuery('') }}>
+      <ComboboxInput autoFocus aria-label={label} placeholder="Search speakers" autoComplete="off"
+        displayValue={(id: string) => people.find(s => s.speakerId === id)?.displayName ?? ''}
+        onFocus={e => e.currentTarget.select()}
+        onChange={e => { setQuery(e.target.value); setSpeaker('') }}
+        className="min-w-0 flex-1 rounded-md border border-zinc-300 px-2 py-1.5 dark:border-zinc-600" />
+      <ComboboxOptions modal={false} className={`${menu} ${mode === 'mention' ? 'scroll-pt-10' : ''}`}>
+        {matches.length === 0 && <div className="p-2 text-zinc-500">No speakers found</div>}
+        {matches.map(person => <ComboboxOption key={person.speakerId} value={person.speakerId} className={`${option} ${person === nobody ? pinned : ''}`}>
+          {person.displayName}
+        </ComboboxOption>)}
+      </ComboboxOptions>
+    </Combobox>
+  )
 
   return createPortal(
     <div ref={panel} role="dialog" aria-label="Correct selection" style={{visibility:'hidden'}}
-      className={`group fixed z-50 max-w-[calc(100vw-20px)] rounded-xl border border-zinc-200 bg-white p-1.5 text-sm shadow-xl motion-safe:transition-[width] motion-safe:duration-150 dark:border-zinc-700 dark:bg-zinc-800 ${mode === 'actions' ? 'w-[90px]' : 'w-[334px]'}`}>
+      className={`group fixed z-50 max-w-[calc(100vw-20px)] rounded-xl border border-zinc-200 bg-white p-1.5 text-sm shadow-xl motion-safe:transition-[width] motion-safe:duration-150 dark:border-zinc-700 dark:bg-zinc-800 ${mode === 'actions' ? 'w-[130px]' : 'w-[334px]'}`}>
       {mode === 'actions' ? (
         <div className="flex gap-1">
           <button type="button" title="Assign speaker" aria-label="Assign speaker" className={button}
             onClick={() => setMode('speech')}><Speech size={18} /></button>
           <button type="button" title="Edit text" aria-label="Edit text" className={button}
             onClick={() => setMode('text')}><SquarePen size={17} /></button>
+          <button type="button" title="Tag mention" aria-label="Tag mention" className={button}
+            onClick={() => { setSpeaker(mentionedIn(value.start, value.end) ?? ''); setMode('mention') }}><AtSign size={17} /></button>
         </div>
       ) : (
         <form className="flex w-full items-center gap-1" onSubmit={e => {
           e.preventDefault()
-          if (!canSave || !id) return
-          save({...value, text: cleaned, speakerId: id})
+          if (!canSave) return
+          if (mode === 'mention') {
+            save({start: value.start, end: value.end, original: value.original, mention: selected === nobody.speakerId ? null : selected!})
+          } else if (id) save({...value, text: cleaned, speakerId: id})
           close()
         }}>
-          {mode === 'speech' ? (
+          {mode === 'mention' ? picker('Speaker mentioned') : mode === 'speech' ? (
             <>
               <Listbox value={kind} onChange={setKind}>
                 <ListboxButton aria-label={`Speech type: ${types[kind].label}`} title={types[kind].label} className={button}>
@@ -146,19 +173,7 @@ export function PassageToolbar({ root, blocks, speakers, save, busy }: {
                 </ListboxOptions>
               </Listbox>
               {kind === 'soundbite' ? <span className="flex-1 text-zinc-500 dark:text-zinc-300">Recorded audio</span> : (
-                <Combobox immediate value={speaker} onChange={id => { setSpeaker(id ?? ''); setQuery('') }}>
-                  <ComboboxInput autoFocus aria-label="Speaker" placeholder="Search speakers" autoComplete="off"
-                    displayValue={(id: string) => speakers.find(s => s.speakerId === id)?.displayName ?? ''}
-                    onFocus={e => e.currentTarget.select()}
-                    onChange={e => { setQuery(e.target.value); setSpeaker('') }}
-                    className="min-w-0 flex-1 rounded-md border border-zinc-300 px-2 py-1.5 dark:border-zinc-600" />
-                  <ComboboxOptions modal={false} className={menu}>
-                    {matches.length === 0 && <div className="p-2 text-zinc-500">No speakers found</div>}
-                    {matches.map(person => <ComboboxOption key={person.speakerId} value={person.speakerId} className={option}>
-                      {person.displayName}
-                    </ComboboxOption>)}
-                  </ComboboxOptions>
-                </Combobox>
+                picker('Speaker')
               )}
             </>
           ) : (

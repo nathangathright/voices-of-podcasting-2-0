@@ -1,13 +1,16 @@
-import type { TranscriptBlock } from './transcript'
+import type { MentionTag, TranscriptBlock } from './transcript'
 
 export type Passage = TranscriptBlock & { blockId: string; assignedSpeakerId: string }
-export type Correction = {
-  start: number
-  end: number
-  original: string
-  text: string
-  speakerId: string
-}
+type Selected = { start: number; end: number; original: string }
+export type SpeechCorrection = Selected & { text: string; speakerId: string }
+/** Marks the words as naming a speaker, or as naming nobody. The transcript stays the same. */
+export type MentionCorrection = Selected & { mention: string | null }
+export type Correction = SpeechCorrection | MentionCorrection
+
+export const isMention = (change: Correction): change is MentionCorrection => 'mention' in change
+
+export const mentionTag = ({ start, end, mention }: MentionCorrection): MentionTag =>
+  ({ startMs: Math.round(start * 1000), endMs: Math.round(end * 1000), speakerId: mention })
 
 // Keep existing correction IDs for live speakers. Clips are distinct VTT voices.
 export function voiceLabels(speakers: { speakerId: string; displayName: string }[]) {
@@ -63,6 +66,7 @@ export function readPassage(root: HTMLElement, range: Range, blocks: Map<string,
   return { start, end, text, original: text, speakerId: speakers.size === 1 ? [...speakers][0] : '' }
 }
 
+/** Returns the same array when the passage no longer matches. */
 export function applyCorrection(blocks: Passage[], change: Correction): Passage[] {
   const result: Passage[] = []
   const selected: Passage[] = []
@@ -89,6 +93,7 @@ export function applyCorrection(blocks: Passage[], change: Correction): Passage[
   }
   // Ignore stale drafts if the published transcript has been regenerated.
   if (!selected.length || selected.map(b => b.text).join(' ') !== change.original) return blocks
+  if (isMention(change)) return [...blocks]
   if (change.text === change.original) {
     return result.concat(selected.map(b => ({...b, assignedSpeakerId: change.speakerId})), tail)
   }
@@ -102,4 +107,15 @@ export function applyCorrection(blocks: Passage[], change: Correction): Passage[
   })
   return [...result, {...selected[0], assignedSpeakerId: change.speakerId, text: change.text,
     endSeconds: change.end, wordStartsMs}, ...tail]
+}
+
+/** Replay saved changes in order, skipping any that no longer match. */
+export function applyCorrections(blocks: Passage[], changes: Correction[]) {
+  const tags: MentionTag[] = []
+  for (const change of changes) {
+    const next = applyCorrection(blocks, change)
+    if (next !== blocks && isMention(change)) tags.push(mentionTag(change))
+    blocks = next
+  }
+  return { blocks, tags }
 }

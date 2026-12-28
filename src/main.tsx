@@ -11,7 +11,7 @@ import directory from './data/guests.generated.json'
 import { getEpisodeDisplayTitle, getEpisodeFullTitle } from './lib/episode'
 import { formatDate } from './lib/social'
 import { siteTitle } from './lib/site'
-import { parseEnrichedVtt } from './lib/transcript'
+import { parseEnrichedVtt, parseMentionTags } from './lib/transcript'
 import './styles/global.css'
 
 const Editor = lazy(() => import('./components/react/EpisodeTranscriptEditor'))
@@ -26,11 +26,13 @@ async function load(url: string) {
   return response
 }
 
+const parseTranscript = (vtt: string) => ({ blocks: parseEnrichedVtt(vtt), tags: parseMentionTags(vtt) })
+
 function Transcript({ item }: { item: typeof directory.episodes[number] }) {
-  const [blocks, setBlocks] = useState<ReturnType<typeof parseEnrichedVtt> | null>(null)
+  const [transcript, setTranscript] = useState<ReturnType<typeof parseTranscript> | null>(null)
   useEffect(() => {
-    load(`/transcripts/${item.episodeId}.vtt`).then(r => r.text()).then(parseEnrichedVtt)
-      .then(setBlocks).catch(() => setBlocks([]))
+    load(`/transcripts/${item.episodeId}.vtt`).then(r => r.text()).then(parseTranscript)
+      .then(setTranscript).catch(() => setTranscript({ blocks: [], tags: [] }))
   }, [item.episodeId])
   const loading = <TranscriptLoading count={2 + item.guests.length} />
   return (
@@ -41,9 +43,9 @@ function Transcript({ item }: { item: typeof directory.episodes[number] }) {
       </div>
       <div className="px-4 pb-6 sm:px-6">
         <Suspense fallback={loading}>
-          {!blocks ? loading : blocks.length ? (
+          {!transcript ? loading : transcript.blocks.length ? (
             <Editor episodeId={item.episodeId} episodeTitle={title} episodeUrl={item.episodeUrl}
-              audioUrl={item.audioUrl} transcriptUrl={new URL(`/transcripts/${item.episodeId}.vtt`, location.origin).href} transcriptBlocks={blocks}
+              audioUrl={item.audioUrl} transcriptUrl={new URL(`/transcripts/${item.episodeId}.vtt`, location.origin).href} transcriptBlocks={transcript.blocks} mentionTags={transcript.tags}
               speakers={directory.speakers} episodeGuestSpeakerIds={item.guests.map(g => g.speakerId)} />
           ) : (
             <>

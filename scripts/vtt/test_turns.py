@@ -16,6 +16,14 @@ class TurnTests(unittest.TestCase):
         self.assertEqual(text.count("<v Dave Jones>"), 2)
         self.assertEqual(list(parse_turns(text)), rows)
 
+    def test_mention_tags_are_ignored(self):
+        cue = "00:00:00.000 --> 00:00:01.000\n<v Guest>One</v>\n\n"
+        note = "NOTE Mention 00:00:00.000 00:00:01.000 none\n\n"
+        self.assertEqual(
+            list(parse_turns("WEBVTT\n\n" + note + cue)),
+            list(parse_turns("WEBVTT\n\n" + cue)),
+        )
+
     def test_long_turn_splits_after_sentence(self):
         rows = [
             (
