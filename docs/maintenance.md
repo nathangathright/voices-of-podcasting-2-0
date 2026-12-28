@@ -43,18 +43,23 @@ python3 -m unittest discover -s scripts/vtt
 
 Commit the source records, generated directory and any JSON correction logs. Keep generated VTTs out of Git. The object key includes the baseline SHA-256 so earlier commits can still retrieve their exact input. Corrections ship in Git and do not require re-uploading a VTT.
 
-## Publish search updates
+## Deploy
 
-The Pages Function in `functions/api/search.ts` uses the production D1 binding `SEARCH` for `voices-of-podcasting-search`. Run a Pages deployment from the repository root so Wrangler includes the function. Use `npm run preview` for a local preview with SQLite. The Pages emulator needs a separate local D1 binding and import.
+Pushing to `main` runs [deploy.yml](../.github/workflows/deploy.yml). It type-checks, builds and tests the site, deploys it to Cloudflare Pages, then updates production search. Pull requests run the same checks without deploying. To redeploy `main`, run `gh workflow run deploy.yml --ref main`.
 
-After building with a new episode or an accepted correction, publish the corresponding search update alongside the site. For example, to replace only episode 281 in the index, run
+The workflow uses the repository secret `CLOUDFLARE_API_TOKEN`, a Cloudflare user token limited to Pages Write and D1 Write, and the repository variable `CLOUDFLARE_ACCOUNT_ID`. If a deploy fails with an authentication error, create a token with those permissions and run `gh secret set CLOUDFLARE_API_TOKEN`.
+
+The Pages Function in `functions/api/search.ts` reads the production D1 binding `SEARCH` for `voices-of-podcasting-search`. The search update compares transcript hashes in the D1 `revisions` table and replaces only episodes that changed. If you change how `scripts/index-search.mjs` builds rows, bump `version` there to reindex everything.
+
+To deploy by hand from an up-to-date `main`, authenticate Wrangler and run
 
 ```sh
-npm run index-search -- --sql pc20-281
-npx wrangler d1 execute voices-of-podcasting-search --remote --file=.cache/search.sql
+npm run build
+npx wrangler pages deploy dist --project-name voices-of-podcasting-2-0 --branch main
+npm run index-search -- --sync
 ```
 
-Omit the episode ID only when rebuilding the whole index. The generated SQL then replaces every passage. The index can always be reconstructed from the baseline VTTs and committed correction logs. Neither local builds nor draft corrections write to D1.
+Run these from the repository root so Wrangler includes the function. Local builds and draft corrections never write to D1. Use `npm run preview` for a local preview with SQLite. The Pages emulator needs a separate local D1 binding and import.
 
 ## Local files
 
