@@ -38,7 +38,7 @@ This repo builds Voices of Podcasting 2.0, a static React app for browsing speak
 - Add new records by creating or editing the specific JSON file you need; avoid unrelated rewrites.
 - Keep `guestAppearances[].speakerId` aligned with a real speaker file.
 - Preserve mirrored transcript fields on launch-ready episodes: `audioUrl`, `transcriptMirrorKey`, `transcriptMirrorUrl`, `transcriptMirrorBucket`, `transcriptSha256`, `transcriptStatus`.
-- If you change source data, or corrections, regenerate derived data and commit `src/data/guests.generated.json` if it changed.
+- If you change source data or corrections, regenerate derived data and commit `src/data/guests.generated.json` if it changed.
 
 ## Commands
 
