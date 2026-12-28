@@ -86,3 +86,24 @@ test('credited guests and their own voice are not outside mentions', () => {
   assert.deepEqual(found(['Welcome, Oscar.'], 'pc20-59'), [])
   assert.deepEqual(resolveMentions('pc20-150', [{rowid: 1, speaker: 'James Cridland (recording)', body: 'I am James Cridland'}]), [])
 })
+
+test('mention tags override the automatic match in transcripts and counts', () => {
+  const body = 'James Cridland met the Buzzsprout guy and Oscar'
+  const times = [0, 100, 200, 300, 400, 500, 600, 700]
+  const turns = [{rowid: 1, speaker: 'Adam Curry', body, times}, {rowid: 2, speaker: 'Dave Jones', body: 'Oscar Merry', times: [900, 1000]}]
+  const tag = (startMs, endMs, speakerId) => ({startMs, endMs, speakerId})
+  const read = (tags, episode = 'pc20-150') => resolveMentions(episode, turns, tags).map(m => [m.name, m.passage, ...m.spans])
+  assert.deepEqual(read([]), [['James Cridland', 1, [0, 1]], ['Oscar Merry', 1, [7, 7]], ['Oscar Merry', 2, [0, 1]]])
+  // A tag on part of a name replaces the whole match, and can name someone the rules can't find.
+  assert.deepEqual(read([tag(100, 200, null), tag(300, 600, 'tom-rossi')]),
+    [['Tom Rossi', 1, [3, 5]], ['Oscar Merry', 1, [7, 7]], ['Oscar Merry', 2, [0, 1]]])
+  // The latest tag wins.
+  assert.deepEqual(read([tag(700, 900, null), tag(700, 900, 'tom-rossi')]).slice(1), [['Tom Rossi', 1, [7, 7]], ['Oscar Merry', 2, [0, 1]]])
+  // A guest's own episode still isn't an outside mention.
+  assert.ok(!read([tag(300, 600, 'oscar-merry')], 'pc20-59').some(([name]) => name === 'Oscar Merry'))
+
+  const page = blockMentions('pc20-150', [{key: 'adam-curry', paragraphs: [[
+    {blockId: 'a', text: 'Hey James', wordStartsMs: [0, 100]}, {blockId: 'b', text: 'from Buzzsprout, Dave', wordStartsMs: [200, 300, 400]},
+  ]]}], [tag(100, 200, 'tom-rossi'), tag(400, 500, null)])
+  assert.deepEqual([...page].map(([id, words]) => [id, ...words]), [['a', [1, 'Tom Rossi']]])
+})

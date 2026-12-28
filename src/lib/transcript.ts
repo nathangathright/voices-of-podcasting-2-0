@@ -6,6 +6,9 @@ export type TranscriptBlock = {
   sourceSpeakerKey?: string | null;
 };
 
+/** A reader's decision about who the words in a time range name. Null means no speaker. */
+export type MentionTag = { startMs: number; endMs: number; speakerId: string | null };
+
 function parseTimestamp(value: string) {
   const match = value.trim().match(
     /^(?<hours>\d{2}):(?<minutes>\d{2}):(?<seconds>\d{2})[,.](?<milliseconds>\d{3})$/,
@@ -55,7 +58,8 @@ export function formatTimestamp(seconds: number) {
 // The published VTT uses a voice span per turn and an inline start for
 // every word after the first. Keep cue ends intact so pauses stay silent.
 export function parseEnrichedVtt(text: string): TranscriptBlock[] {
-  const [header, ...cues] = text.trim().replace(/\r\n/g, "\n").split(/\n{2,}/);
+  const [header, ...parts] = text.trim().replace(/\r\n/g, "\n").split(/\n{2,}/);
+  const cues = parts.filter((part) => !part.startsWith("NOTE "));
   if (header !== "WEBVTT" || !cues.length) throw new Error("Expected a WebVTT transcript");
   let previousEnd = 0;
   return cues.map((cue, index) => {
@@ -82,6 +86,15 @@ export function parseEnrichedVtt(text: string): TranscriptBlock[] {
     return { startSeconds, endSeconds, wordStartsMs, sourceSpeakerKey: normalizeCueText(match[3]),
       text: normalizeCueText(words.join(" ")).replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&") };
   });
+}
+
+// Mention tags travel with the transcript as comments, which other players ignore.
+export function parseMentionTags(text: string): MentionTag[] {
+  return Array.from(text.matchAll(/^NOTE Mention (\S+) (\S+) (\S+)\r?$/gm), ([, start, end, id]) => ({
+    startMs: Math.round(parseTimestamp(start)! * 1000),
+    endMs: Math.round(parseTimestamp(end)! * 1000),
+    speakerId: id === "none" ? null : id,
+  }));
 }
 
 export function currentPassage(blocks: TranscriptBlock[], seconds: number) {

@@ -1,7 +1,9 @@
 import directory from '../data/guests.generated.json' with { type: 'json' }
+import type { MentionTag } from './transcript.ts'
 import rules from '../data/mention-rules.json' with { type: 'json' }
 
-export type Turn = { rowid: number; speaker: string; body: string }
+/** `times` holds each word's start in milliseconds, which places mention tags. */
+export type Turn = { rowid: number; speaker: string; body: string; times?: number[] }
 /** Word positions are inclusive indexes into the turn's space-delimited words. */
 export type Mention = { name: string; passage: number; spans: [number, number][] }
 
@@ -42,6 +44,7 @@ const table = <T>(source: Record<string, string[]>, parse: (text: string) => T) 
   new Map(Object.entries(source).map(([key, values]) => [key, values.map(parse)]))
 const otherSurnames = table(rules.otherSurnames, surname)
 const notAfter = table(rules.notAfter, phrase)
+const speakerNames = new Map(directory.speakers.map(s => [s.speakerId, s.displayName]))
 const credits = new Map(directory.episodes.map(e => [e.episodeId, new Set(e.guests.map(g => g.displayName))]))
 
 /**
@@ -55,8 +58,10 @@ const credits = new Map(directory.episodes.map(e => [e.episodeId, new Set(e.gues
  *   unique    nobody else on the show has this name, so ignore whatever capitalized word follows
  * `otherSurnames` lists other people with the same first name. `notAfter` lists words that make the name
  * part of something else, such as "booster Graham".
+ *
+ * Mention tags saved with an episode's corrections replace whatever was decided for the same words.
  */
-export function resolveNames(episodeId: string, turns: Turn[]): Mention[] {
+export function resolveNames(episodeId: string, turns: Turn[], tags: MentionTag[] = []): Mention[] {
   const episodeNumber = Number(episodeId.replace('pc20-', ''))
   const credited = credits.get(episodeId) ?? new Set<string>()
   const tokens: Token[] = turns.flatMap(turn => turn.body.split(' ').map((text, index) =>
@@ -97,7 +102,7 @@ export function resolveNames(episodeId: string, turns: Turn[]): Mention[] {
     if (!found.has(key)) found.set(key, { name: who, passage: turn.rowid, spans: [] })
     found.get(key)!.spans.push([index, index + use.end - use.at])
   }
-  return [...found.values()]
+  return applyTags([...found.values()], turns, tags)
 
   function infer(n: number): string | null {
     const { at: i, first } = uses[n]
@@ -123,9 +128,33 @@ export function resolveNames(episodeId: string, turns: Turn[]): Mention[] {
   }
 }
 
+function applyTags(mentions: Mention[], turns: Turn[], tags: MentionTag[]): Mention[] {
+  if (!tags.length) return mentions
+  let spans = mentions.flatMap(({ name, passage, spans }) => spans.map(([first, last]) => ({ name, passage, first, last })))
+  for (const { startMs, endMs, speakerId } of tags) {
+    let name = speakerId && speakerNames.get(speakerId)
+    for (const { rowid: passage, times } of turns) {
+      if (!times?.length || times[0] >= endMs || times.at(-1)! < startMs) continue
+      const first = times.findIndex(ms => ms >= startMs)
+      const last = times.findLastIndex(ms => ms < endMs)
+      if (first > last) continue
+      spans = spans.filter(span => span.passage !== passage || span.last < first || span.first > last)
+      if (name) spans.push({ name, passage, first, last })
+      name = null // One tag is one mention, even if a later correction splits its words between speakers.
+    }
+  }
+  const merged = new Map<string, Mention>()
+  for (const { name, passage, first, last } of spans.sort((a, b) => a.passage - b.passage || a.first - b.first)) {
+    const key = name + passage
+    if (!merged.has(key)) merged.set(key, { name, passage, spans: [] })
+    merged.get(key)!.spans.push([first, last])
+  }
+  return [...merged.values()]
+}
+
 /** Mentions that count towards a guest: outside their credited episodes and not in their own voice. */
-export function resolveMentions(episodeId: string, turns: Turn[]): Mention[] {
+export function resolveMentions(episodeId: string, turns: Turn[], tags: MentionTag[] = []): Mention[] {
   const speakers = new Map(turns.map(turn => [turn.rowid, turn.speaker.replace(/ \(recording\)$/, '')]))
-  return resolveNames(episodeId, turns).filter(({ name, passage }) =>
+  return resolveNames(episodeId, turns, tags).filter(({ name, passage }) =>
     !(name in rules.hosts) && !credits.get(episodeId)?.has(name) && speakers.get(passage) !== name)
 }
