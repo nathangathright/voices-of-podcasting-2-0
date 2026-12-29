@@ -18,6 +18,7 @@ This repo builds Voices of Podcasting 2.0, a static React app for browsing speak
 - `functions/api/search.ts`: production search endpoint
 - `scripts/process-episode.py`: stages and approves one episode
 - `scripts/correct-terms.mjs`: corrects known names and terms in one episode
+- `scripts/local-reviews.mjs`: serves the local review queue at `/review/` from `.cache/reviews/`
 - `scripts/import-episodes.py`: imports episode metadata from the feed
 - `scripts/vtt/`: transcription, word alignment and speaker assignment
 - `scripts/analysis/`: Python helpers for feed, caption and audio inputs
