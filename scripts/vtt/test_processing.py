@@ -5,7 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 scripts = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(scripts))
@@ -47,7 +47,10 @@ class EpisodeReview(unittest.TestCase):
     def test_accept_once(self):
         with patch.object(processor.subprocess, "run") as run:
             processor.approve(501, *self.paths)
-            run.assert_called_once_with(["npm", "run", "build"], check=True)
+            self.assertEqual(run.call_args_list, [
+                call(["npm", "run", "correct-terms", "--", "501", "--write"], check=True),
+                call(["npm", "run", "build"], check=True),
+            ])
         self.assertEqual(json.loads(self.record.read_text())["transcriptWords"], 2)
         self.assertEqual(self.output.read_bytes(), self.staged.read_bytes())
         self.assertFalse(self.draft.exists())
