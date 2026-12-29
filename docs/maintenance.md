@@ -47,7 +47,7 @@ Existing episodes can be staged for comparison. Approval refuses to replace thei
 
 ## Review uncertain passages
 
-Run `npm run dev` and open [the review page](http://127.0.0.1:4322/review/). It plays one passage at a time and offers possible corrections, with the recommended one first. Press a number to answer, or **E** to edit the recommendation before saving. Answers are saved as ordinary corrections, so finish with steps 3 to 5 above. **Undo** on an answered passage removes its corrections. The page is not in production builds.
+Run `npm run dev` and open [the review page](http://127.0.0.1:4322/review/). It plays one passage at a time from the cached recording, or from the podcast’s host if there is none, and offers possible corrections, with the recommended one first. Press a number to answer, or **E** to edit the recommendation before saving. Answers are saved as ordinary corrections, so finish with steps 3 to 5 above. **Undo** on an answered passage removes its corrections. The page is not in production builds.
 
 The queue comes from `.cache/reviews/pc20-281.json`, one file per episode, which Git ignores:
 

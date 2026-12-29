@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, Pause, Play, Plus, SquarePen, Undo2, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, LoaderCircle, Pause, Play, Plus, SquarePen, Undo2, X } from 'lucide-react'
 import directory from '../../data/guests.generated.json'
 import { currentLines, reviewChanges, wordsBetween, type ReviewLine, type ReviewSpot } from '../../lib/reviews'
 import { formatTimestamp, parseEnrichedVtt, type TranscriptBlock } from '../../lib/transcript'
@@ -79,7 +79,7 @@ function EpisodeSpot({ episode, spot, transcript, answered, go }: {
 }) {
   const { base, changes, store, busy, message } = useCorrections(episode.episodeId, `episode-transcript-labels:${episode.episodeId}:vtt:passages`, transcript)
   const audio = useRef<HTMLAudioElement>(null)
-  const [playing, setPlaying] = useState(false)
+  const [playback, setPlayback] = useState<'paused' | 'loading' | 'playing'>('paused')
   const [editing, setEditing] = useState<ReviewLine[] | null>(null)
   const [error, setError] = useState('')
   const saving = useRef(false)
@@ -103,6 +103,11 @@ function EpisodeSpot({ episode, spot, transcript, answered, go }: {
     const element = audio.current
     if (!element) return
     if (!element.paused) return element.pause()
+    // Try again if neither source loaded.
+    if (element.networkState === element.NETWORK_NO_SOURCE) {
+      setError('')
+      element.load()
+    }
     if (element.currentTime < from || element.currentTime >= to - 0.2) element.currentTime = from
     // The browser may block playback until the first click or key press.
     void element.play().catch(() => {})
@@ -178,11 +183,17 @@ function EpisodeSpot({ episode, spot, transcript, answered, go }: {
 
   return (
     <>
-      <audio ref={audio} src={episode.audioUrl ?? undefined} preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-        onError={() => setError('Audio unavailable')} />
+      <audio ref={audio} preload="auto" onPlay={() => setPlayback('loading')} onWaiting={() => setPlayback('loading')}
+        onPlaying={() => setPlayback('playing')} onPause={() => setPlayback('paused')}>
+        {/* The cached recording starts at once. The podcast's host can take many seconds. */}
+        <source src={`/__reviews/${episode.episodeId}.mp3`} type="audio/mpeg" />
+        <source src={episode.audioUrl ?? undefined} type="audio/mpeg" onError={() => { audio.current?.pause(); setError('Audio unavailable') }} />
+      </audio>
       <div className="flex flex-wrap items-center gap-3">
         <button type="button" onClick={play} className={solid} aria-keyshortcuts="Space">
-          {playing ? <Pause size={16} className="fill-current" /> : <Play size={16} className="fill-current" />}{playing ? 'Pause' : 'Play clip'}
+          {playback === 'playing' ? <><Pause size={16} className="fill-current" />Pause</>
+            : playback === 'loading' ? <><LoaderCircle size={16} className="motion-safe:animate-spin" />Loading…</>
+            : <><Play size={16} className="fill-current" />Play clip</>}
         </button>
         <a className="text-zinc-500 underline-offset-2 hover:underline dark:text-zinc-400" target="_blank" href={`${episode.pagePath}?t=${words[0]?.start ?? spot.start}`}>
           Episode {episode.episodeNumber} at {formatTimestamp(spot.start)}
