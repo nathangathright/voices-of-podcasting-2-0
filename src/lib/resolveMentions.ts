@@ -25,7 +25,7 @@ const notSurname = new Set(phrase(
   'I I\'m I\'ll I\'ve I\'d Adam Dave Oh Yeah Yes No Okay So And But The This That He She They We You It It\'s He\'s If What When Where Who Why How ' +
   'Boost Thank Thanks Hey Hello Well Now Right Podcasting Podcast Podcasts RSS Bitcoin SATs Sats Fountain Podverse Albi Alby Mastodon ' +
   'Is Was Has Does Did Do Can Are In On At From For Of To With As Or Then There Also Just Not Nice Wow Go Uh Um Mr Because Let ' +
-  'YouTube Spotify Apple Version Podping Boostagram Boostagrams Podfriend CurioCaster Castamatic Helipad Nostr Buzzsprout Cottongin ' +
+  'YouTube Spotify Apple Version Podping Boostagram Boostagrams Podfriend CurioCaster Castamatic Helipad Nostr Buzzsprout Cottongin LNPay Podfather ' +
   'TrueFans Overcast Umbrel Wavlake Blubrry Libsyn Sovereign Split LNBeats PeerTube Castopod Hypercatcher Podhome PodFans Podpage ' +
   'Mitch Oscar James Roy Todd Nathan Franco January February March April May June July August ' +
   'September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday'))
