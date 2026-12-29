@@ -43,7 +43,7 @@ test('edited lines without word counts still cover the whole passage', () => {
   assert.throws(() => reviewChanges(words.slice(0, 1), [{ speakerId: 'adam', text: 'a' }, { speakerId: 'dave', text: 'b' }]))
 })
 
-test('the review queue lists passages and records answers', async t => {
+test('the review queue lists passages, plays recordings and records answers', async t => {
   const root = mkdtempSync(join(tmpdir(), 'pc20-'))
   const middleware = localReviews(root)
   const server = createServer((req, res) => middleware(req, res, () => res.writeHead(404).end()))
@@ -56,6 +56,15 @@ test('the review queue lists passages and records answers', async t => {
     method: 'POST', headers: { Origin: from, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
   })
   assert.deepEqual(await list(), [])
+  const audio = (range, id = 'pc20-9') => fetch(`${origin}/__reviews/${id}.mp3`, { headers: range ? { Range: range } : {} })
+  mkdirSync(join(root, '.cache/podcasting20/audio'), { recursive: true })
+  writeFileSync(join(root, '.cache/podcasting20/audio/pc20-9.mp3'), '0123456789')
+  assert.equal(await (await audio()).text(), '0123456789')
+  const part = await audio('bytes=2-4')
+  assert.deepEqual([part.status, part.headers.get('content-range'), await part.text()], [206, 'bytes 2-4/10', '234'])
+  assert.equal(await (await audio('bytes=7-')).text(), '789')
+  assert.equal((await audio('bytes=10-')).status, 416)
+  assert.equal((await audio('', 'pc20-10')).status, 404)
   const dir = join(root, '.cache/reviews')
   mkdirSync(dir, { recursive: true })
   const spot = { id: 'a', start: 1, end: 2, question: 'Who?', options: [] }

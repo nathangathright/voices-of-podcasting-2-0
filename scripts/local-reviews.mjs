@@ -1,13 +1,39 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { createReadStream, existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { atomicWrite, isLocal, readBody, reply } from './local-corrections.mjs'
 
 const name = /^pc20-[1-9]\d{0,5}\.json$/
 
+/** Sends a cached recording, or the part of it the player asks for when it seeks. */
+function sendAudio(req, res, file) {
+  if (!existsSync(file)) return reply(res, 404, {})
+  const { size } = statSync(file)
+  const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '')
+  const start = range ? Number(range[1]) : 0
+  const end = range?.[2] ? Math.min(Number(range[2]), size - 1) : size - 1
+  if (start > end) {
+    res.writeHead(416, { 'Content-Range': `bytes */${size}` })
+    return res.end()
+  }
+  res.writeHead(range ? 206 : 200, {
+    'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes', 'Content-Length': end - start + 1,
+    ...range && { 'Content-Range': `bytes ${start}-${end}/${size}` },
+  })
+  const stream = createReadStream(file, { start, end })
+  stream.on('error', () => res.destroy())
+  // The player drops the request whenever it seeks.
+  res.on('close', () => stream.destroy())
+  stream.pipe(res)
+}
+
 /** Serves the passages waiting in .cache/reviews and records the answer to each. */
 export function localReviews(root = process.cwd()) {
   const dir = join(root, '.cache/reviews')
   return async (req, res, next) => {
+    const audio = /^\/__reviews\/(pc20-[1-9]\d{0,5}\.mp3)$/.exec(req.url)
+    if (audio && req.method === 'GET') {
+      return isLocal(req) ? sendAudio(req, res, join(root, '.cache/podcasting20/audio', audio[1])) : reply(res, 403, {})
+    }
     const match = /^\/__reviews(?:\/(pc20-[1-9]\d{0,5}))?$/.exec(req.url)
     if (!match) return next()
     if (!isLocal(req)) return reply(res, 403, {})
