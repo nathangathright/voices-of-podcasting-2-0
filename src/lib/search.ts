@@ -1,4 +1,5 @@
 import directory from '../data/guests.generated.json' with { type: 'json' }
+import { matchExpression } from './searchAliases.ts'
 
 export type SearchRow = { rowid: number; episode: string; speaker: string; marked: string; times: string }
 export type SearchQuery = <T>(sql: string, values: (string | number)[]) => Promise<T[]>
@@ -41,12 +42,12 @@ export async function search(params: URLSearchParams, query: SearchQuery): Promi
   }
   if (q.length > 160) return invalid('Use up to 160 characters.')
   // Only pass quoted literals to MATCH. FTS operators are never user-supplied.
-  const terms = Array.from(q.matchAll(/"([^"]*)"?|([^"\s]+)/gu), m => m[1] ?? m[2])
-    .filter(term => /[\p{L}\p{N}]/u.test(term))
+  const terms = Array.from(q.matchAll(/"([^"]*)"?|([^"\s]+)/gu), m => ({ text: m[1] ?? m[2], quoted: m[1] !== undefined }))
+    .filter(term => /[\p{L}\p{N}]/u.test(term.text))
   if (!terms.length) return invalid('Enter a word or phrase.')
   if (terms.length > 12) return invalid('Use up to 12 search terms.')
   const outside = params.get('mentions') === 'outside'
-  const person = outside ? terms[0] : undefined
+  const person = outside ? terms[0].text : undefined
   if (person && (q !== '"' + person + '"' || !guestNames.has(person))) {
     return invalid('Choose a recognized name.')
   }
@@ -56,7 +57,7 @@ export async function search(params: URLSearchParams, query: SearchQuery): Promi
     ? 'FROM mentions CROSS JOIN passages ON passages.rowid = passage WHERE name = ? AND passage < ?'
     : 'FROM passages WHERE passages MATCH ? AND rowid < ?'
   const filter = speaker ? ' AND speaker IN (?, ?)' : ''
-  const values = [person ?? terms.map(term => '"' + term + '"').join(' AND '), before,
+  const values = [person ?? matchExpression(terms), before,
     ...speaker ? [speaker, speaker + ' (recording)'] : []]
   const headers = { 'Cache-Control': 'public, max-age=60' }
   if (params.get('count') === '1') {

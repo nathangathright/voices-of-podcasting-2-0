@@ -24,6 +24,15 @@ npm run process-episode -- 281 --approve
 npm run preview -- --port 4323
 ```
 
+Approval also corrects names and show terms that transcripts often get wrong, such as “Ellen pay” for LNPay. It prints each change with its time and saves them in `src/data/corrections/pc20-281.json`. Read the list and fix any mistakes in the [local editor](../README.md#correct-a-transcript).
+
+To teach it a new name, add an entry to [term-rules.json](../src/data/term-rules.json). [correct-terms.mjs](../scripts/correct-terms.mjs) explains the format. Then preview the changes for an episode and save them:
+
+```sh
+npm run correct-terms -- 281
+npm run correct-terms -- 281 --write
+```
+
 Existing episodes can be staged for comparison. Approval refuses to replace their published transcripts or correction logs. For edits to published episodes, use the [correction workflow](../README.md#correct-a-transcript).
 
 ## Accept a proposed correction

@@ -50,6 +50,19 @@ test('speaker filters and keyset pagination preserve exact word links', async ()
   }
 })
 
+test('names match however they are spelled', async () => {
+  const count = async q => (await results({q, count: '1'})).count
+  const trueFans = await count('TrueFans')
+  assert.ok(trueFans > 300)
+  for (const q of ['"true fans"', 'true fans']) assert.ok(await count(q) >= trueFans, q)
+  assert.ok(await count('ellen pay') >= await count('LNPay'))
+  assert.ok(await count('podcastindex') >= await count('"Podcast Index"'))
+  // Other terms still have to match.
+  assert.ok(await count('true fans hosting') < await count('true fans'))
+  const {hits} = await results({q: '"wave lake"'})
+  assert.match(hits[0].parts[1], /wavlake/i)
+})
+
 test('invalid requests are bounded and FTS operators are literal', async () => {
   for (const params of [{q:'***'}, {q:'a'.repeat(161)}, {q:'the', before:'-1'}, {q:'a '.repeat(13)}]) {
     assert.equal((await request(params)).status, 400)

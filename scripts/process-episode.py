@@ -137,6 +137,7 @@ def approve(n, draft, source, staged, report, output):
         output.unlink()
         raise
     draft.unlink()
+    subprocess.run(["npm", "run", "correct-terms", "--", str(n), "--write"], check=True)
     subprocess.run(["npm", "run", "build"], check=True)
     print(f"To publish this baseline, run npm run mirror-transcripts -- {n} --publish")
 
