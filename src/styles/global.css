@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Saving a correction must not reload the page in development. */
+@source not "../data";
 
 html {
   scroll-behavior: smooth;

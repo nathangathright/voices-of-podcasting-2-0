@@ -34,6 +34,8 @@ Select text, then choose the pen to edit the words, the speech icon to change th
 - **On the live site**, edits stay in your browser. **Propose changes** opens a GitHub issue draft for you to review and submit.
 - **Locally**, saving writes a JSON change log and a corrected WebVTT file to [src/data/corrections](src/data/corrections/). Run `npm run build`, then commit the JSON log and `src/data/guests.generated.json` if its word counts changed. The app regenerates the VTT from the R2 baseline and the log. Mention tags appear in the VTT as `NOTE Mention` comments.
 
+When a transcript has many uncertain passages, work through them at `/review/` on the local dev server. See [reviewing uncertain passages](docs/maintenance.md#review-uncertain-passages).
+
 Maintainers apply proposed changes by hand. See [accepting a proposed correction](docs/maintenance.md#accept-a-proposed-correction).
 
 ## How speaker rankings work

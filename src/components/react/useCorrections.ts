@@ -46,8 +46,9 @@ export function useCorrections(episodeId: string, key: string, transcript: Trans
     return () => controller.abort()
   }, [key, endpoint])
 
+  /** Resolves to true once the changes are saved. */
   async function store(next: Correction[]) {
-    if (busy) return
+    if (busy) return false
     if (local.current) {
       setBusy(true)
       try {
@@ -58,7 +59,7 @@ export function useCorrections(episodeId: string, key: string, transcript: Trans
         })
         if (response.status === 409) {
           setMessage('File changed. Reload before saving.')
-          return
+          return false
         }
         if (!response.ok) throw Error()
         revision.current = (await response.json()).revision
@@ -68,7 +69,7 @@ export function useCorrections(episodeId: string, key: string, transcript: Trans
         setMessage('Not saved to disk')
         setChanges(next)
         try { localStorage.setItem(key, JSON.stringify(next)) } catch { /* In memory only. */ }
-        return
+        return false
       } finally { setBusy(false) }
     } else {
       try {
@@ -77,6 +78,7 @@ export function useCorrections(episodeId: string, key: string, transcript: Trans
       } catch { setMessage('Saved for this session only') }
     }
     setChanges(next)
+    return true
   }
   return {base, changes, store, busy, message}
 }

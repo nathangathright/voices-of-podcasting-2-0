@@ -45,6 +45,33 @@ Existing episodes can be staged for comparison. Approval refuses to replace thei
 4. Commit the JSON log in `src/data/corrections/`, and `src/data/guests.generated.json` if it changed. If the edit adds or removes a guest, update the episode record too.
 5. [Open a pull request](#deploy) that closes the issue.
 
+## Review uncertain passages
+
+Run `npm run dev` and open [the review page](http://127.0.0.1:4322/review/). It plays one passage at a time from the cached recording, or from the podcast’s host if there is none, and offers possible corrections, with the recommended one first. Press a number to answer, or **E** to edit the recommendation before saving. Answers are saved as ordinary corrections, so finish with steps 3 to 5 above. **Undo** on an answered passage removes its corrections. The page is not in production builds.
+
+The queue comes from `.cache/reviews/pc20-281.json`, one file per episode, which Git ignores:
+
+```json
+{
+  "spots": [{
+    "id": "greeting",
+    "start": 95.5,
+    "end": 97.2,
+    "question": "Who says “which one”?",
+    "options": [{
+      "label": "Dave, then Adam",
+      "note": "Optional reason",
+      "lines": [
+        { "speakerId": "dave-jones", "text": "I forgot which one.", "words": 3 },
+        { "speakerId": "adam-curry", "text": "Oh, you mean Podcast One?", "words": 5 }
+      ]
+    }]
+  }]
+}
+```
+
+`start` and `end` are seconds and cover whole transcript words. `words` is how many of the current words each line replaces. Leave it out of every line to divide the passage by length. Use `soundbite` for unidentified recorded audio and `recording:dave-jones` for a clip of a known speaker. Passages in one episode must not overlap.
+
 ## Publish one transcript
 
 Publish a new episode’s baseline before pushing its record. The deployment checks reject episodes that are not in R2. Use an authenticated Wrangler session with write access to the existing bucket. The first command previews the destination. The second uploads only the approved baseline and verifies its public download before updating the episode record.
