@@ -15,10 +15,12 @@ import { parseEnrichedVtt, parseMentionTags } from './lib/transcript'
 import './styles/global.css'
 
 const Editor = lazy(() => import('./components/react/EpisodeTranscriptEditor'))
+// The review queue edits local files, so production builds leave it out.
+const Review = import.meta.env.DEV ? lazy(() => import('./components/react/ReviewQueue')) : null
 const path = location.pathname.replace(/\/+$/, '') + '/'
 const episode = directory.episodes.find(item => item.pagePath === path)
 const title = episode ? getEpisodeFullTitle(episode.episodeNumber, episode.title)
-  : path === '/' ? 'Speakers' : 'Page not found'
+  : path === '/' ? 'Speakers' : Review && path === '/review/' ? 'Review' : 'Page not found'
 
 async function load(url: string) {
   const response = await fetch(url)
@@ -81,6 +83,7 @@ function App() {
       <Header search={episode ? undefined : search} />
       <main className="mx-auto max-w-6xl lg:px-6 lg:py-8">
         {episode ? <Transcript item={episode} /> :
+          Review && path === '/review/' && !search.active ? <Suspense><Review /></Suspense> :
           search.active || path === '/' ? <Directory search={search} /> :
           <h1 className="p-4">Page not found</h1>}
       </main>
