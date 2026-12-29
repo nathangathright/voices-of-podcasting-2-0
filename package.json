@@ -19,6 +19,7 @@
     "mirror-transcripts": "node --experimental-strip-types scripts/mirror-transcripts-to-r2.mjs",
     "check-launch-readiness": "npm run transcripts && node scripts/check-launch-readiness.mjs",
     "process-episode": "python3 scripts/process-episode.py",
+    "correct-terms": "node --experimental-strip-types scripts/correct-terms.mjs",
     "import-episodes": "python3 scripts/import-episodes.py",
     "test:consolidation": "python3 scripts/test-consolidation.py",
     "preview:pages": "wrangler pages dev ./dist"
