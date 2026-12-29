@@ -25,7 +25,9 @@ const notSurname = new Set(phrase(
   'I I\'m I\'ll I\'ve I\'d Adam Dave Oh Yeah Yes No Okay So And But The This That He She They We You It It\'s He\'s If What When Where Who Why How ' +
   'Boost Thank Thanks Hey Hello Well Now Right Podcasting Podcast Podcasts RSS Bitcoin SATs Sats Fountain Podverse Albi Alby Mastodon ' +
   'Is Was Has Does Did Do Can Are In On At From For Of To With As Or Then There Also Just Not Nice Wow Go Uh Um Mr Because Let ' +
-  'YouTube Spotify Apple Version Podping Mitch Oscar James Roy Todd Nathan Franco January February March April May June July August ' +
+  'YouTube Spotify Apple Version Podping Boostagram Boostagrams Podfriend CurioCaster Castamatic Helipad Nostr Buzzsprout Cottongin LNPay Podfather ' +
+  'TrueFans Overcast Umbrel Wavlake Blubrry Libsyn Sovereign Split LNBeats PeerTube Castopod Hypercatcher Podhome PodFans Podpage ' +
+  'Mitch Oscar James Roy Todd Nathan Franco January February March April May June July August ' +
   'September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday'))
 
 const people = (Object.entries({ ...rules.hosts, ...rules.guests }) as [string, Rule][]).map(([name, rule]) => ({
@@ -108,9 +110,10 @@ export function resolveNames(episodeId: string, turns: Turn[], tags: MentionTag[
     const { at: i, first } = uses[n]
     const candidates = byFirst.get(first)!
     const present = candidates.filter(g => credited.has(g.name))
-    // A full name nearby settles it, whether it is a guest or someone else.
-    const before = uses.slice(0, n).findLast(u => u.first === first && u.who !== undefined && i - u.at <= memory)
-    const after = uses.slice(n + 1).find(u => u.first === first && u.who !== undefined && u.at - i <= ahead)
+    // A full name nearby settles it, whether it is a guest or someone else. "Aric Mackie" also settles "Eric".
+    const settles = (u: Use) => u.who !== undefined && (u.first === first || candidates.some(g => g.name === u.who))
+    const before = uses.slice(0, n).findLast(u => settles(u) && i - u.at <= memory)
+    const after = uses.slice(n + 1).find(u => settles(u) && u.at - i <= ahead)
     if (before && i - before.at <= near) return before.who!
     // Hosts are always present, so naming another Dave later doesn't change who "Dave" was.
     if (after && (after.who || !candidates.some(g => g.name in rules.hosts))) return after.who!
