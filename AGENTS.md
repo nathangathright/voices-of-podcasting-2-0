@@ -21,6 +21,7 @@ This repo builds Voices of Podcasting 2.0, a static React app for browsing speak
 - `scripts/local-reviews.mjs`: serves the local review queue at `/review/` from `.cache/reviews/`
 - `scripts/import-episodes.py`: imports episode metadata from the feed
 - `scripts/vtt/`: transcription, word alignment and speaker assignment
+- `scripts/livestream/`: records and transcribes the Friday livestream into `.cache/livestream/`, run by launchd
 - `scripts/analysis/`: Python helpers for feed, caption and audio inputs
 - `src/data/analysis/`: guest timestamps used for voice references, plus unused historical review data
 - `src/data/corrections/`: JSON correction logs. The VTT files beside them are generated and ignored by Git
