@@ -63,7 +63,7 @@ def slugify(value: str) -> str:
     return slug or "unknown"
 
 
-def fetch_text(url: str) -> str:
+def fetch_text(url: str, timeout: float = 60) -> str:
     request = urllib.request.Request(
         url,
         headers={
@@ -71,7 +71,7 @@ def fetch_text(url: str) -> str:
             "Accept": "*/*",
         },
     )
-    with urllib.request.urlopen(request, timeout=60) as response:
+    with urllib.request.urlopen(request, timeout=timeout) as response:
         return response.read().decode("utf-8", errors="replace")
 
 
@@ -178,6 +178,7 @@ def parse_rss() -> dict[int, dict]:
             continue
         enclosure = item.find("enclosure")
         transcript = item.find("podcast:transcript", RSS_NAMESPACES)
+        chapters = item.find("podcast:chapters", RSS_NAMESPACES)
         people: list[dict[str, str]] = []
         for person in item.findall("podcast:person", RSS_NAMESPACES):
             name = (person.text or "").strip()
@@ -202,6 +203,7 @@ def parse_rss() -> dict[int, dict]:
             ),
             "audioUrl": enclosure.get("url") if enclosure is not None else None,
             "transcriptUrl": transcript.get("url") if transcript is not None else None,
+            "chaptersUrl": chapters.get("url") if chapters is not None else None,
             "participants": [
                 canonical_speaker(entry["name"], None)
                 for person in people

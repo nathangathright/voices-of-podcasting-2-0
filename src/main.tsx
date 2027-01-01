@@ -11,7 +11,7 @@ import directory from './data/guests.generated.json'
 import { getEpisodeDisplayTitle, getEpisodeFullTitle } from './lib/episode'
 import { formatDate } from './lib/social'
 import { siteTitle } from './lib/site'
-import { parseEnrichedVtt, parseMentionTags } from './lib/transcript'
+import { parseEnrichedVtt, parseMentionTags, type Chapter } from './lib/transcript'
 import './styles/global.css'
 
 const Editor = lazy(() => import('./components/react/EpisodeTranscriptEditor'))
@@ -28,13 +28,19 @@ async function load(url: string) {
   return response
 }
 
-const parseTranscript = (vtt: string) => ({ blocks: parseEnrichedVtt(vtt), tags: parseMentionTags(vtt) })
+async function loadTranscript(id: string) {
+  const [vtt, chapters] = await Promise.all([
+    load(`/transcripts/${id}.vtt`).then(r => r.text()),
+    // Transcripts still work without chapters.
+    load(`/chapters/${id}.json`).then(r => r.json()).then((file): Chapter[] => file.chapters).catch(() => []),
+  ])
+  return { blocks: parseEnrichedVtt(vtt), tags: parseMentionTags(vtt), chapters }
+}
 
 function Transcript({ item }: { item: typeof directory.episodes[number] }) {
-  const [transcript, setTranscript] = useState<ReturnType<typeof parseTranscript> | null>(null)
+  const [transcript, setTranscript] = useState<Awaited<ReturnType<typeof loadTranscript>> | null>(null)
   useEffect(() => {
-    load(`/transcripts/${item.episodeId}.vtt`).then(r => r.text()).then(parseTranscript)
-      .then(setTranscript).catch(() => setTranscript({ blocks: [], tags: [] }))
+    loadTranscript(item.episodeId).then(setTranscript).catch(() => setTranscript({ blocks: [], tags: [], chapters: [] }))
   }, [item.episodeId])
   const loading = <TranscriptLoading count={2 + item.guests.length} />
   return (
@@ -47,7 +53,7 @@ function Transcript({ item }: { item: typeof directory.episodes[number] }) {
         <Suspense fallback={loading}>
           {!transcript ? loading : transcript.blocks.length ? (
             <Editor episodeId={item.episodeId} episodeTitle={title} episodeUrl={item.episodeUrl}
-              audioUrl={item.audioUrl} transcriptUrl={new URL(`/transcripts/${item.episodeId}.vtt`, location.origin).href} transcriptBlocks={transcript.blocks} mentionTags={transcript.tags}
+              audioUrl={item.audioUrl} transcriptUrl={new URL(`/transcripts/${item.episodeId}.vtt`, location.origin).href} transcriptBlocks={transcript.blocks} mentionTags={transcript.tags} chapters={transcript.chapters}
               speakers={directory.speakers} episodeGuestSpeakerIds={item.guests.map(g => g.speakerId)} />
           ) : (
             <>

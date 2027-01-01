@@ -12,6 +12,20 @@ npm run process-episode -- 281
 
 Replace 281 with the episode number. The command imports the episode and stages it for review. Optionally run `npm run import-episodes` to preview missing RSS entries. To use a saved Podcast Index response, append `--api /path/to/response.json` when first staging it.
 
+The import also saves the publisher’s chapters to `public/chapters/pc20-281.json`. They give the player its skip buttons and the transcript its headings. The publisher may post them after the episode. If the import found none, try again once the episode is approved. Without `--write` this only lists what it finds, and without `--episode` it checks every episode that has no chapters:
+
+```sh
+npm run import-episodes -- --chapters --episode 281 --write
+```
+
+If the publisher has none, Claude can write them from the approved transcript. This needs the signed-in `claude` command and uses your plan’s allowance. `--all` covers every episode without chapters, and a rerun continues where it stopped:
+
+```sh
+npm run generate-chapters -- 281
+```
+
+Each file’s `origin` is `publisher` or the model’s name. The publisher’s chapters for episodes before 260 are no longer online. Those we have were recovered from the Wayback Machine, and `source` links to the copy used. The old tool’s credits and its “chapters on the way” placeholders were removed. Neither command replaces an existing file, so you can edit times and titles by hand. Delete a file to fetch or generate it again. The page moves each chapter back to the start of its sentence.
+
 The episode’s `guestAppearances` list drives Community-1, leaderboard totals and mention exclusions. Enter live guests once. For a separate recorded voice cluster, set `"hasRecordedAudio": true`. Mark clips as `Recorded audio` or `Name (recording)`. Reviewed clip boundaries and voice samples live in [community_roster.py](../scripts/vtt/community_roster.py).
 
 1. Review `.cache/community/drafts/pc20-281.json`. If the feed lists possible guests, the command stops for credit review. Add confirmed guests to `guestAppearances` using entries such as `{"speakerId":"james-cridland"}`. Create any missing [speaker records](../src/data/source/speakers/) first. Remove `pendingCredits` and rerun the command.
