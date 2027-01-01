@@ -3,6 +3,7 @@ import hashlib
 import json
 import sys
 import unittest
+from contextlib import chdir
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import call, patch
@@ -88,6 +89,27 @@ class EpisodeReview(unittest.TestCase):
         with patch.object(processor.subprocess, "run"):
             processor.approve(501, *self.paths)
         self.assertEqual(json.loads(self.record.read_text())["guestAppearances"], [])
+
+    def test_review_queue(self):
+        self.enterContext(chdir(self.draft.parent))
+        Path("dist/transcripts").mkdir(parents=True)
+        Path("speakers").mkdir()
+        for name in ("adam-curry", "dave-jones"):
+            Path(f"speakers/{name}.json").write_text(
+                json.dumps({"speakerId": name, "displayName": name.replace("-", " ").title()})
+            )
+        Path("dist/transcripts/pc20-501.vtt").write_text(
+            "WEBVTT\n\n00:01:00.100 --> 00:01:01.096\n<v Adam Curry>Sure.</v>\n\n"
+            "00:01:01.096 --> 00:01:02.300\n<v Adam Curry>Does <00:01:01.500>that</v>\n\n"
+            "00:01:02.300 --> 00:01:03.000\n<v Dave Jones>work?</v>\n\n"
+        )
+        with patch.object(processor, "SOURCE", Path()):
+            processor.review_queue(501, [[61.096, 63.0, ["Dave Jones", "Adam Curry"]]])
+        spot, = json.loads(Path(".cache/reviews/pc20-501.json").read_text())["spots"]
+        self.assertEqual((spot["start"], spot["end"]), (61.096, 63.0))
+        self.assertEqual(
+            spot["options"][0]["lines"], [{"speakerId": "dave-jones", "text": "Does that work?"}]
+        )
 
     def test_incomplete_transcript(self):
         self.staged.write_text(

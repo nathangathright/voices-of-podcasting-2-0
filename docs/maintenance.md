@@ -4,7 +4,7 @@ Run commands from the repository root. [Running the site](../README.md#run-local
 
 ## Process an episode
 
-The offline pipeline runs on Apple Silicon with Python 3.11+, NumPy, SciPy, FFmpeg, ffprobe, uv, a C compiler and the Node dependencies. The configured Mac uses `.venv-diarization/bin/python` for pyannote.audio. Cache the gated Community-1 model and its dependencies before starting offline inference. The first run without voice references uses episode 278 for host examples and any available guest recordings. Whisper runs through uv. Model downloads may be needed on the first run.
+The offline pipeline runs on Apple Silicon with Python 3.11+, NumPy, SciPy, FFmpeg, ffprobe, uv, a C compiler and the Node dependencies. The configured Mac uses `.venv-diarization/bin/python` for pyannote.audio. Cache the gated Community-1 model and its dependencies before starting offline inference. The first run without voice references uses episode 278 for host examples and any available guest recordings. Whisper, Parakeet and a small language model run through uv, one at a time, and stop if they reach 12 GiB. Model downloads may be needed on the first run. Allow about 20 minutes for a new episode. Each step is cached, so a rerun picks up where it stopped.
 
 ```sh
 npm run process-episode -- 281
@@ -15,8 +15,12 @@ Replace 281 with the episode number. The command imports the episode and stages 
 The episode’s `guestAppearances` list drives Community-1, leaderboard totals and mention exclusions. Enter live guests once. For a separate recorded voice cluster, set `"hasRecordedAudio": true`. Mark clips as `Recorded audio` or `Name (recording)`. Reviewed clip boundaries and voice samples live in [community_roster.py](../scripts/vtt/community_roster.py).
 
 1. Review `.cache/community/drafts/pc20-281.json`. If the feed lists possible guests, the command stops for credit review. Add confirmed guests to `guestAppearances` using entries such as `{"speakerId":"james-cridland"}`. Create any missing [speaker records](../src/data/source/speakers/) first. Remove `pendingCredits` and rerun the command.
-2. The processor caches the MP3, uses available timed captions or transcribes with Whisper small.en, aligns words with Whisper tiny.en, and assigns speakers with Community-1 and voice references. FFmpeg removes each temporary WAV after reading.
-3. Check `.cache/community/reports/281.json` and listen against `.cache/community/output/pc20-281.vtt`. Verify speakers inferred by elimination, introductions, recorded inserts and weak matches. Correct the staged VTT before approval. If you change metadata, rerun processing first.
+2. The processor caches the MP3 and prepares the transcript:
+   - Whisper large-v3 transcribes it. Where that differs from the publisher’s captions, Parakeet listens too and the closer wording wins. This also removes words Whisper repeats and restores speech it skips.
+   - Whisper tiny.en aligns the captions, which gives more accurate word times. Without usable captions the times come from large-v3, so check them more closely.
+   - Community-1 and the voice references assign speakers.
+   - Speaker changes that fall mid-sentence move to the sentence break when the voices and a local language model support it.
+3. Check `.cache/community/reports/281.json` and listen against `.cache/community/output/pc20-281.vtt`. Verify speakers inferred by elimination, introductions, recorded inserts and weak matches. Label clips in `RECORDINGS` in [community_roster.py](../scripts/vtt/community_roster.py) and rerun. Make any other corrections to the staged VTT last, because a rerun replaces it. If you change metadata, rerun processing first.
 4. Accept the reviewed baseline and build a local preview. Approval checks that every guest has live turns and every live voice has a credit. For existing episodes, change the episode record alongside any correction that adds or removes a guest. Run `npm run build` and `node --experimental-strip-types --test scripts/test-catalog.mjs` to check the catalog.
 
 ```sh
@@ -24,7 +28,9 @@ npm run process-episode -- 281 --approve
 npm run preview -- --port 4323
 ```
 
-Approval also corrects names and show terms that transcripts often get wrong, such as “Ellen pay” for LNPay. It prints each change with its time and saves them in `src/data/corrections/pc20-281.json`. Read the list and fix any mistakes in the [local editor](../README.md#correct-a-transcript).
+Approval corrects names and show terms that transcripts often get wrong, such as “Ellen pay” for LNPay. It prints each change with its time and saves them in `src/data/corrections/pc20-281.json`. Read the list and fix any mistakes in the [local editor](../README.md#correct-a-transcript).
+
+It also queues short sentences that could belong to either speaker. [Check them by ear](#review-uncertain-passages) before publishing.
 
 To teach it a new name, add an entry to [term-rules.json](../src/data/term-rules.json). [correct-terms.mjs](../scripts/correct-terms.mjs) explains the format. Then preview the changes for an episode and save them:
 
@@ -144,5 +150,5 @@ Run these from the repository root so Wrangler includes the function. Local buil
 ## Local files
 
 - Keep approved local baselines in `.cache/vtt/output/` until uploaded. If a mirrored file fails verification, back up local edits and remove only that cached VTT. Run `npm run transcripts` to download it again.
-- Preserve recordings in `.cache/podcasting20/audio/` and the expensive voice features in `.cache/community/features/`. Alignments live in `.cache/vtt/words/`. Clear the affected episode’s cached alignment after changing captions. After replacing audio, also clear its timeline and voice windows before rerunning.
+- Preserve recordings in `.cache/podcasting20/audio/` and the expensive voice features in `.cache/community/features/`. Transcriptions live in `.cache/vtt/whisper/` and `.cache/vtt/heard/`, and aligned captions in `.cache/vtt/words/`. Clear the affected episode’s aligned captions after changing captions. After replacing audio, also clear its transcriptions, timeline and voice windows before rerunning.
 - The production build recalculates all speaker totals. Development caches them in `.cache/speaker-totals-v2.json`.

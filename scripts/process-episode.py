@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import html
 import json
 import shutil
 import subprocess
@@ -13,17 +14,19 @@ from pathlib import Path
 from analysis.inputs import CACHE_ROOT, TRANSCRIPT_CACHE, parse_srt
 
 sys.path.insert(0, str(Path(__file__).parent / "vtt"))
-from community_refs import ROOT, record_roster, roster
+from community_refs import ROOT, record_roster, roster, seconds
 from community_guard import guarded, prepare
 from community_turns import norm, render
-from render import baseline
+from merge import merge
+from render import baseline, clean
 from turns import parse_turns
 import numpy as np
 
 SOURCE = Path("src/data/source")
 VTT = Path(".cache/vtt")
 PYTHON = ".venv-diarization/bin/python"
-WHISPER = ["uv", "run", "--python", "3.13", "--with", "mlx-whisper", "python"]
+MLX = ["uv", "run", "-q", "--python", "3.13", "--with", "mlx-whisper"]
+MLX += ["--with", "parakeet-mlx", "--with", "mlx-lm", "python"]
 
 
 def fetch(url, dest):
@@ -63,39 +66,92 @@ def usable(path, duration):
         return False
 
 
-def align(n, audio, duration):
-    key = audio.stem
-    local = Path("src/data/transcripts") / (key + ".srt")
-    captions = TRANSCRIPT_CACHE / local.name
-    record = json.loads((ROOT / "drafts" / (key + ".json")).read_text())
-    origin = record.get("transcriptOrigin", "publisher")
-    if local.exists():
-        captions = local
-        if not usable(local, duration):
-            raise ValueError(f"Check the timing of {local}")
-    elif not usable(captions, duration):
-        captions.parent.mkdir(parents=True, exist_ok=True)
-        if record.get("transcriptSourceUrl"):
-            try:
-                fetch(record["transcriptSourceUrl"], captions)
-            except OSError as error:
-                print("Caption download failed", error)
-        if not usable(captions, duration):
-            origin = "whisper-small.en"
-            prompt = "Podcasting 2.0, " + ", ".join(roster(n))
-            subprocess.run(
-                [*WHISPER, "scripts/vtt/transcribe.py", audio, captions, prompt],
-                check=True,
-            )
+def mlx(script, *args):
+    print(f"Running {script}", flush=True)
+    subprocess.run([*MLX, f"scripts/vtt/{script}", *map(str, args)], check=True)
+
+
+def publisher_words(n, record, duration):
+    """Words and accurate times from the publisher's captions, or None without usable ones."""
+    key = f"pc20-{n}"
+    words = VTT / f"words/{key}.json"
+    if not words.exists():
+        local = Path("src/data/transcripts") / (key + ".srt")
+        captions = TRANSCRIPT_CACHE / local.name
+        if local.exists():
+            if not usable(local, duration):
+                raise ValueError(f"Check the timing of {local}")
+        elif not usable(captions, duration):
+            if record.get("transcriptSourceUrl"):
+                try:
+                    fetch(record["transcriptSourceUrl"], captions)
+                except OSError as error:
+                    print("Caption download failed", error)
             if not usable(captions, duration):
-                raise ValueError(f"Review generated captions at {captions}")
-    lib = VTT / "align.dylib"
-    if not lib.exists():
-        subprocess.run(
-            ["cc", "-O3", "-dynamiclib", "scripts/vtt/align.c", "-o", lib], check=True
-        )
-    subprocess.run([*WHISPER, "scripts/vtt/align.py", str(n)], check=True)
-    return origin
+                print("No usable captions, so check word times closely")
+                return None
+        lib = VTT / "align.dylib"
+        if not lib.exists():
+            subprocess.run(
+                ["cc", "-O3", "-dynamiclib", "scripts/vtt/align.c", "-o", lib], check=True
+            )
+        mlx("align.py", n)
+    return [[s / 1000, e / 1000, w] for s, e, w in clean(json.loads(words.read_text()))]
+
+
+def transcribe(n, record, audio, duration):
+    """Every step is cached, so a rerun resumes. Only one model runs at a time."""
+    key = f"pc20-{n}"
+    whisper, heard = VTT / f"whisper/{key}.json", VTT / f"heard/{key}.json"
+    if not whisper.exists():
+        names = [name for name in roster(n) if name != "Recorded audio"]
+        mlx("transcribe.py", audio, whisper, f"Podcasting 2.0, with {', '.join(names)}.")
+    if not heard.exists():
+        mlx("listen.py", audio, heard)
+    captions = publisher_words(n, record, duration)
+    words, counts = merge(
+        json.loads(whisper.read_text()), captions, json.loads(heard.read_text())
+    )
+    print(len(words), "words,", counts)
+    return words
+
+
+def review_queue(n, doubts):
+    """Queue sentences the processor could not give to one speaker, for /review/."""
+    speakers = {}
+    for path in (SOURCE / "speakers").glob("*.json"):
+        speaker = json.loads(path.read_text())
+        speakers[speaker["displayName"]] = speaker["speakerId"]
+    words = [
+        # The review page compares these with times in whole milliseconds.
+        (round(seconds(a), 3), round(seconds(b), 3), html.unescape(text))
+        for a, b, _, text in parse_turns(Path(f"dist/transcripts/pc20-{n}.vtt").read_text())
+    ]
+    spots = []
+    for start, end, names in doubts:
+        # Approval corrects names, so take the wording and word edges from the result.
+        inside = [w for w in words if w[1] > start + 0.005 and w[0] < end - 0.005]
+        names = [html.unescape(name) for name in names]
+        if not inside or any(name not in speakers for name in names):
+            continue
+        if spots and inside[0][0] < spots[-1]["end"]:
+            continue
+        text = " ".join(w[2] for w in inside)
+        spots.append({
+            "id": f"turn-{inside[0][0]:.3f}",
+            "start": inside[0][0],
+            "end": inside[-1][1],
+            "question": f"Who says “{text}”?",
+            "options": [
+                {"label": f"{name} says it all", "lines": [{"speakerId": speakers[name], "text": text}]}
+                for name in names
+            ],
+        })
+    if spots:
+        path = Path(f".cache/reviews/pc20-{n}.json")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"spots": spots}, indent=2, ensure_ascii=False) + "\n")
+        print(f"{len(spots)} passages to check by ear. Run npm run dev and open /review/")
 
 
 def approve(n, draft, source, staged, report, output):
@@ -139,6 +195,8 @@ def approve(n, draft, source, staged, report, output):
     draft.unlink()
     subprocess.run(["npm", "run", "correct-terms", "--", str(n), "--write"], check=True)
     subprocess.run(["npm", "run", "build"], check=True)
+    if review.get("doubts"):
+        review_queue(n, review["doubts"])
     print(f"To publish this baseline, run npm run mirror-transcripts -- {n} --publish")
 
 
@@ -212,9 +270,8 @@ def main():
     if output.exists():
         text = output.read_text()
     else:
-        if not (VTT / f"words/{key}.json").exists():
-            record["transcriptOrigin"] = align(n, audio, duration)
-        text = baseline(n, round(duration * 1000))
+        record["transcriptOrigin"] = "whisper-large-v3"
+        text = baseline(transcribe(n, record, audio, duration), round(duration * 1000))
     draft.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
     refs = ROOT / "references.npz"
     if not refs.exists():
@@ -226,6 +283,8 @@ def main():
     prepare(PYTHON, n)
     with np.load(refs) as f:
         render(n, f["labels"], norm(f["vectors"]), text)
+    if not output.exists():
+        mlx("settle.py", n)
     review = json.loads(report.read_text())
     review["draftHash"] = hashlib.sha256(draft.read_bytes()).hexdigest()
     report.write_text(json.dumps(review, indent=2) + "\n")

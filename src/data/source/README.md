@@ -8,7 +8,7 @@ This directory is the canonical source for the microsite.
 - `episodes/*.json`: one file per episode
 - `episode-labels/*.json`: historical evidence for the original guest estimates
 
-For locally bundled captions, set `transcriptStatus` to `local` and `transcriptOrigin` to `publisher` or `whisper-small.en`. Store the file in `src/data/transcripts/<episodeId>.srt`. Keep the original URL in `transcriptSourceUrl` when known. Mirroring changes the status to `mirrored` and preserves the origin. The build measures live speech from corrected VTT cues. Historical estimates are retained for reference.
+For locally bundled captions, set `transcriptStatus` to `local` and `transcriptOrigin` to `publisher` or `whisper-small.en`. Store the file in `src/data/transcripts/<episodeId>.srt`. Keep the original URL in `transcriptSourceUrl` when known. Episodes processed from 281 on have `whisper-large-v3`. Mirroring changes the status to `mirrored` and preserves the origin. The build measures live speech from corrected VTT cues. Historical estimates are retained for reference.
 
 ## Speaker file shape
 
