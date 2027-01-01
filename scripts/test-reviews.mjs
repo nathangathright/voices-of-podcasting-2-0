@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { localReviews } from './local-reviews.mjs'
-import { currentLines, reviewChanges, wordsBetween } from '../src/lib/reviews.ts'
+import { currentLines, lineTimes, reviewChanges, wordTimes, wordsBetween } from '../src/lib/reviews.ts'
 import { applyCorrections } from '../src/lib/transcriptSelection.ts'
 
 const block = (blockId, assignedSpeakerId, start, text) => ({
@@ -41,6 +41,17 @@ test('edited lines without word counts still cover the whole passage', () => {
   assert.deepEqual(result(changes).slice(1), [['dave', 'Well, which one of them'], ['adam', 'Oh.'], ['dave', 'Yes.']])
   assert.throws(() => reviewChanges(words, [{ speakerId: 'adam', text: '' }]))
   assert.throws(() => reviewChanges(words.slice(0, 1), [{ speakerId: 'adam', text: 'a' }, { speakerId: 'dave', text: 'b' }]))
+})
+
+test('every version of a passage has word times for playback', () => {
+  assert.deepEqual(wordTimes(words), [[1, 2], [3], [4, 5, 6]])
+  const spot = { start: 1, end: 7 }
+  // Reworded lines share out the time they replace.
+  assert.deepEqual(lineTimes(blocks, spot, [
+    { speakerId: 'dave', text: 'Well, I forgot which one.', words: 3 }, { speakerId: 'adam', text: 'do you mean?', words: 3 },
+  ]), [[1, 1.6, 2.2, 2.8, 3.4], [4, 5, 6]])
+  assert.deepEqual(lineTimes(blocks, spot, [{ speakerId: 'adam', text: 'Well, mean?', words: 6 }]), [[1, 4]])
+  assert.equal(lineTimes(blocks, { start: 50, end: 60 }, [{ speakerId: 'adam', text: 'Hi' }]), undefined)
 })
 
 test('the review queue lists passages, plays recordings and records answers', async t => {
