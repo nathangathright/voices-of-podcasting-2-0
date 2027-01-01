@@ -34,6 +34,7 @@ This repo builds Voices of Podcasting 2.0, a static React app for browsing speak
 - `src/data/guests.generated.json`: generated site dataset
 - `scripts/generate-site-data.mjs`: rebuilds generated dataset
 - `scripts/mirror-transcripts-to-r2.mjs`: uploads one approved baseline to R2 and updates its episode record
+- `scripts/draw-share-image.py`: draws the link preview image, `public/og.jpg`. Rerun it after adding a guest
 - `scripts/check-launch-readiness.mjs`: validates launch-critical transcript fields
 
 ## Working Rules
