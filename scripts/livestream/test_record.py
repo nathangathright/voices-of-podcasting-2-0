@@ -22,7 +22,7 @@ class TestShow(unittest.TestCase):
         )
 
     def test_no_show(self):
-        self.assertEqual(self.states((0, False), (89, False), (90, False)),
+        self.assertEqual(self.states((0, False), (104, False), (105, False)),
                          ["waiting", "waiting", "absent"])
 
     def test_unreadable_flag_keeps_recording(self):
