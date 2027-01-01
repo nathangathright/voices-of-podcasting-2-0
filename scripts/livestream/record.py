@@ -34,6 +34,7 @@ POLL = 15
 NO_SHOW = 90 * 60  # give up if the show has not started by 14:00
 GRACE = 5 * 60  # survive a dropped connection before calling the show over
 LONGEST = 5 * 3600
+TAIL = 8  # published episodes often keep a last joke, which starts within 7 seconds
 LEAD = 60  # audio kept from before the flag changed
 MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
 NAME = r"podcasting\s+(?:2\.0|2\.?\s?o|two[\s.]point[\s.](?:oh?|zero))"
@@ -221,8 +222,7 @@ def finish(folder, outcome):
     (folder / "full.vtt").write_text(vtt(segments))
     first, last = episode_bounds(segments)
     if first is not None:
-        # Published episodes often keep a last joke after the sign-off.
-        (folder / "episode.vtt").write_text(vtt(segments, first, last + 15 if last else float("inf")))
+        (folder / "episode.vtt").write_text(vtt(segments, first, last + TAIL if last else float("inf")))
     result = {"opening": first, "closing": last, "transcribed": bool(outcome.get("transcribed"))}
     (folder / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     if not result["transcribed"]:
