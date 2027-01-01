@@ -50,7 +50,10 @@ This repo builds Voices of Podcasting 2.0, a static React app for browsing speak
 
 ## Commands
 
+New worktrees start without `node_modules`. If it is missing, install dependencies first. The variable stops `sharp` from compiling against Homebrew's libvips, which fails.
+
 ```bash
+SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm ci
 npm run dev
 npm run generate-data
 npm run check
