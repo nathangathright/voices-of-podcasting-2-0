@@ -1,4 +1,4 @@
-import type { Passage, SpeechCorrection } from './transcriptSelection'
+import { applyCorrections, type Passage, type SpeechCorrection } from './transcriptSelection.ts'
 
 /** `words` is how many of the transcript's current words the line replaces. */
 export type ReviewLine = { speakerId: string; text: string; words?: number }
@@ -39,6 +39,12 @@ export function currentLines(words: Word[]): Required<ReviewLine>[] {
   return lines
 }
 
+/** When each word starts, divided into the same lines as `currentLines`. */
+export function wordTimes(words: Word[]): number[][] {
+  let from = 0
+  return currentLines(words).map(line => words.slice(from, from += line.words).map(word => word.start))
+}
+
 /** Turns the chosen lines into corrections, leaving out any that change nothing. */
 export function reviewChanges(words: Word[], input: ReviewLine[]): SpeechCorrection[] {
   const lines = input.map(line => ({ ...line, text: line.text.trim().replace(/\s+/g, ' ') })).filter(line => line.text)
@@ -60,4 +66,15 @@ export function reviewChanges(words: Word[], input: ReviewLine[]): SpeechCorrect
     if (original === line.text && covered.every(word => word.speakerId === line.speakerId)) return []
     return { start: covered[0].start, end: covered.at(-1)!.end, original, text: line.text, speakerId: line.speakerId }
   })
+}
+
+/** When each word of the lines would start if they were saved, or nothing if they can't be. */
+export function lineTimes(blocks: Passage[], spot: { start: number; end: number }, lines: ReviewLine[]): number[][] | undefined {
+  const words = wordsBetween(blocks, spot.start, spot.end)
+  if (words.length < lines.length) return
+  const saved = wordsBetween(applyCorrections(blocks, reviewChanges(words, lines)).blocks, spot.start, spot.end)
+  const counts = lines.map(line => line.text.split(' ').length)
+  if (counts.reduce((sum, count) => sum + count, 0) !== saved.length) return
+  let from = 0
+  return counts.map(count => saved.slice(from, from += count).map(word => word.start))
 }
