@@ -109,6 +109,17 @@ python3 -m unittest discover -s scripts/livestream
 
 On a branch, commit the source records, `src/data/guests.generated.json` and any JSON correction logs, then [open a pull request](#deploy). Keep generated VTTs out of Git. The object key includes the baseline SHA-256 so earlier commits can still retrieve their exact input. Corrections ship in Git and do not require re-uploading a VTT.
 
+## Update the link preview image
+
+`public/og.jpg` is the picture other sites show beside links to this one. It has one photo per speaker and does not update itself. After adding a guest or changing a photo, redraw it and check the result before committing:
+
+```bash
+npm run build
+python3 scripts/draw-share-image.py
+```
+
+The script needs NumPy, Pillow, Playwright for Python and Google Chrome. If no layout fits the number of speakers, it says so. Try another photo size growth, such as `--growth 0.6`.
+
 ## Deploy
 
 1. Push a branch and open a pull request. [deploy.yml](../.github/workflows/deploy.yml) type-checks and builds the site, checks launch readiness and runs the Node tests.
