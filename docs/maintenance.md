@@ -37,7 +37,7 @@ Existing episodes can be staged for comparison. Approval refuses to replace thei
 
 ## Transcribe the livestream
 
-Every Friday at 12:30 in the Mac’s time zone, launchd runs [record.py](../scripts/livestream/record.py). It records Voidzero Community Radio, which carries other programs around the clock, and checks every 15 seconds whether the station says Podcasting 2.0 is live. If the station cannot be read, it uses the `liveItem` status in the podcast’s feed.
+Every Friday at 12:15 in the Mac’s time zone, launchd runs [record.py](../scripts/livestream/record.py). It records Voidzero Community Radio, which carries other programs around the clock, and checks every 15 seconds whether the station says Podcasting 2.0 is live. If the station cannot be read, it uses the `liveItem` status in the podcast’s feed.
 
 - Transcription starts when the show goes live and adds to `segments.jsonl` every two minutes or so. It uses the same lock as speaker inference, so each waits for or refuses to run beside the other.
 - If the show has not started by 14:00, the recording is deleted.

@@ -1,4 +1,4 @@
-"""Record and transcribe the Podcasting 2.0 livestream. launchd runs this on Fridays at 12:30.
+"""Record and transcribe the Podcasting 2.0 livestream. launchd runs this on Fridays at 12:15.
 
 The station broadcasts around the clock, so its "live" flag decides when the show
 is on. If the station cannot be read, the feed's liveItem status is used instead.
@@ -31,9 +31,10 @@ PYTHON = ".venv-livestream/bin/python"
 LABEL = "org.podcasting20.livestream"
 BYTES_PER_SECOND = 32000  # 16 kHz, 16-bit mono
 POLL = 15
-NO_SHOW = 90 * 60  # give up if the show has not started by 14:00
+NO_SHOW = 105 * 60  # give up if the show has not started by 14:00
 GRACE = 5 * 60  # survive a dropped connection before calling the show over
 LONGEST = 5 * 3600
+TAIL = 8  # published episodes often keep a last joke, which starts within 7 seconds
 LEAD = 60  # audio kept from before the flag changed
 MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
 NAME = r"podcasting\s+(?:2\.0|2\.?\s?o|two[\s.]point[\s.](?:oh?|zero))"
@@ -221,8 +222,7 @@ def finish(folder, outcome):
     (folder / "full.vtt").write_text(vtt(segments))
     first, last = episode_bounds(segments)
     if first is not None:
-        # Published episodes often keep a last joke after the sign-off.
-        (folder / "episode.vtt").write_text(vtt(segments, first, last + 15 if last else float("inf")))
+        (folder / "episode.vtt").write_text(vtt(segments, first, last + TAIL if last else float("inf")))
     result = {"opening": first, "closing": last, "transcribed": bool(outcome.get("transcribed"))}
     (folder / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     if not result["transcribed"]:
@@ -288,7 +288,7 @@ def install():
         "ProgramArguments": ["/usr/bin/caffeinate", "-i", sys.executable, str(Path(__file__).resolve())],
         "WorkingDirectory": str(REPO),
         "EnvironmentVariables": {"PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"},
-        "StartCalendarInterval": {"Weekday": 5, "Hour": 12, "Minute": 30},
+        "StartCalendarInterval": {"Weekday": 5, "Hour": 12, "Minute": 15},
         "StandardOutPath": str(logs / "launchd.log"),
         "StandardErrorPath": str(logs / "launchd.log"),
     }))
@@ -300,7 +300,7 @@ def install():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--install", action="store_true", help="Schedule it for Fridays at 12:30 local time")
+    parser.add_argument("--install", action="store_true", help="Schedule it for Fridays at 12:15 local time")
     args = parser.parse_args()
     os.chdir(REPO)
     install() if args.install else run()

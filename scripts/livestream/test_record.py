@@ -22,7 +22,7 @@ class TestShow(unittest.TestCase):
         )
 
     def test_no_show(self):
-        self.assertEqual(self.states((0, False), (89, False), (90, False)),
+        self.assertEqual(self.states((0, False), (104, False), (105, False)),
                          ["waiting", "waiting", "absent"])
 
     def test_unreadable_flag_keeps_recording(self):
@@ -56,11 +56,12 @@ class TestBounds(unittest.TestCase):
             (10, "Is this thing on? Welcome to Podcasting 2.0 testing."),
             (300, "Podcasting 2.0 for January"), (304, "1st, 2027, episode 281."),
             (2000, "Podcasting 2.0 for December was fun."),
+            (4000, "Go podcasting, Thomas!"),
             (5000, "You have been listening to"), (5004, "Podcasting 2.0."),
-            (5010, "Go podcasting!"), (5020, "One more joke."), (5060, "And now, music."),
+            (5010, "Go podcasting!"), (5020, "One more joke."), (5028, "And now, music."),
         )
         self.assertEqual(record.episode_bounds(show), (300, 5014))
-        text = record.vtt(show, 300, 5014 + 15)
+        text = record.vtt(show, 300, 5014 + record.TAIL)
         self.assertIn("00:00:00.000 --> 00:00:04.000\nPodcasting 2.0 for January", text)
         self.assertIn("One more joke", text)
         self.assertNotIn("music", text)
