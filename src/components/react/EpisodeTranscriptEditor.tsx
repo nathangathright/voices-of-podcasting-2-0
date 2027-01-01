@@ -2,7 +2,7 @@ import { GitHubIcon } from './GitHubIcon'
 import { Save, Undo2 } from 'lucide-react'
 import { SpeakerAvatar } from './SpeakerAvatar'
 import { MentionAvatar } from './MentionAvatar'
-import { blockMentions } from '../../lib/blockMentions'
+import { blockMentions, mentionBetween } from '../../lib/blockMentions'
 import { Fragment, memo, useEffect, useMemo, useRef, useState } from 'react'
 import { SyncToAudio } from './SyncToAudio'
 import { formatCompactWords, formatWords } from '../../lib/social'
@@ -285,14 +285,7 @@ export default function EpisodeTranscriptEditor({
   }
 
   function mentionedIn(start: number, end: number) {
-    for (const block of blocks) {
-      for (const [index, name] of mentions.get(block.blockId) ?? []) {
-        const ms = block.wordStartsMs?.[index]
-        if (ms !== undefined && ms >= Math.round(start * 1000) && ms < Math.round(end * 1000)) {
-          return speakersByName.get(name)?.speakerId
-        }
-      }
-    }
+    return speakersByName.get(mentionBetween(blocks, mentions, start, end) ?? '')?.speakerId
   }
 
   function handleOpenIssue() {
