@@ -20,6 +20,7 @@
     "check-launch-readiness": "npm run transcripts && node scripts/check-launch-readiness.mjs",
     "process-episode": "python3 scripts/process-episode.py",
     "correct-terms": "node --experimental-strip-types scripts/correct-terms.mjs",
+    "generate-chapters": "node --experimental-strip-types scripts/generate-chapters.mjs",
     "import-episodes": "python3 scripts/import-episodes.py",
     "test:consolidation": "python3 scripts/test-consolidation.py",
     "preview:pages": "wrangler pages dev ./dist"

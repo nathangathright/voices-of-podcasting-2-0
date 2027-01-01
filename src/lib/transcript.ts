@@ -114,6 +114,87 @@ export function currentWord(block: TranscriptBlock, seconds: number) {
   return block.wordStartsMs?.findLastIndex((start) => start / 1000 <= seconds) ?? -1;
 }
 
+export type Chapter = { startTime: number; title: string };
+
+export function sentences(blocks: TranscriptBlock[]) {
+  const found: { startTime: number; speaker: string; text: string }[] = [];
+  let ended = true;
+  let speaker: string | null | undefined;
+  for (const block of blocks) {
+    if (block.sourceSpeakerKey !== speaker) ended = true;
+    speaker = block.sourceSpeakerKey;
+    block.text.split(" ").forEach((word, i) => {
+      if (ended) found.push({ startTime: (block.wordStartsMs?.[i] ?? block.startSeconds * 1000) / 1000, speaker: speaker ?? "", text: word });
+      else found[found.length - 1].text += " " + word;
+      ended = /[.!?]["'”’)]?$/.test(word);
+    });
+  }
+  return found;
+}
+
+/** Published chapters often start a few words into a topic. Move each back to where its sentence begins. */
+export function snapChapters(blocks: TranscriptBlock[], chapters: Chapter[]) {
+  const starts = sentences(blocks).map((sentence) => sentence.startTime);
+  const exact = new Set(starts);
+  const snapped = new Map<number, Chapter>();
+  for (const chapter of chapters) {
+    let { startTime } = chapter;
+    if (!exact.has(startTime)) {
+      // Published times are whole seconds, so a sentence may begin just after one.
+      const start = starts.findLast((time) => time <= startTime + 0.5);
+      if (start != null && startTime - start <= 15) startTime = start;
+    }
+    if (!snapped.has(startTime)) snapped.set(startTime, { ...chapter, startTime });
+  }
+  return [...snapped.values()];
+}
+
+/** Cut the cues that chapters start inside, so a heading can sit between the words. */
+export function splitAtChapters<T extends TranscriptBlock & { blockId: string }>(blocks: T[], chapters: Chapter[]) {
+  const starts = new Set(chapters.map((chapter) => Math.round(chapter.startTime * 1000)));
+  return blocks.flatMap((block) => {
+    const words = block.text.split(" ");
+    const times = block.wordStartsMs;
+    const cuts = times?.flatMap((ms, i) => (i > 0 && starts.has(ms) ? [i] : [])) ?? [];
+    if (!times || !cuts.length) return [block];
+    return [0, ...cuts].map((from, i) => {
+      const to = cuts[i] ?? words.length;
+      return { ...block, blockId: i ? `${block.blockId}:c${from}` : block.blockId,
+        text: words.slice(from, to).join(" "), wordStartsMs: times.slice(from, to),
+        startSeconds: i ? times[from] / 1000 : block.startSeconds,
+        endSeconds: to < words.length ? times[to] / 1000 : block.endSeconds };
+    });
+  });
+}
+
+/**
+ * Divide speaker turns where chapters start. The first section at or after each start gets its title,
+ * except that the opening chapter and the first spoken words never have one.
+ */
+export function divideTurns<T extends TranscriptBlock>(turns: { key: string; paragraphs: T[][] }[], chapters: Chapter[]) {
+  const sections: { key: string; paragraphs: T[][]; title?: string }[] = [];
+  let next = 1;
+  for (const { key, paragraphs } of turns) {
+    let section: (typeof sections)[number] | undefined;
+    for (const paragraph of paragraphs) {
+      let current: T[] | undefined;
+      for (const block of paragraph) {
+        let title: string | undefined;
+        while (chapters[next] && chapters[next].startTime <= block.startSeconds + 0.001) title = chapters[next++].title;
+        if (!sections.length) title = undefined;
+        if (!section || title) {
+          section = { key, paragraphs: [], title };
+          sections.push(section);
+          current = undefined;
+        }
+        if (!current) section.paragraphs.push((current = []));
+        current.push(block);
+      }
+    }
+  }
+  return sections;
+}
+
 // Preserve individual cues for playback, selection and speaker corrections.
 export function groupSpeakerTurns<T extends TranscriptBlock & { assignedSpeakerId: string }>(blocks: T[]) {
   const turns: { key: string; paragraphs: T[][] }[] = [];

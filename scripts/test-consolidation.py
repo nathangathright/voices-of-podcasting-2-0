@@ -34,10 +34,42 @@ class Consolidation(unittest.TestCase):
     def test_feed(self):
         xml = """<rss xmlns:podcast="https://github.com/Podcastindex-org/podcast-namespace/blob/main/docs/1.0.md">
         <channel><item><title>Episode 501: New</title><enclosure url="https://example.com/a.mp3"/>
+        <podcast:chapters url="https://example.com/c.json"/>
         <podcast:person role="guest">Roy Scheinfeld</podcast:person></item></channel></rss>"""
         with patch.object(importer.analysis, "fetch_text", return_value=xml):
             item = importer.analysis.parse_rss()[501]
         self.assertEqual(item["participants"][0]["displayName"], "Roy Sheinfeld")
+        self.assertEqual(item["chaptersUrl"], "https://example.com/c.json")
+
+    def test_chapters(self):
+        item = {"episodeNumber": 500, "chaptersUrl": "https://example.com/c.json"}
+        listed = {"chapters": [{"startTime": 0, "title": "Start"}, {"startTime": 90.5, "title": "Q &amp; A "},
+                               {"startTime": 60, "title": "Apps", "toc": True},
+                               {"startTime": 70, "title": "99 sats", "toc": False}, {"startTime": 900, "title": "Late"}]}
+        with patch.object(importer.analysis, "fetch_text", return_value=json.dumps(listed)):
+            self.assertEqual(importer.read_chapters(item, 600), [
+                {"startTime": 0, "title": "Start"}, {"startTime": 60, "title": "Apps"}, {"startTime": 90.5, "title": "Q & A"}])
+            self.assertIsNone(importer.read_chapters(item, 30))
+            self.assertIsNone(importer.read_chapters({"episodeNumber": 500}, 600))
+        for bad in ("<html>", "[]", '{"chapters":[{}]}', '{"chapters":null}'):
+            with patch.object(importer.analysis, "fetch_text", return_value=bad):
+                self.assertIsNone(importer.read_chapters(item, 600))
+        with patch.object(importer.analysis, "fetch_text", side_effect=TimeoutError):
+            self.assertIsNone(importer.read_chapters(item, 600))
+
+    def test_chapters_fill_only_gaps(self):
+        chapters = [{"startTime": 0, "title": "Start"}, {"startTime": 60, "title": "Apps"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "chapters"
+            with patch.object(importer, "CHAPTERS", folder), patch.object(importer, "read_chapters", return_value=chapters) as fetch:
+                importer.add_chapters([{"episodeNumber": 500}], False)
+                self.assertFalse(folder.exists())
+                importer.add_chapters([{"episodeNumber": 500}], True)
+                path, = folder.iterdir()
+                self.assertEqual(json.loads(path.read_text())["chapters"], chapters)
+                fetch.reset_mock()
+                importer.add_chapters([{"episodeNumber": 500}], True)
+                fetch.assert_not_called()
 
     def test_untagged_guest_summary(self):
         text = "<p>Adam &amp; Dave welcome Oscar and Dovydas from Fountain!</p><p>ShowNotes</p>"
@@ -128,7 +160,7 @@ class Consolidation(unittest.TestCase):
                 "persons": [{"name": "Test Guest", "role": "guest"}]
             }]}))
             path = root / "episodes/pc20-500.json"
-            with patch.object(importer, "SOURCE", root), patch.object(sys, "argv", ["import", "--api", str(api)]):
+            with patch.object(importer, "SOURCE", root), patch.object(importer, "CHAPTERS", root / "chapters"), patch.object(sys, "argv", ["import", "--api", str(api)]):
                 importer.main()
                 self.assertFalse(path.exists())
                 sys.argv.append("--write")

@@ -10,7 +10,7 @@ import { TranscriptPlayer } from './TranscriptPlayer'
 import { PassageToolbar } from './PassageToolbar'
 import { useCorrections } from './useCorrections'
 import { applyCorrections, isMention, voiceLabels, type Passage } from '../../lib/transcriptSelection'
-import { groupSpeakerTurns, currentPassage, currentWord, formatTimestamp, type MentionTag, type TranscriptBlock } from '../../lib/transcript'
+import { groupSpeakerTurns, divideTurns, snapChapters, splitAtChapters, currentPassage, currentWord, formatTimestamp, type Chapter, type MentionTag, type TranscriptBlock } from '../../lib/transcript'
 import { getGithubIssueUrl } from '../../lib/site'
 
 const wordLeadInMs = 250
@@ -70,6 +70,7 @@ const TimedWords = memo(function TimedWords({ block, mentions, speakers }: {
 
 export default function EpisodeTranscriptEditor({
   audioUrl,
+  chapters: published,
   episodeId,
   episodeTitle,
   episodeUrl,
@@ -81,6 +82,7 @@ export default function EpisodeTranscriptEditor({
   sourceSpeakerHints = {},
 }: {
   audioUrl?: string | null
+  chapters: Chapter[]
   episodeId: string
   episodeTitle: string
   episodeUrl?: string | null
@@ -133,11 +135,15 @@ export default function EpisodeTranscriptEditor({
     [assignments, base, voiceIds],
   )
 
+  const chapters = useMemo(() => snapChapters(base, published), [base, published])
   const { blocks, tags } = useMemo(() => {
     const corrected = applyCorrections(original, changes)
     // Local saves replay every change over the baseline, so they already include the published tags.
-    return base === transcriptBlocks ? { ...corrected, tags: [...mentionTags, ...corrected.tags] } : corrected
-  }, [changes, original, base, transcriptBlocks, mentionTags])
+    return {
+      blocks: splitAtChapters(corrected.blocks, chapters),
+      tags: base === transcriptBlocks ? [...mentionTags, ...corrected.tags] : corrected.tags,
+    }
+  }, [changes, original, base, transcriptBlocks, mentionTags, chapters])
   const participants = useMemo(() => {
     const totals = new Map<string, number>()
     for (const block of blocks) {
@@ -152,6 +158,7 @@ export default function EpisodeTranscriptEditor({
   }, [blocks, assignableSpeakers])
 
   const turns = useMemo(() => groupSpeakerTurns(blocks), [blocks])
+  const sections = useMemo(() => divideTurns(turns, chapters), [turns, chapters])
   const mentions = useMemo(() => blockMentions(episodeId, turns, tags), [episodeId, turns, tags])
   const speakersByName = useMemo(() => new Map(speakers.map(speaker => [speaker.displayName, speaker])), [speakers])
   const selectedBlockIndex = useMemo(
@@ -345,7 +352,7 @@ export default function EpisodeTranscriptEditor({
             </div>
           </div>
         )}
-        {audioUrl && <TranscriptPlayer audio={audioRef} title={episodeTitle} src={audioUrl} />}
+        {audioUrl && <TranscriptPlayer audio={audioRef} title={episodeTitle} src={audioUrl} chapters={chapters} />}
       </div>
       {audioUrl && <SyncToAudio root={root} audio={audioRef} />}
       {participants.length > 0 && (
@@ -370,7 +377,7 @@ export default function EpisodeTranscriptEditor({
       <PassageToolbar root={root} blocks={blocks} speakers={speakers} mentionedIn={mentionedIn} busy={busy}
         save={change => store([...changes, change])} />
       <div ref={root} className="space-y-8 py-6">
-        {turns.map(({ key, paragraphs }) => {
+        {sections.map(({ key, paragraphs, title }) => {
           const first = paragraphs[0][0]
           const speaker = speakerLookup.get(key)
           const recordedSpeaker = key.startsWith('recording:') ? speakerLookup.get(key.slice(10)) : undefined
@@ -379,6 +386,7 @@ export default function EpisodeTranscriptEditor({
           const name = labels.get(key) ?? suggested?.displayName ?? first.sourceSpeakerKey ?? 'Unlabeled'
           return (
             <section key={first.blockId}>
+              {title && <h2 className="mb-5 border-t border-zinc-200 pt-8 text-xl font-semibold tracking-tight text-balance text-zinc-950 dark:border-white/10 dark:text-white">{title}</h2>}
               <h3 className="mb-1">
                 <button type="button" className="tap-tint -mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-lg px-2 py-1 text-left sm:gap-4"
                   aria-label={`Play ${name} at ${formatTimestamp(first.startSeconds)}`}
