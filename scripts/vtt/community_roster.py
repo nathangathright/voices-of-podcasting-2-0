@@ -68,4 +68,10 @@ RECORDINGS = {
         (2543.166, 2545.455, "Nathan Gathright (recording)"),
         (2546.695, 2671.063, "Nathan Gathright (recording)"),
     ],
+    281: [
+        (297, 315, "Recorded audio"),
+        (4987.3, 5015.2, "Recorded audio"),
+        # The sign-off jingle is credited to Adam, as in earlier episodes.
+        (6387, 6399.6, "Adam Curry"),
+    ],
 }

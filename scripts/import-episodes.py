@@ -100,7 +100,7 @@ def main():
         record = dict(
             episodeId=key,
             episodeNumber=n,
-            title=item["title"].removeprefix(f"Episode {n}: "),
+            title=re.sub(r'^"([^"]*)"$', r"\1", item["title"].removeprefix(f"Episode {n}: ")),
             publishedAt=item.get("publishedAt"),
             episodeUrl=url(item.get("link")),
             durationSeconds=duration,
