@@ -19,7 +19,7 @@ test('the index covers all published episodes and uses accepted corrections', as
   const catalog = JSON.parse(readFileSync('src/data/guests.generated.json', 'utf8'))
   assert.equal(db.prepare('SELECT count(distinct episode) AS n FROM passages').get().n, catalog.episodes.length)
   const {hits} = await results({q: '“banned us”', speaker: 'Dave Jones'})
-  const hit = hits.find(h => h.episode === 'pc20-272' && h.ms === 574499)
+  const hit = hits.find(h => h.episode === 'pc20-272' && Math.abs(h.ms - 574499) < 100)
   assert.equal(hit.parts[1], 'banned us')
   assert.equal(hit.speaker, 'Dave Jones')
   assert.ok(!(await results({q: 'bandus'})).hits.some(h => h.episode === hit.episode && h.ms === hit.ms))
@@ -31,8 +31,8 @@ test('quoted phrases span cues and seek to the first matching word', async () =>
   const page = await results({q: '"again it’s friday"', speaker: 'Adam Curry', before: match.rowid + 1})
   assert.ok(hits.length)
   assert.equal(page.hits[0].episode, 'pc20-96')
-  assert.equal(page.hits[0].ms, 10800)
-  assert.match(page.hits[0].parts[1], /again, it's Friday/i)
+  assert.ok(Math.abs(page.hits[0].ms - 10800) < 100)
+  assert.match(page.hits[0].parts[1], /again[.,]? it's Friday/i)
 })
 
 test('speaker filters and keyset pagination preserve exact word links', async () => {

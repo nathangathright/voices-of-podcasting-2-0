@@ -25,6 +25,14 @@ test('known mishearings are corrected with their punctuation', () => {
   assert.deepEqual(fixed('go to true fans.fm or get Albie.com now'), ['true fans.fm → truefans.fm', 'get Albie.com → getalby.com'])
 })
 
+test('Podcast Index and its addresses are recognized', () => {
+  assert.deepEqual(fixed('a donation to Pockets index. Post it on podcasting next dot social. Or podcast. index.org works'),
+    ['Pockets index. → Podcast Index.', 'podcasting next dot social. → podcastindex.social.', 'podcast. index.org → podcastindex.org'])
+  for (const text of ['the Apple Podcasts Index is separate', "Apple's podcasts index", 'I love this podcast. Index funds are fun', 'a pocket index card',
+    'put the podcast next to social media', "that's the podcast. Next on social media",
+    'podcasting next social media', 'I flew Kieran down for it', 'Dovi does the accounting']) assert.deepEqual(fixed(text), [], text)
+})
+
 test('correct text and ordinary uses are left alone', () => {
   assert.deepEqual(fixed('Sats are sats on Fountain and the Podcast Index with TrueFans'), [])
   assert.deepEqual(fixed('a chocolate fountain and 1000 true fans at a fireside chat about transistor radios'), [])
