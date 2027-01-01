@@ -124,7 +124,11 @@ export function PassageToolbar({ root, blocks, speakers, mentionedIn, save, busy
     <Combobox immediate value={speaker} onChange={id => { setSpeaker(id ?? ''); setQuery('') }}>
       <ComboboxInput autoFocus aria-label={label} placeholder="Search speakers" autoComplete="off"
         displayValue={(id: string) => people.find(s => s.speakerId === id)?.displayName ?? ''}
-        onFocus={e => e.currentTarget.select()}
+        onFocus={e => {
+          // The current name is filled in after focus, so wait for it. Typing then replaces it.
+          const input = e.currentTarget
+          requestAnimationFrame(() => input.select())
+        }}
         onChange={e => { setQuery(e.target.value); setSpeaker('') }}
         className="min-w-0 flex-1 rounded-md border border-zinc-300 px-2 py-1.5 dark:border-zinc-600" />
       <ComboboxOptions modal={false} className={`${menu} ${mode === 'mention' ? 'scroll-pt-10' : ''}`}>

@@ -1,9 +1,9 @@
-import { applyCorrections, type Passage, type SpeechCorrection } from './transcriptSelection.ts'
+import { applyCorrections, type Correction, type Passage, type SpeechCorrection } from './transcriptSelection.ts'
 
 /** `words` is how many of the transcript's current words the line replaces. */
 export type ReviewLine = { speakerId: string; text: string; words?: number }
 export type ReviewOption = { label: string; note?: string; lines: ReviewLine[] }
-export type ReviewAnswer = { label: string; changes: SpeechCorrection[] }
+export type ReviewAnswer = { label: string; changes: Correction[] }
 export type ReviewSpot = {
   id: string
   start: number
@@ -39,10 +39,22 @@ export function currentLines(words: Word[]): Required<ReviewLine>[] {
   return lines
 }
 
-/** When each word starts, divided into the same lines as `currentLines`. */
-export function wordTimes(words: Word[]): number[][] {
+/** The same lines as `currentLines`, as passages whose words can be selected and corrected. */
+export function linePassages(words: Word[]): Passage[] {
   let from = 0
-  return currentLines(words).map(line => words.slice(from, from += line.words).map(word => word.start))
+  return currentLines(words).map(({ speakerId, text, words: count }, i) => {
+    const line = words.slice(from, from += count)
+    return { blockId: `${line[0].start}:${i}`, assignedSpeakerId: speakerId, text,
+      startSeconds: line[0].start, endSeconds: line.at(-1)!.end, wordStartsMs: line.map(word => Math.round(word.start * 1000)) }
+  })
+}
+
+/** Leaves out an answer's corrections. */
+export function withoutAnswer(changes: Correction[], answer: ReviewAnswer): Correction[] {
+  const same = (a: Correction) => JSON.stringify('mention' in a ? [a.start, a.end, a.original, a.mention]
+    : [a.start, a.end, a.original, a.text, a.speakerId])
+  const drop = new Set(answer.changes.map(same))
+  return changes.filter(change => !drop.has(same(change)))
 }
 
 /** Turns the chosen lines into corrections, leaving out any that change nothing. */

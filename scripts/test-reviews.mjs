@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { localReviews } from './local-reviews.mjs'
-import { currentLines, lineTimes, reviewChanges, wordTimes, wordsBetween } from '../src/lib/reviews.ts'
+import { currentLines, linePassages, lineTimes, reviewChanges, withoutAnswer, wordsBetween } from '../src/lib/reviews.ts'
 import { applyCorrections } from '../src/lib/transcriptSelection.ts'
 
 const block = (blockId, assignedSpeakerId, start, text) => ({
@@ -44,7 +44,10 @@ test('edited lines without word counts still cover the whole passage', () => {
 })
 
 test('every version of a passage has word times for playback', () => {
-  assert.deepEqual(wordTimes(words), [[1, 2], [3], [4, 5, 6]])
+  const passages = linePassages(words)
+  assert.deepEqual(passages.map(p => p.wordStartsMs), [[1000, 2000], [3000], [4000, 5000, 6000]])
+  assert.deepEqual(passages.map(p => [p.assignedSpeakerId, p.text, p.startSeconds, p.endSeconds]),
+    [['adam', 'Well, which', 1, 3], ['dave', 'one', 3, 4], ['adam', 'do you mean?', 4, 7]])
   const spot = { start: 1, end: 7 }
   // Reworded lines share out the time they replace.
   assert.deepEqual(lineTimes(blocks, spot, [
@@ -52,6 +55,13 @@ test('every version of a passage has word times for playback', () => {
   ]), [[1, 1.6, 2.2, 2.8, 3.4], [4, 5, 6]])
   assert.deepEqual(lineTimes(blocks, spot, [{ speakerId: 'adam', text: 'Well, mean?', words: 6 }]), [[1, 4]])
   assert.equal(lineTimes(blocks, { start: 50, end: 60 }, [{ speakerId: 'adam', text: 'Hi' }]), undefined)
+})
+
+test('undoing an answer removes its words and mentions and nothing else', () => {
+  const speech = { start: 1, end: 3, original: 'Well, which', text: 'Well, which', speakerId: 'dave' }
+  const mention = { start: 3, end: 4, original: 'one', mention: 'adam' }
+  const others = [{ ...speech, speakerId: 'adam' }, { ...mention, mention: null }]
+  assert.deepEqual(withoutAnswer([others[0], speech, others[1], mention], { label: 'Corrected', changes: [speech, mention] }), others)
 })
 
 test('the review queue lists passages, plays recordings and records answers', async t => {
