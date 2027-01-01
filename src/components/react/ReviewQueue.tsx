@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { PassageToolbar } from './PassageToolbar'
 import { ArrowLeft, ArrowRight, Check, LoaderCircle, Pause, Play, Plus, SquarePen, Undo2, X } from 'lucide-react'
 import directory from '../../data/guests.generated.json'
-import { currentLines, reviewChanges, wordsBetween, type ReviewLine, type ReviewSpot } from '../../lib/reviews'
-import { formatTimestamp, parseEnrichedVtt, type TranscriptBlock } from '../../lib/transcript'
-import { applyCorrections, voiceLabels, type Passage, type SpeechCorrection } from '../../lib/transcriptSelection'
+import { currentLines, linePassages, lineTimes, reviewChanges, withoutAnswer, wordsBetween, type ReviewLine, type ReviewSpot } from '../../lib/reviews'
+import { blockMentions, mentionBetween } from '../../lib/blockMentions'
+import { formatTimestamp, groupSpeakerTurns, parseEnrichedVtt, type TranscriptBlock } from '../../lib/transcript'
+import { applyCorrections, voiceLabels, type Correction, type Passage } from '../../lib/transcriptSelection'
 import { useCorrections } from './useCorrections'
 
 type Item = { episodeId: string; spot: ReviewSpot }
@@ -20,9 +22,29 @@ const leadOut = 2
 
 const voiceName = (id: string) => labels.get(id) || 'Unknown speaker'
 
-function Lines({ lines }: { lines: ReviewLine[] }) {
+function Words({ text, times }: { text: string; times?: number[] }) {
+  return times ? text.split(' ').map((word, i) => (
+    <Fragment key={i}>{i > 0 && ' '}<span data-start={times[i]}>{word}</span></Fragment>
+  )) : text
+}
+
+function Lines({ lines, times }: { lines: ReviewLine[]; times?: number[][] }) {
   return lines.map((line, i) => (
-    <span key={i} className="block"><b className="font-semibold">{voiceName(line.speakerId)}:</b> {line.text}</span>
+    <span key={i} className="block">
+      <b className="font-semibold">{voiceName(line.speakerId)}:</b> <Words text={line.text} times={times?.[i]} />
+    </span>
+  ))
+}
+
+/** Lines of the current transcript. Their words can be selected to correct them. */
+function Passages({ passages }: { passages: Passage[] }) {
+  return passages.map(passage => (
+    <span key={passage.blockId} className="block">
+      <b className="font-semibold select-none">{voiceName(passage.assignedSpeakerId)}:</b>{' '}
+      <span data-cue={passage.blockId} className="cursor-text select-text">
+        <Words text={passage.text} times={passage.wordStartsMs?.map(ms => ms / 1000)} />
+      </span>
+    </span>
   ))
 }
 
@@ -79,19 +101,25 @@ function EpisodeSpot({ episode, spot, transcript, answered, go }: {
 }) {
   const { base, changes, store, busy, message } = useCorrections(episode.episodeId, `episode-transcript-labels:${episode.episodeId}:vtt:passages`, transcript)
   const audio = useRef<HTMLAudioElement>(null)
+  const root = useRef<HTMLDivElement>(null)
+  const transcriptBox = useRef<HTMLDivElement>(null)
   const [playback, setPlayback] = useState<'paused' | 'loading' | 'playing'>('paused')
   const [editing, setEditing] = useState<ReviewLine[] | null>(null)
   const [error, setError] = useState('')
   const saving = useRef(false)
 
-  const blocks = useMemo(() => {
+  const { blocks, tags } = useMemo(() => {
     const passages: Passage[] = base.map((block, i) => ({ ...block, blockId: String(i), assignedSpeakerId: voiceIds.get(block.sourceSpeakerKey ?? '') ?? '' }))
-    return applyCorrections(passages, changes).blocks
+    return applyCorrections(passages, changes)
   }, [base, changes])
   const words = useMemo(() => wordsBetween(blocks, spot.start, spot.end), [blocks, spot])
   const now = useMemo(() => currentLines(words), [words])
-  const before = currentLines(wordsBetween(blocks, spot.start - 6, spot.start))
-  const after = currentLines(wordsBetween(blocks, spot.end, spot.end + 5))
+  const [before, current, after] = useMemo(() => [
+    wordsBetween(blocks, spot.start - 6, spot.start), words, wordsBetween(blocks, spot.end, spot.end + 5),
+  ].map(linePassages), [blocks, spot, words])
+  const shown = useMemo(() => [...before, ...current, ...after], [before, current, after])
+  const mentions = useMemo(() => blockMentions(episode.episodeId, groupSpeakerTurns(blocks), tags), [episode, blocks, tags])
+  const optionTimes = useMemo(() => spot.options.map(option => lineTimes(blocks, spot, option.lines)), [blocks, spot])
   const voices = useMemo(() => {
     const people = [...directory.speakers.filter(s => s.roleBucket === 'host'), ...episode.guests].map(s => s.speakerId)
     return [...new Set([...people, 'soundbite', ...people.map(id => 'recording:' + id)])]
@@ -131,6 +159,34 @@ function EpisodeSpot({ episode, spot, transcript, answered, go }: {
     return () => { cancelAnimationFrame(frame); element.removeEventListener('play', watch); element.pause() }
   }, [spot.id])
 
+  // Mark the word being spoken in the current transcript and in every option.
+  useEffect(() => {
+    const element = audio.current
+    if (!element) return
+    let frame = 0
+    function sync() {
+      cancelAnimationFrame(frame)
+      const time = element!.currentTime
+      for (const list of root.current?.querySelectorAll<HTMLElement>('[data-lines]') ?? []) {
+        const words = [...list.querySelectorAll<HTMLElement>('[data-start]')]
+        const word = time < Number(list.dataset.lines) ? words.findLast(word => Number(word.dataset.start) <= time) ?? null : null
+        const last = list.querySelector('[aria-current="time"]')
+        if (last === word) continue
+        last?.removeAttribute('aria-current')
+        word?.setAttribute('aria-current', 'time')
+      }
+      if (!element!.paused) frame = requestAnimationFrame(sync)
+    }
+    sync()
+    element.addEventListener('play', sync)
+    element.addEventListener('seeked', sync)
+    return () => {
+      cancelAnimationFrame(frame)
+      element.removeEventListener('play', sync)
+      element.removeEventListener('seeked', sync)
+    }
+  }, [blocks, spot, editing])
+
   async function record(answer: ReviewSpot['answer']) {
     const response = await fetch('/__reviews/' + episode.episodeId, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -154,10 +210,14 @@ function EpisodeSpot({ episode, spot, transcript, answered, go }: {
     go(1)
   })
 
+  // Corrections from the selection tooltip add up, so stay on the passage.
+  const correct = (change: Correction) => run(async () => {
+    if (!await store([...changes, change])) throw Error('Not saved. Reload the page and try again.')
+    await record({ label: spot.answer?.label ?? 'Corrected', changes: [...spot.answer?.changes ?? [], change] })
+  })
+
   const undo = () => run(async () => {
-    const same = (a: SpeechCorrection) => JSON.stringify([a.start, a.end, a.original, a.text, a.speakerId])
-    const drop = new Set(spot.answer!.changes.map(same))
-    const kept = changes.filter(change => 'mention' in change || !drop.has(same(change)))
+    const kept = withoutAnswer(changes, spot.answer!)
     if (kept.length !== changes.length && !await store(kept)) throw Error('Not undone. Reload the page and try again.')
     await record(undefined)
   })
@@ -166,7 +226,7 @@ function EpisodeSpot({ episode, spot, transcript, answered, go }: {
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.repeat) return
+      if (document.querySelector('[role="dialog"]') || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.repeat) return
       if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select')) return
       if (event.key === ' ') play()
       else if (event.key === 'ArrowRight') go(1)
@@ -182,7 +242,7 @@ function EpisodeSpot({ episode, spot, transcript, answered, go }: {
   })
 
   return (
-    <>
+    <div ref={root}>
       <audio ref={audio} preload="auto" onPlay={() => setPlayback('loading')} onWaiting={() => setPlayback('loading')}
         onPlaying={() => setPlayback('playing')} onPause={() => setPlayback('paused')}>
         {/* The cached recording starts at once. The podcast's host can take many seconds. */}
@@ -200,16 +260,19 @@ function EpisodeSpot({ episode, spot, transcript, answered, go }: {
         </a>
       </div>
       <h2 className="mt-5 text-lg font-semibold text-balance">{spot.question}</h2>
-      <div className="mt-3 rounded-lg bg-zinc-50 p-4 leading-7 text-zinc-500 dark:bg-white/5 dark:text-zinc-400">
-        <Lines lines={before} />
-        <span className="my-1 block rounded bg-amber-200/60 px-1.5 text-zinc-950 dark:bg-amber-400/20 dark:text-white"><Lines lines={now} /></span>
-        <Lines lines={after} />
+      <PassageToolbar root={transcriptBox} blocks={shown} speakers={directory.speakers} busy={busy} save={correct}
+        mentionedIn={(start, end) => voiceIds.get(mentionBetween(blocks, mentions, start, end) ?? '')} />
+      <div ref={transcriptBox} data-lines={shown.at(-1)?.endSeconds ?? spot.end} className="mt-3 rounded-lg bg-zinc-50 p-4 leading-7 text-zinc-500 dark:bg-white/5 dark:text-zinc-400">
+        <Passages passages={before} />
+        <span className="my-1 block rounded bg-amber-200/60 px-1.5 text-zinc-950 dark:bg-amber-400/20 dark:text-white"><Passages passages={current} /></span>
+        <Passages passages={after} />
       </div>
       {spot.answer ? (
         <div className="mt-4 flex items-center gap-3">
           <Check size={18} className="text-emerald-600 dark:text-emerald-400" />
           <span className="font-medium">{spot.answer.label}</span>
           <button type="button" className={`${quiet} ml-auto`} disabled={busy} onClick={undo}><Undo2 size={16} />Undo</button>
+          <button type="button" className={solid} onClick={() => go(1)}>Next<ArrowRight size={16} /></button>
         </div>
       ) : editing ? (
         <LineEditor initial={editing} voices={voices} busy={busy} cancel={() => setEditing(null)} save={lines => choose('Edited', lines)} />
@@ -225,7 +288,7 @@ function EpisodeSpot({ episode, spot, transcript, answered, go }: {
                     <span className="font-medium">{choice.label}</span>
                     {i === 0 && choice.lines && <span className="ml-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">Recommended</span>}
                     {choice.note && <span className="block text-zinc-500 dark:text-zinc-400">{choice.note}</span>}
-                    {choice.lines && <span className="mt-1 block leading-6"><Lines lines={choice.lines} /></span>}
+                    {choice.lines && <span data-lines={spot.end} className="mt-1 block leading-6"><Lines lines={choice.lines} times={optionTimes[i]} /></span>}
                   </span>
                 </button>
                 {choice.lines && (
@@ -238,7 +301,7 @@ function EpisodeSpot({ episode, spot, transcript, answered, go }: {
         </>
       )}
       <p role="status" className="mt-3 min-h-5 text-red-700 dark:text-red-400">{error || (['Local files unavailable', 'Not saved to disk', 'File changed. Reload before saving.'].includes(message) ? message : '')}</p>
-    </>
+    </div>
   )
 }
 
@@ -293,7 +356,7 @@ export default function ReviewQueue() {
           answered={answer => setItems(items.map(i => i === item ? { ...i, spot: { ...i.spot, answer } } : i))} />
       ) : <p>Episode not found.</p>}
       <p className="mt-2 hidden text-xs text-zinc-500 sm:block dark:text-zinc-400">
-        Keys: 1–9 to answer, E to edit the recommendation, Space to play, ← and → to move.
+        Select words in the transcript to correct them yourself. Keys: 1–9 to answer, E to edit the recommendation, Space to play, ← and → to move.
       </p>
     </section>
   )

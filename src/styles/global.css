@@ -127,3 +127,7 @@ button {
 [data-cue] [aria-current="time"] {
   @apply bg-amber-200 text-zinc-950;
 }
+
+[data-lines] [aria-current="time"] {
+  @apply rounded bg-amber-400 text-zinc-950;
+}
