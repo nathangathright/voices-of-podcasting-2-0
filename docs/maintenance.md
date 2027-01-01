@@ -35,6 +35,25 @@ npm run correct-terms -- 281 --write
 
 Existing episodes can be staged for comparison. Approval refuses to replace their published transcripts or correction logs. For edits to published episodes, use the [correction workflow](../README.md#correct-a-transcript).
 
+## Transcribe the livestream
+
+Every Friday at 12:30 in the Mac’s time zone, launchd runs [record.py](../scripts/livestream/record.py). It records Voidzero Community Radio, which carries other programs around the clock, and checks every 15 seconds whether the station says Podcasting 2.0 is live. If the station cannot be read, it uses the `liveItem` status in the podcast’s feed.
+
+- Transcription starts when the show goes live and adds to `segments.jsonl` every two minutes or so. It uses the same lock as speaker inference, so each waits for or refuses to run beside the other.
+- If the show has not started by 14:00, the recording is deleted.
+- The show ends after five minutes off the air, so a dropped connection does not cut it short.
+
+Each show gets a folder in `.cache/livestream/`, named for its date and start time. `episode.vtt` runs from the spoken “Podcasting 2.0 for…” to shortly after “Go podcasting!”. `full.vtt` also has the pre-show and anything after. If `result.json` has no `opening`, there is no `episode.vtt`. These transcripts have no speaker names and do not feed the site. [Process the published episode](#process-an-episode) for that.
+
+Install or update the schedule with the first command. The second starts a recording now. Progress is in `.cache/livestream/launchd.log`.
+
+```sh
+python3 scripts/livestream/record.py --install
+launchctl kickstart gui/$(id -u)/org.podcasting20.livestream
+```
+
+To remove it, run `launchctl bootout gui/$(id -u)/org.podcasting20.livestream` and delete `~/Library/LaunchAgents/org.podcasting20.livestream.plist`.
+
 ## Accept a proposed correction
 
 **Propose changes** opens a GitHub issue listing the time, speaker, original words and correction for each edit, and the speaker named by each mention tag. Nothing imports these issues, so re-enter accepted edits locally.
@@ -85,6 +104,7 @@ npm run build
 node --experimental-strip-types --test scripts/test-*.mjs
 npm run test:consolidation
 python3 -m unittest discover -s scripts/vtt
+python3 -m unittest discover -s scripts/livestream
 ```
 
 On a branch, commit the source records, `src/data/guests.generated.json` and any JSON correction logs, then [open a pull request](#deploy). Keep generated VTTs out of Git. The object key includes the baseline SHA-256 so earlier commits can still retrieve their exact input. Corrections ship in Git and do not require re-uploading a VTT.
