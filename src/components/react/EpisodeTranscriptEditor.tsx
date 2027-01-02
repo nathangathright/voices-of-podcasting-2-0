@@ -3,17 +3,23 @@ import { Save, Undo2 } from 'lucide-react'
 import { SpeakerAvatar } from './SpeakerAvatar'
 import { MentionAvatar } from './MentionAvatar'
 import { blockMentions, mentionBetween } from '../../lib/blockMentions'
-import { Fragment, memo, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { SyncToAudio } from './SyncToAudio'
 import { formatCompactWords, formatWords } from '../../lib/social'
 import { TranscriptPlayer } from './TranscriptPlayer'
 import { PassageToolbar } from './PassageToolbar'
 import { useCorrections } from './useCorrections'
-import { applyCorrections, isMention, voiceLabels, type Passage } from '../../lib/transcriptSelection'
-import { groupSpeakerTurns, divideTurns, snapChapters, splitAtChapters, currentPassage, currentWord, formatTimestamp, type Chapter, type MentionTag, type TranscriptBlock } from '../../lib/transcript'
+import { issueUrls, quote } from '../../lib/proposals'
+import { ReviewCard } from './ReviewCard'
+import { useReviews } from './useReviews'
+import { currentLines, reviewChanges, unsettledSpots, withoutAnswer, wordsBetween, type EpisodeReview, type ReviewAnswer, type ReviewLine } from '../../lib/reviews'
+import { applyCorrections, isMention, voiceLabels, type Correction, type Passage } from '../../lib/transcriptSelection'
+import { groupSpeakerTurns, divideTurns, snapChapters, splitAtTimes, currentPassage, currentWord, formatExactTimestamp, formatTimestamp, type Chapter, type MentionTag, type TranscriptBlock } from '../../lib/transcript'
 import { getGithubIssueUrl } from '../../lib/site'
 
 const wordLeadInMs = 250
+const clipLeadIn = 4
+const clipLeadOut = 2
 const toolbarButton = 'inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-zinc-950 font-medium text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 disabled:opacity-50'
 
 type SpeakerOption = {
@@ -71,6 +77,7 @@ const TimedWords = memo(function TimedWords({ block, mentions, speakers }: {
 export default function EpisodeTranscriptEditor({
   audioUrl,
   chapters: published,
+  review,
   episodeId,
   episodeTitle,
   episodeUrl,
@@ -83,6 +90,7 @@ export default function EpisodeTranscriptEditor({
 }: {
   audioUrl?: string | null
   chapters: Chapter[]
+  review: EpisodeReview
   episodeId: string
   episodeTitle: string
   episodeUrl?: string | null
@@ -104,7 +112,7 @@ export default function EpisodeTranscriptEditor({
   const enriched = Boolean(transcriptBlocks[0]?.wordStartsMs)
   const storageKey = `episode-transcript-labels:${episodeId}${enriched ? ':vtt' : ''}`
   const root = useRef<HTMLDivElement>(null)
-  const {base, changes, store, busy, message} = useCorrections(episodeId, storageKey + ':passages', transcriptBlocks)
+  const {base, changes, store, busy, unsaved} = useCorrections(episodeId, storageKey + ':passages', transcriptBlocks)
   const [assignments, setAssignments] = useState<Record<string,string>>({})
   const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null)
 
@@ -136,17 +144,27 @@ export default function EpisodeTranscriptEditor({
   )
 
   const chapters = useMemo(() => snapChapters(base, published), [base, published])
-  const { blocks, tags } = useMemo(() => {
-    const corrected = applyCorrections(original, changes)
+  const corrected = useMemo(() => applyCorrections(original, changes), [original, changes])
+  const { spots: queue, record } = useReviews(episodeId, review.spots)
+  const [activeSpotId, setActiveSpotId] = useState<string | null>(null)
+  const spots = useMemo(() => {
+    const open = new Set(unsettledSpots(corrected.blocks, queue))
+    // An answer's corrections are saved before the answer, so keep its passage meanwhile.
+    return queue.filter(spot => spot.answer || spot.id === activeSpotId || open.has(spot))
+  }, [corrected, queue, activeSpotId])
+  const activeSpot = spots.find(spot => spot.id === activeSpotId)
+  const spotWords = useMemo(() => activeSpot ? wordsBetween(corrected.blocks, activeSpot.start, activeSpot.end) : [], [activeSpot, corrected])
+  const { blocks, tags } = useMemo(() => ({
+    blocks: splitAtTimes(corrected.blocks,
+      [...chapters.map(chapter => chapter.startTime), ...spots.flatMap(spot => [spot.start, spot.end])]),
     // Local saves replay every change over the baseline, so they already include the published tags.
-    return {
-      blocks: splitAtChapters(corrected.blocks, chapters),
-      tags: base === transcriptBlocks ? [...mentionTags, ...corrected.tags] : corrected.tags,
-    }
-  }, [changes, original, base, transcriptBlocks, mentionTags, chapters])
+    tags: base === transcriptBlocks ? [...mentionTags, ...corrected.tags] : corrected.tags,
+  }), [corrected, spots, base, transcriptBlocks, mentionTags, chapters])
+  const spotAt = (block: Passage) => spots.find(spot => (!spot.answer || spot === activeSpot) &&
+    block.startSeconds >= spot.start - 0.001 && block.startSeconds < spot.end - 0.001)
   const participants = useMemo(() => {
     const totals = new Map<string, number>()
-    for (const block of blocks) {
+    for (const block of corrected.blocks) {
       const id = block.assignedSpeakerId
       if (!id) continue
       const count = block.wordStartsMs?.length ?? block.text.trim().split(/\s+/).length
@@ -155,7 +173,7 @@ export default function EpisodeTranscriptEditor({
     return assignableSpeakers.filter(s => totals.has(s.speakerId)).map(s => ({
       ...s, count: totals.get(s.speakerId)!,
     }))
-  }, [blocks, assignableSpeakers])
+  }, [corrected, assignableSpeakers])
 
   const turns = useMemo(() => groupSpeakerTurns(blocks), [blocks])
   const sections = useMemo(() => divideTurns(turns, chapters), [turns, chapters])
@@ -295,21 +313,127 @@ export default function EpisodeTranscriptEditor({
     return speakersByName.get(mentionBetween(blocks, mentions, start, end) ?? '')?.speakerId
   }
 
-  function handleOpenIssue() {
+  const leftAsIs = useMemo(() => spots.filter(spot => spot.answer && !spot.answer.changes.length), [spots])
+  const proposals = useMemo(() => {
+    const time = (range: { start: number; end: number }) => `- ${formatExactTimestamp(range.start)}–${formatExactTimestamp(range.end)}`
     const lines = changes.map(change => {
-      const time = `- ${formatTimestamp(change.start)}–${formatTimestamp(change.end)}`
       if (isMention(change)) {
         const mentioned = change.mention ? labels.get(change.mention) ?? change.mention : 'Not a speaker'
-        return `${time} · Mention\n  Text: ${change.original}\n  Speaker: ${mentioned}`
+        return `${time(change)} · Mention\n  Text: ${quote(change.original)}\n  Speaker: ${mentioned}`
       }
       const name = labels.get(change.speakerId) ?? change.speakerId
-      return `${time} · ${name}\n  Original: ${change.original}\n  Correction: ${change.text}`
+      return `${time(change)} · ${name}\n  ${change.text === change.original ? `Text: ${quote(change.text)}` : `Original: ${quote(change.original)}\n  Correction: ${change.text}`}`
     })
-    const url = new URL(getGithubIssueUrl())
-    url.searchParams.set('title', `[Transcript correction] ${episodeId} · ${episodeTitle}`)
-    url.searchParams.set('body', [episodeUrl, transcriptUrl, ...lines].filter(Boolean).join('\n\n'))
-    window.open(url.toString(), '_blank', 'noopener,noreferrer')
+    lines.push(...leftAsIs.map(spot =>
+      `${time(spot)} · Leave as is\n  Text: ${wordsBetween(corrected.blocks, spot.start, spot.end).map(word => word.text).join(' ')}`))
+    return issueUrls(getGithubIssueUrl(), `[Transcript correction] ${episodeId} · ${episodeTitle}`,
+      [episodeUrl, transcriptUrl].filter(link => link != null), lines)
+  }, [changes, leftAsIs, corrected, labels, episodeId, episodeTitle, episodeUrl, transcriptUrl])
+  // Each press opens the next issue, even after leaving the page for GitHub and coming back.
+  const proposedKey = `episode-proposed:${episodeId}`
+  const [proposed, setProposed] = useState<{ urls: string[]; next: number }>(() => {
+    try { return JSON.parse(localStorage.getItem(proposedKey) ?? '') }
+    catch { return { urls: [], next: 0 } }
+  })
+  const nextIssue = proposed.urls.join() === proposals.join() ? proposed.next : 0
+
+  function handleOpenIssue() {
+    const url = proposals[nextIssue]
+    const after = { urls: proposals, next: (nextIssue + 1) % proposals.length }
+    setProposed(after)
+    if (proposals.length > 1) {
+      try { localStorage.setItem(proposedKey, JSON.stringify(after)) } catch { /* In memory only. */ }
+    }
+    const tab = window.open(url, '_blank')
+    if (tab) tab.opener = null
+    // Browsers inside other apps often can't open a tab. The corrections are saved, so leaving the page is safe.
+    else location.assign(url)
   }
+
+  const clip = useRef<{ from: number; to: number } | null>(null)
+  const saving = useRef(false)
+
+  function playClip() {
+    if (!activeSpot) return
+    const from = Math.max(0, activeSpot.start - clipLeadIn)
+    handleSeek(from)
+    clip.current = { from, to: activeSpot.end + clipLeadOut }
+  }
+
+  // Stop at the end of the clip, unless the reader has moved somewhere else.
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    function onTime() {
+      if (!clip.current || audio!.seeking) return
+      const { from, to } = clip.current
+      const time = audio!.currentTime
+      if (time >= from - 1 && time < to) return
+      if (time >= to && time < to + 1) audio!.pause()
+      clip.current = null
+    }
+    audio.addEventListener('timeupdate', onTime)
+    return () => audio.removeEventListener('timeupdate', onTime)
+  }, [])
+
+  useLayoutEffect(() => {
+    clip.current = null
+    if (!activeSpot) return
+    const mark = root.current?.querySelector<HTMLElement>(`[data-spot="${CSS.escape(activeSpot.id)}"]`)
+    if (!mark) return
+    setSelectedBlockId(mark.dataset.cue!)
+    const { top } = mark.getBoundingClientRect()
+    const height = innerHeight - (document.querySelector('[data-player]')?.clientHeight ?? 0)
+    // Leave room for the card under the passage.
+    if (top < 80 || top > height * 0.45) window.scrollBy({ top: top - height * 0.25, behavior: 'instant' })
+    if (!activeSpot.answer) playClip()
+  }, [activeSpotId])
+
+  function go(step: number) {
+    const index = spots.findIndex(spot => spot.id === activeSpotId)
+    setActiveSpotId(spots[(index + step + spots.length) % spots.length].id)
+  }
+
+  /** Runs one save at a time. */
+  async function attempt(action: () => Promise<void>) {
+    if (busy || saving.current) return
+    saving.current = true
+    try { await action() } finally { saving.current = false }
+  }
+
+  const choose = (label: string, lines: ReviewLine[] | null) => attempt(async () => {
+    const spot = activeSpot!
+    const next = lines ? reviewChanges(spotWords, lines) : []
+    if (next.length && !await store([...changes, ...next])) return
+    if (!await record(spot.id, { label, changes: next })) return
+    const index = spots.indexOf(spot)
+    const open = [...spots.slice(index + 1), ...spots.slice(0, index)].find(other => !other.answer)
+    if (open) setActiveSpotId(open.id)
+  })
+
+  const undoAnswer = (id: string, answer: ReviewAnswer) => attempt(async () => {
+    const kept = withoutAnswer(changes, answer)
+    if (kept.length !== changes.length && !await store(kept)) return
+    await record(id)
+  })
+
+  const correct = (change: Correction) => attempt(async () => {
+    const spot = activeSpot && change.start < activeSpot.end && change.end > activeSpot.start ? activeSpot : null
+    if (await store([...changes, change]) && spot) await record(spot.id, { label: spot.answer?.label ?? 'Corrected', changes: [...spot.answer?.changes ?? [], change] })
+  })
+
+  function undoLast() {
+    const last = changes.at(-1)
+    const spot = last ? spots.find(spot => spot.answer && withoutAnswer([last], spot.answer).length === 0) : leftAsIs.at(-1)
+    if (spot) void undoAnswer(spot.id, spot.answer!)
+    else void store(changes.slice(0, -1))
+  }
+
+  const reviewVoices = useMemo(() => {
+    const people = assignableSpeakers.map(speaker => speaker.speakerId)
+    return [...people, 'soundbite', ...people.map(id => 'recording:' + id)]
+  }, [assignableSpeakers])
+  const nextEpisode = review.next && { href: `/episodes/${review.next}/`, label: `Episode ${review.next.slice(5)}` }
 
   function handleSeek(seconds: number) {
     const audio = audioRef.current
@@ -317,6 +441,7 @@ export default function EpisodeTranscriptEditor({
       return
     }
 
+    clip.current = null
     audio.currentTime = seconds
     void audio.play().catch(() => {
       // Playback may still require a user gesture depending on the browser.
@@ -324,29 +449,29 @@ export default function EpisodeTranscriptEditor({
   }
 
   return (
-    <section className={`mx-auto max-w-3xl ${changes.length ? 'pb-64 md:pb-44' : 'pb-36 md:pb-24'}`}>
+    <section className={`mx-auto max-w-3xl ${changes.length || leftAsIs.length ? 'pb-64 md:pb-44' : 'pb-36 md:pb-24'}`}>
       <div data-player className="fixed inset-x-0 bottom-0 z-40 bg-white shadow-[0_-6px_24px_rgb(0_0_0/0.05)] dark:bg-zinc-950">
-        {changes.length > 0 && (
+        {changes.length + leftAsIs.length > 0 && (
           <div role="toolbar" aria-label="Saved corrections" className="border-t border-zinc-200 bg-zinc-100 px-4 py-2.5 dark:border-white/10 dark:bg-zinc-900">
             <div className="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-2 text-sm">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="font-medium">{changes.length} {changes.length === 1 ? 'correction' : 'corrections'}</span>
-                {(busy || (message && message !== 'Browser draft')) && (
-                  <span role="status" className="text-xs text-zinc-500 dark:text-zinc-400">{busy ? 'Saving…' : message}</span>
-                )}
+                <span className="font-medium">{[
+                  changes.length && `${changes.length} ${changes.length === 1 ? 'correction' : 'corrections'}`,
+                  leftAsIs.length && `${leftAsIs.length} left as is`,
+                ].filter(Boolean).join(' · ')}</span>
               </div>
               <div className="ml-auto flex flex-wrap justify-end gap-2">
-                {['Browser draft', 'Not saved to disk'].includes(message) && (
+                {unsaved && (
                   <button type="button" disabled={busy} onClick={() => store(changes)} aria-label="Save locally" title="Save locally" className={`${toolbarButton} w-9`}>
                     <Save size={18} aria-hidden="true" />
                   </button>
                 )}
-                <button type="button" disabled={busy} onClick={() => store(changes.slice(0, -1))} aria-label="Undo last" title="Undo last" className={`${toolbarButton} w-9`}>
+                <button type="button" disabled={busy} onClick={undoLast} aria-label="Undo last" title="Undo last" className={`${toolbarButton} w-9`}>
                   <Undo2 size={18} aria-hidden="true" />
                 </button>
-                <button type="button" onClick={handleOpenIssue} aria-label="Propose changes on GitHub" className={`${toolbarButton} px-3`}>
+                <button type="button" onClick={handleOpenIssue} className={`${toolbarButton} px-3`}>
                   <GitHubIcon className="size-5" />
-                  Propose changes
+                  Propose changes{proposals.length > 1 && ` (${nextIssue + 1} of ${proposals.length})`}
                 </button>
               </div>
             </div>
@@ -354,7 +479,7 @@ export default function EpisodeTranscriptEditor({
         )}
         {audioUrl && <TranscriptPlayer audio={audioRef} title={episodeTitle} src={audioUrl} chapters={chapters} />}
       </div>
-      {audioUrl && <SyncToAudio root={root} audio={audioRef} />}
+      {audioUrl && <SyncToAudio root={root} audio={audioRef} hidden={Boolean(activeSpot)} />}
       {participants.length > 0 && (
         <div className="mt-3 border-b border-zinc-200 pb-4 dark:border-white/10">
           <ul aria-label="Speakers in this episode"
@@ -375,7 +500,13 @@ export default function EpisodeTranscriptEditor({
         </div>
       )}
       <PassageToolbar root={root} blocks={blocks} speakers={speakers} mentionedIn={mentionedIn} busy={busy}
-        save={change => store([...changes, change])} />
+        save={correct} />
+      {activeSpot && (
+        <ReviewCard root={root} spot={activeSpot} now={currentLines(spotWords)} position={spots.indexOf(activeSpot) + 1} count={spots.length}
+          voices={reviewVoices} voiceName={id => labels.get(id) || 'Unknown speaker'} busy={busy}
+          nextEpisode={spots.every(spot => spot.answer) ? nextEpisode || undefined : undefined}
+          choose={choose} undo={() => undoAnswer(activeSpot.id, activeSpot.answer!)} go={go} replay={playClip} close={() => setActiveSpotId(null)} />
+      )}
       <div ref={root} className="space-y-8 py-6">
         {sections.map(({ key, paragraphs, title }) => {
           const first = paragraphs[0][0]
@@ -402,19 +533,32 @@ export default function EpisodeTranscriptEditor({
                     <p key={paragraph[0].blockId}>
                       {paragraph.map((block, i) => {
                         const selected = selectedBlockId === block.blockId
+                        const spot = spotAt(block)
+                        const active = spot && spot === activeSpot
+                        // Mark the space between two cues of the same passage too.
+                        const joined = spot && i > 0 && spot === spotAt(paragraph[i - 1])
                         return (
-                          <span key={block.blockId}>
-                            {i > 0 && ' '}
-                            <span data-cue={block.blockId} tabIndex={selected ? 0 : -1}
+                          <Fragment key={block.blockId}>
+                            {i > 0 && !joined && ' '}
+                            <span className={active ? 'rounded bg-emerald-100 underline decoration-emerald-600 decoration-2 underline-offset-4 dark:bg-emerald-400/15 dark:decoration-emerald-400'
+                              : spot && 'underline decoration-amber-500 decoration-dotted decoration-2 underline-offset-4'}>
+                            {joined && ' '}
+                            <span data-cue={block.blockId} data-spot={spot?.id} tabIndex={selected || spot ? 0 : -1} aria-description={spot?.question}
                               onKeyDown={event => {
                                 if (event.key === 'Enter') {
                                   event.preventDefault()
-                                  handleSeek(block.startSeconds)
+                                  if (spot && !active) setActiveSpotId(spot.id)
+                                  else handleSeek(block.startSeconds)
                                 }
                               }}
                               ref={node => { rowRefs.current[block.blockId] = node }}
                               onClick={event => {
                                 if (!window.getSelection()?.isCollapsed || event.detail > 1) return
+                                if (spot && !active) {
+                                  event.currentTarget.blur()
+                                  setActiveSpotId(spot.id)
+                                  return
+                                }
                                 setSelectedBlockId(block.blockId)
                                 const target = event.target
                                 if (!(target instanceof HTMLElement) || !target.dataset.startMs || !audioUrl) return
@@ -424,7 +568,8 @@ export default function EpisodeTranscriptEditor({
                               className="inline cursor-text scroll-mt-16 scroll-mb-40 select-text rounded focus-visible:outline-blue-500 md:scroll-mb-28">
                               {audioUrl ? <TimedWords block={block} mentions={mentions.get(block.blockId)} speakers={speakersByName} /> : block.text}
                             </span>
-                          </span>
+                            </span>
+                          </Fragment>
                         )
                       })}
                     </p>

@@ -1,4 +1,4 @@
-import { applyCorrections, type Correction, type Passage, type SpeechCorrection } from './transcriptSelection.ts'
+import { type Correction, type Passage, type SpeechCorrection } from './transcriptSelection.ts'
 
 /** `words` is how many of the transcript's current words the line replaces. */
 export type ReviewLine = { speakerId: string; text: string; words?: number }
@@ -14,10 +14,13 @@ export type ReviewSpot = {
   answer?: ReviewAnswer
 }
 
+/** `next` is another episode with open passages. */
+export type EpisodeReview = { spots: ReviewSpot[]; next?: string }
+
 type Word = { text: string; start: number; end: number; speakerId: string }
 
 export function wordsBetween(blocks: Passage[], start: number, end: number): Word[] {
-  return blocks.flatMap(block => {
+  return blocks.filter(block => block.endSeconds > start && block.startSeconds < end).flatMap(block => {
     const starts = block.wordStartsMs ?? []
     return block.text.split(' ').map((text, i) => ({
       text, start: starts[i] / 1000, speakerId: block.assignedSpeakerId,
@@ -39,20 +42,11 @@ export function currentLines(words: Word[]): Required<ReviewLine>[] {
   return lines
 }
 
-/** The same lines as `currentLines`, as passages whose words can be selected and corrected. */
-export function linePassages(words: Word[]): Passage[] {
-  let from = 0
-  return currentLines(words).map(({ speakerId, text, words: count }, i) => {
-    const line = words.slice(from, from += count)
-    return { blockId: `${line[0].start}:${i}`, assignedSpeakerId: speakerId, text,
-      startSeconds: line[0].start, endSeconds: line.at(-1)!.end, wordStartsMs: line.map(word => Math.round(word.start * 1000)) }
-  })
-}
+const same = (a: Correction) => JSON.stringify('mention' in a ? [a.start, a.end, a.original, a.mention]
+  : [a.start, a.end, a.original, a.text, a.speakerId])
 
 /** Leaves out an answer's corrections. */
 export function withoutAnswer(changes: Correction[], answer: ReviewAnswer): Correction[] {
-  const same = (a: Correction) => JSON.stringify('mention' in a ? [a.start, a.end, a.original, a.mention]
-    : [a.start, a.end, a.original, a.text, a.speakerId])
   const drop = new Set(answer.changes.map(same))
   return changes.filter(change => !drop.has(same(change)))
 }
@@ -80,13 +74,11 @@ export function reviewChanges(words: Word[], input: ReviewLine[]): SpeechCorrect
   })
 }
 
-/** When each word of the lines would start if they were saved, or nothing if they can't be. */
-export function lineTimes(blocks: Passage[], spot: { start: number; end: number }, lines: ReviewLine[]): number[][] | undefined {
-  const words = wordsBetween(blocks, spot.start, spot.end)
-  if (words.length < lines.length) return
-  const saved = wordsBetween(applyCorrections(blocks, reviewChanges(words, lines)).blocks, spot.start, spot.end)
-  const counts = lines.map(line => line.text.split(' ').length)
-  if (counts.reduce((sum, count) => sum + count, 0) !== saved.length) return
-  let from = 0
-  return counts.map(count => saved.slice(from, from += count).map(word => word.start))
+/** Passages whose words are still there and that don't already read like one of their options. */
+export function unsettledSpots(blocks: Passage[], spots: ReviewSpot[]): ReviewSpot[] {
+  return spots.filter(spot => {
+    const words = wordsBetween(blocks, spot.start, spot.end)
+    if (!words.length) return false
+    return spot.options.every(({ lines }) => lines.length <= words.length && reviewChanges(words, lines).length)
+  })
 }

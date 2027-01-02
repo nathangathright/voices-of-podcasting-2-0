@@ -105,7 +105,7 @@ class EpisodeReview(unittest.TestCase):
         )
         with patch.object(processor, "SOURCE", Path()):
             processor.review_queue(501, [[61.096, 63.0, ["Dave Jones", "Adam Curry"]]])
-        spot, = json.loads(Path(".cache/reviews/pc20-501.json").read_text())["spots"]
+        spot, = json.loads(Path("src/data/reviews/pc20-501.json").read_text())["spots"]
         self.assertEqual((spot["start"], spot["end"]), (61.096, 63.0))
         self.assertEqual(
             spot["options"][0]["lines"], [{"speakerId": "dave-jones", "text": "Does that work?"}]

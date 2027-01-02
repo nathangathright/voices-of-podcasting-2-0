@@ -44,7 +44,7 @@ npm run preview -- --port 4323
 
 Approval corrects names and show terms that transcripts often get wrong, such as “Ellen pay” for LNPay. It prints each change with its time and saves them in `src/data/corrections/pc20-281.json`. Read the list and fix any mistakes in the [local editor](../README.md#correct-a-transcript).
 
-It also queues short sentences that could belong to either speaker. [Check them by ear](#review-uncertain-passages) before publishing.
+It also queues short sentences that could belong to either speaker. [Check them by ear](#review-uncertain-passages), or publish them for visitors to check.
 
 To teach it a new name, add an entry to [term-rules.json](../src/data/term-rules.json). [correct-terms.mjs](../scripts/correct-terms.mjs) explains the format. Then preview the changes for an episode and save them:
 
@@ -76,19 +76,23 @@ To remove it, run `launchctl bootout gui/$(id -u)/org.podcasting20.livestream` a
 
 ## Accept a proposed correction
 
-**Propose changes** opens a GitHub issue listing the time, speaker, original words and correction for each edit, and the speaker named by each mention tag. Nothing imports these issues, so re-enter accepted edits locally.
+**Propose changes** opens a GitHub issue listing each edit’s exact time, speaker and words, the speaker named by each mention tag, and the uncertain passages that should be left as they are. Long lists are divided between several issues, one for each press of the button. Quotes over 40 words show only their ends. Nothing imports these issues, so re-enter accepted edits locally.
 
 1. Run `npm run dev` and open the episode from the issue.
-2. Find each passage by its time, listen to it, then make and save the edit or tag.
+2. Find each passage by its time, listen to it, then make and save the edit or tag. If the passage is underlined, answer it. Answer **Leave as is** passages too, so the site stops asking.
 3. Run `npm run build` and the Node tests.
-4. Commit the JSON log in `src/data/corrections/`, and `src/data/guests.generated.json` if it changed. If the edit adds or removes a guest, update the episode record too.
+4. Commit the JSON log in `src/data/corrections/`, the episode’s file in `src/data/reviews/` if you answered passages, and `src/data/guests.generated.json` if it changed. If the edit adds or removes a guest, update the episode record too.
 5. [Open a pull request](#deploy) that closes the issue.
 
 ## Review uncertain passages
 
-Run `npm run dev` and open [the review page](http://127.0.0.1:4322/review/). It plays one passage at a time from the cached recording, or from the podcast’s host if there is none, and offers possible corrections, with the recommended one first. While the clip plays, the word being spoken is highlighted in the current transcript and in every option. Press a number to answer, or **E** to edit the recommendation before saving. You can also select words in the transcript and correct them with the same tooltip as on episode pages. Those corrections save at once and mark the passage answered, and you can make several before moving on. Answers are saved as ordinary corrections, so finish with steps 3 to 5 above. **Undo** on an answered passage removes all of its corrections. The page is not in production builds.
+Sentences that could belong to either speaker have a dotted underline on their episode’s page, for visitors too. Select one to hear it and see the choices. The transcript keeps its current speakers until you answer. Each answer opens the next passage.
 
-The queue comes from `.cache/reviews/pc20-281.json`, one file per episode, which Git ignores:
+Press a number to answer, **E** to edit the speakers and words yourself, **R** to replay, **←** and **→** to move, or **Esc** to close. You can also select words and correct them with the usual tooltip. That marks the passage answered but stays on it, so you can make several corrections. **Undo** on an answered passage removes all of its corrections.
+
+Visitors’ answers stay in their browser until they use **Propose changes**. On the dev server, which plays the cached recording if there is one, answers are saved as ordinary corrections and recorded in the queue. Finish with steps 3 to 5 above.
+
+The queue is in `src/data/reviews/`, one file per episode. Commit it with the episode. Most episodes’ passages come from a pass over the whole catalog that fixed the clear cases and left these. The build publishes only passages without an `answer`, and the page skips any that already read like one of their options. You can delete a file once everything in it is answered.
 
 ```json
 {

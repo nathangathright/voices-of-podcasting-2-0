@@ -117,7 +117,7 @@ def transcribe(n, record, audio, duration):
 
 
 def review_queue(n, doubts):
-    """Queue sentences the processor could not give to one speaker, for /review/."""
+    """Queue sentences the processor could not give to one speaker, to mark on its page."""
     speakers = {}
     for path in (SOURCE / "speakers").glob("*.json"):
         speaker = json.loads(path.read_text())
@@ -143,15 +143,16 @@ def review_queue(n, doubts):
             "end": inside[-1][1],
             "question": f"Who says “{text}”?",
             "options": [
-                {"label": f"{name} says it all", "lines": [{"speakerId": speakers[name], "text": text}]}
+                {"label": name, "lines": [{"speakerId": speakers[name], "text": text}]}
                 for name in names
             ],
         })
     if spots:
-        path = Path(f".cache/reviews/pc20-{n}.json")
+        path = Path(f"src/data/reviews/pc20-{n}.json")
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"spots": spots}, indent=2, ensure_ascii=False) + "\n")
-        print(f"{len(spots)} passages to check by ear. Run npm run dev and open /review/")
+        lines = ",\n".join(json.dumps(spot, ensure_ascii=False) for spot in spots)
+        path.write_text(f'{{"spots": [\n{lines}\n]}}\n')
+        print(f"{len(spots)} passages to check by ear. Run npm run dev and open the episode")
 
 
 def approve(n, draft, source, staged, report, output):

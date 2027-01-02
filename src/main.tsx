@@ -12,15 +12,14 @@ import { getEpisodeDisplayTitle, getEpisodeFullTitle } from './lib/episode'
 import { formatDate } from './lib/social'
 import { siteTitle } from './lib/site'
 import { parseEnrichedVtt, parseMentionTags, type Chapter } from './lib/transcript'
+import type { EpisodeReview } from './lib/reviews'
 import './styles/global.css'
 
 const Editor = lazy(() => import('./components/react/EpisodeTranscriptEditor'))
-// The review queue edits local files, so production builds leave it out.
-const Review = import.meta.env.DEV ? lazy(() => import('./components/react/ReviewQueue')) : null
 const path = location.pathname.replace(/\/+$/, '') + '/'
 const episode = directory.episodes.find(item => item.pagePath === path)
 const title = episode ? getEpisodeFullTitle(episode.episodeNumber, episode.title)
-  : path === '/' ? 'Speakers' : Review && path === '/review/' ? 'Review' : 'Page not found'
+  : path === '/' ? 'Speakers' : 'Page not found'
 
 async function load(url: string) {
   const response = await fetch(url)
@@ -29,18 +28,19 @@ async function load(url: string) {
 }
 
 async function loadTranscript(id: string) {
-  const [vtt, chapters] = await Promise.all([
+  const [vtt, chapters, review] = await Promise.all([
     load(`/transcripts/${id}.vtt`).then(r => r.text()),
     // Transcripts still work without chapters.
     load(`/chapters/${id}.json`).then(r => r.json()).then((file): Chapter[] => file.chapters).catch(() => []),
+    load(`/reviews/${id}.json`).then(r => r.json()).catch(() => ({ spots: [] })) as Promise<EpisodeReview>,
   ])
-  return { blocks: parseEnrichedVtt(vtt), tags: parseMentionTags(vtt), chapters }
+  return { blocks: parseEnrichedVtt(vtt), tags: parseMentionTags(vtt), chapters, review }
 }
 
 function Transcript({ item }: { item: typeof directory.episodes[number] }) {
   const [transcript, setTranscript] = useState<Awaited<ReturnType<typeof loadTranscript>> | null>(null)
   useEffect(() => {
-    loadTranscript(item.episodeId).then(setTranscript).catch(() => setTranscript({ blocks: [], tags: [], chapters: [] }))
+    loadTranscript(item.episodeId).then(setTranscript).catch(() => setTranscript({ blocks: [], tags: [], chapters: [], review: { spots: [] } }))
   }, [item.episodeId])
   const loading = <TranscriptLoading count={2 + item.guests.length} />
   return (
@@ -53,7 +53,7 @@ function Transcript({ item }: { item: typeof directory.episodes[number] }) {
         <Suspense fallback={loading}>
           {!transcript ? loading : transcript.blocks.length ? (
             <Editor episodeId={item.episodeId} episodeTitle={title} episodeUrl={item.episodeUrl}
-              audioUrl={item.audioUrl} transcriptUrl={new URL(`/transcripts/${item.episodeId}.vtt`, location.origin).href} transcriptBlocks={transcript.blocks} mentionTags={transcript.tags} chapters={transcript.chapters}
+              audioUrl={item.audioUrl && import.meta.env.DEV ? `/__reviews/${item.episodeId}.mp3` : item.audioUrl} transcriptUrl={new URL(`/transcripts/${item.episodeId}.vtt`, location.origin).href} transcriptBlocks={transcript.blocks} mentionTags={transcript.tags} chapters={transcript.chapters} review={transcript.review}
               speakers={directory.speakers} episodeGuestSpeakerIds={item.guests.map(g => g.speakerId)} />
           ) : (
             <>
@@ -89,7 +89,6 @@ function App() {
       <Header search={episode ? undefined : search} />
       <main className="mx-auto max-w-6xl lg:px-6 lg:py-8">
         {episode ? <Transcript item={episode} /> :
-          Review && path === '/review/' && !search.active ? <Suspense><Review /></Suspense> :
           search.active || path === '/' ? <Directory search={search} /> :
           <h1 className="p-4">Page not found</h1>}
       </main>

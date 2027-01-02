@@ -18,7 +18,7 @@ This repo builds Voices of Podcasting 2.0, a static React app for browsing speak
 - `functions/api/search.ts`: production search endpoint
 - `scripts/process-episode.py`: stages and approves one episode
 - `scripts/correct-terms.mjs`: corrects known names and terms in one episode
-- `scripts/local-reviews.mjs`: serves the local review queue at `/review/` from `.cache/reviews/`
+- `scripts/local-reviews.mjs`: serves the uncertain passages to the dev server and records the answers
 - `scripts/import-episodes.py`: imports episode metadata from the feed
 - `scripts/vtt/`: transcription, word alignment and speaker assignment
 - `scripts/generate-chapters.mjs`: writes chapters with Claude for episodes whose publisher has none
@@ -27,6 +27,7 @@ This repo builds Voices of Podcasting 2.0, a static React app for browsing speak
 - `src/data/analysis/`: guest timestamps used for voice references, plus unused historical review data
 - `public/chapters/`: chapter times and titles, one file per episode, from the publisher or generated
 - `src/data/corrections/`: JSON correction logs. The VTT files beside them are generated and ignored by Git
+- `src/data/reviews/`: uncertain passages, marked in the episode’s transcript until someone settles them
 - `.cache/podcasting20/`: local recordings and speaker timelines, excluded from Git
 - `src/data/source/speakers/`: canonical speaker records
 - `src/data/source/episodes/`: canonical episode records

@@ -6,7 +6,6 @@ const name = /^pc20-[1-9]\d{0,5}\.json$/
 
 /** Sends a cached recording, or the part of it the player asks for when it seeks. */
 function sendAudio(req, res, file) {
-  if (!existsSync(file)) return reply(res, 404, {})
   const { size } = statSync(file)
   const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '')
   const start = range ? Number(range[1]) : 0
@@ -26,31 +25,60 @@ function sendAudio(req, res, file) {
   stream.pipe(res)
 }
 
-/** Serves the passages waiting in .cache/reviews and records the answer to each. */
+/**
+ * Passages that need someone to listen, newest episode first. `next` is the next episode that has some.
+ * Builds leave out the answered ones.
+ */
+export function readReviews(root = process.cwd(), { answered = true } = {}) {
+  const dir = join(root, 'src/data/reviews')
+  const files = existsSync(dir) ? readdirSync(dir).filter(file => name.test(file)) : []
+  files.sort((a, b) => parseInt(b.slice(5)) - parseInt(a.slice(5)))
+  const reviews = files.map(file => ({
+    episodeId: file.slice(0, -5),
+    spots: JSON.parse(readFileSync(join(dir, file), 'utf8')).spots.filter(spot => answered || !spot.answer),
+  })).filter(review => review.spots.length)
+  const open = reviews.filter(review => review.spots.some(spot => !spot.answer))
+  return reviews.map(review => {
+    const later = open.filter(other => other !== review)
+    const next = later.find(other => parseInt(other.episodeId.slice(5)) < parseInt(review.episodeId.slice(5))) ?? later[0]
+    return { ...review, next: next?.episodeId }
+  })
+}
+
+/** One passage per line, so a diff shows only the passages that changed. */
+const formatReviews = ({ spots }) => `{"spots": [\n${spots.map(spot => JSON.stringify(spot)).join(',\n')}\n]}\n`
+
+/** Sends the podcast's host the request when there is no cached recording. */
+function audioElsewhere(res, root, id) {
+  const file = join(root, 'src/data/source/episodes', id + '.json')
+  const url = existsSync(file) && JSON.parse(readFileSync(file, 'utf8')).audioUrl
+  if (!url) return reply(res, 404, {})
+  res.writeHead(302, { Location: url }).end()
+}
+
+/** Serves the queue in src/data/reviews and records the answer to each passage. */
 export function localReviews(root = process.cwd()) {
-  const dir = join(root, '.cache/reviews')
   return async (req, res, next) => {
-    const audio = /^\/__reviews\/(pc20-[1-9]\d{0,5}\.mp3)$/.exec(req.url)
+    const audio = /^\/__reviews\/(pc20-[1-9]\d{0,5})\.mp3$/.exec(req.url)
     if (audio && req.method === 'GET') {
-      return isLocal(req) ? sendAudio(req, res, join(root, '.cache/podcasting20/audio', audio[1])) : reply(res, 403, {})
+      if (!isLocal(req)) return reply(res, 403, {})
+      const file = join(root, '.cache/podcasting20/audio', audio[1] + '.mp3')
+      return existsSync(file) ? sendAudio(req, res, file) : audioElsewhere(res, root, audio[1])
     }
-    const match = /^\/__reviews(?:\/(pc20-[1-9]\d{0,5}))?$/.exec(req.url)
+    const page = /^\/reviews\/(pc20-[1-9]\d{0,5})\.json$/.exec(req.url)
+    // Other hosts get the built file, without answers, as visitors do.
+    if (page && req.method === 'GET' && isLocal(req)) {
+      return reply(res, 200, readReviews(root).find(review => review.episodeId === page[1]) ?? { spots: [] })
+    }
+    const match = /^\/__reviews\/(pc20-[1-9]\d{0,5})$/.exec(req.url)
     if (!match) return next()
     if (!isLocal(req)) return reply(res, 403, {})
     try {
-      if (req.method === 'GET' && !match[1]) {
-        const files = existsSync(dir) ? readdirSync(dir).filter(file => name.test(file)) : []
-        // Newest episode first.
-        files.sort((a, b) => parseInt(b.slice(5)) - parseInt(a.slice(5)))
-        return reply(res, 200, files.map(file => ({
-          episodeId: file.slice(0, -5), spots: JSON.parse(readFileSync(join(dir, file), 'utf8')).spots,
-        })))
-      }
-      if (req.method !== 'POST' || !match[1]) return reply(res, 405, {})
+      if (req.method !== 'POST') return reply(res, 405, {})
       const body = await readBody(req)
       if (body === null) return reply(res, 413, {})
       const { id, answer } = JSON.parse(body)
-      const file = join(dir, match[1] + '.json')
+      const file = join(root, 'src/data/reviews', match[1] + '.json')
       const data = JSON.parse(readFileSync(file, 'utf8'))
       const spot = data.spots.find(spot => spot.id === id)
       if (!spot || answer !== null && (typeof answer?.label !== 'string' || !Array.isArray(answer.changes))) {
@@ -58,10 +86,10 @@ export function localReviews(root = process.cwd()) {
       }
       if (answer) spot.answer = { label: answer.label, changes: answer.changes }
       else delete spot.answer
-      atomicWrite(file, JSON.stringify(data, null, 2) + '\n')
+      atomicWrite(file, formatReviews(data))
       return reply(res, 200, {})
     } catch (error) {
-      console.error('Review failed for', match[1] ?? 'queue', error.message)
+      console.error('Review failed for', match[1], error.message)
       return reply(res, 422, {})
     }
   }
