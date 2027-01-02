@@ -2,10 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { parseEnrichedVtt, type TranscriptBlock } from '../../lib/transcript'
 import type { Correction } from '../../lib/transcriptSelection'
 
+/** True when the dev or preview server can save to project files. */
+export const isLocalSite = () => ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+
 export function useCorrections(episodeId: string, key: string, transcript: TranscriptBlock[]) {
   const [changes, setChanges] = useState<Correction[]>([])
   const [base, setBase] = useState(transcript)
-  const [message, setMessage] = useState('')
+  // A draft in this browser that could be saved to project files.
+  const [unsaved, setUnsaved] = useState(false)
   const [busy, setBusy] = useState(true)
   const revision = useRef('')
   const local = useRef(false)
@@ -19,7 +23,7 @@ export function useCorrections(episodeId: string, key: string, transcript: Trans
         const draft = JSON.parse(localStorage.getItem(key) ?? '[]')
         if (Array.isArray(draft)) saved = draft
       } catch { /* Storage may be disabled. */ }
-      local.current = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+      local.current = isLocalSite()
       if (local.current) {
         try {
           const response = await fetch(endpoint, {signal:controller.signal})
@@ -30,13 +34,9 @@ export function useCorrections(episodeId: string, key: string, transcript: Trans
           if (data.base) {
             setBase(parseEnrichedVtt(data.base))
             saved = data.changes
-            setMessage('Saved locally')
-          } else if (saved.length) {
-            setMessage('Browser draft')
-          }
+          } else setUnsaved(saved.length > 0)
         } catch {
           if (controller.signal.aborted) return
-          setMessage('Local files unavailable')
         }
       }
       setChanges(saved)
@@ -57,28 +57,23 @@ export function useCorrections(episodeId: string, key: string, transcript: Trans
           method: 'POST', headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({revision:revision.current, changes:next}),
         })
-        if (response.status === 409) {
-          setMessage('File changed. Reload before saving.')
-          return false
-        }
+        // The file changed since it was loaded.
+        if (response.status === 409) return false
         if (!response.ok) throw Error()
         revision.current = (await response.json()).revision
-        setMessage('Saved locally')
+        setUnsaved(false)
         try { localStorage.removeItem(key) } catch { /* Disk is authoritative. */ }
       } catch {
-        setMessage('Not saved to disk')
+        setUnsaved(true)
         setChanges(next)
         try { localStorage.setItem(key, JSON.stringify(next)) } catch { /* In memory only. */ }
         return false
       } finally { setBusy(false) }
     } else {
-      try {
-        localStorage.setItem(key, JSON.stringify(next))
-        setMessage('')
-      } catch { setMessage('Saved for this session only') }
+      try { localStorage.setItem(key, JSON.stringify(next)) } catch { /* In memory only. */ }
     }
     setChanges(next)
     return true
   }
-  return {base, changes, store, busy, message}
+  return {base, changes, store, busy, unsaved}
 }

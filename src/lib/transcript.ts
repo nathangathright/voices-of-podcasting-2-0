@@ -55,6 +55,12 @@ export function formatTimestamp(seconds: number) {
     .join(":");
 }
 
+/** Keeps the milliseconds, so the words can be found again. */
+export function formatExactTimestamp(seconds: number) {
+  const ms = Math.round(seconds * 1000);
+  return `${formatTimestamp(ms / 1000)}.${String(ms % 1000).padStart(3, "0")}`;
+}
+
 // The published VTT uses a voice span per turn and an inline start for
 // every word after the first. Keep cue ends intact so pauses stay silent.
 export function parseEnrichedVtt(text: string): TranscriptBlock[] {
@@ -149,9 +155,9 @@ export function snapChapters(blocks: TranscriptBlock[], chapters: Chapter[]) {
   return [...snapped.values()];
 }
 
-/** Cut the cues that chapters start inside, so a heading can sit between the words. */
-export function splitAtChapters<T extends TranscriptBlock & { blockId: string }>(blocks: T[], chapters: Chapter[]) {
-  const starts = new Set(chapters.map((chapter) => Math.round(chapter.startTime * 1000)));
+/** Cut the cues at words that start at these times, in seconds, so headings and marks can sit between them. */
+export function splitAtTimes<T extends TranscriptBlock & { blockId: string }>(blocks: T[], seconds: number[]) {
+  const starts = new Set(seconds.map((time) => Math.round(time * 1000)));
   return blocks.flatMap((block) => {
     const words = block.text.split(" ");
     const times = block.wordStartsMs;

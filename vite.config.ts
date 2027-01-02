@@ -4,7 +4,7 @@ import { search } from './src/lib/search'
 import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
 import { localCorrections } from './scripts/local-corrections.mjs'
-import { localReviews } from './scripts/local-reviews.mjs'
+import { localReviews, readReviews } from './scripts/local-reviews.mjs'
 import { countMentions } from './src/lib/mentions'
 import { buildLeaderboard } from './src/lib/leaderboard'
 import { readEpisodeVtt } from './src/lib/episodeVtt'
@@ -76,6 +76,7 @@ export default defineConfig({
     },
     configurePreviewServer(server) {
       server.middlewares.use(localCorrections())
+      server.middlewares.use(localReviews())
       server.middlewares.use(localSearch)
     },
     async generateBundle() {
@@ -83,6 +84,9 @@ export default defineConfig({
         this.emitFile({ type: 'asset', fileName, source })
       })
       this.emitFile({ type: 'asset', fileName: 'leaderboard.json', source: JSON.stringify(rows) })
+      for (const { episodeId, spots, next } of readReviews(undefined, { answered: false })) {
+        this.emitFile({ type: 'asset', fileName: `reviews/${episodeId}.json`, source: JSON.stringify({ spots, next }) })
+      }
     },
   }],
 })

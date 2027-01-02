@@ -5,9 +5,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createServer } from 'node:http'
 import { once } from 'node:events'
-import { localReviews } from './local-reviews.mjs'
-import { currentLines, linePassages, lineTimes, reviewChanges, withoutAnswer, wordsBetween } from '../src/lib/reviews.ts'
-import { applyCorrections } from '../src/lib/transcriptSelection.ts'
+import { localReviews, readReviews } from './local-reviews.mjs'
+import { currentLines, reviewChanges, unsettledSpots, withoutAnswer, wordsBetween } from '../src/lib/reviews.ts'
+import { applyCorrections, voiceLabels } from '../src/lib/transcriptSelection.ts'
+import { parseEnrichedVtt } from '../src/lib/transcript.ts'
 
 const block = (blockId, assignedSpeakerId, start, text) => ({
   blockId, assignedSpeakerId, text, startSeconds: start, endSeconds: start + text.split(' ').length,
@@ -43,18 +44,37 @@ test('edited lines without word counts still cover the whole passage', () => {
   assert.throws(() => reviewChanges(words.slice(0, 1), [{ speakerId: 'adam', text: 'a' }, { speakerId: 'dave', text: 'b' }]))
 })
 
-test('every version of a passage has word times for playback', () => {
-  const passages = linePassages(words)
-  assert.deepEqual(passages.map(p => p.wordStartsMs), [[1000, 2000], [3000], [4000, 5000, 6000]])
-  assert.deepEqual(passages.map(p => [p.assignedSpeakerId, p.text, p.startSeconds, p.endSeconds]),
-    [['adam', 'Well, which', 1, 3], ['dave', 'one', 3, 4], ['adam', 'do you mean?', 4, 7]])
-  const spot = { start: 1, end: 7 }
-  // Reworded lines share out the time they replace.
-  assert.deepEqual(lineTimes(blocks, spot, [
-    { speakerId: 'dave', text: 'Well, I forgot which one.', words: 3 }, { speakerId: 'adam', text: 'do you mean?', words: 3 },
-  ]), [[1, 1.6, 2.2, 2.8, 3.4], [4, 5, 6]])
-  assert.deepEqual(lineTimes(blocks, spot, [{ speakerId: 'adam', text: 'Well, mean?', words: 6 }]), [[1, 4]])
-  assert.equal(lineTimes(blocks, { start: 50, end: 60 }, [{ speakerId: 'adam', text: 'Hi' }]), undefined)
+test('a passage is settled once it reads like one of its options', () => {
+  const option = speakerId => ({ label: speakerId, lines: [{ speakerId, text: 'Well, which one' }] })
+  const spot = { id: 'a', start: 1, end: 4, question: 'Who?', options: [option('dave'), option('adam')] }
+  const gone = { ...spot, id: 'b', start: 50, end: 60 }
+  assert.deepEqual(unsettledSpots(blocks, [spot, gone]), [spot])
+  const answered = applyCorrections(blocks, reviewChanges(words.slice(0, 3), spot.options[1].lines)).blocks
+  assert.deepEqual(unsettledSpots(answered, [spot]), [])
+})
+
+test('every open passage matches its published transcript', () => {
+  const { speakers } = JSON.parse(readFileSync('src/data/guests.generated.json', 'utf8'))
+  const labels = voiceLabels(speakers)
+  const ids = new Map([...labels].map(([id, name]) => [name, id]))
+  const reviews = readReviews(undefined, { answered: false })
+  for (const { episodeId, spots, next } of reviews) {
+    assert.deepEqual(JSON.parse(readFileSync(`dist/reviews/${episodeId}.json`, 'utf8')), { spots, ...next && { next } })
+    const passages = parseEnrichedVtt(readFileSync(`dist/transcripts/${episodeId}.vtt`, 'utf8'))
+      .map((block, i) => ({ ...block, blockId: String(i), assignedSpeakerId: ids.get(block.sourceSpeakerKey) ?? '' }))
+    let end = 0
+    for (const spot of spots) {
+      const words = wordsBetween(passages, spot.start, spot.end)
+      const name = `${episodeId} ${spot.id}`
+      assert.ok(spot.start >= end, `${name} overlaps or is out of order`)
+      end = spot.end
+      assert.deepEqual([words[0]?.start, words.at(-1)?.end], [spot.start, spot.end], name)
+      for (const { lines } of spot.options) {
+        assert.ok(lines.every(line => labels.has(line.speakerId)), name)
+        reviewChanges(words, lines)
+      }
+    }
+  }
 })
 
 test('undoing an answer removes its words and mentions and nothing else', () => {
@@ -72,11 +92,11 @@ test('the review queue lists passages, plays recordings and records answers', as
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   const origin = 'http://127.0.0.1:' + server.address().port
-  const list = async () => (await fetch(origin + '/__reviews')).json()
+  const list = () => readReviews(root)
   const post = (body, from = origin, id = 'pc20-9') => fetch(`${origin}/__reviews/${id}`, {
     method: 'POST', headers: { Origin: from, 'Content-Type': 'application/json' }, body: JSON.stringify(body),
   })
-  assert.deepEqual(await list(), [])
+  assert.deepEqual(list(), [])
   const audio = (range, id = 'pc20-9') => fetch(`${origin}/__reviews/${id}.mp3`, { headers: range ? { Range: range } : {} })
   mkdirSync(join(root, '.cache/podcasting20/audio'), { recursive: true })
   writeFileSync(join(root, '.cache/podcasting20/audio/pc20-9.mp3'), '0123456789')
@@ -86,19 +106,30 @@ test('the review queue lists passages, plays recordings and records answers', as
   assert.equal(await (await audio('bytes=7-')).text(), '789')
   assert.equal((await audio('bytes=10-')).status, 416)
   assert.equal((await audio('', 'pc20-10')).status, 404)
-  const dir = join(root, '.cache/reviews')
+  // Without a cached recording, the audio comes from the podcast's host.
+  mkdirSync(join(root, 'src/data/source/episodes'), { recursive: true })
+  writeFileSync(join(root, 'src/data/source/episodes/pc20-10.json'), '{"audioUrl":"https://example.org/10.mp3"}')
+  const elsewhere = await fetch(origin + '/__reviews/pc20-10.mp3', { redirect: 'manual' })
+  assert.deepEqual([elsewhere.status, elsewhere.headers.get('location')], [302, 'https://example.org/10.mp3'])
+  const dir = join(root, 'src/data/reviews')
   mkdirSync(dir, { recursive: true })
   const spot = { id: 'a', start: 1, end: 2, question: 'Who?', options: [] }
   for (const id of ['pc20-9', 'pc20-10']) writeFileSync(join(dir, id + '.json'), JSON.stringify({ spots: [spot] }))
   writeFileSync(join(dir, 'notes.json'), '{}')
-  assert.deepEqual((await list()).map(r => r.episodeId), ['pc20-10', 'pc20-9'])
+  assert.deepEqual(list().map(r => [r.episodeId, r.next]), [['pc20-10', 'pc20-9'], ['pc20-9', 'pc20-10']])
+  const page = async id => (await fetch(`${origin}/reviews/${id}.json`)).json()
+  assert.deepEqual((await page('pc20-9')).spots, [spot])
+  assert.deepEqual(await page('pc20-8'), { spots: [] })
+  // Pages from other hosts can't read the answers.
+  assert.equal((await fetch(origin + '/reviews/pc20-9.json', { headers: { Origin: 'https://example.org' } })).status, 404)
   const answer = { label: 'Dave', changes: [] }
   assert.equal((await post({ id: 'a', answer }, 'https://example.org')).status, 403)
   assert.equal((await post({ id: 'missing', answer })).status, 400)
   assert.equal((await post({ id: 'a', answer: {} })).status, 400)
   assert.equal((await post({ id: 'a', answer }, origin, 'pc20-11')).status, 422)
   assert.equal((await post({ id: 'a', answer })).status, 200)
-  assert.deepEqual((await list())[1].spots, [{ ...spot, answer }])
+  assert.deepEqual(list()[1].spots, [{ ...spot, answer }])
+  assert.deepEqual(readReviews(root, { answered: false }).map(r => r.episodeId), ['pc20-10'])
   assert.equal((await post({ id: 'a', answer: null })).status, 200)
   assert.deepEqual(JSON.parse(readFileSync(join(dir, 'pc20-9.json'), 'utf8')).spots, [spot])
 })

@@ -1,9 +1,10 @@
 import { ArrowDown, ArrowUp } from 'lucide-react'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 
-export function SyncToAudio({ root, audio }: {
+export function SyncToAudio({ root, audio, hidden }: {
   root: RefObject<HTMLDivElement | null>
   audio: RefObject<HTMLAudioElement | null>
+  hidden: boolean
 }) {
   const following = useRef(true)
   const expectedY = useRef(0)
@@ -71,7 +72,7 @@ export function SyncToAudio({ root, audio }: {
     }
   }, [audio,root])
 
-  if (!edge) return null
+  if (!edge || hidden) return null
   const Icon = edge === 'top' ? ArrowUp : ArrowDown
   return (
     <button type="button" onClick={resume}

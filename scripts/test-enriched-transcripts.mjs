@@ -49,7 +49,7 @@ test('speaker turns retain cue order, pauses, and individual corrections', () =>
   assert.deepEqual(turns.flatMap(t => t.paragraphs.flat()), blocks)
 })
 
-import { divideTurns, snapChapters, splitAtChapters } from '../src/lib/transcript.ts'
+import { divideTurns, snapChapters, splitAtTimes } from '../src/lib/transcript.ts'
 
 const cue = (speaker, start, text) => ({ blockId: String(start), startSeconds: start, endSeconds: start + 10, text,
   sourceSpeakerKey: speaker, assignedSpeakerId: speaker, wordStartsMs: text.split(' ').map((_, i) => (start + i) * 1000) })
@@ -66,7 +66,7 @@ test('chapters move back to the start of their sentence', () => {
 
 test('headings divide turns without losing words or times', () => {
   const chapters = at(0, 2, 40)
-  const blocks = splitAtChapters(cues, chapters)
+  const blocks = splitAtTimes(cues, chapters.map(chapter => chapter.startTime))
   assert.deepEqual(blocks.map(b => [b.text, b.startSeconds, b.endSeconds]),
     [['One two.', 0, 2], ['Three four', 2, 10], ['five six', 10, 20], ['seven', 40, 50]])
   assert.equal(new Set(blocks.map(b => b.blockId)).size, 4)
